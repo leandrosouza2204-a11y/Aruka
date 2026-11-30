@@ -33,6 +33,7 @@ export function useDashboardPage() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [avisoSinais, setAvisoSinais] = useState("");
+  const [errosFontes, setErrosFontes] = useState({ treinos: false, avaliacoes: false });
   const [acknowledgedCoachAttentionItemIds, setAcknowledgedCoachAttentionItemIds] = useState(new Set());
 
   const carregarDashboard = useCallback(async () => {
@@ -87,6 +88,7 @@ export function useDashboardPage() {
         );
       }
 
+      setErrosFontes({ treinos: treinosResultado.status === "rejected", avaliacoes: avaliacoesResultado.status === "rejected" });
       setCarregando(false);
   }, []);
 
@@ -373,6 +375,8 @@ export function useDashboardPage() {
 
   return {
     alunos,
+    pagamentos,
+    errosFontes,
     treinos,
     avaliacoes,
     alunosAtivosCheckin,

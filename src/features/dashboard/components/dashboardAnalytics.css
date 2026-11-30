@@ -52,3 +52,20 @@
 @media(max-width:900px) { .analytics-main-grid { grid-template-columns:minmax(0,1fr); } .analytics-agenda { order:-1; } }
 @media(max-width:767px) { .dashboard-analytics { padding:16px!important; } .analytics-header { align-items:flex-start; flex-direction:column; } .analytics-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .analytics-panel-heading { align-items:flex-start; flex-wrap:wrap; } .analytics-student-list a { grid-template-columns:1fr auto; } .analytics-student-list a span:last-child { display:none; } }
 @media(max-width:360px) { .analytics-kpis { grid-template-columns:minmax(0,1fr); } .analytics-event { flex-direction:column; gap:3px; } }
+.analytics-filters { display:flex; align-items:end; gap:8px; flex-wrap:wrap; }
+.analytics-header input { background:#192434; border:1px solid var(--a-border); border-radius:6px; color:var(--a-text); min-height:36px; padding:7px 10px; max-width:100%; }
+.analytics-status { margin-top:12px; }
+.analytics-status-list { display:grid; gap:12px; margin-top:18px; }
+.analytics-status-list > div { align-items:center; display:grid; gap:12px; grid-template-columns:minmax(120px, 1fr) minmax(0, 3fr) auto; font-size:12px; }
+.analytics-status-list > div > div { background:#283344; border-radius:4px; height:8px; overflow:hidden; }
+.analytics-status-list i { background:#21c997; display:block; height:100%; }
+.analytics-status-list > div:last-child i { background:#94a3b8; }
+.analytics-event strong small { color:var(--a-muted); display:block; font-size:11px; font-weight:400; margin-top:4px; }
+.dashboard-analytics .coach-attention-queue [style*="color: rgb(17, 24, 39)"], .dashboard-analytics > .dashboard-panel [style*="color: rgb(17, 24, 39)"] { color:var(--a-text)!important; }
+@media(max-width:767px) { .analytics-filters { width:100%; } .analytics-filters label { flex:1 1 130px; min-width:0; } .analytics-filters select,.analytics-filters input { width:100%; } }
+.analytics-finance-total { flex-wrap:wrap; gap:4px 10px; }
+.analytics-finance-total strong { overflow-wrap:anywhere; }
+.analytics-student-list a { grid-template-columns:2fr 1fr 2fr auto; }
+.analytics-student-list span:nth-child(3) { color:var(--a-muted); }
+@media(max-width:767px) { .analytics-student-list a { grid-template-columns:minmax(0,1fr) auto; } .analytics-student-list a span:nth-child(3) { grid-column:1 / -1; } .analytics-student-list a span:last-child { display:none; } }
+@media(max-width:767px) { .analytics-finance-total { align-items:flex-start; flex-direction:column; } }

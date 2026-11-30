@@ -15,7 +15,7 @@ function DashboardPage() {
       <Sidebar />
       <div className="dashboard-page dashboard-analytics app-main page-container" data-page="dashboard" style={styles.conteudo}>
         <DashboardAnalytics dashboard={dashboard} />
-        <DashboardCoachAttentionQueue carregando={dashboard.carregando} erro={dashboard.erro} queue={dashboard.coachAttentionQueue} stats={dashboard.coachAttentionQueueStats} onToggleAcknowledgement={dashboard.toggleCoachAttentionAcknowledgement} onRetry={dashboard.recarregarDashboard} styles={styles} />
+        <DashboardCoachAttentionQueue carregando={dashboard.carregando} erro={dashboard.erro || (dashboard.errosFontes.treinos ? "Fila indisponível: não foi possível carregar os treinos." : "")} queue={dashboard.coachAttentionQueue} stats={dashboard.coachAttentionQueueStats} onToggleAcknowledgement={dashboard.toggleCoachAttentionAcknowledgement} onRetry={dashboard.recarregarDashboard} styles={styles} />
         <DashboardSinaisFitness aviso={dashboard.avisoSinais} carregando={dashboard.carregando} sinais={dashboard.sinaisFitness} styles={styles} />
         <section className="dashboard-tools-section" aria-label="Ferramentas administrativas">
           <DashboardCheckin alunos={dashboard.alunosAtivosCheckin} carregando={dashboard.carregando} modalAberto={dashboard.modalCheckinAberto} onAbrirModal={dashboard.abrirModalCheckin} onFecharModal={dashboard.fecharModalCheckin} styles={styles} />

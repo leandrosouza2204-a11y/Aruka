@@ -18,7 +18,7 @@ function DashboardSinaisFitness({ aviso, carregando, sinais, styles }) {
 
       {carregando ? (
         <p style={styles.estadoVazio}>Carregando sinais...</p>
-      ) : (
+      ) : aviso ? null : (
         <div style={styles.sinaisGrid}>
           {sinais.map((sinal) => (
             <article key={sinal.titulo} style={styles.sinalItem}>
