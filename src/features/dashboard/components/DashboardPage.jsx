@@ -1,14 +1,11 @@
+import DashboardAnalytics from "./DashboardAnalytics";
 import Sidebar from "../../../components/Sidebar";
 import { useDashboardPage } from "../hooks/useDashboardPage";
-import DashboardAtalhos from "./DashboardAtalhos";
-import DashboardCards from "./DashboardCards";
 import DashboardCheckin from "./DashboardCheckin";
 import DashboardCoachAttentionQueue from "./DashboardCoachAttentionQueue";
-import DashboardHeader from "./DashboardHeader";
 import DashboardOnboardingChecklist from "./DashboardOnboardingChecklist";
 import DashboardSinaisFitness from "./DashboardSinaisFitness";
 import DashboardSmartManagement from "./DashboardSmartManagement";
-import DashboardTodayAgenda from "./DashboardTodayAgenda";
 
 function DashboardPage() {
   const dashboard = useDashboardPage();
@@ -16,83 +13,14 @@ function DashboardPage() {
   return (
     <div className="app-shell" style={{ display: "flex" }}>
       <Sidebar />
-
-      <div className="dashboard-page app-main page-container" data-page="dashboard" style={styles.conteudo}>
-        <DashboardHeader styles={styles} />
-        <DashboardTodayAgenda />
-
-        {dashboard.erro && <div className="app-error">{dashboard.erro}</div>}
-
-        <section className="dashboard-operational-section" aria-labelledby="dashboard-operational-title">
-          <div className="dashboard-section-heading">
-            <div>
-              <h2 id="dashboard-operational-title">Indicadores operacionais</h2>
-              <p>O que precisa de leitura rápida hoje.</p>
-            </div>
-          </div>
-          <div className="dashboard-stats-grid dashboard-stats-section" style={styles.cardsGrid}>
-            <DashboardCards metricas={dashboard.metricas.filter((metrica) => metrica.prioritaria)} styles={styles} />
-            <DashboardCheckin
-              alunos={dashboard.alunosAtivosCheckin}
-              carregando={dashboard.carregando}
-              modalAberto={dashboard.modalCheckinAberto}
-              onAbrirModal={dashboard.abrirModalCheckin}
-              onFecharModal={dashboard.fecharModalCheckin}
-              styles={styles}
-            />
-          </div>
-        </section>
-
-        <DashboardCoachAttentionQueue
-          carregando={dashboard.carregando}
-          erro={dashboard.erro}
-          queue={dashboard.coachAttentionQueue}
-          stats={dashboard.coachAttentionQueueStats}
-          onToggleAcknowledgement={dashboard.toggleCoachAttentionAcknowledgement}
-          onRetry={dashboard.recarregarDashboard}
-          styles={styles}
-        />
-
-        <DashboardSinaisFitness
-          aviso={dashboard.avisoSinais}
-          carregando={dashboard.carregando}
-          sinais={dashboard.sinaisFitness}
-          styles={styles}
-        />
-
-        <section className="dashboard-financial-section" aria-labelledby="dashboard-financial-title">
-          <div className="dashboard-section-heading">
-            <div>
-              <h2 id="dashboard-financial-title">Resumo financeiro</h2>
-              <p>Indicadores complementares e evolução dos últimos seis meses.</p>
-            </div>
-          </div>
-          <div className="dashboard-stats-grid dashboard-secondary-stats" style={styles.cardsGrid}>
-            <DashboardCards metricas={dashboard.metricas.filter((metrica) => !metrica.prioritaria)} styles={styles} />
-          </div>
-
-          <div className="dashboard-chart-section">
-            <DashboardAtalhos
-              carregando={dashboard.carregando}
-              maiorReceitaMensal={dashboard.maiorReceitaMensal}
-              receitaMensal={dashboard.receitaMensal}
-              resumoReceitaMensal={dashboard.resumoReceitaMensal}
-              styles={styles}
-            />
-          </div>
-        </section>
-
-        <section className="dashboard-tools-section" aria-labelledby="dashboard-tools-title">
-          <div className="dashboard-section-heading">
-            <div>
-              <h2 id="dashboard-tools-title">Ferramentas administrativas</h2>
-              <p>Acessos de apoio sem competir com as prioridades do dia.</p>
-            </div>
-          </div>
+      <div className="dashboard-page dashboard-analytics app-main page-container" data-page="dashboard" style={styles.conteudo}>
+        <DashboardAnalytics dashboard={dashboard} />
+        <DashboardCoachAttentionQueue carregando={dashboard.carregando} erro={dashboard.erro} queue={dashboard.coachAttentionQueue} stats={dashboard.coachAttentionQueueStats} onToggleAcknowledgement={dashboard.toggleCoachAttentionAcknowledgement} onRetry={dashboard.recarregarDashboard} styles={styles} />
+        <DashboardSinaisFitness aviso={dashboard.avisoSinais} carregando={dashboard.carregando} sinais={dashboard.sinaisFitness} styles={styles} />
+        <section className="dashboard-tools-section" aria-label="Ferramentas administrativas">
+          <DashboardCheckin alunos={dashboard.alunosAtivosCheckin} carregando={dashboard.carregando} modalAberto={dashboard.modalCheckinAberto} onAbrirModal={dashboard.abrirModalCheckin} onFecharModal={dashboard.fecharModalCheckin} styles={styles} />
           <DashboardSmartManagement />
-          <div className="dashboard-onboarding-section">
-            <DashboardOnboardingChecklist status={dashboard.onboardingStatus} />
-          </div>
+          <DashboardOnboardingChecklist status={dashboard.onboardingStatus} />
         </section>
       </div>
     </div>

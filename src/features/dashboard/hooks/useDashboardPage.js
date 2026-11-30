@@ -372,6 +372,9 @@ export function useDashboardPage() {
   }
 
   return {
+    alunos,
+    treinos,
+    avaliacoes,
     alunosAtivosCheckin,
     carregando,
     coachAttentionQueue,
