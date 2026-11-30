@@ -14,8 +14,7 @@ function DashboardPage() {
     <div className="app-shell" style={{ display: "flex" }}>
       <Sidebar />
       <div className="dashboard-page dashboard-analytics app-main page-container" data-page="dashboard" style={styles.conteudo}>
-        <DashboardAnalytics dashboard={dashboard} />
-        <DashboardCoachAttentionQueue carregando={dashboard.carregando} erro={dashboard.erro || (dashboard.errosFontes.treinos ? "Fila indisponível: não foi possível carregar os treinos." : "")} queue={dashboard.coachAttentionQueue} stats={dashboard.coachAttentionQueueStats} onToggleAcknowledgement={dashboard.toggleCoachAttentionAcknowledgement} onRetry={dashboard.recarregarDashboard} styles={styles} />
+        <DashboardAnalytics dashboard={dashboard} attention={<DashboardCoachAttentionQueue carregando={dashboard.carregando} erro={dashboard.erro || (dashboard.errosFontes.treinos ? "Fila indisponível: não foi possível carregar os treinos." : "")} queue={dashboard.coachAttentionQueue} stats={dashboard.coachAttentionQueueStats} operationalMetrics={dashboard.metricas.filter((item) => item.titulo === "Contratos vencendo" || item.titulo === "Parcelas vencendo")} onToggleAcknowledgement={dashboard.toggleCoachAttentionAcknowledgement} onRetry={dashboard.recarregarDashboard} styles={styles} />} />
         <DashboardSinaisFitness aviso={dashboard.avisoSinais} carregando={dashboard.carregando} sinais={dashboard.sinaisFitness} styles={styles} />
         <section className="dashboard-tools-section" aria-label="Ferramentas administrativas">
           <DashboardCheckin alunos={dashboard.alunosAtivosCheckin} carregando={dashboard.carregando} modalAberto={dashboard.modalCheckinAberto} onAbrirModal={dashboard.abrirModalCheckin} onFecharModal={dashboard.fecharModalCheckin} styles={styles} />

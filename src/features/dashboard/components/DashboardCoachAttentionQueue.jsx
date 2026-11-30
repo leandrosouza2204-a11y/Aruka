@@ -28,6 +28,7 @@ function DashboardCoachAttentionQueue({
   onRetry,
   onToggleAcknowledgement,
   queue = [],
+  operationalMetrics = [],
   stats = { total: 0 },
   styles,
 }) {
@@ -52,6 +53,8 @@ function DashboardCoachAttentionQueue({
         </div>
         <span style={styles.historicoTag}>{stats.total} item(ns)</span>
       </div>
+
+      {!carregando && !erro && <div className="analytics-attention-links">{operationalMetrics.map((item) => <Link key={item.titulo} to={item.acao.to}><span>{item.titulo}</span><strong>{item.valor}</strong></Link>)}</div>}
 
       {erro ? (
         <div className="app-error" role="alert" style={styles.erroBox}>

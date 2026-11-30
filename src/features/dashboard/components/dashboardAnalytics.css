@@ -82,3 +82,29 @@
 .dashboard-analytics .checkin-card .dashboard-stat-value { color:#f1f5f9!important; }
 .analytics-revenue-chart { display:flex!important; align-items:end; }
 .analytics-revenue-chart > div { flex:1 1 0; }
+/* Dashboard-specific refinements; the shared shell keeps its normal theme elsewhere. */
+.app-shell:has(> .dashboard-analytics) .app-sidebar-link-active { background:rgba(232,184,90,.13)!important; border-color:rgba(232,184,90,.32)!important; box-shadow:none!important; color:#f1f5f9!important; }
+.app-shell:has(> .dashboard-analytics) .app-sidebar-link-active svg { color:#e8b85a!important; filter:none!important; }
+body:has(.dashboard-analytics) .mobile-bottom-nav { background:#111b29!important; border-color:#283344!important; }
+body:has(.dashboard-analytics) .mobile-bottom-nav-item { color:#b0bed0!important; }
+body:has(.dashboard-analytics) .mobile-bottom-nav-item.is-active { background:rgba(232,184,90,.13)!important; border-color:rgba(232,184,90,.35)!important; color:#e8b85a!important; }
+.analytics-kpi { min-height:108px; gap:7px; padding:13px; }
+.analytics-operations { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:12px; margin-top:12px; align-items:start; }
+.analytics-operations .analytics-status,.dashboard-analytics .analytics-operations .coach-attention-queue { margin:0!important; min-width:0; }
+.dashboard-analytics .analytics-operations .coach-attention-queue { background:var(--a-panel)!important; border-color:var(--a-border)!important; color:var(--a-text)!important; }
+.dashboard-analytics .analytics-operations .coach-attention-queue h2 { color:var(--a-text)!important; }
+.analytics-attention-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.analytics-attention-links a { align-items:center; background:#192434; border:1px solid #344155; border-radius:6px; color:#dce6f3; display:flex; font-size:12px; gap:10px; padding:8px 10px; text-decoration:none; }
+.analytics-attention-links a strong { color:#e8b85a; font-variant-numeric:tabular-nums; }
+.analytics-agenda-links { display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end; }
+.analytics-finance-plot { align-items:start; display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px; margin-top:14px; }
+.analytics-axis { color:#a6b5c8; display:flex; flex-direction:column; font-size:11px; height:125px; justify-content:space-between; text-align:right; }
+.analytics-finance-plot .analytics-revenue-chart { margin-top:0; }
+.analytics-finance-plot .analytics-revenue-track { height:125px; }
+.analytics-week-chart > div > span,.analytics-week-chart small,.analytics-revenue-chart small { font-size:11px; }
+@media(max-width:900px) { .analytics-operations { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:767px) { .analytics-operations .coach-attention-queue { order:-1; } .analytics-kpi { min-height:103px; } .analytics-agenda-links { justify-content:flex-start; } }
+.dashboard-analytics .coach-attention-group-count { background:#334155!important; color:#f1f5f9!important; }
+@media(max-width:360px) { .analytics-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .analytics-kpi strong { font-size:17px; } }
+body:has(.dashboard-analytics) .mobile-bottom-nav-item.is-active svg { color:#e8b85a!important; }
+.analytics-main-grid { align-items:start; }

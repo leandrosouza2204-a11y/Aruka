@@ -1,5 +1,10 @@
 const STATUS_ENCERRADOS = new Set(["cancelado", "concluido", "falta"]);
 
+// The day query returns events overlapping the local day; only cancellations are excluded.
+export function contarCompromissosDoDia(compromissos = []) {
+  return compromissos.filter((item) => item.status !== "cancelado").length;
+}
+
 export function selecionarAgendaDeHoje(compromissos = [], now = new Date(), limit = 3) {
   const agora = now instanceof Date ? now.getTime() : new Date(now).getTime();
   return [...compromissos]
