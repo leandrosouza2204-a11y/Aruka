@@ -45,15 +45,16 @@ export function calcularSituacaoParcelamento({
   const totalRecebido = pagamentos.reduce((total, pagamento) => total + Math.round(Number(pagamento.valor || 0) * 100), 0);
   const valorContrato = Math.round(Number(aluno.valor || 0) * 100);
   const pagoIntegral = valorContrato > 0 && totalRecebido >= valorContrato;
-  const proximaParcela = pagoIntegral ? null :
-    Array.from({ length: quantidadeParcelas }, (_, index) => index + 1).find(
+  const parcelaPendente = Array.from({ length: quantidadeParcelas }, (_, index) => index + 1).find(
       (parcela) => !pagamentosPorParcela.has(parcela)
     ) || null;
+  // Se todas as parcelas foram registradas com valor menor, o saldo ainda existe.
+  const proximaParcela = pagoIntegral ? null : parcelaPendente || (valorContrato > 0 ? quantidadeParcelas : null);
   const quitado = !proximaParcela;
   const proximoVencimento = quitado
     ? ""
     : calcularVencimentoParcela(aluno.inicio, proximaParcela, intervaloParcelasMeses);
-  const parcelasRestantes = quitado ? 0 : Math.max(quantidadeParcelas - parcelasPagas, 0);
+  const parcelasRestantes = quitado ? 0 : Math.max(quantidadeParcelas - parcelasPagas, 1);
 
   return {
     parcelado,

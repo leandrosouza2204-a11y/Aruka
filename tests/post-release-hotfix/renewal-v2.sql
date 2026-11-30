@@ -16,6 +16,12 @@ begin
  select * into c from public.aluno_contratos where id=(r->>'new_contract_id')::uuid;
  select count(*) into n from public.pagamentos where aluno_id=c.aluno_id;
  if p.valor<>109.90 or p.parcela<>'1' or p.total_parcelas<>6 or c.valor<>659.40 or n<>1 or r->>'new_contract_id'<>r2->>'new_contract_id' or r2->>'replayed'<>'true' then raise exception 'REGRESSION_FAILED'; end if;
+ for n in 2..6 loop
+   insert into public.pagamentos (user_id,aluno_id,plano,data_pagamento,valor,forma_pagamento,parcela,total_parcelas,tipo_movimento,vencimento_parcela,vencimento_novo)
+   values (c.user_id,c.aluno_id,'Plano sintético',current_date,109.90,'Pix',n::text,6,'pagamento_parcela',(current_date + ((n-1) * interval '1 month'))::date,c.vencimento);
+   if (select sum(valor) from public.pagamentos where aluno_id=c.aluno_id) <> 109.90*n then raise exception 'INSTALLMENT_TOTAL_FAILED_%', n; end if;
+   if 659.40-(select sum(valor) from public.pagamentos where aluno_id=c.aluno_id) <> 659.40-109.90*n then raise exception 'INSTALLMENT_BALANCE_FAILED_%', n; end if;
+ end loop;
  begin
    perform public.renovar_aluno_contrato_v2('c0000000-0000-4000-8000-000000000003','c0000000-0000-4000-8000-000000000002',current_date,current_date+180,659.40,'integral',659.40,'Pix','','hotfix-v2-fixture');
    raise exception 'CONFLICT_ACCEPTED';
@@ -40,5 +46,14 @@ begin
     raise exception 'LEGACY_GUARD_FAILED';
   exception when raise_exception then if sqlerrm <> 'LEGACY_INSTALLMENT_PAYMENT_UNSUPPORTED' then raise; end if; end;
   raise notice 'FULL_NONE_ROLLBACK_LEGACY_GUARD_PASS';
+end $$;
+do $$
+begin
+  perform set_config('request.jwt.claim.sub','c0000000-0000-4000-8000-000000000099',true);
+  begin
+    perform public.renovar_aluno_contrato_v2('c0000000-0000-4000-8000-000000000003','c0000000-0000-4000-8000-000000000002',current_date,current_date+180,659.40,'primeira',109.90,'Pix','','other-owner');
+    raise exception 'OWNER_ISOLATION_FAILED';
+  exception when raise_exception then if sqlerrm <> 'ALUNO_NOT_FOUND' then raise; end if; end;
+  raise notice 'OWNER_ISOLATION_PASS';
 end $$;
 rollback;
