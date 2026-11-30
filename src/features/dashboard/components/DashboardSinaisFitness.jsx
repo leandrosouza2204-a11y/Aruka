@@ -3,12 +3,12 @@ import { Dumbbell } from "lucide-react";
 
 function DashboardSinaisFitness({ aviso, carregando, sinais, styles }) {
   return (
-    <section className="dashboard-panel" style={styles.resumoCard}>
+    <section className="dashboard-panel dashboard-fitness-panel" style={styles.resumoCard}>
       <div style={styles.secaoTopo}>
         <div>
-          <h2 style={styles.secaoTitulo}>Treinos e avaliacoes</h2>
+          <h2 style={styles.secaoTitulo}>Treinos e avaliações</h2>
           <p style={styles.secaoLegenda}>
-            Sinais operacionais gerados a partir dos alunos nao vencidos.
+            Critérios de acompanhamento e ficha indicados em cada sinal.
           </p>
         </div>
         <span className="analytics-attention-count" style={styles.historicoTag}>Dados atuais</span>
@@ -23,7 +23,7 @@ function DashboardSinaisFitness({ aviso, carregando, sinais, styles }) {
           {sinais.map((sinal) => (
             <article key={sinal.titulo} style={styles.sinalItem}>
               <div style={styles.metricHeader}>
-                <span style={styles.metricIcon} aria-hidden="true">
+                <span className="dashboard-operational-icon" style={styles.metricIcon} aria-hidden="true">
                   <Dumbbell size={18} />
                 </span>
                 <span style={styles.metricLabel}>{sinal.titulo}</span>
@@ -34,7 +34,7 @@ function DashboardSinaisFitness({ aviso, carregando, sinais, styles }) {
                 to={sinal.to}
                 className="app-link-button"
                 style={styles.alertaAcao}
-                aria-label={`Abrir modulo de ${sinal.modulo}`}
+                aria-label={`Abrir módulo de ${sinal.modulo}`}
               >
                 Abrir {sinal.modulo}
               </Link>

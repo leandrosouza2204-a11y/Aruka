@@ -51,7 +51,7 @@ function DashboardCoachAttentionQueue({
           <h2 id="coach-attention-queue-title" style={styles.secaoTitulo}>Fila de atenção</h2>
           <p style={styles.secaoLegenda}>Pendências agrupadas para uma revisão rápida.</p>
         </div>
-        <span className="analytics-attention-count" style={styles.historicoTag}>{stats.total} item(ns)</span>
+        <span className="analytics-attention-count" style={styles.historicoTag}>{stats.total} {stats.total === 1 ? "item" : "itens"}</span>
       </div>
 
       {!carregando && !erro && <div className="analytics-attention-links">{operationalMetrics.map((item) => <Link key={item.titulo} to={item.acao.to}><span>{item.titulo}</span><strong>{item.valor}</strong></Link>)}</div>}
