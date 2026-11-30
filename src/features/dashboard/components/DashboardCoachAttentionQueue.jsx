@@ -46,12 +46,12 @@ function DashboardCoachAttentionQueue({
       style={styles.resumoCard}
       aria-labelledby="coach-attention-queue-title"
     >
-      <div style={styles.secaoTopo}>
+      <div className="analytics-attention-heading" style={styles.secaoTopo}>
         <div>
           <h2 id="coach-attention-queue-title" style={styles.secaoTitulo}>Fila de atenção</h2>
           <p style={styles.secaoLegenda}>Pendências agrupadas para uma revisão rápida.</p>
         </div>
-        <span style={styles.historicoTag}>{stats.total} item(ns)</span>
+        <span className="analytics-attention-count" style={styles.historicoTag}>{stats.total} item(ns)</span>
       </div>
 
       {!carregando && !erro && <div className="analytics-attention-links">{operationalMetrics.map((item) => <Link key={item.titulo} to={item.acao.to}><span>{item.titulo}</span><strong>{item.valor}</strong></Link>)}</div>}

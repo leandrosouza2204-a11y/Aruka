@@ -108,3 +108,9 @@ body:has(.dashboard-analytics) .mobile-bottom-nav-item.is-active { background:rg
 @media(max-width:360px) { .analytics-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .analytics-kpi strong { font-size:17px; } }
 body:has(.dashboard-analytics) .mobile-bottom-nav-item.is-active svg { color:#e8b85a!important; }
 .analytics-main-grid { align-items:start; }
+/* Ajustes locais de densidade e legibilidade do dashboard. */
+.analytics-finance-plot .analytics-axis,.analytics-finance-plot .analytics-revenue-track { height:150px; }
+.analytics-week-chart .is-today .analytics-bar-track i { background:#e8b85a; }
+.dashboard-analytics .analytics-attention-heading h2 { font-size:17px!important; }
+.dashboard-analytics .analytics-attention-heading p { color:var(--a-muted)!important; font-size:13px!important; }
+.dashboard-analytics .analytics-attention-count { background:#27354a!important; border-color:#3b4a60!important; color:#f1f5f9!important; }

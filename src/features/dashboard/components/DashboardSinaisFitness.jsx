@@ -11,7 +11,7 @@ function DashboardSinaisFitness({ aviso, carregando, sinais, styles }) {
             Sinais operacionais gerados a partir dos alunos nao vencidos.
           </p>
         </div>
-        <span style={styles.historicoTag}>Dados atuais</span>
+        <span className="analytics-attention-count" style={styles.historicoTag}>Dados atuais</span>
       </div>
 
       {aviso && <p style={styles.avisoSinais}>{aviso}</p>}
