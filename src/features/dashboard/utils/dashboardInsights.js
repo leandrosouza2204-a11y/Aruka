@@ -9,8 +9,8 @@ export function montarAlertasConsultoria({
   if (alunosVencidos > 0) {
     alertas.push({
       titulo: "Regularizar alunos vencidos",
-      texto: "Priorize contato e renegociacao para evitar perda de acompanhamento.",
-      rotulo: "Atencao",
+      texto: "Priorize contato e renegociação para evitar perda de acompanhamento.",
+      rotulo: "Atenção",
       tom: "danger",
       acao: {
         label: "Ver vencidos",
@@ -23,7 +23,7 @@ export function montarAlertasConsultoria({
   if (alunosVencendo > 0) {
     alertas.push({
       titulo: "Enviar lembretes de contrato",
-      texto: "Ha contratos proximos do vencimento que podem ser tratados com antecedencia.",
+      texto: "Há contratos próximos do vencimento que podem ser tratados com antecedência.",
       rotulo: "Agenda",
       tom: "warning",
       acao: {
@@ -37,8 +37,8 @@ export function montarAlertasConsultoria({
   if (parcelasVencendo > 0) {
     alertas.push({
       titulo: "Cobrar parcelas em alerta",
-      texto: "Ha parcelas proximas do vencimento ou vencidas que precisam de contato financeiro.",
-      rotulo: "Cobranca",
+      texto: "Há parcelas próximas do vencimento ou vencidas que precisam de contato financeiro.",
+      rotulo: "Cobrança",
       tom: "warning",
       acao: {
         label: "Ver parcelas",
@@ -51,7 +51,7 @@ export function montarAlertasConsultoria({
   if (receitaPendente > 0) {
     alertas.push({
       titulo: "Revisar pagamentos pendentes",
-      texto: "Confira o financeiro e registre recebimentos ja confirmados.",
+      texto: "Confira o financeiro e registre recebimentos já confirmados.",
       rotulo: "Financeiro",
       tom: "info",
       acao: {
@@ -125,22 +125,22 @@ export function montarSinaisFitness({ alunos, avaliacoes, statusPorAluno, treino
       titulo: "Sem treino ativo",
       valor: alunosElegiveis.filter((aluno) => !treinosAtivosPorAluno.has(aluno.id))
         .length,
-      texto: "Alunos nao vencidos sem ficha ativa registrada.",
+      texto: "Acompanhamentos não encerrados, sem cobrança vencida e sem ficha com status ativo.",
       modulo: "Treinos",
       to: "/treinos",
     },
     {
       titulo: "Treinos a revisar",
       valor: treinosParaRevisar.length,
-      texto: "Fichas com data de revisao vencida ou para hoje.",
+      texto: "Fichas com data de revisão vencida ou para hoje.",
       modulo: "Treinos",
       to: "/treinos",
     },
     {
       titulo: "Sem avaliação",
       valor: alunosElegiveis.filter((aluno) => !avaliacoesPorAluno.has(aluno.id)).length,
-      texto: "Alunos não vencidos sem avaliação física registrada.",
-      modulo: "Avaliacoes",
+      texto: "Acompanhamentos não encerrados e sem cobrança vencida, sem avaliação física registrada.",
+      modulo: "Avaliações",
       to: "/avaliacoes",
     },
   ];

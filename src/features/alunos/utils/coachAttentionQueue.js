@@ -91,6 +91,7 @@ export function buildCoachAttentionQueue({
   workouts = [],
   precomputedSignalsByStudent = new Map(),
   acknowledgedItemIds = new Set(),
+  excludedSignalTypes = [],
   limit = COACH_ATTENTION_QUEUE_LIMIT,
 } = {}) {
   const activeWorkoutStudentIds = buildActiveWorkoutStudentIds(workouts);
@@ -100,6 +101,7 @@ export function buildCoachAttentionQueue({
       activeWorkoutStudentIds,
       precomputedSignalsByStudent,
       acknowledgedItemIds,
+      excludedSignalTypes,
     }))
     .filter(Boolean)
     .sort(compareQueueItems);
@@ -112,6 +114,7 @@ export function buildQueueItemForStudent({
   activeWorkoutStudentIds = new Set(),
   precomputedSignalsByStudent = new Map(),
   acknowledgedItemIds = new Set(),
+  excludedSignalTypes = [],
 } = {}) {
   const studentId = String(student.id || "");
   if (!studentId) return null;
@@ -122,7 +125,7 @@ export function buildQueueItemForStudent({
     ...getPrecomputedSignals(precomputedSignalsByStudent, studentId),
   ]
     .map(mapSignalToQueueSignal)
-    .filter(Boolean);
+    .filter((signal) => signal && !excludedSignalTypes.includes(signal.code));
 
   const groupedSignals = deduplicateQueueSignals(signals).sort(compareQueueSignals);
   if (!groupedSignals.length) return null;

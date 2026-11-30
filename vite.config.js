@@ -4,6 +4,8 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Scan only the application's entry point, not HTML inside archived QA browser profiles.
+  optimizeDeps: { entries: ["index.html"] },
   plugins: [
     react(),
     VitePWA({

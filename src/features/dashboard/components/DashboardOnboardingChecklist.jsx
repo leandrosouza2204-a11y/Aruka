@@ -32,20 +32,20 @@ function DashboardOnboardingChecklist({ status }) {
 
   if (totalConcluido === itens.length) {
     return (
-      <section className="app-card app-section" style={styles.cardCompleto}>
+      <section className="app-card app-section dashboard-onboarding dashboard-onboarding-complete" style={styles.cardCompleto}>
         <div style={styles.completoLinha}>
-          <span style={styles.iconeCompleto} aria-hidden="true">
+          <span className="dashboard-onboarding-success-icon" style={styles.iconeCompleto} aria-hidden="true">
             <CheckCircle2 size={18} />
           </span>
-          <strong style={styles.tituloCompleto}>Primeiros passos concluídos</strong>
-          <span style={styles.progressoCompacto}>{totalConcluido}/{itens.length}</span>
+          <strong className="dashboard-onboarding-title" style={styles.tituloCompleto}>Primeiros passos concluídos</strong>
+          <span className="dashboard-onboarding-progress dashboard-onboarding-progress-complete" style={styles.progressoCompacto}>{totalConcluido}/{itens.length}</span>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="app-card app-section" style={styles.card}>
+    <section className="app-card app-section dashboard-onboarding" style={styles.card}>
       <div className="app-card-header" style={styles.header}>
         <div>
           <h2 style={styles.titulo}>Primeiros passos na Aruka</h2>
@@ -53,12 +53,12 @@ function DashboardOnboardingChecklist({ status }) {
             Complete estas etapas para configurar sua consultoria e começar a acompanhar seus alunos.
           </p>
         </div>
-        <span style={styles.progresso}>{totalConcluido}/{itens.length}</span>
+        <span className="dashboard-onboarding-progress" style={styles.progresso}>{totalConcluido}/{itens.length}</span>
       </div>
 
       <div style={styles.lista}>
         {itens.map((item) => (
-          <article key={item.id} style={styles.item}>
+          <article key={item.id} className="dashboard-onboarding-item" style={styles.item}>
             <div style={styles.icone} aria-hidden="true">
               {item.concluido ? (
                 <CheckCircle2 size={22} color="#16a34a" />
@@ -68,14 +68,14 @@ function DashboardOnboardingChecklist({ status }) {
             </div>
 
             <div style={styles.copy}>
-              <strong style={styles.itemTitulo}>{item.titulo}</strong>
+              <strong className="dashboard-onboarding-item-title" style={styles.itemTitulo}>{item.titulo}</strong>
               <span className="app-muted" style={styles.itemDescricao}>
                 {item.descricao}
               </span>
             </div>
 
             {item.concluido ? (
-              <span style={styles.concluido}>Concluído</span>
+              <span className="dashboard-onboarding-done" style={styles.concluido}>Concluído</span>
             ) : (
               <Link className="app-button app-button-secondary" to={item.to} style={styles.cta}>
                 {item.cta}

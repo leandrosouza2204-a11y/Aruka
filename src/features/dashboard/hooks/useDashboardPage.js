@@ -33,6 +33,7 @@ export function useDashboardPage() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [avisoSinais, setAvisoSinais] = useState("");
+  const [errosFontes, setErrosFontes] = useState({ treinos: false, avaliacoes: false });
   const [acknowledgedCoachAttentionItemIds, setAcknowledgedCoachAttentionItemIds] = useState(new Set());
 
   const carregarDashboard = useCallback(async () => {
@@ -73,7 +74,7 @@ export function useDashboardPage() {
         setTreinos(treinosResultado.value);
       } else {
         setTreinos([]);
-        setAvisoSinais("Sinais de treinos indisponiveis nesta carga.");
+        setAvisoSinais("Sinais de treinos indisponíveis nesta carga.");
       }
 
       if (avaliacoesResultado.status === "fulfilled") {
@@ -82,11 +83,12 @@ export function useDashboardPage() {
         setAvaliacoes([]);
         setAvisoSinais((atual) =>
           atual
-            ? `${atual} Sinais de avaliacoes indisponiveis nesta carga.`
-            : "Sinais de avaliacoes indisponiveis nesta carga."
+            ? `${atual} Sinais de avaliações indisponíveis nesta carga.`
+            : "Sinais de avaliações indisponíveis nesta carga."
         );
       }
 
+      setErrosFontes({ treinos: treinosResultado.status === "rejected", avaliacoes: avaliacoesResultado.status === "rejected" });
       setCarregando(false);
   }, []);
 
@@ -237,6 +239,7 @@ export function useDashboardPage() {
       buildCoachAttentionQueue({
         students: alunosComAtencaoCobranca,
         workouts: treinos,
+        excludedSignalTypes: ["STUDENT_ACCESS_ATTENTION"],
         acknowledgedItemIds: acknowledgedCoachAttentionItemIds,
         limit: Math.max(alunosComAtencaoCobranca.length, 5),
       }),
@@ -282,7 +285,7 @@ export function useDashboardPage() {
       {
         titulo: "Receita Recebida",
         valor: carregando ? "..." : formatarMoeda(receitaRecebida),
-        legenda: "Historico carregado de pagamentos",
+        legenda: "Histórico carregado de pagamentos",
         contexto: "Inclui recebimentos confirmados registrados.",
         tipo: "recebida",
         prioritaria: false,
@@ -312,20 +315,20 @@ export function useDashboardPage() {
         acao: {
           label: "Ver contratos",
           to: "/alunos?status=Vencendo&origem=dashboard",
-          ariaLabel: "Ver alunos com contrato proximo do vencimento",
+          ariaLabel: "Ver alunos com contrato próximo do vencimento",
         },
       },
       {
         titulo: "Parcelas vencendo",
         valor: carregando ? "..." : parcelasVencendo,
-        legenda: "Parcelas em alerta de cobranca",
+        legenda: "Parcelas em alerta de cobrança",
         tipo: "vencendo",
         prioritaria: true,
         destaque: "#f97316",
         acao: {
           label: "Ver parcelas",
           to: "/alunos?status=Vencendo%20parcela&origem=dashboard",
-          ariaLabel: "Ver alunos com parcela proxima do vencimento",
+          ariaLabel: "Ver alunos com parcela próxima do vencimento",
         },
       },
       {
@@ -372,6 +375,11 @@ export function useDashboardPage() {
   }
 
   return {
+    alunos,
+    pagamentos,
+    errosFontes,
+    treinos,
+    avaliacoes,
     alunosAtivosCheckin,
     carregando,
     coachAttentionQueue,

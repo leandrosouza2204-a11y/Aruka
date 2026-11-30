@@ -21,7 +21,7 @@ function DashboardCheckin({
         style={{ ...styles.card, ...styles.checkinCard }}
       >
         <div style={styles.metricHeader}>
-          <span style={styles.metricIcon} aria-hidden="true">
+          <span className="dashboard-operational-icon" style={styles.metricIcon} aria-hidden="true">
             <ClipboardCheck size={18} />
           </span>
           <span style={styles.metricLabel}>Check-in semanal</span>
@@ -31,10 +31,11 @@ function DashboardCheckin({
         </p>
         <span style={styles.metricHint}>Alunos aptos para contato semanal</span>
         <span style={styles.metricContext}>
-          Inclui alunos sem contrato vencido. Vencidos ficam fora ate a regularizacao.
+          Inclui alunos sem contrato vencido. Vencidos ficam fora até a regularização.
         </span>
         <button
           type="button"
+          className="dashboard-checkin-action"
           onClick={onAbrirModal}
           style={styles.botaoPrimario}
           disabled={carregando || alunos.length === 0}

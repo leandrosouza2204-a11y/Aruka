@@ -40,3 +40,8 @@ Cycle A: fix user-facing text encoding, add visible lazy-loading feedback, add r
 - Add a `*` not-found route.
 - Add `aria-label` to the Treino editor close button and destructive day buttons where only visual text is insufficient in compact/mobile contexts.
 - Normalize "avaliacao/avaliação", "acao/ação", "nao/não", "voce/você" in visible text.
+
+## Dashboard profissional — investigações futuras
+
+- **Consistência financeira:** investigar a diferença entre A Receber e o resumo do Financeiro, considerando acompanhamentos encerrados, dívidas válidas, parcelas pendentes, cancelamentos, baixas e valores exigíveis. Definir a regra antes de alterar cálculos.
+- **Elegibilidade operacional:** investigar as diferenças entre treinos pendentes e alunos sem treino ativo, considerando status cadastral e ciclo de vida da ficha, status contratual, acompanhamento e cobrança. Avaliar pendências para acompanhamentos encerrados sem forçar igualdade das contagens.

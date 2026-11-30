@@ -2,7 +2,7 @@ const GROUP_DEFINITIONS = {
   NO_ACTIVE_WORKOUT: {
     id: "treinos",
     title: "Treinos pendentes",
-    description: "Alunos que precisam de um treino ativo.",
+    description: "Status contratual ativo sem treino com ciclo de vida ativo; pode incluir acompanhamentos encerrados e cobranças vencidas.",
   },
   FINANCE_ATTENTION: {
     id: "financeiro",
