@@ -36,18 +36,20 @@ export async function renovarAlunoContratoSupabase({
   novoInicio,
   novoVencimento,
   novoValor,
-  registrarPagamentoAgora = true,
+  modoPagamento = "nenhum",
+  valorRecebido = 0,
   formaPagamento = "Pix",
   observacao = "",
   eventKey = "",
 }) {
-  const { data, error } = await supabase.rpc("renovar_aluno_contrato", {
+  const { data, error } = await supabase.rpc("renovar_aluno_contrato_v2", {
     p_aluno_id: alunoId,
     p_novo_plano_id: novoPlanoId,
     p_novo_inicio: novoInicio,
     p_novo_vencimento: novoVencimento,
     p_novo_valor: Number(novoValor || 0),
-    p_registrar_pagamento: Boolean(registrarPagamentoAgora),
+    p_modo_pagamento: modoPagamento,
+    p_valor_recebido: valorRecebido,
     p_forma_pagamento: formaPagamento || "Pix",
     p_observacao: observacao || "",
     p_event_key: eventKey || null,
