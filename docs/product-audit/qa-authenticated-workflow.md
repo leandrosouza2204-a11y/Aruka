@@ -66,3 +66,13 @@ node --env-file=.env.qa.local scripts/validate-authenticated-runtime-precheck.mj
 ```
 
 O endpoint CDP é `http://127.0.0.1:9222`. O precheck valida a sessão no navegador; não equivale a uma auditoria de RLS remota. Caso o login falhe, confirme primeiro o destino local e teste as credenciais existentes. O procedimento histórico `C:\Backups\Aruka\reset-local-qa-user-password.ps1` pede seleção explícita do usuário e senha segura; inspecione-o antes de usá-lo e não aplique-o a serviços remotos. Para encerrar, pare somente os processos de frontend e Chrome dedicados iniciados para o QA; preserve contêineres e volumes existentes.
+
+## Fixtures do dashboard profissional
+
+Com o Supabase local ativo e `.env.qa.local` configurado para `http://127.0.0.1:54321` e o usuário canônico, execute:
+
+```powershell
+node --env-file=.env.qa.local scripts/provision-dashboard-local-qa.mjs
+```
+
+O conjunto `dashboard-analytics-v1` usa identificadores fixos, autenticação do usuário de QA e registros sintéticos identificados. A rotina insere somente identificadores ausentes; não atualiza nem apaga registros existentes. Ela valida destino e identidade antes de gravar. As datas são calculadas na primeira inserção; uma execução posterior preserva os registros existentes e não desloca as datas automaticamente. Um eventual conflito de horário na agenda aborta a inserção e não remove outros compromissos. O conjunto inclui alunos, treinos, avaliação, pagamentos, compromissos, participante, série recorrente, exceção cancelada e evento atravessando a semana. Os dados são exclusivamente locais.
