@@ -142,3 +142,21 @@ body:has(.dashboard-analytics) .mobile-bottom-nav-item.is-active svg { color:#e8
   .analytics-student-head,.analytics-student-list a { grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr) 90px; }
   .analytics-student-head > :last-child,.analytics-student-list a > :last-child { text-align:right; }
 }
+
+/* Administrative cards: scoped to the analytics dashboard. */
+.dashboard-analytics .dashboard-smart-management,
+.dashboard-analytics .dashboard-onboarding { background:var(--a-panel)!important; border-color:var(--a-border)!important; box-shadow:none!important; color:var(--a-text)!important; }
+.dashboard-analytics .dashboard-smart-management h2,
+.dashboard-analytics .dashboard-onboarding h2,
+.dashboard-analytics .dashboard-onboarding-title,
+.dashboard-analytics .dashboard-onboarding-item-title { color:var(--a-text)!important; }
+.dashboard-analytics .dashboard-smart-management p,
+.dashboard-analytics .dashboard-onboarding .app-muted { color:var(--a-muted)!important; }
+.dashboard-analytics .dashboard-smart-management-icon { background:#202938; border-color:var(--a-border); color:#e8b85a; }
+.dashboard-analytics .dashboard-smart-management-action,
+.dashboard-analytics .dashboard-onboarding-item a { background:#e8b85a!important; border-color:#e8b85a!important; color:#15120c!important; }
+.dashboard-analytics .dashboard-onboarding-item { background:#151e2c!important; border-color:var(--a-border)!important; }
+.dashboard-analytics .dashboard-onboarding-progress { background:#202938!important; border-color:var(--a-border)!important; color:var(--a-text)!important; }
+.dashboard-analytics .dashboard-onboarding-success-icon,
+.dashboard-analytics .dashboard-onboarding-done { color:#4ade80!important; }
+.dashboard-analytics .dashboard-onboarding-progress-complete { color:#4ade80!important; }

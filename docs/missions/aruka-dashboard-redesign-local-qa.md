@@ -36,3 +36,15 @@ QA delta autenticado, com a mesma fixture: alinhamento e cabeçalhos, status e r
 As regras financeiras e de elegibilidade/envio de check-in permanecem inalteradas. As diferenças de escopo financeiro já registradas acima seguem como possível evolução futura, fora desta missão. Não houve envio de mensagem, modificação remota, infraestrutura, publicação ou custo adicional. Aprovação estética e autorização para release continuam pendentes.
 
 Resumo para futura PR: finalizar o dashboard profissional com análise financeira, agenda semanal, acompanhamento e fila de atenção; clarificar critérios distintos dos sinais de treino e harmonizar os componentes operacionais, preservando regras existentes. Validação local autenticada, responsiva e testes descritos neste relatório.
+
+## Release candidate — ajuste final
+
+Gestão Inteligente e Primeiros passos receberam superfícies escuras e bordas do dashboard; o botão de Gestão é dourado e a conclusão mantém ícone e contador verdes. Os três estados de onboarding preservam progresso e ações; nenhuma regra, rota ou dado foi alterado. As oportunidades financeiras e operacionais foram registradas no backlog existente em `docs/product-audit-v2/02-priority-backlog.md`.
+
+QA delta: lint completo e build PASS; teste isolado dos estados 0/3, 1/3 e 3/3 PASS; três testes existentes de dashboard PASS. Em sessão autenticada no Supabase local, navegação efetiva para Gestão Inteligente, cartões e progresso 3/3 PASS, sem erro de runtime observado. Viewports 1440x900 e 390x844 sem overflow; capturas `16-release-candidate-desktop-footer.png` e `17-release-candidate-mobile-footer.png` inspecionadas em `reports/dashboard-redesign/final/`. Mobile emulado; Auth/RLS remoto não validado.
+
+Preflight local: main e origin/main conhecidos em ac385e8, branch sete commits à frente antes deste commit, sem divergência nem conflitos na comparação local. Nenhum fetch foi executado, portanto o estado remoto atual não foi confirmado. O workflow Supabase Local Quality Gates executa em PRs para main e contém lint/build e gates locais conforme os arquivos alterados; scripts modificados tornam os gates relevantes. `vercel.json` contém rewrites, mas não comprova se a integração Vercel está conectada ou se um merge publica automaticamente; verificar antes da autorização.
+
+Título sugerido para futura PR: **feat(dashboard): concluir analytics profissional e agenda semanal**.
+
+Descrição sugerida: reorganiza o dashboard profissional com indicadores, filtros financeiros, agenda semanal, acompanhamento de alunos e fila operacional, preservando as regras existentes. Harmoniza os cartões administrativos com o tema escuro. Validação: lint, build, testes selecionados e QA autenticado local com capturas responsivas; Auth/RLS remotos não foram validados. As diferenças de escopo financeiro e elegibilidade foram registradas para investigação futura.
