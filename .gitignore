@@ -31,6 +31,8 @@ dist-ssr
 .env.qa.local
 .qa-local-credentials.txt
 tmp-responsive-screenshots/
+.dashboard-qa/
+reports/dashboard-redesign/
 coverage/
 playwright-report/
 test-results/

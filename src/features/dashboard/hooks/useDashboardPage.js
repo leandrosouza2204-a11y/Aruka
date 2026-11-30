@@ -239,6 +239,7 @@ export function useDashboardPage() {
       buildCoachAttentionQueue({
         students: alunosComAtencaoCobranca,
         workouts: treinos,
+        excludedSignalTypes: ["STUDENT_ACCESS_ATTENTION"],
         acknowledgedItemIds: acknowledgedCoachAttentionItemIds,
         limit: Math.max(alunosComAtencaoCobranca.length, 5),
       }),

@@ -116,6 +116,7 @@ async function validateLoginTarget(config) {
     await waitFor(client, "document.readyState === 'complete'", 15000);
     let state = await getAuthState(client);
     if (state.hasLoginForm || state.path.includes("/login")) {
+      await waitFor(client, "document.querySelector('input[type=\"password\"]')", 15000);
       await fillAndSubmitLogin(client);
       await sleep(5500);
       state = await getAuthState(client);

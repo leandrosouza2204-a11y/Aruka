@@ -69,3 +69,16 @@
 .analytics-student-list span:nth-child(3) { color:var(--a-muted); }
 @media(max-width:767px) { .analytics-student-list a { grid-template-columns:minmax(0,1fr) auto; } .analytics-student-list a span:nth-child(3) { grid-column:1 / -1; } .analytics-student-list a span:last-child { display:none; } }
 @media(max-width:767px) { .analytics-finance-total { align-items:flex-start; flex-direction:column; } }
+.dashboard-analytics .coach-attention-group-toggle { background:#192434!important; border-color:#283344!important; color:#f1f5f9!important; }
+.dashboard-analytics .coach-attention-group-toggle:hover { background:#223047!important; }
+.dashboard-analytics .coach-attention-group-copy strong { color:#f1f5f9!important; }
+.dashboard-analytics .coach-attention-group-copy small { color:#a6b5c8!important; }
+.dashboard-analytics .coach-attention-queue-item { border-color:#283344!important; }
+.dashboard-analytics .coach-attention-queue-item p,.dashboard-analytics .coach-attention-queue-item strong { color:#dbe5f1!important; }
+.dashboard-analytics > .dashboard-panel p,.dashboard-analytics > .dashboard-panel article span { color:#a6b5c8!important; }
+.dashboard-analytics > .dashboard-panel article a { color:#e8b85a!important; }
+.dashboard-analytics .checkin-card { background:#151e2c!important; border-color:#283344!important; box-shadow:none!important; }
+.dashboard-analytics .checkin-card > span,.dashboard-analytics .checkin-card > div span:not([aria-hidden]) { color:#a6b5c8!important; }
+.dashboard-analytics .checkin-card .dashboard-stat-value { color:#f1f5f9!important; }
+.analytics-revenue-chart { display:flex!important; align-items:end; }
+.analytics-revenue-chart > div { flex:1 1 0; }

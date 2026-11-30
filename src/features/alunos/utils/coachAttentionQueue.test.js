@@ -50,6 +50,15 @@ test("multiple signals for the same student are grouped", () => {
   assert.equal(queue[0].primaryAction.type, COACH_WORKFLOW_ACTION_TYPE.OPEN_WORKOUTS);
 });
 
+test("excluding student access signals preserves actionable workout and finance signals", () => {
+  const queue = buildCoachAttentionQueue({
+    students: [student({ studentAccessStatus: "suspended", atencaoCobranca: billingAttention(true) })],
+    workouts: [],
+    excludedSignalTypes: [COACH_SIGNAL_TYPE.STUDENT_ACCESS_ATTENTION],
+  });
+  assert.deepEqual(queue[0].signals.map((signal) => signal.code), [COACH_SIGNAL_TYPE.NO_ACTIVE_WORKOUT, COACH_SIGNAL_TYPE.FINANCE_ATTENTION]);
+});
+
 test("multiple students are ordered by priority and then name", () => {
   const queue = buildCoachAttentionQueue({
     students: [
