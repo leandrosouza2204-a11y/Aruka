@@ -7,7 +7,7 @@ function AlterarSenha() {
     <div className="app-shell" style={{ display: "flex" }}>
       <Sidebar />
 
-      <div className="app-main page-container" style={conteudo}>
+      <div className="app-main page-container professional-account-page" style={conteudo}>
         <section className="app-card" style={card}>
           <div style={marca}>
             <BrandLogo variant="icon" size="md" />

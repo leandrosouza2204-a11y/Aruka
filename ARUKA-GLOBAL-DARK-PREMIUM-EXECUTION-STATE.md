@@ -9,3 +9,17 @@
 - Retomada D2/D3: o botão existente abre o menu da conta e não havia controle de recolhimento. Foi adicionado controle separado com persistência local, títulos acessíveis, grupos e ajuste da área principal em desktop. O QA autenticado local passou em Contato nas larguras 1920, 1440, 1366, 1024, 768, 390 e 320, com recolhimento e expansão, navegação até Financeiro, menu de conta, rolagem e validação do formulário. Em uma das execuções o carregamento não estabilizou nas primeiras larguras, então a evidência visual deve ser complementada. Uma captura real da sidebar recolhida foi inspecionada. Não há evidência suficiente para declarar toda a navegação ou o design system PASS.
 - Contato recebeu duas colunas no desktop e cores do Dashboard no tema escuro. Os seis testes de navegação e regras de contato e o lint do componente Sidebar passaram. O tema escuro de Contato e as demais rotas ainda precisam de QA visual. A captura local está em reports/post-release-hotfix/screenshots/contact-sidebar-collapsed.png e não foi versionada.
 - NEXT_ACTION: validar navegação e tema escuro autenticados, incluindo perfil admin e PWA. Continuar D3 em Alunos, Treinos, Exercícios e Avaliações, seguido por D4, D5, D6 e D7. O candidato segue IN_PROGRESS.
+
+## Implementação incremental — retomada implementation first
+
+As superfícies compartilhadas do tema escuro usam os tokens do Dashboard em listas, formulários, tabelas e ações identificadas nas rotas profissionais. Exercícios recebeu grid responsivo. Login e Alterar senha receberam classes de escopo visual sem mudanças no fluxo de autenticação. As regras preservam a seleção existente de tema e incluem tratamento de impressão. A implementação ainda precisa de revisão dos componentes específicos, modais e estados em cada rota.
+
+| Rota | Implementação | Desktop, mobile, tema escuro, funcionalidade e evidência visual |
+| --- | --- | --- |
+| Dashboard | Referência existente | QA integrado pendente |
+| Alunos, Treinos, Exercícios, Avaliações | Superfícies compartilhadas iniciadas | Pendente |
+| Contato | Layout e tema escuro iniciados | Layout claro parcial, tema escuro pendente |
+| Agenda, Financeiro, Gestão Inteligente, Planos, Administração, Logs | Superfícies compartilhadas iniciadas | Pendente |
+| Alterar senha, Login, Recuperação | Escopo visual iniciado | Pendente |
+
+VALIDATION_PENDING: modais, detalhes, estados vazios, contrastes, impressão, navegação autenticada, perfil administrativo e todas as resoluções representativas. D2_IMPLEMENTATION, D3_IMPLEMENTATION, D4_IMPLEMENTATION e D5_IMPLEMENTATION permanecem IN_PROGRESS. QA_VISUAL_STABILIZATION: PENDING_COMPLEMENTARY_EVIDENCE. PUBLICATION_AUTHORIZATION: PENDING_AUTHORIZATION. NEXT_ACTION: concluir tratamentos específicos de componentes e estados, depois executar D6 e D7.

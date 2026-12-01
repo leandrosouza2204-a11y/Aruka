@@ -1,0 +1,72 @@
+/* Shared surfaces for professional routes. Theme selection remains in ThemeProvider. */
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) {
+  background: var(--professional-bg) !important;
+  color: var(--professional-text) !important;
+  max-width: none;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(.app-card, .mobile-list-card, .app-empty-state, .app-loading, .treinos-filter-card, .treinos-library-section, .exercise-library-card, .exercise-library-filters, .exercise-library-section) {
+  background: var(--professional-surface) !important;
+  border-color: var(--professional-border) !important;
+  box-shadow: none !important;
+  color: var(--professional-text) !important;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(.app-input, .app-select, input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: #192434 !important;
+  border-color: var(--professional-border) !important;
+  color: var(--professional-text) !important;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(.app-table, .app-table th, .app-table td) {
+  background: var(--professional-surface) !important;
+  border-color: var(--professional-border) !important;
+  color: var(--professional-text) !important;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(.app-muted, .card-label) {
+  color: var(--professional-muted) !important;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(h1, h2, h3, .card-value, .card-title) {
+  color: var(--professional-text) !important;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(.app-button-primary, .table-button-primary) {
+  background: var(--professional-accent) !important;
+  border-color: var(--professional-accent) !important;
+  color: var(--professional-bg) !important;
+}
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) :is(.app-button-secondary, .app-button-neutral, .table-button-secondary) {
+  background: #192434 !important;
+  border-color: var(--professional-border) !important;
+  color: var(--professional-text) !important;
+}
+
+.exercise-library-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important; }
+.exercise-library-filters { align-items: end; gap: 12px !important; }
+
+body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page, .admin-users-page, .admin-logs-page) :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--professional-accent);
+  outline-offset: 2px;
+}
+
+body[data-theme="dark"] .professional-auth-page { background: var(--professional-bg) !important; color: var(--professional-text); }
+body[data-theme="dark"] .professional-auth-card { background: var(--professional-surface) !important; border: 1px solid var(--professional-border); box-shadow: none !important; }
+body[data-theme="dark"] .professional-auth-card label span, body[data-theme="dark"] .professional-auth-card .app-muted { color: var(--professional-muted) !important; }
+body[data-theme="dark"] .professional-auth-card input { background: #192434 !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }
+body[data-theme="dark"] .professional-auth-card input:focus-visible, body[data-theme="dark"] .professional-auth-card button:focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
+
+body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) { background: var(--professional-bg) !important; color: var(--professional-text); }
+body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(.app-card, .mobile-list-card, .smart-management-state, .smart-management-empty-state, .smart-management-service-card, .admin-logs-panel) { background: var(--professional-surface) !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }
+body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { background: #192434 !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }
+body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(input, select, textarea, button, a):focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
+body[data-theme="dark"] .professional-account-page :is(h1, h2, label) { color: var(--professional-text) !important; }
+body[data-theme="dark"] .professional-account-page p { color: var(--professional-muted); }
+body[data-theme="dark"] .admin-logs-page .admin-logs-panel { background: var(--professional-surface) !important; border-color: var(--professional-border) !important; }
+
+@media print {
+  body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) { background: white !important; color: black !important; }
+  body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) :is(.app-card, .mobile-list-card, .app-table, .app-table th, .app-table td, h1, h2, h3, .card-value, .card-title) { background: white !important; color: black !important; border-color: #777 !important; }
+}

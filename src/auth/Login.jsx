@@ -124,8 +124,8 @@ function Login() {
   }
 
   return (
-    <div style={pagina}>
-      <form onSubmit={modoRecuperacao ? recuperarSenha : modoCadastro ? cadastrar : entrar} style={card}>
+    <div className="professional-auth-page" style={pagina}>
+      <form className="professional-auth-card" onSubmit={modoRecuperacao ? recuperarSenha : modoCadastro ? cadastrar : entrar} style={card}>
         <div style={marca}>
           <BrandLogo variant="full" size="login" />
           {modoRecuperacao && <p style={subtitulo}>Receba instruções para redefinir sua senha.</p>}

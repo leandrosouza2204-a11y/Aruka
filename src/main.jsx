@@ -5,6 +5,7 @@ import { ConfirmProvider } from "./components/ConfirmDialog.jsx";
 import { ToastProvider } from "./components/ToastProvider.jsx";
 import { ThemeProvider } from "./theme/ThemeContext.jsx";
 import "./index.css";
+import "./professional-premium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
