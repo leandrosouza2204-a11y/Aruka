@@ -355,7 +355,7 @@ const styles = {
     top: 0,
     left: 0,
     height: "100vh",
-    width: "260px",
+    width: "var(--app-sidebar-width)",
     background: "linear-gradient(180deg, #08111f 0%, #0f172a 52%, #111827 100%)",
     color: "white",
     padding: "16px 16px 22px",

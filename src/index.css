@@ -500,7 +500,7 @@ body[data-theme="dark"] .dashboard-agenda-item:hover { background: #172554; bord
 .student-profile-logout:hover:not(:disabled) { background: #fde5e2; }
 
 .contact-settings-shell { display: flex; min-height: 100dvh; }
-.contact-settings-page { margin-left: 260px; padding: 28px; width: calc(100% - 260px); }
+.app-main.contact-settings-page { margin-left: var(--app-sidebar-width); padding: 28px; width: calc(100% - var(--app-sidebar-width)); }
 .contact-settings-heading { margin-bottom: 22px; max-width: 760px; }
 .contact-settings-heading > span { color: #157a57; font-size: 12px; font-weight: 850; letter-spacing: .1em; }
 .contact-settings-heading h1 { color: #111827; font-size: clamp(28px, 4vw, 38px); margin: 5px 0 8px; }
@@ -646,7 +646,7 @@ body[data-theme="dark"] .dashboard-agenda-item:hover { background: #172554; bord
 }
 
 @media (max-width: 900px) {
-  .contact-settings-page { margin-left: 0; padding: 20px 16px calc(100px + env(safe-area-inset-bottom, 0px)); width: 100%; }
+  .app-main.contact-settings-page { margin-left: 0; padding: 20px 16px calc(100px + env(safe-area-inset-bottom, 0px)); width: 100%; }
   .contact-channel-header { align-items: stretch; flex-direction: column; gap: 10px; }
   .contact-channel-toggle { justify-content: flex-start; }
   .contact-settings-save { width: 100%; }
@@ -2000,6 +2000,7 @@ body[data-theme="dark"] .pwa-guidance-copy li {
 }
 
 :root {
+  --app-sidebar-width: 260px;
   --aruka-primary: #2563eb;
   --aruka-primary-hover: #1d4ed8;
   --aruka-dark: #111827;

@@ -1,29 +1,40 @@
-# Hotfix pós-release — execução em andamento
+# Hotfix pós-release do ARUKA
 
-## Financeiro
+## Candidato financeiro
 
-No baseline, a renovação envia o valor do contrato para a função legada, que grava o mesmo valor como pagamento 1/1. Uma fixture local em transação revertida confirmou contrato e pagamento de R$ 659,40 e saldo calculado zero, embora o cenário exigisse recebimento de R$ 109,90. Não identifica nem verifica o registro histórico do operador.
+`FINANCIAL_RELEASE_CANDIDATE_STATUS = READY` no commit `6507cc7d152339eaa74590d2e4f42b9de600f3ff`. A autorização de release está pendente. O checkout desse commit passou por lint, build de produção, 101 testes, validação estática do Supabase e QA autenticado. Os resultados detalhados estão em `reports/post-release-hotfix/local-qualification.md`.
 
-A implementação em preparação adiciona função transacional v2, chave de operação com bloqueio transacional, validação de modalidade e valor, formulário que inicia sem pagamento, e proteção do endpoint legado contra recebimento em planos parcelados. Clientes antigos podem continuar renovações sem pagamento ou de planos à vista; não podem registrar pagamento imediato em plano parcelado depois da migration. Cliente novo exige a migration previamente aplicada. A opção integral em plano parcelado é reconhecida como quitada pela soma recebida. A última parcela sugere o saldo para acomodar centavos. Não há suporte novo a pagamento parcial arbitrário.
+No baseline, a função legada recebia o valor integral do contrato e o gravava como pagamento 1/1 ao renovar com cobrança. A migration introduz uma função transacional que recebe separadamente valor do contrato, modalidade e valor recebido. O formulário começa sem recebimento e permite primeira parcela ou integral conforme o plano. Reenviar a mesma operação retorna o resultado original e não grava um segundo contrato ou pagamento. A última parcela usa o saldo para conciliar centavos.
 
-Testes locais executados com rollback: primeira parcela, repetição sequencial da chave, chave reutilizada com dados diferentes, pagamento integral, ausência de pagamento, falha forçada e bloqueio de cliente legado. O teste de falha usa subtransação. Ainda faltam casos de contratação inicial, estados intermediários e validação dos consumidores. A migration foi aplicada diretamente apenas ao banco local para teste, sem registrar histórico de migration; não foi aplicada remotamente.
+O segundo defeito vinha da associação pelo dia do pagamento. O lançamento do contrato anterior no dia da renovação podia quitar o novo. Financeiro, Dashboard e Alunos passaram a usar o mesmo critério de associação baseado nos dados de pagamento e contrato. Pagamentos históricos com vínculo ambíguo permanecem no histórico e na receita recebida, sem liquidar automaticamente o ciclo atual.
 
-Qualificação adicional: conexões concorrentes independentes passaram para mesma chave, conflito de parâmetros, chaves distintas no mesmo aluno e alunos distintos; retry após commit retornou o resultado original. Os registros sintéticos foram removidos. Um teste detectou quitação prematura de saldo residual quando todas as parcelas já tinham número registrado; a regra foi ajustada para manter saldo pendente. A validação de consumidores continua pendente. Detalhes em `reports/post-release-hotfix/local-qualification.md`.
+Pela UI autenticada foram verificados contratação inicial e recebimento, renovação sem pagamento, integral e à vista, cancelamento, duplo clique, retry após resposta perdida, arredondamento, saldo residual e históricos. A fixture intermediária confirmou saldo e próxima parcela. Outra fixture confirmou que corrigir o histórico reduz a receita recebida e reabre saldo e vencimento sem alterar o valor contratual. Gestão Inteligente usa estimativas próprias, independentes do extrato.
 
-Consulta de candidatos read-only em `reports/post-release-hotfix/historical-renewal-candidates.sql`; configurações atuais do plano podem ter mudado e pagamentos integrais são legítimos. O caso prioritário foi identificado por consulta somente leitura. O evento histórico não contém IDs de pagamento e contrato, exigindo correlação alternativa; a consulta genérica foi ajustada e testada localmente nesse cenário. A cobertura histórica permanece incompleta. Dados identificáveis e dry-run estão em arquivo local ignorado; nenhum registro remoto foi alterado. Publicação e reparação remota exigem autorizações separadas e específicas.
+| Frontend | Banco anterior | Banco atualizado |
+| --- | --- | --- |
+| Baseline | Reproduz o defeito | Recebimento parcelado bloqueado. À vista e sem recebimento funcionam |
+| Candidato | `PGRST202`, mensagem ao operador e zero escritas | Fluxos financeiros qualificados localmente |
 
-Auditoria read-only autorizada pelo operador e iniciada pela conexão dedicada autenticada e restrita ao projeto. Uma consulta confirmou `transaction_read_only=on` e ausência de privilégios de escrita em pagamentos. Um dry-run exclusivamente SELECT verificou o caso prioritário. Modelo genérico de reparo foi testado localmente com dados sintéticos e repetição idempotente; faltam revisão de privilégios, concorrência, ator de auditoria e recuperação antes de qualquer solicitação de execução específica. A auditoria e o reparo continuam incompletos.
+A cadeia descartável aplicou as 46 versões com Supabase CLI 2.109.1. Auth e PostgREST reais confirmaram o isolamento entre dois profissionais. Somente `authenticated` entre os papéis de cliente testados pode executar as funções. O cenário com banco anterior confirmou 45 versões e ausência da função v2. Storage sinalizou `unhealthy` nessa remontagem, sem impedir a verificação financeira. A causa do alerta não foi determinada.
 
-Em QA autenticado local, uma renovação e as cinco parcelas subsequentes foram registradas pela UI na mesma fixture sintética. Outra fixture validou a distribuição de centavos em três parcelas; históricos finais foram comparados com o banco. Histórico, vencimentos e status visíveis em cada etapa ainda não foram integralmente verificados; cenários complementares permanecem pendentes.
+Quando houver autorização, aplicar e verificar a migration primeiro. A proteção do endpoint legado cobre o período de transição. Só então integrar a revisão do frontend conforme o protocolo da PR #174. A evidência local inclui assets antigos sob Service Worker contra o banco atualizado e a troca de versão com sessão ativa.
 
-Uma fixture sintética de saldo residual validou que a UI exibe e recebe o centavo pendente sem criar parcela contratual adicional; o modal passou a mostrar o saldo explicitamente. A migration também foi aplicada pelo CLI em banco local descartável com esquema parcial e permissões anteriores reproduzidas; o histórico oficial isolado e testes transacionais passaram. RLS completo e matriz de compatibilidade continuam pendentes.
+## Auditoria e reparo histórico
 
-## Autenticação e layout
+A consulta read-only confirmou um caso de receita superestimada. As quantias e os parâmetros reais permanecem em `reports/post-release-hotfix/production-audit.local`, ignorado pelo Git. Um outro recebimento foi confirmado pelo operador como `LEGITIMATE` em contrato gratuito. Os lançamentos de contratação e renovação sem correspondência contratual permanecem inconclusivos. O impacto histórico adicional é desconhecido.
 
-Autenticação duplicada ainda não reproduzida nem corrigida. Ajuste pontual de especificidade CSS da página de contato preparado; falta QA visual responsivo. Não declarar incidentes resolvidos sem as validações previstas.
+A consulta `historical-contract-association.sql` examinou 14 eventos de renovação no escopo autorizado. Dez ficaram fora da assinatura e quatro têm vínculo contratual inconclusivo. Nenhuma associação incorreta ou redução de valores a receber foi confirmada nesse escopo. Esse segundo defeito muda o saldo do contrato e não muda o dinheiro recebido. O teste sintético comprovou que a consulta encontra a assinatura quando os vínculos necessários existem.
 
-Em navegador local dedicado, uma submissão válida abriu a aplicação e a página de contato. Medições estabilizadas de 1920, 1440, 1366, 1024, 768, 390 e 320 px não indicaram título sobreposto ou overflow horizontal; imagens de 1440 e 390 foram inspecionadas. A captura mobile mostra o aviso de instalação PWA sobre parte do formulário; ainda falta testar interação, rolagem, outros módulos e estados de navegação. Esse login pontual não reproduz nem descarta o incidente ou a atualização da PWA.
+O dry-run dirigido localizou o pagamento exato e conciliou os valores esperados. A reparação e a reversão após commit passaram em dados sintéticos, com auditoria, bloqueios, replay e rejeição de histórico alterado. A qualificação para produção depende de um login individual com privilégio mínimo verificado e de autorização específica. O modelo e a evidência estão em `reports/post-release-hotfix/repair-plan.md`.
 
-## Próxima missão
+## Autenticação e PWA
 
-ARUKA — GLOBAL DARK PREMIUM DESIGN SYSTEM: expandir posteriormente tokens e componentes da identidade aprovada para a área profissional, preservando documentos para impressão. Fora deste hotfix.
+O login duplicado relatado não foi reproduzido nos testes locais. A investigação revisou as branches históricas de session guard e o fluxo atual de inicialização. As verificações usaram os builds de produção, credenciais inválidas, sessão nova e persistida, navegação, reload, saída, rota protegida após logout e refresh expirado simulado. A troca de Service Worker apresentou o aviso de atualização e preservou a sessão após a ação do operador. Na viewport de 390×844, uma submissão válida reabriu a área profissional. A ordem dos eventos de sessão, o carregamento do perfil e a versão instalada no dispositivo durante o incidente continuam sem evidência suficiente para explicar o relato. Nenhuma alteração de autenticação foi incorporada.
+
+## Contato com alunos
+
+A regra local de margem perdia precedência para as regras gerais `.app-main` e `.page-container`. O ajuste dá precedência ao seletor da página e reutiliza a largura da sidebar. O navegador verificou 1920×1080, 1440×900, 1366×768, 1024×768, 768×1024, 390×844 e 320×568. Foram testados menus aberto e fechado, navegação até o Financeiro e de volta, reload, rolagem até os controles e validação de e-mail. As capturas locais estão em `reports/post-release-hotfix/screenshots/`. O candidato financeiro está fixado em um commit anterior a esse ajuste.
+
+## Continuidade
+
+A missão permanece `IN_PROGRESS`. Publicação, reparação histórica e verificações pós-release dependem de autorizações independentes. Custo recorrente adicional de R$ 0,00. O trabalho posterior de design system permanece em missão própria.
