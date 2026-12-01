@@ -7,7 +7,7 @@ $ConfigText = Get-Content -Raw "supabase/config.toml"
 $ManifestPath = Join-Path $Root "supabase/baseline-candidate/manifest.json"
 $Manifest = Get-Content -Raw $ManifestPath | ConvertFrom-Json
 $ExpectedTables = 37
-$ExpectedFunctions = 71
+$ExpectedFunctions = 72
 $ExpectedTriggers = 18
 $ExpectedIndexes = 103
 $ExpectedPolicies = 87
@@ -59,6 +59,7 @@ $ExpectedExecutableMigrationVersions = @(
   "20261021001403"
   "20261021153551"
   "20261109002142"
+  "20261130233609"
 )
 $BaselineSqlPath = Join-Path $Root (Join-Path "supabase/baseline-candidate" $Manifest.main_file)
 $BaselineSql = Get-Content -Raw $BaselineSqlPath

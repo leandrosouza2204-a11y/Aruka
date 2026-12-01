@@ -5,6 +5,7 @@ import {
   statusEstaVencido,
 } from "../../../data/alunosUtils";
 import { buscarAlunosSupabase } from "../../../services/alunosService";
+import { buscarContratosAlunosSupabase } from "../../../services/alunoContratosService";
 import { buscarAvaliacoesSupabase } from "../../../services/avaliacoesService";
 import { buscarPagamentosSupabase } from "../../../services/pagamentosService";
 import { buscarPlanosSupabase } from "../../../services/planosService";
@@ -26,6 +27,7 @@ import {
 export function useDashboardPage() {
   const [alunos, setAlunos] = useState([]);
   const [pagamentos, setPagamentos] = useState([]);
+  const [contratos, setContratos] = useState([]);
   const [planos, setPlanos] = useState([]);
   const [treinos, setTreinos] = useState([]);
   const [avaliacoes, setAvaliacoes] = useState([]);
@@ -44,12 +46,14 @@ export function useDashboardPage() {
       const [
         alunosResultado,
         pagamentosResultado,
+        contratosResultado,
         planosResultado,
         treinosResultado,
         avaliacoesResultado,
       ] = await Promise.allSettled([
           buscarAlunosSupabase(),
           buscarPagamentosSupabase(),
+          buscarContratosAlunosSupabase(),
           buscarPlanosSupabase(),
           buscarTreinosSupabase(),
           buscarAvaliacoesSupabase(),
@@ -58,15 +62,18 @@ export function useDashboardPage() {
       if (
         alunosResultado.status === "fulfilled" &&
         pagamentosResultado.status === "fulfilled" &&
+        contratosResultado.status === "fulfilled" &&
         planosResultado.status === "fulfilled"
       ) {
         setAlunos(alunosResultado.value.map(normalizarAluno));
         setPagamentos(pagamentosResultado.value);
+        setContratos(contratosResultado.value);
         setPlanos(planosResultado.value);
       } else {
         setErro("Não foi possível carregar os dados principais do dashboard. Tente novamente em instantes.");
         setAlunos([]);
         setPagamentos([]);
+        setContratos([]);
         setPlanos([]);
       }
 
@@ -131,13 +138,22 @@ export function useDashboardPage() {
     return mapa;
   }, [pagamentos]);
 
+  const pagamentosAtuaisPorAluno = useMemo(
+    () => new Map(alunos.map(aluno => [
+      aluno.id,
+      filtrarPagamentosContratoAtual(
+        aluno,
+        pagamentosPorAluno.get(aluno.id) || [],
+        contratos.filter(contrato => contrato.alunoId === aluno.id)
+      ),
+    ])),
+    [alunos, contratos, pagamentosPorAluno]
+  );
+
   const receitaPendente = useMemo(
     () =>
       alunos.reduce((total, aluno) => {
-        const pagamentosContratoAtual = filtrarPagamentosContratoAtual(
-          aluno,
-          pagamentosPorAluno.get(aluno.id) || []
-        );
+        const pagamentosContratoAtual = pagamentosAtuaisPorAluno.get(aluno.id) || [];
         const totalRecebidoContratoAtual = pagamentosContratoAtual.reduce(
           (subtotal, pagamento) => subtotal + Number(pagamento.valor || 0),
           0
@@ -145,7 +161,7 @@ export function useDashboardPage() {
 
         return total + Math.max(Number(aluno.valor || 0) - totalRecebidoContratoAtual, 0);
       }, 0),
-    [alunos, pagamentosPorAluno]
+    [alunos, pagamentosAtuaisPorAluno]
   );
 
   const statusPorAluno = useMemo(
@@ -155,12 +171,12 @@ export function useDashboardPage() {
           aluno.id,
           calcularStatusDashboard(
             aluno,
-            filtrarPagamentosContratoAtual(aluno, pagamentosPorAluno.get(aluno.id) || []),
+            pagamentosAtuaisPorAluno.get(aluno.id) || [],
             planosPorId.get(aluno.plano)
           ),
         ])
       ),
-    [alunos, pagamentosPorAluno, planosPorId]
+    [alunos, pagamentosAtuaisPorAluno, planosPorId]
   );
 
   const alunosOperacionais = useMemo(

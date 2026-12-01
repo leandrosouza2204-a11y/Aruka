@@ -20,6 +20,10 @@ function RenovacaoPlanoModal({
   const planoAtual = registro.plano;
   const novoPlano = planos.find((plano) => plano.id === form.novoPlanoId);
   const novoPlanoPermitePagamento = Number(novoPlano?.valor || 0) > 0;
+  const total = Number(novoPlano?.valor || 0);
+  const quantidade = novoPlano?.permiteParcelamento ? Number(novoPlano.quantidadeParcelas || 1) : 1;
+  const primeira = quantidade > 1 ? Number(novoPlano?.valorParcela || (total / quantidade).toFixed(2)) : total;
+  const recebido = form.modoPagamento === "integral" ? total : form.modoPagamento === "primeira" ? primeira : 0;
 
   return (
     <ModalBase
@@ -32,7 +36,7 @@ function RenovacaoPlanoModal({
         <div>
           <h2 style={styles.modalTitulo}>Renovar plano</h2>
           <p style={styles.secaoLegenda}>
-            Atualize o contrato do aluno sem misturar com recebimento de parcela.
+            Confirme o contrato e o pagamento efetivamente recebido.
           </p>
         </div>
         <button onClick={onClose} style={styles.botaoNeutro}>Fechar</button>
@@ -49,11 +53,10 @@ function RenovacaoPlanoModal({
             <select
               value={form.novoPlanoId}
               onChange={(e) => {
-                const planoSelecionado = planos.find((plano) => plano.id === e.target.value);
                 onChange({
                   ...form,
                   novoPlanoId: e.target.value,
-                  registrarPagamentoAgora: Number(planoSelecionado?.valor || 0) > 0,
+                  modoPagamento: "nenhum",
                 });
               }}
               style={styles.campo}
@@ -87,18 +90,23 @@ function RenovacaoPlanoModal({
             valor={formatarMoeda(dadosCalculados.valor || novoPlano?.valor || 0)}
             styles={styles}
           />
+          <ResumoItem label="Quantidade de parcelas" valor={quantidade} styles={styles} />
+          <ResumoItem label="Primeira parcela" valor={formatarMoeda(primeira)} styles={styles} />
+          <ResumoItem label="Recebido agora" valor={formatarMoeda(recebido)} styles={styles} />
+          <ResumoItem label="Saldo restante" valor={formatarMoeda(Math.max(0, total - recebido))} styles={styles} />
 
           {novoPlanoPermitePagamento ? (
             <>
               <label style={{ ...styles.campoGrupo, justifyContent: "center" }}>
-                <span style={styles.labelCampo}>Registrar pagamento agora?</span>
+                <span style={styles.labelCampo}>Pagamento recebido agora</span>
                 <select
-                  value={form.registrarPagamentoAgora ? "sim" : "nao"}
-                  onChange={(e) => atualizar("registrarPagamentoAgora", e.target.value === "sim")}
+                  value={form.modoPagamento}
+                  onChange={(e) => atualizar("modoPagamento", e.target.value)}
                   style={styles.campo}
                 >
-                  <option value="sim">Sim</option>
-                  <option value="nao">Nao</option>
+                  <option value="nenhum">Nenhum pagamento</option>
+                  {quantidade > 1 && <option value="primeira">Primeira parcela</option>}
+                  <option value="integral">Pagamento integral</option>
                 </select>
               </label>
 
@@ -108,7 +116,7 @@ function RenovacaoPlanoModal({
                   value={form.formaPagamento}
                   onChange={(e) => atualizar("formaPagamento", e.target.value)}
                   style={styles.campo}
-                  disabled={!form.registrarPagamentoAgora}
+                  disabled={form.modoPagamento === "nenhum"}
                 >
                   <option value="Pix">Pix</option>
                   <option value="Cartao">Cartao</option>

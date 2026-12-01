@@ -1,4 +1,5 @@
 import { obterDataLocalISO } from "../../utils/validarDataPagamento";
+import { formatarMoeda } from "../../../../data/alunosUtils";
 import ModalBase from "./ModalBase";
 
 function PagamentoModal({
@@ -28,6 +29,7 @@ function PagamentoModal({
           <p style={styles.secaoLegenda}>
             {registro.aluno.nome} - parcela {form.parcela}/{form.totalParcelas}
           </p>
+          <p style={styles.secaoLegenda}>Saldo pendente: {formatarMoeda(registro.valorPendente)}</p>
         </div>
         <button onClick={onClose} style={styles.botaoNeutro} disabled={atualizando}>Fechar</button>
       </div>

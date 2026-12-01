@@ -56,7 +56,7 @@ export const pagamentoInicial = {
 export const renovacaoInicial = {
   novoPlanoId: "",
   dataInicio: "",
-  registrarPagamentoAgora: true,
+  modoPagamento: "nenhum",
   formaPagamento: "Pix",
   observacao: "",
   operationId: "",
@@ -271,7 +271,9 @@ export function useFinanceiroPage() {
     setErroDataPagamento("");
     setFormPagamento({
       dataPagamento: dataHojeISO(),
-      valor: registro.valorParcela.toFixed(2),
+      valor: (registro.parcelado && registro.proximaParcela === registro.totalParcelas && registro.valorPendente > 0
+        ? registro.valorPendente
+        : registro.valorParcela).toFixed(2),
       formaPagamento: "Pix",
       parcela: proximaParcela(registro),
       totalParcelas: registro.totalParcelas,
@@ -305,15 +307,13 @@ export function useFinanceiroPage() {
       return;
     }
 
-    const deveRegistrarPagamentoAgora = Number(planoPadrao.valor || 0) > 0;
-
     setModalRenovacao(registro);
     setFormRenovacao({
       novoPlanoId: planoPadrao.id,
       dataInicio: statusEstaVencido(registro.statusFinanceiro)
         ? dataHojeISO()
         : registro.aluno.vencimento || dataHojeISO(),
-      registrarPagamentoAgora: deveRegistrarPagamentoAgora,
+      modoPagamento: "nenhum",
       formaPagamento: "Pix",
       observacao: "",
       operationId: criarOperationId(),
@@ -354,7 +354,8 @@ export function useFinanceiroPage() {
         novoInicio: formRenovacao.dataInicio,
         novoVencimento: datasRenovacao.vencimento,
         novoValor: valor,
-        registrarPagamentoAgora: formRenovacao.registrarPagamentoAgora && valor > 0,
+        modoPagamento: formRenovacao.modoPagamento,
+        valorRecebido: formRenovacao.modoPagamento === "integral" ? valor : formRenovacao.modoPagamento === "primeira" ? Number(novoPlano.valorParcela || (valor / novoPlano.quantidadeParcelas).toFixed(2)) : 0,
         formaPagamento: valor > 0 ? formRenovacao.formaPagamento : "",
         observacao: formRenovacao.observacao,
         eventKey: `renovacao:${aluno.id}:${operationId}`,
@@ -365,8 +366,11 @@ export function useFinanceiroPage() {
       toast.sucesso("Plano renovado", "O aluno foi atualizado com o novo vencimento.");
     } catch (error) {
       console.error(error);
-      setErro(userFacingError("renovar o plano", error));
-      toast.erro("Não foi possível renovar o plano", "Tente novamente em alguns instantes.");
+      const mensagem = error?.code === "PGRST202"
+        ? "A renovação está indisponível enquanto o serviço é atualizado. Aguarde e tente novamente."
+        : userFacingError("renovar o plano", error);
+      setErro(mensagem);
+      toast.erro("Não foi possível renovar o plano", mensagem);
     } finally {
       setAtualizandoId("");
     }
@@ -726,7 +730,7 @@ export function useFinanceiroPage() {
 function montarRegistroFinanceiro(aluno, plano, pagamentosAluno, contratosAluno = []) {
   const valorContrato = Number(aluno.valor || 0);
   const totalParcelas = calcularTotalParcelas(aluno, plano);
-  const pagamentosContratoAtual = filtrarPagamentosContratoAtual(aluno, pagamentosAluno);
+  const pagamentosContratoAtual = filtrarPagamentosContratoAtual(aluno, pagamentosAluno, contratosAluno);
   const situacaoParcelamento = calcularSituacaoParcelamento({
     aluno,
     plano,

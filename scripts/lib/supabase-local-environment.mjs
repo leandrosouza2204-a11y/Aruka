@@ -52,6 +52,7 @@ export const EXPECTED_EXECUTABLE_MIGRATIONS = [
   "supabase/migrations/20261021001403_professional_agenda.sql",
   "supabase/migrations/20261021153551_agenda_least_privilege_grants.sql",
   "supabase/migrations/20261109002142_agenda_introduction_confirmation.sql",
+  "supabase/migrations/20261130233609_post_release_financial_renewal.sql",
 ];
 export const EXPECTED_EPHEMERAL_MIGRATION_HISTORY = [
   "20260716090000",
@@ -99,6 +100,7 @@ export const EXPECTED_EPHEMERAL_MIGRATION_HISTORY = [
   "20261021001403",
   "20261021153551",
   "20261109002142",
+  "20261130233609",
 ];
 
 export function listFiles(root, dir) {
