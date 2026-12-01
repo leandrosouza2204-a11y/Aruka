@@ -1,25 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import {
-  ClipboardCheck,
-  DollarSign,
-  Dumbbell,
-  FileText,
-  BookOpenCheck,
-  Home,
-  KeyRound,
-  ListChecks,
-  LogOut,
-  MoreHorizontal,
-  Scale,
-  Smartphone,
-  ShieldCheck,
-  Tags,
-  Users,
-  X,
-  MessageCircle,
-  CalendarDays,
-} from "lucide-react";
+import { FileText, LogOut, MoreHorizontal, Smartphone, X } from "lucide-react";
+import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
 import { encerrarSessao } from "../services/logoutService";
 import { buscarPerfilUsuario } from "../services/perfisService";
@@ -155,63 +137,14 @@ function MobileBottomNavigation() {
             </div>
 
             <div className="mobile-more-list">
-              <MoreLink
-                to="/exercicios"
-                icon={<BookOpenCheck size={18} />}
-                label="Exercícios"
-                onNavigate={fecharMais}
-              />
-              {usuarioProfissional && (
-                <>
-                  <MoreLink
-                    to="/agenda"
-                    icon={<CalendarDays size={18} />}
-                    label="Agenda"
-                    onNavigate={fecharMais}
-                  />
-                  <MoreLink
-                    to="/contato-alunos"
-                    icon={<MessageCircle size={18} />}
-                    label="Contato com alunos"
-                    onNavigate={fecharMais}
-                  />
-                  <MoreLink
-                    to="/gestao-inteligente"
-                    icon={<Scale size={18} />}
-                    label="Gestão Inteligente"
-                    onNavigate={fecharMais}
-                  />
-                </>
-              )}
-              <MoreLink
-                to="/avaliacoes"
-                icon={<ClipboardCheck size={18} />}
-                label="Avaliações"
-                onNavigate={fecharMais}
-              />
-              <MoreLink to="/planos" icon={<Tags size={18} />} label="Planos" onNavigate={fecharMais} />
-              {usuarioAdmin && (
-                <>
-                  <MoreLink
-                    to="/admin/usuarios"
-                    icon={<ShieldCheck size={18} />}
-                    label="Administração"
-                    onNavigate={fecharMais}
-                  />
-                  <MoreLink
-                    to="/admin/logs"
-                    icon={<ListChecks size={18} />}
-                    label="Logs"
-                    onNavigate={fecharMais}
-                  />
-                </>
-              )}
-              <MoreLink
-                to="/alterar-senha"
-                icon={<KeyRound size={18} />}
-                label="Alterar senha"
-                onNavigate={fecharMais}
-              />
+              {visibleNavigationGroups({ professional: usuarioProfissional, admin: usuarioAdmin }).slice(1).map(group => (
+                <section className="mobile-more-group" key={group.label} aria-label={group.label}>
+                  <h3>{group.label}</h3>
+                  {group.items.map(({ to, label, icon: Icon }) => (
+                    <MoreLink key={to} to={to} icon={<Icon size={18} />} label={label} onNavigate={fecharMais} />
+                  ))}
+                </section>
+              ))}
               {showInstallOption && (
                 <button className="mobile-more-item" onClick={instalarAplicativo} type="button">
                   <Smartphone size={18} />
@@ -241,30 +174,9 @@ function MobileBottomNavigation() {
       )}
 
       <nav aria-label="Navegação principal" className="mobile-bottom-nav">
-        <BottomLink
-          active={activeSection === "inicio"}
-          icon={<Home size={20} />}
-          label="Início"
-          to="/dashboard"
-        />
-        <BottomLink
-          active={activeSection === "alunos"}
-          icon={<Users size={20} />}
-          label="Alunos"
-          to="/alunos"
-        />
-        <BottomLink
-          active={activeSection === "treinos"}
-          icon={<Dumbbell size={20} />}
-          label="Treinos"
-          to="/treinos"
-        />
-        <BottomLink
-          active={activeSection === "financeiro"}
-          icon={<DollarSign size={20} />}
-          label="Financeiro"
-          to="/financeiro"
-        />
+        {visibleNavigationGroups({ professional: usuarioProfissional, admin: usuarioAdmin })[0].items.map(({ to, label, icon: Icon }) => (
+          <BottomLink key={to} active={navigationItemIsActive(location.pathname, to)} icon={<Icon size={20} />} label={label} to={to} />
+        ))}
         <button
           aria-current={activeSection === "mais" ? "page" : undefined}
           aria-expanded={maisAberto}
@@ -306,7 +218,7 @@ function MoreLink({ icon, label, onNavigate, to }) {
 function getActiveSection(pathname) {
   if (pathname === "/dashboard" || pathname === "/") return "inicio";
   if (pathname.startsWith("/alunos")) return "alunos";
-  if (pathname.startsWith("/treinos")) return "treinos";
+  if (pathname.startsWith("/agenda")) return "agenda";
   if (pathname.startsWith("/financeiro")) return "financeiro";
   return "mais";
 }

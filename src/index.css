@@ -2000,6 +2000,12 @@ body[data-theme="dark"] .pwa-guidance-copy li {
 }
 
 :root {
+  --professional-bg: #0b1019;
+  --professional-surface: #151e2c;
+  --professional-border: #283344;
+  --professional-accent: #e8b85a;
+  --professional-text: #f1f5f9;
+  --professional-muted: #a6b5c8;
   --app-sidebar-width: 260px;
   --aruka-primary: #2563eb;
   --aruka-primary-hover: #1d4ed8;
@@ -6413,6 +6419,11 @@ body[data-theme="dark"] .coach-attention-queue-item-acknowledged {
 }
 
 /* Ciclo 1 mobile: compactacao visual sem alterar desktop ou regras de negocio. */
+.professional-nav-group { display: grid; gap: 3px; }
+.professional-nav-group + .professional-nav-group { border-top: 1px solid var(--professional-border); margin-top: 10px; padding-top: 8px; }
+.app-sidebar .professional-nav-group .nav-section-label { color: var(--professional-muted) !important; font-size: 10px !important; letter-spacing: .07em; line-height: 1.35; padding: 8px 10px 5px !important; text-transform: uppercase; }
+.app-sidebar .app-sidebar-link-active { background: rgba(232, 184, 90, .13) !important; border-color: rgba(232, 184, 90, .38) !important; color: var(--professional-accent) !important; }
+.app-sidebar .app-sidebar-link:focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
 @media (max-width: 767px) {
   .app-sidebar-primary-nav {
     display: none !important;
@@ -6571,6 +6582,12 @@ body[data-theme="dark"] .coach-attention-queue-item-acknowledged {
     display: grid;
     gap: 8px;
   }
+
+  .mobile-more-group { background: var(--professional-surface); border: 1px solid var(--professional-border); border-radius: 10px; overflow: hidden; }
+  .mobile-more-group h3 { color: var(--professional-muted); font-size: 11px; letter-spacing: .06em; padding: 12px 12px 6px; text-transform: uppercase; }
+  .mobile-more-group .mobile-more-item { background: transparent; border: 0; border-radius: 0; color: var(--professional-text); min-height: 44px; }
+  .mobile-more-group .mobile-more-item + .mobile-more-item { border-top: 1px solid var(--professional-border); }
+  .mobile-more-group .mobile-more-item svg { color: var(--professional-accent); }
 
   .mobile-more-item {
     align-items: center;
