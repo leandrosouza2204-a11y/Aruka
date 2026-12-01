@@ -16,6 +16,8 @@ Auditoria read-only autorizada pelo operador e iniciada pela conexão dedicada a
 
 Em QA autenticado local, uma renovação e as cinco parcelas subsequentes foram registradas pela UI na mesma fixture sintética. Outra fixture validou a distribuição de centavos em três parcelas; históricos finais foram comparados com o banco. Histórico, vencimentos e status visíveis em cada etapa ainda não foram integralmente verificados; cenários complementares permanecem pendentes.
 
+Uma fixture sintética de saldo residual validou que a UI exibe e recebe o centavo pendente sem criar parcela contratual adicional; o modal passou a mostrar o saldo explicitamente. A migration também foi aplicada pelo CLI em banco local descartável com esquema parcial e permissões anteriores reproduzidas; o histórico oficial isolado e testes transacionais passaram. RLS completo e matriz de compatibilidade continuam pendentes.
+
 ## Autenticação e layout
 
 Autenticação duplicada ainda não reproduzida nem corrigida. Ajuste pontual de especificidade CSS da página de contato preparado; falta QA visual responsivo. Não declarar incidentes resolvidos sem as validações previstas.
