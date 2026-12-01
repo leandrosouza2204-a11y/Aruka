@@ -12,6 +12,10 @@ Qualificação adicional: conexões concorrentes independentes passaram para mes
 
 Consulta de candidatos read-only em `reports/post-release-hotfix/historical-renewal-candidates.sql`; configurações atuais do plano podem ter mudado e pagamentos integrais são legítimos. Nenhum registro remoto foi consultado ou alterado. IDs, reparo e rollback histórico dependem da identificação e da verificação do caso. Publicação e reparação remota exigem autorizações separadas e específicas.
 
+Auditoria read-only autorizada pelo operador. O projeto ativo foi identificado, mas a conexão MCP disponível também expõe funções de escrita e projetos múltiplos; não foi possível confirmar `read_only=true` e escopo de projeto. Portanto, nenhuma consulta SQL financeira foi executada remotamente. Conforme a [documentação do MCP Supabase](https://supabase.com/docs/guides/ai-tools/mcp), esses controles são configurados por parâmetros de conexão. A auditoria permanece pendente até uma conexão restrita verificável estar disponível.
+
+Em QA autenticado local, uma renovação e as cinco parcelas subsequentes foram registradas pela UI na mesma fixture sintética. As somas persistidas alcançaram R$ 659,40 e a interface apresentou quitação sem sétima cobrança. Histórico, vencimentos e status visíveis em cada etapa ainda não foram integralmente verificados; arredondamento e cenários complementares permanecem pendentes.
+
 ## Autenticação e layout
 
 Autenticação duplicada ainda não reproduzida nem corrigida. Ajuste pontual de especificidade CSS da página de contato preparado; falta QA visual responsivo. Não declarar incidentes resolvidos sem as validações previstas.
