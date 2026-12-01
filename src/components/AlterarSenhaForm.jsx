@@ -104,7 +104,7 @@ function AlterarSenhaForm() {
   }
 
   return (
-    <form onSubmit={alterarSenha} style={form}>
+    <form className="professional-password-form" onSubmit={alterarSenha} style={form}>
       <CampoSenha
         label="Senha atual"
         value={senhaAtual}
@@ -121,7 +121,7 @@ function AlterarSenhaForm() {
         onToggle={() => setMostrarNovaSenha(!mostrarNovaSenha)}
       />
 
-      <div style={requisitosBox}>
+      <div className="professional-password-requirements" style={requisitosBox}>
         {requisitos.map((item) => (
           <div key={item.texto} style={requisitoItem}>
             <span
@@ -130,7 +130,7 @@ function AlterarSenhaForm() {
                 background: item.ok ? "#16a34a" : "#d1d5db",
               }}
             />
-            <span style={{ color: item.ok ? "#166534" : "#6b7280" }}>
+            <span className={item.ok ? "password-requirement-met" : "password-requirement-pending"} style={{ color: item.ok ? "#166534" : "#6b7280" }}>
               {item.texto}
             </span>
           </div>

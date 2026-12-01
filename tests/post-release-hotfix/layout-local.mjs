@@ -30,6 +30,11 @@ try {
   await wait(`!!document.querySelector('input[type="password"]')`);
   await evaluateCdp(client, `(() => { const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; for (const [selector,value] of [['input[type="email"]',${JSON.stringify(process.env.QA_USER_EMAIL)}],['input[type="password"]',${JSON.stringify(process.env.QA_USER_PASSWORD)}]]) { const e=document.querySelector(selector); set.call(e,value); e.dispatchEvent(new Event('input',{bubbles:true})); } document.querySelector('button[type="submit"]').click(); return true; })()`);
   await wait(`!location.pathname.includes('/login')`);
+  if (process.argv.includes('--dark')) {
+    await evaluateCdp(client, `localStorage.setItem('consultoria-theme','dark')`);
+    await client.send('Page.reload');
+    await wait(`document.body.dataset.theme === 'dark' && !location.pathname.includes('/login')`, 'dark theme after reload');
+  }
   await client.send('Page.navigate', { url: `${server.baseUrl}/contato-alunos` });
   await wait(`!!document.querySelector('.contact-settings-heading h1')`);
   await wait(`!document.querySelector('.contact-settings-state[role="status"]')`);
@@ -64,6 +69,7 @@ try {
   if (!mobile.clickable || !mobile.scrolled) throw Error('CONTACT_MOBILE_SCROLL_OR_HIT_TARGET');
   await evaluateCdp(client, `document.querySelector('.contact-settings-save').click()`);
   await wait(`document.querySelector('#contact-email')?.getAttribute('aria-invalid')==='true'`, 'invalid email is shown before any save');
+  if (!(await evaluateCdp(client, `document.querySelector('.contact-settings-feedback')?.classList.contains('is-error')`))) throw Error('CONTACT_VALIDATION_FEEDBACK_NOT_ERROR');
   await evaluateCdp(client, `[...document.querySelectorAll('.mobile-bottom-nav-item')].find(button => button.textContent.trim()==='Mais').click()`);
   await wait(`!!document.querySelector('.mobile-more-item[href="/contato-alunos"]')`, 'mobile contact link');
   await evaluateCdp(client, `document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`);

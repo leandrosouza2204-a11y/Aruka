@@ -111,8 +111,8 @@ function ProfessionalContactSettings() {
               {errors.contactEmail && <small className="contact-field-error" id="contact-email-error">{errors.contactEmail}</small>}
             </ContactChannel>
 
-            <div aria-live="polite" className={`contact-settings-feedback${status === "save-error" ? " is-error" : ""}`}>
-              {feedback && (status === "ready" ? <CheckCircle2 aria-hidden="true" size={18} /> : <AlertCircle aria-hidden="true" size={18} />)}
+            <div aria-live="polite" className={`contact-settings-feedback${status === "save-error" || Object.keys(errors).length > 0 ? " is-error" : ""}`}>
+              {feedback && (status === "ready" && Object.keys(errors).length === 0 ? <CheckCircle2 aria-hidden="true" size={18} /> : <AlertCircle aria-hidden="true" size={18} />)}
               {feedback}
             </div>
             <button className="contact-settings-save" disabled={status === "saving"} type="submit">

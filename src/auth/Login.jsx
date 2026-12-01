@@ -126,7 +126,7 @@ function Login() {
   return (
     <div className="professional-auth-page" style={pagina}>
       <form className="professional-auth-card" onSubmit={modoRecuperacao ? recuperarSenha : modoCadastro ? cadastrar : entrar} style={card}>
-        <div style={marca}>
+        <div className="professional-auth-brand" style={marca}>
           <BrandLogo variant="full" size="login" />
           {modoRecuperacao && <p style={subtitulo}>Receba instruções para redefinir sua senha.</p>}
           <p style={modoRecuperacao ? { ...subtitulo, display: "none" } : subtitulo}>
@@ -179,8 +179,8 @@ function Login() {
           </p>
         )}
 
-        {erro && <p style={erroTexto}>{erro}</p>}
-        {mensagem && <p style={sucessoTexto}>{mensagem}</p>}
+        {erro && <p className="professional-auth-error" role="alert" style={erroTexto}>{erro}</p>}
+        {mensagem && <p className="professional-auth-success" role="status" style={sucessoTexto}>{mensagem}</p>}
 
         <button type="submit" disabled={carregando} style={botao}>
           {carregando

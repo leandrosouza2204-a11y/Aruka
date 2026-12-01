@@ -232,29 +232,29 @@ function ExerciseLibraryCard({ exercicio, page }) {
 
   return (
     <article className="exercise-library-card" data-testid="exercise-library-card" style={styles.card}>
-      <div style={thumbnailUrl ? styles.thumbWithImage : styles.thumb} aria-hidden="true">
+      <div className="exercise-library-thumbnail" style={thumbnailUrl ? styles.thumbWithImage : styles.thumb} aria-hidden="true">
         {thumbnailUrl && <img src={thumbnailUrl} alt="" loading="lazy" style={styles.thumbImage} />}
         <span style={thumbnailUrl ? styles.thumbIconOverlay : undefined}>
           {exercicio.possuiMidia ? <Film size={24} /> : <Dumbbell size={24} />}
         </span>
       </div>
 
-      <div style={styles.cardBody}>
-        <div style={styles.cardTop}>
+      <div className="exercise-library-card-body" style={styles.cardBody}>
+        <div className="exercise-library-card-meta" style={styles.cardTop}>
           <span
             className={`status-badge ${exercicio.origem === "personal" ? "status-badge-info" : "status-badge-success"}`}
           >
             {exercicio.origemLabel}
           </span>
-          <span style={styles.mediaPill}>{exercicio.midia.label}</span>
+          <span className="exercise-library-media-label" style={styles.mediaPill}>{exercicio.midia.label}</span>
         </div>
 
         <h3 style={styles.cardTitle}>{exercicio.nome || "Exercício sem nome"}</h3>
-        <p style={styles.cardDescription}>
+        <p className="exercise-library-description" style={styles.cardDescription}>
           {exercicio.descricao || exercicio.instrucoes || "Sem descrição cadastrada."}
         </p>
 
-        <div style={styles.metaGrid}>
+        <div className="exercise-library-taxonomy" style={styles.metaGrid}>
           <Meta label="Grupo" valor={exercicio.grupoMuscular || "Não informado"} />
           <Meta label="Categoria" valor={exercicio.categoria || "Não informada"} />
         </div>
