@@ -12,7 +12,7 @@ function FinanceiroFilters({
   visaoAcompanhamento,
 }) {
   return (
-    <section className="app-card" style={styles.filtrosCard}>
+    <section className="app-card financeiro-payments-filters" style={styles.filtrosCard}>
       <div>
         <h2 style={styles.secaoTitulo}>Controle de Pagamentos</h2>
         <p style={styles.secaoLegenda}>
@@ -25,9 +25,10 @@ function FinanceiroFilters({
         </p>
       </div>
 
-      <div style={styles.segmentedControl} aria-label="Visão de acompanhamento">
+      <div className="financeiro-payment-views" style={styles.segmentedControl} role="group" aria-label="Visão de acompanhamento">
         <button
           type="button"
+          aria-pressed={visaoAcompanhamento === "em_acompanhamento"}
           onClick={() => onAcompanhamentoViewChange("em_acompanhamento")}
           style={{
             ...styles.segmentedButton,
@@ -38,6 +39,7 @@ function FinanceiroFilters({
         </button>
         <button
           type="button"
+          aria-pressed={visaoAcompanhamento === "encerrados"}
           onClick={() => onAcompanhamentoViewChange("encerrados")}
           style={{
             ...styles.segmentedButton,
@@ -50,6 +52,7 @@ function FinanceiroFilters({
 
       <div className="app-filter-grid financeiro-filtros" style={styles.filtros}>
         <input
+          aria-label="Buscar por aluno"
           placeholder="Buscar por aluno"
           value={busca}
           onChange={(e) => onBuscaChange(e.target.value)}
@@ -57,6 +60,7 @@ function FinanceiroFilters({
         />
 
         <select
+          aria-label="Filtrar pagamentos por status"
           value={filtroStatus}
           onChange={(e) => onFiltroStatusChange(e.target.value)}
           style={styles.campo}
@@ -70,6 +74,7 @@ function FinanceiroFilters({
         </select>
 
         <select
+          aria-label="Filtrar pagamentos por situação"
           value={filtroPagamento}
           onChange={(e) => onFiltroPagamentoChange(e.target.value)}
           style={styles.campo}

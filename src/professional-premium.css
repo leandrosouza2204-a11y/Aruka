@@ -214,6 +214,280 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   color: var(--professional-bg) !important;
 }
 
+.aluno-card-facts { display: contents; }
+.agenda-heading { display: contents; }
+
+@media screen {
+  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page) .page-hero-operational {
+    align-items: center;
+    background: transparent !important;
+    border: 0;
+    box-shadow: none;
+    gap: 12px !important;
+    margin: 0 0 14px !important;
+    min-height: 0;
+    padding: 0 0 14px !important;
+  }
+
+  body[data-theme="dark"] .page-hero-operational::before { content: none; }
+  body[data-theme="dark"] .page-hero-operational .page-hero-content { gap: 4px; }
+  body[data-theme="dark"] .page-hero-operational .page-hero-eyebrow { color: var(--professional-accent); }
+  body[data-theme="dark"] .page-hero-operational h1 {
+    color: var(--professional-text);
+    font-size: clamp(22px, 2.1vw, 30px) !important;
+    line-height: 1.15;
+  }
+  body[data-theme="dark"] .page-hero-operational :is(p, .page-hero-meta) {
+    color: var(--professional-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  body[data-theme="dark"] .page-hero-operational .page-hero-meta { font-weight: 600; }
+
+  body[data-theme="dark"] :is(.agenda-page .agenda-new-button, .agenda-mobile-fab, .agenda-details-modal .app-button-primary, .aluno-form-submit, .pagamento-modal-footer button:last-child, .renovacao-modal-footer button:last-child) {
+    background: var(--professional-accent) !important;
+    border-color: var(--professional-accent) !important;
+    color: var(--professional-bg) !important;
+  }
+  body[data-theme="dark"] :is(.agenda-details-modal .app-button-secondary, .aluno-form-close, .aluno-form-cancel, .aluno-details-header > button, .financeiro-modal-topo > button, .financeiro-modal-footer > button:first-child, .financeiro-page .financeiro-reports-action) {
+    background: #192434 !important;
+    border: 1px solid var(--professional-border) !important;
+    color: var(--professional-text) !important;
+  }
+  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page, .aluno-form-modal, .agenda-form-modal, .agenda-details-modal, .financeiro-modal) button:disabled {
+    cursor: not-allowed;
+    opacity: .56;
+  }
+  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page, .aluno-form-modal, .agenda-form-modal, .agenda-details-modal, .financeiro-modal) :is(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--professional-accent);
+    outline-offset: 2px;
+  }
+
+  body[data-theme="dark"] .agenda-heading { display: grid; gap: 8px; }
+  body[data-theme="dark"] .agenda-heading .page-hero-operational { margin: 0 !important; padding-bottom: 0 !important; }
+  body[data-theme="dark"] .agenda-share-button { justify-self: start; min-height: 44px; }
+  body[data-theme="dark"] .agenda-toolbar { gap: 8px; padding: 10px 12px; }
+  body[data-theme="dark"] .agenda-page :is(.agenda-calendar, .agenda-day-list) { padding: 10px; }
+  body[data-theme="dark"] .agenda-calendar-semana .agenda-calendar-day { min-height: 240px; }
+  body[data-theme="dark"] .agenda-calendar-day:has([aria-current="date"]) { border-color: rgba(232, 184, 90, .48); }
+  body[data-theme="dark"] .agenda-calendar-day-heading[aria-current="date"] { background: rgba(232, 184, 90, .1); }
+  body[data-theme="dark"] .agenda-calendar-day-heading[aria-current="date"] strong { color: var(--professional-accent); }
+  body[data-theme="dark"] .agenda-event { padding: 8px; }
+  body[data-theme="dark"] .agenda-event :is(strong, .agenda-event-meta, .agenda-event-students) {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  body[data-theme="dark"] .agenda-event-time { font-variant-numeric: tabular-nums; }
+  body[data-theme="dark"] .agenda-event-repeat { position: static; align-self: end; margin-top: -2px; }
+  body[data-theme="dark"] .agenda-event-atendimento { border-left-color: #79bdee; }
+  body[data-theme="dark"] .agenda-event-concluido { border-left-color: #21c997; }
+  body[data-theme="dark"] .agenda-event-falta { border-left-color: #ef6464; }
+  body[data-theme="dark"] .agenda-event-cancelado {
+    border-left-color: #718197;
+    filter: none;
+    opacity: 1;
+    text-decoration: none;
+  }
+  body[data-theme="dark"] .agenda-event-cancelado :is(strong, .agenda-event-time) { color: var(--professional-muted); text-decoration: line-through; }
+  body[data-theme="dark"] .agenda-details-list dd { color: var(--professional-text); overflow-wrap: anywhere; }
+  body[data-theme="dark"] .agenda-details-list dt { color: var(--professional-muted); }
+  body[data-theme="dark"] .agenda-details-list a { color: #a9d5ff; }
+  body[data-theme="dark"] .agenda-cancel-series { color: #ffaaaa; }
+  body[data-theme="dark"] .agenda-student-option { color: var(--professional-text); }
+  body[data-theme="dark"] .agenda-student-option:is(.is-active, .is-selected) { background: rgba(232, 184, 90, .15); color: var(--professional-text); }
+  body[data-theme="dark"] .agenda-student-search:is(:focus-within, .is-open) {
+    border-color: var(--professional-accent) !important;
+    box-shadow: 0 0 0 2px rgba(232, 184, 90, .2);
+  }
+
+  body[data-theme="dark"] :is(.alunos-table, .financeiro-table) {
+    border-color: var(--professional-border) !important;
+    max-width: 100%;
+    overflow-x: auto !important;
+    scrollbar-color: #51617a var(--professional-surface);
+  }
+  body[data-theme="dark"] .alunos-table .app-table {
+    min-width: 810px;
+    table-layout: auto;
+  }
+  body[data-theme="dark"] .alunos-table :is(th, td) {
+    font-size: 13px !important;
+    padding: 10px !important;
+  }
+  body[data-theme="dark"] .alunos-table .cell-nowrap {
+    overflow-wrap: normal !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+  }
+  body[data-theme="dark"] .alunos-filter-card { padding: 12px !important; }
+  body[data-theme="dark"] .alunos-filtros { gap: 8px !important; }
+  body[data-theme="dark"] .aluno-card-facts {
+    display: grid;
+    gap: 6px 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-theme="dark"] .aluno-card-facts .card-row {
+    border: 0;
+    gap: 3px;
+    min-width: 0;
+    padding: 2px 0 !important;
+  }
+  body[data-theme="dark"] .aluno-card-facts .aluno-card-billing {
+    border-top: 1px solid var(--professional-border);
+    grid-column: 1 / -1;
+    padding-top: 8px !important;
+  }
+  body[data-theme="dark"] .aluno-details :is(.aluno-details-section, .aluno-details-info) {
+    background: var(--professional-surface) !important;
+    border-color: var(--professional-border) !important;
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .aluno-form-modal [aria-invalid="true"] { border-color: #ef7474 !important; }
+  body[data-theme="dark"] .aluno-form-header { border-bottom: 1px solid var(--professional-border); }
+
+  body[data-theme="dark"] .financeiro-page { container: financeiro / inline-size; }
+  body[data-theme="dark"] .financeiro-summary-grid {
+    gap: 10px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    margin-top: 0 !important;
+  }
+  body[data-theme="dark"] .financeiro-summary-card {
+    background: var(--professional-surface) !important;
+    border: 1px solid var(--professional-border);
+    box-shadow: none !important;
+    min-width: 0;
+    padding: 12px !important;
+  }
+  body[data-theme="dark"] .financeiro-summary-card h3 { font-size: 13px !important; margin: 0; }
+  body[data-theme="dark"] .financeiro-summary-card .financeiro-summary-value {
+    color: var(--professional-text) !important;
+    font-size: clamp(17px, 1.65vw, 23px) !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin: 7px 0 0 !important;
+    overflow-wrap: anywhere;
+  }
+  body[data-theme="dark"] .financeiro-summary-card.has-alert .financeiro-summary-value { color: #ff9d97 !important; }
+  body[data-theme="dark"] .financeiro-summary-card .app-muted { font-size: 12px !important; line-height: 1.35 !important; }
+  body[data-theme="dark"] .financeiro-payments-filters { margin-top: 16px !important; padding: 14px !important; }
+  body[data-theme="dark"] .financeiro-payments-filters h2 { font-size: 18px !important; }
+  body[data-theme="dark"] .financeiro-payment-views button[aria-pressed="true"] {
+    background: rgba(232, 184, 90, .13) !important;
+    border-color: rgba(232, 184, 90, .38) !important;
+    color: var(--professional-accent) !important;
+  }
+  body[data-theme="dark"] .financeiro-table .financeiro-desktop-table {
+    min-width: 1100px !important;
+    overflow: visible !important;
+  }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-aluno { width: 126px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-plano { width: 85px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-parcela { width: 55px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-valor { width: 84px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-recebido { width: 80px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-vencimento { width: 85px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-cobranca { width: 115px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-status { width: 118px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-pagamento { width: 106px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-col-acoes { width: 164px; }
+  body[data-theme="dark"] .financeiro-table .financeiro-installment-heading { white-space: normal !important; }
+  body[data-theme="dark"] .financeiro-table .financeiro-actions-inline .table-actions-trigger { min-width: 34px; width: 34px; }
+  body[data-theme="dark"] .financeiro-table :is(.financeiro-actions-col, .financeiro-actions-cell) {
+    box-shadow: -1px 0 var(--professional-border);
+    position: sticky;
+    right: 0;
+    z-index: 1;
+  }
+  body[data-theme="dark"] .financeiro-modal [aria-invalid="true"] { border-color: #ef7474 !important; }
+  body[data-theme="dark"] .financeiro-modal input[type="date"] { color-scheme: dark; }
+  body[data-theme="dark"] .financeiro-modal :is(.financeiro-ranking-card, .financeiro-report-section) {
+    background: var(--professional-surface) !important;
+    border-color: var(--professional-border) !important;
+  }
+
+  @container financeiro (min-width: 335px) {
+    body[data-theme="dark"] .financeiro-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    body[data-theme="dark"] .financeiro-summary-card:last-child { grid-column: 1 / -1; }
+  }
+  @container financeiro (min-width: 660px) {
+    body[data-theme="dark"] .financeiro-summary-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    body[data-theme="dark"] .financeiro-summary-card { grid-column: span 2; }
+    body[data-theme="dark"] .financeiro-summary-card:nth-child(n+4) { grid-column: span 3; }
+  }
+  @container financeiro (min-width: 970px) {
+    body[data-theme="dark"] .financeiro-summary-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+    body[data-theme="dark"] .financeiro-summary-card:nth-child(n) { grid-column: auto; }
+  }
+
+  @media (min-width: 768px) {
+    body[data-theme="dark"] .agenda-heading {
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+  @media (max-width: 767px) {
+    body[data-theme="dark"] .agenda-calendar-semana .agenda-calendar-day { min-height: 0; }
+    body[data-theme="dark"] .agenda-share-button { padding-inline: 10px; }
+    body[data-theme="dark"] .page-hero-operational .page-hero-actions :is(.app-button, .table-button) {
+      min-height: 44px;
+      width: auto !important;
+    }
+    body[data-theme="dark"] .financeiro-page .page-hero-actions { display: flex; justify-content: flex-start; }
+    body[data-theme="dark"] .financeiro-page .financeiro-reports-action { flex: none; }
+    body[data-theme="dark"] :is(.alunos-filtros, .financeiro-filtros) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    body[data-theme="dark"] :is(.alunos-filtros, .financeiro-filtros) > :is(input, button) { grid-column: 1 / -1; }
+    body[data-theme="dark"] :is(.alunos-filtros, .financeiro-filtros) > button { justify-self: start; min-width: 80px; width: auto !important; }
+    body[data-theme="dark"] .financeiro-payment-views {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+      width: 100%;
+    }
+    body[data-theme="dark"] .financeiro-payment-views button { min-height: 44px; }
+    body[data-theme="dark"] .financeiro-list-card {
+      display: grid;
+      gap: 6px 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    body[data-theme="dark"] .financeiro-list-card > :is(.mobile-card-header, .card-actions) { grid-column: 1 / -1; }
+    body[data-theme="dark"] .financeiro-list-card > .card-row {
+      display: grid;
+      gap: 4px;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      padding: 5px 0 !important;
+    }
+    body[data-theme="dark"] .financeiro-list-card :is(.card-label, .card-value) {
+      overflow-wrap: anywhere;
+      text-align: start;
+      word-break: normal;
+    }
+    body[data-theme="dark"] .renovacao-modal-grid .renovacao-modal-field-wide { grid-column: 1 / -1; }
+    body[data-theme="dark"] .financeiro-general-report-modal .financeiro-report-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    body[data-theme="dark"] .financeiro-general-report-modal .financeiro-report-metrics > :last-child { grid-column: 1 / -1; }
+    body[data-theme="dark"] .financeiro-general-report-modal .financeiro-modal-topo {
+      align-items: start !important;
+      display: grid !important;
+      gap: 8px !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    body[data-theme="dark"] .financeiro-general-report-modal .financeiro-modal-topo > button {
+      min-height: 44px;
+      width: auto !important;
+    }
+  }
+  @media (max-width: 640px) {
+    body[data-theme="dark"] .aluno-form-overlay .aluno-form-modal {
+      flex: 1 1 100%;
+      width: 100% !important;
+    }
+  }
+}
+
 @media print {
   body:has(.app-main:is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page)) {
     background: white !important;

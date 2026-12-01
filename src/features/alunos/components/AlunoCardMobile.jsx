@@ -28,25 +28,27 @@ function AlunoCardMobile({
         <span className={classeStatusAluno(aluno.status)}>{aluno.status}</span>
       </div>
 
-      <div className="card-row">
-        <span className="card-label">WhatsApp</span>
-        <strong className="card-value">{aluno.whatsapp || "-"}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Plano</span>
-        <strong className="card-value">{nomePlano(aluno.plano)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Valor</span>
-        <strong className="card-value card-money">{formatarMoeda(aluno.valor)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Vencimento</span>
-        <strong className="card-value">{formatarData(aluno.vencimento)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Cobrança</span>
-        <strong className="card-value">{formatarAtencaoCobranca(aluno.atencaoCobranca)}</strong>
+      <div className="aluno-card-facts">
+        <div className="card-row">
+          <span className="card-label">WhatsApp</span>
+          <strong className="card-value">{aluno.whatsapp || "-"}</strong>
+        </div>
+        <div className="card-row">
+          <span className="card-label">Plano</span>
+          <strong className="card-value">{nomePlano(aluno.plano)}</strong>
+        </div>
+        <div className="card-row">
+          <span className="card-label">Valor</span>
+          <strong className="card-value card-money">{formatarMoeda(aluno.valor)}</strong>
+        </div>
+        <div className="card-row">
+          <span className="card-label">Vencimento</span>
+          <strong className="card-value">{formatarData(aluno.vencimento)}</strong>
+        </div>
+        <div className="card-row aluno-card-billing">
+          <span className="card-label">Cobrança</span>
+          <strong className="card-value">{formatarAtencaoCobranca(aluno.atencaoCobranca)}</strong>
+        </div>
       </div>
 
       {signals.length > 0 && (

@@ -1,6 +1,42 @@
 # Aruka Global Dark Premium — estado da execução
 
-## Resumo atual da branch feat/global-dark-premium
+## Estratégia por ciclos — estado atual
+
+Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e39e246186` é a fundação do Ciclo 01. D0 e D1 seguem concluídos. As verificações de D2 a D7 estão no histórico. Os próximos ciclos constam em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
+
+| Campo | Estado |
+| --- | --- |
+| FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
+| FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
+| CURRENT_GATE | CYCLE_01 — AWAITING_VISUAL_APPROVAL |
+| CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_01_TECHNICAL_QA_STATUS | PASS |
+| CYCLE_01_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
+| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
+| DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
+| ADDITIONAL_RECURRING_COST | R$ 0,00 |
+
+Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. O Ciclo 02 depende de aprovação visual explícita do operador para este bloco.
+
+Pendências da fundação. O Ciclo 02 recebe a falha preexistente de Treinos `centraliza acoes por estado sem exclusao fisica`, identificada na suíte de 565/566. O Ciclo 04 recebe a Gestão Inteligente com dados preenchidos. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
+
+### Entrega do Ciclo 01
+
+O preview em `http://127.0.0.1:18531/login` usa o build de produção e a conta sintética existente do Supabase local. As capturas anteriores estão em `reports/post-release-hotfix/screenshots/global-dark-premium/`. As capturas do ciclo, métricas e PDF estão em `reports/post-release-hotfix/screenshots/global-dark-premium-cycle-01/`.
+
+| Módulo | Refinamento e evidência |
+| --- | --- |
+| Agenda | Cabeçalho compacto, ações douradas, calendário Dia, Semana e Mês, destaque de hoje, títulos legíveis e estados semânticos. Criação, edição, detalhes, participantes e compartilhamento inspecionados no navegador |
+| Alunos | Filtros compactos, datas, telefones e valores íntegros na tabela. Ficha mobile em duas colunas, cadastro com largura integral a 390 e 320 px, foco inicial e detalhes inspecionados |
+| Financeiro | Cinco indicadores em linha a 1440 e 1366 px, arranjo 3 + 2 a 1200 px e grade adaptada no mobile. Rolagem interna e coluna de ações acessível. Cartões, relatórios, pagamento e renovação inspecionados. PDF gerado com navegação oculta |
+| Navegação | Sidebar expandida e recolhida e estado dourado em desktop e mobile. Agenda na barra, grupos do Mais e rótulos completos a 320 px. Dashboard como controle de regressão |
+
+Lint, build e 133 testes direcionados passaram. O Chrome autenticado cobriu 1440, 1366, 1024, 430, 390, 360 e 320 px no tema escuro e amostras desktop e mobile no tema claro. A verificação mobile foi emulada no navegador. A regressão financeira local confirmou cadastro, contratação, parcelamento, renovação, cancelamento sem gravação, retry, histórico, relatórios e consumidores. As gravações de regressão ocorreram nas fixtures sintéticas locais.
+
+Próximo passo. Obter a aprovação visual conjunta de Agenda, Alunos e Financeiro antes de iniciar o Ciclo 02.
+
+## Resumo histórico anterior à estratégia por ciclos
 
 O walkthrough usou o build de produção em loopback, Chrome e a sessão profissional do Supabase local com dados sintéticos. As capturas, métricas do navegador e PDFs estão em `reports/post-release-hotfix/screenshots/global-dark-premium/`. O preview local está em `http://127.0.0.1:18531/login`.
 

@@ -21,7 +21,7 @@ function FinanceiroTable({
   visaoAcompanhamento,
 }) {
   return (
-    <div className="app-table-scroll desktop-table financeiro-table">
+    <div className="app-table-scroll desktop-table financeiro-table" role="region" aria-label="Tabela de pagamentos" tabIndex={0}>
       <table className="app-table financeiro-desktop-table" style={styles.tabela}>
         <colgroup>
           <col className="financeiro-col-aluno" />
@@ -42,7 +42,7 @@ function FinanceiroTable({
             <th style={styles.header}>Plano</th>
             <th className="cell-nowrap" style={styles.header}>Contrato</th>
             <th className="cell-nowrap" style={styles.header}>Parcela</th>
-            <th className="cell-nowrap" style={styles.header}>Valor parcela</th>
+            <th className="financeiro-installment-heading" style={styles.header}>Valor parcela</th>
             <th className="cell-nowrap" style={styles.header}>Recebido</th>
             <th className="cell-nowrap" style={styles.header}>Vencimento</th>
             <th style={styles.header}>Cobrança</th>

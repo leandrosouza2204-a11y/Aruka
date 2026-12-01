@@ -14,6 +14,7 @@ function AlunosFilters({
       <input
         className="app-input"
         data-testid="alunos-search"
+        aria-label="Buscar por nome"
         placeholder="Buscar por nome"
         value={busca}
         onChange={(e) => onBuscaChange(e.target.value)}
@@ -23,6 +24,7 @@ function AlunosFilters({
       <select
         className="app-select"
         data-testid="alunos-status-filter"
+        aria-label="Filtrar alunos por status"
         value={filtroStatus}
         onChange={(e) => onFiltroStatusChange(e.target.value)}
         style={{ ...styles.campo, ...styles.campoFiltro }}
@@ -39,6 +41,7 @@ function AlunosFilters({
       <select
         className="app-select"
         data-testid="alunos-plan-filter"
+        aria-label="Filtrar alunos por plano"
         value={filtroPlano}
         onChange={(e) => onFiltroPlanoChange(e.target.value)}
         style={{ ...styles.campo, ...styles.campoFiltro }}

@@ -61,7 +61,7 @@ function IndicadoresAcompanhamentoSection({ styles }) {
 
       {!carregando && !erro && (
         <>
-          <div style={sectionStyles.cardsGrid}>
+          <div className="financeiro-report-metrics" style={sectionStyles.cardsGrid}>
             <IndicadorCard
               titulo="Renovações"
               valor={indicadores.renovacoes}

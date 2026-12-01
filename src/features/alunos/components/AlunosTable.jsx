@@ -23,15 +23,15 @@ function AlunosTable({
   totalAlunos = 0,
 }) {
   return (
-    <div className="app-table-scroll desktop-table alunos-table">
+    <div className="app-table-scroll desktop-table alunos-table" role="region" aria-label="Tabela de alunos" tabIndex={0}>
       <table className="app-table" style={styles.tabela}>
         <thead>
           <tr style={styles.linhaCabecalho}>
             <th style={styles.tabelaHeader}>Nome</th>
-            <th style={styles.tabelaHeader}>WhatsApp</th>
+            <th className="cell-nowrap" style={styles.tabelaHeader}>WhatsApp</th>
             <th style={styles.tabelaHeader}>Plano</th>
-            <th style={styles.tabelaHeader}>Valor</th>
-            <th style={styles.tabelaHeader}>Vencimento</th>
+            <th className="cell-nowrap" style={styles.tabelaHeader}>Valor</th>
+            <th className="cell-nowrap" style={styles.tabelaHeader}>Vencimento</th>
             <th style={styles.tabelaHeader}>Status</th>
             <th style={styles.tabelaHeader}>Cobrança</th>
             <th style={styles.tabelaHeader}>Ações</th>
@@ -44,10 +44,10 @@ function AlunosTable({
               <Fragment key={aluno.id}>
                 <tr>
                   <td className="cell-wide" style={styles.tabelaCelula}>{aluno.nome}</td>
-                  <td style={styles.tabelaCelula}>{aluno.whatsapp || "-"}</td>
+                  <td className="cell-nowrap" style={styles.tabelaCelula}>{aluno.whatsapp || "-"}</td>
                   <td style={styles.tabelaCelula}>{nomePlano(aluno.plano)}</td>
-                  <td style={styles.tabelaCelula}>{formatarMoeda(aluno.valor)}</td>
-                  <td style={styles.tabelaCelula}>{formatarData(aluno.vencimento)}</td>
+                  <td className="cell-nowrap" style={styles.tabelaCelula}>{formatarMoeda(aluno.valor)}</td>
+                  <td className="cell-nowrap" style={styles.tabelaCelula}>{formatarData(aluno.vencimento)}</td>
                   <td style={styles.tabelaCelula}>
                     <span className={classeStatusAluno(aluno.status)}>
                       {aluno.status}
