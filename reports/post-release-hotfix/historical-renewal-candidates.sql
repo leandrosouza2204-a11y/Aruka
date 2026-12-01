@@ -6,7 +6,7 @@ select e.id as event_id, e.aluno_id, c.id as contract_id, p.id as payment_id,
        pl.valor_parcela as current_plan_installment_value,
        p.data_pagamento, p.valor as recorded_payment, p.forma_pagamento,
        p.parcela, p.total_parcelas, p.tipo_movimento,
-       'REQUIRES_OPERATOR_CONFIRMATION' as classification,
+       'POTENTIALLY_AFFECTED' as classification,
        'Contract and payment linked by renewal event; full payment may be legitimate and plan settings may have changed.' as evidence
 from public.acompanhamento_eventos e
 join public.aluno_contratos c on c.id::text=e.metadata->>'new_contract_id' and c.user_id=e.user_id and c.aluno_id=e.aluno_id
