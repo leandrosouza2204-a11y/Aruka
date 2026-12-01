@@ -43,7 +43,7 @@ function AvaliacoesHeader({
       <section className="avaliacoes-list-card app-card" style={styles.listaCard}>
         <div style={styles.moduloCards}>
           <div style={styles.moduloCard}>
-            <span style={styles.moduloBadge}>Avaliação física</span>
+            <span className="avaliacoes-module-label" style={styles.moduloBadge}>Avaliação física</span>
             <h2 style={styles.moduloTitulo}>Avaliação física</h2>
             <p style={styles.moduloTexto}>
               Registre medidas, composição corporal e fotos para acompanhar a evolução ao longo do tempo.
@@ -62,7 +62,7 @@ function AvaliacoesHeader({
           </div>
 
           <div style={styles.moduloCard}>
-            <span style={styles.moduloBadge}>Anamnese</span>
+            <span className="avaliacoes-module-label" style={styles.moduloBadge}>Anamnese</span>
             <h2 style={styles.moduloTitulo}>Anamnese</h2>
             <p style={styles.moduloTexto}>
               Reúna informações sobre objetivos, histórico e condições relevantes antes do acompanhamento.
@@ -84,6 +84,7 @@ function AvaliacoesHeader({
         <div className="avaliacoes-tabs" style={styles.tabs}>
           <button
             type="button"
+            aria-pressed={abaAtiva === "avaliacoes"}
             onClick={() => onAbaChange("avaliacoes")}
             style={{
               ...styles.tabButton,
@@ -94,6 +95,7 @@ function AvaliacoesHeader({
           </button>
           <button
             type="button"
+            aria-pressed={abaAtiva === "anamneses"}
             onClick={() => onAbaChange("anamneses")}
             style={{
               ...styles.tabButton,

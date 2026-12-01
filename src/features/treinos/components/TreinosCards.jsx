@@ -34,7 +34,7 @@ function TreinosCards({
 }) {
   if (carregando) {
     return (
-      <div style={styles.libraryLoading}>
+      <div className="treinos-library-loading" style={styles.libraryLoading}>
         <LoadingState texto="Carregando treinos..." />
       </div>
     );

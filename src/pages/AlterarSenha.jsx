@@ -14,7 +14,7 @@ function AlterarSenha() {
           </div>
 
           <div style={topo}>
-            <span style={etiqueta}>Seguranca</span>
+            <span className="professional-account-eyebrow" style={etiqueta}>Segurança</span>
             <h1 style={titulo}>Alterar Senha</h1>
             <p style={descricao}>
               Atualize sua senha de acesso. Por segurança, confirme sua senha

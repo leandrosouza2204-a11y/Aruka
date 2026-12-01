@@ -170,7 +170,7 @@ function CampoSenha({ label, value, onChange, mostrar, onToggle, erro = false })
   return (
     <label style={campoGrupo}>
       <span style={labelCampo}>{label}</span>
-      <div style={senhaLinha}>
+      <div className="professional-auth-password" style={senhaLinha}>
         <input
           type={mostrar ? "text" : "password"}
           value={value}

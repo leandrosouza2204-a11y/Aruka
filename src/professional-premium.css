@@ -102,7 +102,7 @@ body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page,
 }
 
 body[data-theme="dark"] .professional-auth-page { background: var(--professional-bg) !important; color: var(--professional-text); }
-body[data-theme="dark"] .professional-auth-card { background: var(--professional-surface) !important; border: 1px solid var(--professional-border); box-shadow: none !important; }
+body[data-theme="dark"] .professional-auth-card { background: var(--professional-surface) !important; border-color: var(--professional-border) !important; box-shadow: none !important; }
 body[data-theme="dark"] .professional-auth-card label span, body[data-theme="dark"] .professional-auth-card .app-muted { color: var(--professional-muted) !important; }
 body[data-theme="dark"] .professional-auth-card input { background: #192434 !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }
 body[data-theme="dark"] .professional-auth-card input:focus-visible, body[data-theme="dark"] .professional-auth-card button:focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
@@ -112,15 +112,37 @@ body[data-theme="dark"] .professional-auth-card .professional-auth-success { col
 body[data-theme="dark"] .professional-auth-card button[type="submit"] { background: var(--professional-accent) !important; color: var(--professional-bg) !important; }
 body[data-theme="dark"] .professional-auth-card button[type="submit"]:disabled { opacity: .6; cursor: wait; }
 body[data-theme="dark"] .professional-auth-card button[type="button"] { color: var(--professional-text) !important; }
+body[data-theme="dark"] .professional-auth-card .legal-footer { color: var(--professional-muted) !important; }
+body[data-theme="dark"] .professional-auth-card .legal-footer a { color: #93c5fd !important; }
+:is(.professional-auth-card, .professional-password-form) .professional-auth-password { grid-template-columns: minmax(0, 1fr) 44px !important; }
+body[data-theme="dark"] .professional-password-form input[aria-invalid="true"] { border-color: #ef6464 !important; }
 body[data-theme="dark"] .professional-password-requirements { background: #192434 !important; border-color: var(--professional-border) !important; }
 body[data-theme="dark"] .password-requirement-met { color: #67e4bb !important; }
 body[data-theme="dark"] .password-requirement-pending { color: var(--professional-muted) !important; }
+
+body[data-theme="dark"] .treinos-page .treinos-library-loading,
+body[data-theme="dark"] .treinos-page .treinos-library-counter,
+body[data-theme="dark"] .avaliacoes-page .avaliacoes-tabs button {
+  background: #192434 !important;
+  border-color: var(--professional-border) !important;
+  color: var(--professional-text) !important;
+}
+
+body[data-theme="dark"] .treinos-page .treinos-library-counter { align-self: start; }
+body[data-theme="dark"] .treinos-page .treinos-library-eyebrow,
+body[data-theme="dark"] .avaliacoes-page .avaliacoes-module-label { color: #93c5fd !important; }
+body[data-theme="dark"] .avaliacoes-page .avaliacoes-tabs button[aria-pressed="true"] {
+  background: var(--professional-accent) !important;
+  border-color: var(--professional-accent) !important;
+  color: var(--professional-bg) !important;
+}
 
 body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) { background: var(--professional-bg) !important; color: var(--professional-text); }
 body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(.app-card, .mobile-list-card, .smart-management-state, .smart-management-empty-state, .smart-management-service-card, .admin-logs-panel) { background: var(--professional-surface) !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }
 body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { background: #192434 !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }
 body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(input, select, textarea, button, a):focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
 body[data-theme="dark"] .professional-account-page :is(h1, h2, label) { color: var(--professional-text) !important; }
+body[data-theme="dark"] .professional-account-page .professional-account-eyebrow { color: var(--professional-accent) !important; }
 body[data-theme="dark"] .professional-account-page p { color: var(--professional-muted); }
 body[data-theme="dark"] .admin-logs-page .admin-logs-panel { background: var(--professional-surface) !important; border-color: var(--professional-border) !important; }
 body[data-theme="dark"] .agenda-page :is(.agenda-toolbar, .agenda-calendar, .agenda-calendar-day, .agenda-calendar-day-heading, .agenda-day-list) { background: var(--professional-surface); border-color: var(--professional-border); color: var(--professional-text); }
@@ -133,7 +155,76 @@ body[data-theme="dark"] .agenda-page .agenda-event-bloqueio { border-left-color:
 body[data-theme="dark"] .agenda-page .agenda-event-outro, body[data-theme="dark"] .agenda-page .agenda-event-concluido { border-left-color: #21c997; }
 body[data-theme="dark"] .agenda-page .agenda-event-falta { border-left-color: #ef6464; }
 
+body[data-theme="dark"] .treino-editor-modal .treino-editor-footer,
+body[data-theme="dark"] .agenda-form-modal .accessible-modal-footer,
+body[data-theme="dark"] .smart-management-page :is(.smart-management-area-tabs, .smart-management-location-card, .smart-management-simulator-toolbar) {
+  background: var(--professional-surface) !important;
+  border-color: var(--professional-border) !important;
+}
+
+body[data-theme="dark"] :is(.aluno-form-modal, .treino-editor-modal, .avaliacao-form-modal, .agenda-form-modal) input[type="date"] { color-scheme: dark; }
+body[data-theme="dark"] .avaliacao-form-modal .avaliacao-field-help,
+body[data-theme="dark"] .exercise-library-modal header p,
+body[data-theme="dark"] .financeiro-modal .app-muted,
+body[data-theme="dark"] .agenda-form-modal .agenda-student-picker-summary,
+body[data-theme="dark"] .smart-management-form :is(.smart-management-hint, small),
+body[data-theme="dark"] .smart-management-page :is(.smart-management-locations-header p, .smart-management-location-copy p, .smart-management-service-meta, .smart-management-status-tabs button, .smart-management-simulator-toolbar p) {
+  color: var(--professional-muted) !important;
+}
+
+body[data-theme="dark"] .smart-management-form :is(label, legend) { color: var(--professional-text); }
+body[data-theme="dark"] .smart-management-form :is(fieldset, .smart-management-rule-options label) { border-color: var(--professional-border); }
+body[data-theme="dark"] .smart-management-form .smart-management-rule-options .is-selected {
+  background: #192434;
+  border-color: #93c5fd;
+  color: var(--professional-text);
+}
+body[data-theme="dark"] .accessible-modal:has(.smart-management-form) .accessible-modal-footer .btn-secondary {
+  background: #192434;
+  border-color: var(--professional-border);
+  color: var(--professional-text);
+}
+
+body[data-theme="dark"] .exercise-library-modal .exercise-library-media-options label,
+body[data-theme="dark"] .agenda-form-modal :is(.agenda-student-search, .agenda-student-list, .app-button-secondary),
+body[data-theme="dark"] .agenda-page :is(.agenda-view-switch, .agenda-icon-button, .app-button-secondary) {
+  background: #192434 !important;
+  border-color: var(--professional-border) !important;
+  color: var(--professional-text) !important;
+}
+
+body[data-theme="dark"] .exercise-library-modal .exercise-library-media-options label:has(input:checked) { border-color: #93c5fd !important; }
+body[data-theme="dark"] .agenda-form-modal .agenda-student-search input { background: transparent !important; }
+body[data-theme="dark"] .agenda-form-modal fieldset { border-color: var(--professional-border) !important; }
+body[data-theme="dark"] .agenda-page .agenda-view-switch button,
+body[data-theme="dark"] .smart-management-page .smart-management-area-tabs button { color: var(--professional-muted); }
+body[data-theme="dark"] .agenda-page .agenda-date-navigation strong,
+body[data-theme="dark"] .smart-management-page :is(h1, h2, h3) { color: var(--professional-text); }
+body[data-theme="dark"] .smart-management-page :is(.smart-management-eyebrow, .smart-management-location-copy strong) { color: #93c5fd; }
+body[data-theme="dark"] .smart-management-page .smart-management-status-tabs { border-color: var(--professional-border); }
+body[data-theme="dark"] .smart-management-page .smart-management-status-tabs button.is-active {
+  border-color: var(--professional-accent);
+  color: var(--professional-accent) !important;
+}
+body[data-theme="dark"] .agenda-page .agenda-view-switch button.is-active,
+body[data-theme="dark"] .agenda-form-modal .app-button-primary,
+body[data-theme="dark"] .smart-management-page .smart-management-area-tabs button.is-active {
+  background: var(--professional-accent) !important;
+  border-color: var(--professional-accent) !important;
+  color: var(--professional-bg) !important;
+}
+
 @media print {
+  body:has(.app-main:is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page)) {
+    background: white !important;
+  }
+  body:has(.app-main:is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page)) :is(.app-sidebar, .mobile-bottom-nav, .pwa-panel) {
+    display: none !important;
+  }
+  .app-main:is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
   body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) { background: white !important; color: black !important; }
   body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) :is(.app-card, .mobile-list-card, .app-table, .app-table th, .app-table td, h1, h2, h3, .card-value, .card-title) { background: white !important; color: black !important; border-color: #777 !important; }
 }

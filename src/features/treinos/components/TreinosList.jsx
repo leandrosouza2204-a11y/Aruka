@@ -93,7 +93,7 @@ function TreinosList() {
         >
           <div className="app-card-header" style={styles.libraryHeader}>
             <div>
-              <span style={styles.libraryEyebrow}>Biblioteca</span>
+              <span className="treinos-library-eyebrow" style={styles.libraryEyebrow}>Biblioteca</span>
               <h2 style={styles.libraryTitle}>Biblioteca de treinos</h2>
               <p style={styles.librarySubtitle}>
                 Gerencie as rotinas criadas para seus alunos.

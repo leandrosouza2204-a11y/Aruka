@@ -1,5 +1,49 @@
 # Aruka Global Dark Premium — estado da execução
 
+## Resumo atual da branch feat/global-dark-premium
+
+O walkthrough usou o build de produção em loopback, Chrome e a sessão profissional do Supabase local com dados sintéticos. As capturas, métricas do navegador e PDFs estão em `reports/post-release-hotfix/screenshots/global-dark-premium/`. O preview local está em `http://127.0.0.1:18531/login`.
+
+| Campo | Estado atual |
+| --- | --- |
+| CURRENT_GATE | D4, com regressões de D6 e verificações de D7 já executadas |
+| D2_IMPLEMENTATION | COMPLETE |
+| D3_IMPLEMENTATION | COMPLETE |
+| D4_IMPLEMENTATION | IN_PROGRESS, falta inspecionar Administração e Logs com a fixture administrativa |
+| D5_IMPLEMENTATION | COMPLETE |
+| QA_VISUAL_STABILIZATION | Sessão, rota, carregamento e fontes estabilizados no walkthrough profissional. Matriz anterior de Contato reaproveitada e complementada pelo smoke integrado |
+| ROUTES_IMPLEMENTED | Sidebar e menu Mais compartilhados, superfícies profissionais, Login, recuperação e Alterar senha. Administração e Logs têm estilos compartilhados e aguardam inspeção autenticada |
+| ROUTES_VALIDATED | Dashboard, Agenda, Alunos, Treinos, Exercícios, Avaliações, Financeiro, Gestão Inteligente, Contato, Planos, Alterar senha, Login e formulário de recuperação |
+| PENDING_VALIDATIONS | Acesso autorizado e walkthrough administrativo. Suíte integrada com uma falha de Treinos presente na base |
+| NEXT_ACTION | Retomar somente Administração e Logs quando a fixture administrativa local estiver disponível. Reavaliar a falha de base para concluir D6 e D7 |
+
+| Rota ou estado | Classificação | Evidência |
+| --- | --- | --- |
+| Dashboard | PASS_AS_IMPLEMENTED | Gráficos sintéticos, navegador a 320–1920 px e sidebar sem sobreposição da marca |
+| Alunos | CORRECTED_AND_VALIDATED | Lista e cadastro, incluindo o seletor nativo de data |
+| Treinos | CORRECTED_AND_VALIDATED | Biblioteca, filtros e editor, com superfícies escuras no carregamento e rodapé |
+| Exercícios | CORRECTED_AND_VALIDATED | Catálogo e formulário pessoal, incluindo as opções de mídia |
+| Avaliações | CORRECTED_AND_VALIDATED | Alternância visual das categorias, tabela e formulário de avaliação física |
+| Contato com alunos | PASS_AS_IMPLEMENTED | Matriz de sete larguras reaproveitada e smoke autenticado desktop e mobile |
+| Agenda | CORRECTED_AND_VALIDATED | Semana com compromissos, seletor de período e formulário |
+| Financeiro | CORRECTED_AND_VALIDATED | Indicadores, tabela, relatórios e regressão financeira no build local |
+| Gestão Inteligente | CORRECTED_AND_VALIDATED | Seis seções, estados vazios disponíveis e formulário de local. As telas que dependem de serviços cadastrados não tinham dados no perfil usado |
+| Planos | PASS_AS_IMPLEMENTED | Tabela, cartões mobile, filtros e formulário de cadastro |
+| Administração e Logs | VALIDATION_PENDING | Acesso profissional rejeitado. A fixture administrativa descrita no seed não está provisionada no Supabase local usado |
+| Login e recuperação | CORRECTED_AND_VALIDATED | Marca e campos em tema escuro, retorno ao Login e rejeição de credenciais inválidas na regressão |
+| Alterar senha | CORRECTED_AND_VALIDATED | Formulário, requisitos e controles de visibilidade |
+
+- Navegação profissional desktop, mobile e Mais passaram. A sessão confirmou ordem dos grupos, Agenda na barra, Treinos em Mais, grupo administrativo oculto, estado ativo, persistência do recolhimento, menu da conta, Escape com retorno de foco, histórico e reload.
+- A matriz de referência cobriu 1920, 1440, 1366, 1024, 768, 430, 390, 360 e 320 px de forma proporcional. As rotas do perfil profissional tiveram smoke desktop e mobile, com verificações adicionais nos componentes de maior risco.
+- Acessibilidade verificada nos controles representativos, incluindo rótulos, foco, alvos de toque e contraste dos textos ajustados. A verificação teve escopo de componentes, sem auditoria WCAG integral.
+- PWA local passou na atualização do bundle com preservação de sessão, reload, reabertura, logout e recuperação de sessão expirada. Manifest standalone e Service Worker ativo confirmados. O navegador de QA não emulou o modo standalone e não houve teste físico.
+- Impressão em Chromium gerou PDFs de Avaliações e Financeiro com superfícies claras e navegação oculta.
+- D6 executado. Lint e build passaram. Regressões financeira, de autenticação e de navegação passaram. A suíte integrada passou em 565 de 566 testes. A falha `centraliza acoes por estado sem exclusao fisica` espera uma lista de ações sem `edit`. O código e o teste correspondem à base `8f2fe10`.
+- D7 e GLOBAL_DARK_PREMIUM_RC_STATUS: NOT_READY. A qualificação depende da validação administrativa positiva e do tratamento do resultado da suíte integrada.
+- PUBLICATION_AUTHORIZATION: PENDING_AUTHORIZATION. DATABASE_CHANGE_STATUS: NONE. MIGRATION_CHANGE_STATUS: NONE. INFRASTRUCTURE_CHANGE_STATUS: NONE. ADDITIONAL_RECURRING_COST: R$ 0,00. As gravações do cenário financeiro ocorreram exclusivamente nas fixtures sintéticas locais.
+
+## Histórico de checkpoints
+
 - MISSION_STATUS: IN_PROGRESS. CURRENT_GATE: D2. BASELINE_COMMIT: 8f2fe105ef2d1d21385c28d45c71f8dccf7460e2. Branch: feat/global-dark-premium.
 - D0: operador confirmou 28/28 validações em produção e reconciliação histórica. Hotfix anterior concluído, auditoria encerrada com cobertura parcial e impacto adicional desconhecido. A causa do login duplicado permanece desconhecida.
 - D1: rotas profissionais identificadas em App.jsx — Dashboard, Agenda, Alunos, Financeiro, Planos, Gestão Inteligente, Avaliações, Treinos, Exercícios, Contato, Administração, Logs e Alterar senha. Login e recuperação são rotas de acesso. Área do aluno e documentos legais permanecem no escopo existente.

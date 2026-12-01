@@ -6454,6 +6454,8 @@ body[data-theme="dark"] .coach-attention-queue-item-acknowledged {
   .app-sidebar .professional-nav-group .nav-section-label { display: none; }
 }
 @media (min-width: 1025px) {
+  .app-sidebar-header .professional-sidebar-collapse { top: 0; right: 0; }
+  .app-sidebar-header .app-sidebar-brand { padding: 0 44px !important; }
   body.professional-sidebar-collapsed { --app-sidebar-width: 72px; }
   body.professional-sidebar-collapsed .app-sidebar { width: 72px !important; padding-left: 10px !important; padding-right: 10px !important; }
   body.professional-sidebar-collapsed .professional-sidebar-collapse { position: static; margin: 0 auto 8px; }
@@ -6700,6 +6702,7 @@ body[data-theme="dark"] .coach-attention-queue-item-acknowledged {
   }
 
   body[data-theme="dark"] .mobile-more-header strong,
+  body[data-theme="dark"] .mobile-more-close,
   body[data-theme="dark"] .mobile-more-item {
     color: #f8fafc;
   }
@@ -7055,6 +7058,8 @@ body[data-theme="dark"] .coach-attention-queue-item-acknowledged {
 }
 
 @media (max-width: 360px) {
+  .mobile-bottom-nav-item { font-size: 10px; padding-inline: 0; }
+
   .dashboard-page,
   .financeiro-page,
   .alunos-page,

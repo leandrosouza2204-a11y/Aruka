@@ -146,7 +146,7 @@ function AvaliacaoModal({ alunos, avaliacao, alunoIdInicial = "", onClose, onSav
 
   return (
     <div style={overlay}>
-      <div style={modal} data-testid="avaliacao-form">
+      <div className="avaliacao-form-modal" style={modal} data-testid="avaliacao-form">
         <div style={modalTopo}>
           <div>
             <h2 style={titulo}>Avaliação Física</h2>
@@ -288,7 +288,7 @@ function Campo({ label, children, helper }) {
     <label style={campoGrupo}>
       <span style={labelCampo}>{label}</span>
       {children}
-      {helper && <span style={textoAuxiliar}>{helper}</span>}
+      {helper && <span className="avaliacao-field-help" style={textoAuxiliar}>{helper}</span>}
     </label>
   );
 }
