@@ -71,7 +71,7 @@ try {
   const localRuntimeText = readFileSync(join(root, localRuntimeValidator), "utf8");
   for (const [name, value] of [
     ["ExpectedTables", "37"],
-    ["ExpectedFunctions", "71"],
+    ["ExpectedFunctions", "72"],
     ["ExpectedIndexes", "103"],
     ["ExpectedPolicies", "87"],
     ["ExpectedPublicPolicies", "79"],
