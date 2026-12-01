@@ -366,8 +366,11 @@ export function useFinanceiroPage() {
       toast.sucesso("Plano renovado", "O aluno foi atualizado com o novo vencimento.");
     } catch (error) {
       console.error(error);
-      setErro(userFacingError("renovar o plano", error));
-      toast.erro("Não foi possível renovar o plano", "Tente novamente em alguns instantes.");
+      const mensagem = error?.code === "PGRST202"
+        ? "A renovação está indisponível enquanto o serviço é atualizado. Aguarde e tente novamente."
+        : userFacingError("renovar o plano", error);
+      setErro(mensagem);
+      toast.erro("Não foi possível renovar o plano", mensagem);
     } finally {
       setAtualizandoId("");
     }
@@ -727,7 +730,7 @@ export function useFinanceiroPage() {
 function montarRegistroFinanceiro(aluno, plano, pagamentosAluno, contratosAluno = []) {
   const valorContrato = Number(aluno.valor || 0);
   const totalParcelas = calcularTotalParcelas(aluno, plano);
-  const pagamentosContratoAtual = filtrarPagamentosContratoAtual(aluno, pagamentosAluno);
+  const pagamentosContratoAtual = filtrarPagamentosContratoAtual(aluno, pagamentosAluno, contratosAluno);
   const situacaoParcelamento = calcularSituacaoParcelamento({
     aluno,
     plano,

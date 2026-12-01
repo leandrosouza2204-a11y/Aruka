@@ -4,6 +4,7 @@ import {
   statusEstaVencido,
 } from "../../../data/alunosUtils";
 import { calcularSituacaoParcelamento } from "./parcelamento";
+export { filtrarPagamentosContratoAtual } from "./contractPayments";
 
 export const BILLING_ATTENTION_WINDOW_DAYS = 7;
 export const BILLING_URGENT_WINDOW_DAYS = 3;
@@ -86,32 +87,6 @@ export function formatarAtencaoCobranca(atencao, { tipo = "prioridade" } = {}) {
   if (item.diasAteVencimento === 1) return `${prefixo} vence amanha`;
 
   return `${prefixo} vence em ${item.diasAteVencimento} dias`;
-}
-
-export function filtrarPagamentosContratoAtual(aluno = {}, pagamentosAluno = []) {
-  if (!aluno.inicio && !aluno.vencimento) return pagamentosAluno;
-
-  return pagamentosAluno.filter((pagamento) => {
-    if (pagamento.vencimentoNovo && pagamento.vencimentoNovo === aluno.vencimento) {
-      return true;
-    }
-
-    if (
-      pagamento.vencimentoParcela &&
-      aluno.inicio &&
-      aluno.vencimento &&
-      pagamento.vencimentoParcela >= aluno.inicio &&
-      pagamento.vencimentoParcela <= aluno.vencimento
-    ) {
-      return true;
-    }
-
-    if (!pagamento.dataPagamento || !aluno.inicio) return false;
-    if (pagamento.dataPagamento < aluno.inicio) return false;
-    if (aluno.vencimento && pagamento.dataPagamento > aluno.vencimento) return false;
-
-    return true;
-  });
 }
 
 function montarAtencaoPorData({ dataReferencia, status, tipo, hoje }) {

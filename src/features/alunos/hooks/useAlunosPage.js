@@ -172,7 +172,8 @@ export function useAlunosPage() {
             plano: planosPorId.get(aluno.plano),
             pagamentos: filtrarPagamentosContratoAtual(
               aluno,
-              pagamentosPorAluno.get(aluno.id) || []
+              pagamentosPorAluno.get(aluno.id) || [],
+              contratos.filter(contrato => contrato.alunoId === aluno.id)
             ),
           }),
         }))
@@ -192,7 +193,7 @@ export function useAlunosPage() {
           return combinaNome && combinaStatus && combinaPlano && combinaVisaoPadrao;
         })
     );
-  }, [alunos, busca, filtroPlano, filtroStatus, pagamentosPorAluno, planosPorId]);
+  }, [alunos, busca, contratos, filtroPlano, filtroStatus, pagamentosPorAluno, planosPorId]);
 
   const alunoSelecionado = useMemo(
     () =>
