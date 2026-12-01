@@ -846,6 +846,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
             </button>
           )}
           <button
+            className="treino-editor-submit"
             onClick={salvarTreino}
             style={salvandoTreino ? botaoDesabilitado : botaoPrimario}
             disabled={salvandoTreino}
@@ -891,15 +892,33 @@ function ExerciseLibraryPicker({
   onRetry,
   onSelect,
 }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus();
+    return () => previousFocus?.focus();
+  }, []);
+
   return (
     <div className="workout-library-picker-overlay" style={pickerOverlay}>
       <div
+        ref={dialogRef}
         className="workout-library-picker"
         role="dialog"
         aria-modal="true"
         aria-labelledby="workout-library-picker-title"
         style={pickerModal}
         data-testid="workout-library-picker"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            onClose();
+          } else {
+            trapModalFocus(event, dialogRef.current);
+          }
+        }}
       >
         <div style={pickerHeader}>
           <div>
@@ -907,6 +926,7 @@ function ExerciseLibraryPicker({
             <p style={subtitulo}>Selecione um exercício oficial ou pessoal para adicionar ao treino.</p>
           </div>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             style={pickerIconButton}
@@ -1057,7 +1077,7 @@ function Campo({ label, children }) {
 
 function ErroCampo({ id, children }) {
   return (
-    <span id={id} style={erroCampo}>
+    <span id={id} className="treino-editor-field-error" style={erroCampo}>
       {children}
     </span>
   );

@@ -78,7 +78,7 @@ function TreinosCards({
             }}
           >
             <div style={styles.treinoCardTop}>
-              <div style={styles.treinoCardIcon}>
+              <div className="treino-library-icon" style={styles.treinoCardIcon}>
                 <Dumbbell size={18} />
               </div>
               <WorkoutLifecycleBadge treino={treino} />
@@ -86,7 +86,7 @@ function TreinosCards({
 
             <div>
               <h3 style={styles.treinoCardTitulo}>{treino.rotina || "Ficha de treino"}</h3>
-          <p style={styles.treinoCardAluno}>{treino.aluno || "Aluno não informado"}</p>
+              <p className="app-muted" style={styles.treinoCardAluno}>{treino.aluno || "Aluno não informado"}</p>
             </div>
 
             <div style={styles.treinoBadges}>
@@ -94,7 +94,7 @@ function TreinosCards({
               <Badge icon={<Layers3 size={13} />} texto={treino.nivel || "Sem nivel"} />
             </div>
 
-            <div style={styles.treinoMetaGrid}>
+            <div className="treino-library-meta-grid" style={styles.treinoMetaGrid}>
               <Meta
                 icon={<CalendarClock size={15} />}
                 label="Revisao"

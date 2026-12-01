@@ -172,7 +172,7 @@ function TreinosList() {
             data-testid="treinos-empty-state"
             style={styles.semTreinoCard}
           >
-            <div style={styles.semTreinoIcone}>
+            <div className="treino-library-icon" style={styles.semTreinoIcone}>
               <Dumbbell size={22} />
             </div>
             <div>

@@ -8,12 +8,14 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_01 — REVIEW_REFINEMENTS_COMPLETE |
+| CURRENT_GATE | CYCLE_02 — AWAITING_VISUAL_APPROVAL |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
 | CYCLE_01_REFINEMENT_QA_STATUS | PASS |
-| CYCLE_02_IMPLEMENTATION_STATUS | PENDING |
+| CYCLE_02_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_02_TECHNICAL_QA_STATUS | PASS |
+| CYCLE_02_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
@@ -21,7 +23,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 
 Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. A revisão do operador considerou satisfatória a direção visual do Ciclo 01 e autorizou avançar ao Ciclo 02 após estas correções e o QA direcionado.
 
-Pendências da fundação. O Ciclo 02 recebe a falha preexistente de Treinos `centraliza acoes por estado sem exclusao fisica`, identificada na suíte de 565/566. O Ciclo 04 recebe a Gestão Inteligente com dados preenchidos. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
+Pendências da fundação. O Ciclo 04 recebe a Gestão Inteligente com dados preenchidos. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
 
 ### Entrega do Ciclo 01
 
@@ -38,7 +40,7 @@ Lint, build e 133 testes direcionados passaram. O Chrome autenticado cobriu 1440
 
 ### Revisão visual do Ciclo 01
 
-A revisão partiu de `5477ec46f16e40b36ab13cc4815e4d2802e16105`. O [índice local de capturas](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-01-review/index.html) reúne Agenda, ficha de Alunos, Financeiro e menu Mais em 390 e 320 px.
+A revisão partiu de `5477ec46f16e40b36ab13cc4815e4d2802e16105`. O checkpoint `b6ac56f` registra os refinamentos validados. O [índice local de capturas](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-01-review/index.html) reúne Agenda, ficha de Alunos, Financeiro e menu Mais em 390 e 320 px.
 
 - O calendário mensal alinha segunda a domingo. Dezembro de 2026 começa na terça-feira e a navegação chegou a janeiro de 2027. Os testes de grade cobriram quatro, cinco e seis semanas e o ano bissexto. A consulta continua no mês selecionado. O cabeçalho mostra o período de Dia, Semana ou Mês.
 - A ficha de Alunos ocupa toda a largura mobile com um único fechamento, restaura o foco e preserva o estado da lista. O botão **Tentar novamente** era renderizado sem condição desde a base `8f2fe10`. A sessão saudável carregou o resumo sem erros. Uma falha controlada do ambiente local exibiu o botão e foi recuperada ao tentar novamente.
@@ -46,7 +48,15 @@ A revisão partiu de `5477ec46f16e40b36ab13cc4815e4d2802e16105`. O [índice loca
 - A mensagem compartilhada diferencia **Contrato vencido** de **Parcela vencida**, com singular, plural e acentos. Os cinco casos de texto passaram. As regras de cobrança foram preservadas.
 - Build, lint, 118 testes direcionados e QA autenticado dos refinamentos passaram, com smoke claro. Os resultados da regressão financeira e da impressão do Ciclo 01 permanecem válidos para a lógica inalterada.
 
-Próximo passo. Continuar automaticamente com Treinos e Exercícios no Ciclo 02.
+### Entrega do Ciclo 02
+
+- **Treinos.** Cabeçalho e filtros compactos, cartões com melhor contraste e assistente de modelos e editor no tema do aplicativo. O seletor de exercícios recebe foco ao abrir, mantém a navegação por teclado dentro do modal e fecha com Escape.
+- **Exercícios.** Cabeçalho compacto com totais, filtros adaptados ao mobile e formulário de cadastro com superfícies de mídia integradas ao tema. O modal direciona o foco, permite fechar com Escape e devolve o foco ao controle de origem quando ele permanece na página.
+- **Falha histórica de Treinos.** A suíte anterior registrou 565 de 566 testes. A expectativa de `centraliza acoes por estado sem exclusao fisica` omitia a edição no estado ativo. A [regra funcional](docs/product-roadmap-v4/12-cycle-08-student-workout-experience.md#active-workout-edit) e o commit `2ce6fb9` permitem atualizar a prescrição ativa, preservando o aluno, o estado e o snapshot de uma sessão em andamento. O teste inclui essa ação e mantém as listas exatas dos quatro estados, todas sem exclusão física.
+- **QA direcionado.** Lint, build e 148 testes passaram. O walkthrough autenticado no Chrome cobriu os dois módulos no escuro a 1440, 1366, 1024, 390 e 320 px e no claro a 1440 e 390 px, sem rolagem horizontal da página. Foram verificados carregamento das listagens, filtros sem resultados e limpeza, assistente de modelos, editor, erros de preenchimento obrigatório, seleção de exercícios, descarte, mídia do cadastro e foco inicial dos modais.
+- **Persistência e ações.** Um treino sintético vinculado a `QA Local Student` passou por Em revisão, Ativo, Concluído e Arquivado. A edição no estado Ativo manteve o aluno bloqueado e a alteração persistiu após recarregar. Os menus dos quatro estados corresponderam às ações esperadas. O registro sintético permaneceu arquivado no Supabase local.
+
+O [índice visual local do Ciclo 02](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02/index.html) reúne as capturas autenticadas. O preview atualizado está em `http://127.0.0.1:18531/login`. O Ciclo 03 aguarda aprovação visual explícita do operador.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

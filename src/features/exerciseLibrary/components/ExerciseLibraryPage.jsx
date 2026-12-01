@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { trapModalFocus } from "../../../utils/modalAccessibility";
 import {
   Archive,
   BookOpenCheck,
@@ -8,7 +9,6 @@ import {
   Plus,
   Save,
   Search,
-  Sparkles,
   SlidersHorizontal,
   Trash2,
   UploadCloud,
@@ -32,17 +32,17 @@ function ExerciseLibraryPage() {
         style={styles.conteudo}
       >
         <header className="exercise-library-hero" style={styles.hero}>
-          <div style={styles.heroIcon} aria-hidden="true">
+          <div className="exercise-library-hero-icon" style={styles.heroIcon} aria-hidden="true">
             <BookOpenCheck size={26} />
           </div>
           <div style={styles.heroCopy}>
-            <span style={styles.eyebrow}>Biblioteca</span>
+            <span className="exercise-library-eyebrow" style={styles.eyebrow}>Biblioteca</span>
             <h1 style={styles.titulo}>Biblioteca de Exercícios</h1>
-            <p style={styles.subtitulo}>
+            <p className="exercise-library-hero-description" style={styles.subtitulo}>
               Encontre exercícios oficiais e pessoais para apoiar prescrições mais consistentes.
             </p>
           </div>
-          <div style={styles.heroStats} aria-label="Resumo da biblioteca">
+          <div className="exercise-library-hero-stats" style={styles.heroStats} role="group" aria-label="Resumo da biblioteca">
             <ResumoItem label="Disponíveis" valor={page.exercicios.length} />
             <ResumoItem label="Visíveis" valor={page.exerciciosFiltrados.length} />
           </div>
@@ -54,20 +54,16 @@ function ExerciseLibraryPage() {
           aria-busy={page.carregando || page.retryEmAndamento}
           style={styles.section}
         >
-          <div style={styles.sectionHeader}>
+          <div className="exercise-library-section-header" style={styles.sectionHeader}>
             <div>
               <h2 id="exercise-library-heading" style={styles.sectionTitle}>
                 Exercícios
               </h2>
-              <p style={styles.sectionDescription}>
+              <p className="app-muted" style={styles.sectionDescription}>
                 Veja grupos, categorias e mídia disponível antes de montar a ficha.
               </p>
             </div>
             <div style={styles.headerActions}>
-              <span style={styles.securityBadge}>
-                <Sparkles size={14} />
-                Uso profissional
-              </span>
               <button
                 type="button"
                 className="app-button app-button-primary"
@@ -291,6 +287,8 @@ function ExerciseLibraryCard({ exercicio, page }) {
 }
 
 function ExerciseLibraryFormModal({ page }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
   const titleId = "exercise-library-form-title";
   const descriptionId = "exercise-library-form-description";
   const editing = Boolean(page.exercicioEditando);
@@ -302,23 +300,34 @@ function ExerciseLibraryFormModal({ page }) {
   const isUploadMode = page.formulario.mediaMode === "upload";
 
   useEffect(() => {
-    function handleKeyDown(event) {
-      if (event.key === "Escape") page.fecharModal();
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [page]);
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, []);
 
   return (
     <div className="exercise-library-modal-overlay" style={styles.modalOverlay}>
       <section
+        ref={dialogRef}
         className="exercise-library-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         style={styles.modal}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            page.fecharModal();
+          } else {
+            trapModalFocus(event, dialogRef.current);
+          }
+        }}
       >
         <header style={styles.modalHeader}>
           <div>
@@ -330,6 +339,7 @@ function ExerciseLibraryFormModal({ page }) {
             </p>
           </div>
           <button
+            ref={closeRef}
             type="button"
             className="app-button app-button-neutral"
             aria-label="Fechar"
@@ -469,7 +479,7 @@ function UploadVideoField({ page }) {
 
   return (
     <div className="exercise-library-upload" style={styles.uploadBox}>
-      <label htmlFor="exercise-upload-video" style={styles.uploadButton}>
+      <label className="exercise-library-upload-button" htmlFor="exercise-upload-video" style={styles.uploadButton}>
         <UploadCloud size={17} />
         <span>Selecionar vídeo</span>
       </label>
@@ -671,18 +681,6 @@ const styles = {
     color: "#64748b",
     fontSize: "14px",
     marginTop: "6px",
-  },
-  securityBadge: {
-    alignItems: "center",
-    background: "#dcfce7",
-    borderRadius: "999px",
-    color: "#166534",
-    display: "inline-flex",
-    fontSize: "12px",
-    fontWeight: "850",
-    gap: "6px",
-    minHeight: "34px",
-    padding: "8px 11px",
   },
   filters: {
     alignItems: "center",
