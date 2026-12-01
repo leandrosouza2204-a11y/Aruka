@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogOut, KeyRound, Menu, Moon, FileText, Sun, Smartphone } from "lucide-react";
+import { LogOut, KeyRound, Menu, Moon, FileText, Sun, Smartphone, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
@@ -13,6 +13,7 @@ import { useTheme } from "../theme/useTheme";
 // Sidebar visual aprovada no rebranding Aruka. Evitar alterações visuais sem nova validação.
 function Sidebar() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [recolhida, setRecolhida] = useState(() => localStorage.getItem("aruka-sidebar-collapsed") === "true");
   const [usuario, setUsuario] = useState(null);
   const [perfil, setPerfil] = useState(null);
   const [logoutError, setLogoutError] = useState("");
@@ -29,6 +30,12 @@ function Sidebar() {
   const emailUsuario = usuario?.email || "";
   const usuarioAdmin = perfil?.role === "admin" || perfil?.tipoAcesso === "admin";
   const usuarioProfissional = isProfessionalProfile(perfil);
+
+  useEffect(() => {
+    document.body.classList.toggle("professional-sidebar-collapsed", recolhida);
+    localStorage.setItem("aruka-sidebar-collapsed", String(recolhida));
+    return () => document.body.classList.remove("professional-sidebar-collapsed");
+  }, [recolhida]);
 
   useEffect(() => {
     let ativo = true;
@@ -114,6 +121,9 @@ function Sidebar() {
   return (
     <div className="app-sidebar" style={styles.sidebar}>
       <div className="app-sidebar-header" style={styles.header}>
+        <button className="professional-sidebar-collapse" type="button" onClick={() => setRecolhida(value => !value)} aria-label={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-expanded={!recolhida}>
+          {recolhida ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+        </button>
         <div ref={menuRef} style={styles.menuArea}>
           <button
             type="button"

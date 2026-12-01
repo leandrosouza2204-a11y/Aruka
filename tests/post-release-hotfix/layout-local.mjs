@@ -70,6 +70,16 @@ try {
   await wait(`!document.querySelector('.mobile-more-item[href="/contato-alunos"]')`, 'mobile menu closed');
   await client.send('Emulation.setDeviceMetricsOverride', { width:1440,height:900,deviceScaleFactor:1,mobile:false });
   await sleep(400);
+  await wait(`!!document.querySelector('.professional-sidebar-collapse') && !!document.querySelector('.app-sidebar-link')`, 'desktop navigation');
+  await evaluateCdp(client, `document.querySelector('.professional-sidebar-collapse').click()`);
+  await wait(`document.body.classList.contains('professional-sidebar-collapsed')`, 'sidebar collapsed');
+  await sleep(400);
+  const collapsed = await evaluateCdp(client, `(() => { const s=document.querySelector('.app-sidebar').getBoundingClientRect(); const h=document.querySelector('.contact-settings-heading h1').getBoundingClientRect(); const l=document.querySelector('.app-sidebar-link'); return {width:s.width, noOverlap:h.left>=s.right, labelled:!!l?.getAttribute('title')}; })()`);
+  if (collapsed.width > 73 || !collapsed.noOverlap || !collapsed.labelled) throw Error('COLLAPSED_SIDEBAR_LAYOUT_FAILED');
+  await capture(`${evidence}/contact-sidebar-collapsed.png`);
+  await evaluateCdp(client, `document.querySelector('.professional-sidebar-collapse').click()`);
+  await wait(`!document.body.classList.contains('professional-sidebar-collapsed')`, 'sidebar expanded');
+  await sleep(400);
   await evaluateCdp(client, `document.querySelector('.app-sidebar-toggle').click()`);
   await wait(`document.querySelector('.app-sidebar-toggle')?.getAttribute('aria-expanded')==='true'`, 'account navigation expanded');
   await capture(`${evidence}/contact-desktop-menu-open.png`);
