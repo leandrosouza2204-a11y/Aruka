@@ -8,16 +8,18 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_01 — AWAITING_VISUAL_APPROVAL |
+| CURRENT_GATE | CYCLE_01 — REVIEW_REFINEMENTS_COMPLETE |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
-| CYCLE_01_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
+| CYCLE_01_REFINEMENT_QA_STATUS | PASS |
+| CYCLE_02_IMPLEMENTATION_STATUS | PENDING |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
-Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. O Ciclo 02 depende de aprovação visual explícita do operador para este bloco.
+Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. A revisão do operador considerou satisfatória a direção visual do Ciclo 01 e autorizou avançar ao Ciclo 02 após estas correções e o QA direcionado.
 
 Pendências da fundação. O Ciclo 02 recebe a falha preexistente de Treinos `centraliza acoes por estado sem exclusao fisica`, identificada na suíte de 565/566. O Ciclo 04 recebe a Gestão Inteligente com dados preenchidos. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
 
@@ -34,7 +36,17 @@ O preview em `http://127.0.0.1:18531/login` usa o build de produção e a conta 
 
 Lint, build e 133 testes direcionados passaram. O Chrome autenticado cobriu 1440, 1366, 1024, 430, 390, 360 e 320 px no tema escuro e amostras desktop e mobile no tema claro. A verificação mobile foi emulada no navegador. A regressão financeira local confirmou cadastro, contratação, parcelamento, renovação, cancelamento sem gravação, retry, histórico, relatórios e consumidores. As gravações de regressão ocorreram nas fixtures sintéticas locais.
 
-Próximo passo. Obter a aprovação visual conjunta de Agenda, Alunos e Financeiro antes de iniciar o Ciclo 02.
+### Revisão visual do Ciclo 01
+
+A revisão partiu de `5477ec46f16e40b36ab13cc4815e4d2802e16105`. O [índice local de capturas](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-01-review/index.html) reúne Agenda, ficha de Alunos, Financeiro e menu Mais em 390 e 320 px.
+
+- O calendário mensal alinha segunda a domingo. Dezembro de 2026 começa na terça-feira e a navegação chegou a janeiro de 2027. Os testes de grade cobriram quatro, cinco e seis semanas e o ano bissexto. A consulta continua no mês selecionado. O cabeçalho mostra o período de Dia, Semana ou Mês.
+- A ficha de Alunos ocupa toda a largura mobile com um único fechamento, restaura o foco e preserva o estado da lista. O botão **Tentar novamente** era renderizado sem condição desde a base `8f2fe10`. A sessão saudável carregou o resumo sem erros. Uma falha controlada do ambiente local exibiu o botão e foi recuperada ao tentar novamente.
+- Em 1366 px, a tabela financeira preserva datas inteiras e rolagem interna. Quando falta largura, a coluna de ações rola junto com a tabela para evitar sobreposição de Pagamento. A sidebar recolhida e a visibilidade das últimas colunas também foram verificadas.
+- A mensagem compartilhada diferencia **Contrato vencido** de **Parcela vencida**, com singular, plural e acentos. Os cinco casos de texto passaram. As regras de cobrança foram preservadas.
+- Build, lint, 118 testes direcionados e QA autenticado dos refinamentos passaram, com smoke claro. Os resultados da regressão financeira e da impressão do Ciclo 01 permanecem válidos para a lógica inalterada.
+
+Próximo passo. Continuar automaticamente com Treinos e Exercícios no Ciclo 02.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

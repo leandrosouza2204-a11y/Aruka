@@ -15,6 +15,6 @@ A fundação da implementação está concluída e a qualificação da fundaçã
 | 05 | Administração, Logs e Alterar senha |
 | 06 | Login, recuperação de senha e regressão global para qualificar o RC |
 
-O Ciclo 01 concluiu a implementação e o QA técnico. Ele reutiliza os tokens do Dashboard em cabeçalhos compactos, ações, superfícies e estados ativos de Agenda, Alunos e Financeiro. A aprovação visual conjunta das três telas precede o início do Ciclo 02.
+O Ciclo 01 concluiu a implementação, o QA técnico e os refinamentos da revisão visual. A revisão considerou a direção satisfatória, com ajustes de calendário, ficha mobile de alunos, tabela financeira e texto de cobrança. O operador autorizou a continuidade para Treinos e Exercícios após as correções, a validação dirigida e o checkpoint do Ciclo 01.
 
 O [estado da execução](../../ARUKA-GLOBAL-DARK-PREMIUM-EXECUTION-STATE.md) registra implementação, QA técnico e aprovação visual em campos distintos. Uma classificação técnica como `CORRECTED_AND_VALIDATED` registra evidência de QA. A decisão estética cabe ao operador. O RC global permanece `NOT_READY`, e a publicação depende de autorização própria.

@@ -1,11 +1,14 @@
 import { CalendarClock } from "lucide-react";
 import EmptyState from "../../../components/EmptyState";
 import { AgendaEventCard } from "./AgendaEventCard";
-import { eventsByDate, formatAgendaDate, todayKey, visibleDateKeys } from "../utils/agendaDate";
+import { eventsByDate, formatAgendaDate, monthGridDateKeys, todayKey, visibleDateKeys } from "../utils/agendaDate";
+
+const WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
 
 export function AgendaCalendar({ dateKey, events, onNew, onOpen, view }) {
   const grouped = eventsByDate(events);
-  const dateKeys = visibleDateKeys(dateKey, view);
+  const isMonth = view === "mes";
+  const dateKeys = isMonth ? monthGridDateKeys(dateKey) : visibleDateKeys(dateKey, view);
   const today = todayKey();
 
   if (view === "dia") {
@@ -23,12 +26,24 @@ export function AgendaCalendar({ dateKey, events, onNew, onOpen, view }) {
   return (
     <section className={`agenda-calendar app-card agenda-calendar-${view}`} aria-label={`Visualização por ${view}`}>
       <div className="agenda-calendar-grid">
+        {isMonth && WEEKDAYS.map((day) => (
+          <span className="agenda-month-weekday" key={day}>{day}</span>
+        ))}
         {dateKeys.map((key) => {
+          const adjacent = isMonth && key.slice(0, 7) !== dateKey.slice(0, 7);
+          const current = key === today ? "date" : undefined;
+          if (adjacent) {
+            return (
+              <article className="agenda-calendar-day agenda-month-adjacent" key={key} data-date={key}>
+                <time dateTime={key} aria-current={current}>{formatAgendaDate(key)}</time>
+              </article>
+            );
+          }
           const dayEvents = grouped[key] || [];
           return (
-            <article className="agenda-calendar-day" key={key}>
-              <button className="agenda-calendar-day-heading" onClick={() => onNew(key)} type="button" aria-current={key === today ? "date" : undefined} aria-label={`Novo compromisso em ${formatAgendaDate(key, { year: true })}`}>
-                <span>{formatAgendaDate(key, { weekday: view === "semana" })}</span>
+            <article className="agenda-calendar-day" key={key} data-date={key}>
+              <button className="agenda-calendar-day-heading" onClick={() => onNew(key)} type="button" aria-current={current} aria-label={`Novo compromisso em ${formatAgendaDate(key, { year: true })}`}>
+                <span>{formatAgendaDate(key, { weekday: true })}</span>
                 <strong>{key.slice(-2)}</strong>
               </button>
               <div className="agenda-calendar-events">

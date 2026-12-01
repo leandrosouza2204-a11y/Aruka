@@ -4,6 +4,8 @@ import {
   addDays,
   agendaRange,
   eventsByDate,
+  formatAgendaPeriod,
+  monthGridDateKeys,
   moveAgendaDate,
   startOfWeek,
   validateAgendaForm,
@@ -16,6 +18,24 @@ test("agenda ranges keep day, Monday-first week and calendar month boundaries", 
   assert.deepEqual(agendaRange("2026-12-20", "mes"), { startKey: "2026-12-01", endKey: "2027-01-01" });
   assert.equal(addDays("2026-12-31", 1), "2027-01-01");
   assert.equal(moveAgendaDate("2026-10-21", "semana", 1), "2026-10-28");
+});
+
+test("month grid includes full Monday-first rows without changing the monthly fetch range", () => {
+  const december = monthGridDateKeys("2026-12-01");
+  assert.deepEqual(december.slice(0, 2), ["2026-11-30", "2026-12-01"]);
+  assert.equal(december.at(-1), "2027-01-03");
+  assert.equal(december.length, 35);
+  assert.equal(monthGridDateKeys("2021-02-01").length, 28);
+  assert.equal(monthGridDateKeys("2021-05-01").length, 42);
+  assert.ok(monthGridDateKeys("2024-02-01").includes("2024-02-29"));
+});
+
+test("period labels distinguish day, week and month across calendar years", () => {
+  assert.equal(formatAgendaPeriod("2026-12-01", "dia"), "01 de dezembro de 2026");
+  assert.equal(formatAgendaPeriod("2026-12-01", "semana"), "30 de nov. – 06 de dez. de 2026");
+  assert.equal(formatAgendaPeriod("2026-12-01", "mes"), "Dezembro de 2026");
+  assert.equal(formatAgendaPeriod("2027-01-01", "semana"), "28 de dez. de 2026 – 03 de jan. de 2027");
+  assert.equal(formatAgendaPeriod(moveAgendaDate("2026-12-31", "mes", 1), "mes"), "Janeiro de 2027");
 });
 
 test("events are grouped by professional timezone and sorted chronologically", () => {

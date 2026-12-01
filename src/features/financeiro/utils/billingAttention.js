@@ -77,14 +77,16 @@ export function formatarAtencaoCobranca(atencao, { tipo = "prioridade" } = {}) {
 
   if (!item?.requerAtencao) return "Em dia";
 
-  const prefixo = item.tipo === "parcela" ? "Parcela" : "Contrato";
+  const parcela = item.tipo === "parcela";
+  const prefixo = parcela ? "Parcela" : "Contrato";
   if (item.vencido) {
     const dias = Math.abs(Number(item.diasAteVencimento || 0));
-    return dias <= 0 ? `${prefixo} vence hoje` : `${prefixo} vencida ha ${dias} dias`;
+    const vencido = parcela ? "vencida" : "vencido";
+    return dias <= 0 ? `${prefixo} vence hoje` : `${prefixo} ${vencido} há ${dias} ${dias === 1 ? "dia" : "dias"}`;
   }
 
   if (item.diasAteVencimento === 0) return `${prefixo} vence hoje`;
-  if (item.diasAteVencimento === 1) return `${prefixo} vence amanha`;
+  if (item.diasAteVencimento === 1) return `${prefixo} vence amanhã`;
 
   return `${prefixo} vence em ${item.diasAteVencimento} dias`;
 }

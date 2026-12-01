@@ -6,7 +6,6 @@ import { formatarAtencaoCobranca } from "../../financeiro/utils/billingAttention
 
 function AlunoCardMobile({
   aluno,
-  children,
   isExpanded = false,
   nomePlano,
   onDetalhes,
@@ -64,6 +63,7 @@ function AlunoCardMobile({
       <div className="card-actions">
         <button
           aria-expanded={isExpanded}
+          aria-haspopup="dialog"
           onClick={() => onDetalhes(aluno.id)}
           className="table-button table-button-secondary"
           data-testid="aluno-action-details"
@@ -95,8 +95,6 @@ function AlunoCardMobile({
           </TableActionItem>
         </TableActions>
       </div>
-
-      {children}
     </article>
   );
 }

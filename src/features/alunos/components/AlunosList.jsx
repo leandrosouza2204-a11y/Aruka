@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { History as HistoryIcon } from "lucide-react";
 import Sidebar from "../../../components/Sidebar";
-import InlineDetails from "../../../components/InlineDetails";
+import AccessibleModal from "../../../components/AccessibleModal";
 import { formatarData, formatarMoeda } from "../../../data/alunosUtils";
 import { classeStatusAluno } from "../../../data/statusHelpers";
 import { trapModalFocus } from "../../../utils/modalAccessibility";
@@ -33,12 +33,50 @@ import AlunosHeader from "./AlunosHeader";
 import AlunosTable from "./AlunosTable";
 import StudentProgressionSnapshot from "./StudentProgressionSnapshot";
 
+const ALUNOS_MOBILE_QUERY = "(max-width: 768px)";
+
+function subscribeToAlunosViewport(onChange) {
+  const media = window.matchMedia(ALUNOS_MOBILE_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function isAlunosMobile() {
+  return window.matchMedia(ALUNOS_MOBILE_QUERY).matches;
+}
+
 function AlunosList() {
   const page = useAlunosPage();
+  const mobile = useSyncExternalStore(subscribeToAlunosViewport, isAlunosMobile);
   const alternarDetalhesAluno = (id) => {
     page.setAlunoSelecionadoId(page.alunoSelecionadoId === id ? "" : id);
   };
   const getListSignals = (aluno) => buildStudentListSignals(aluno);
+  const alunoMobile = mobile && !page.modalCadastroAberto
+    ? page.alunosFiltrados.find((aluno) => aluno.id === page.alunoSelecionadoId)
+    : null;
+  const renderDetalhesAluno = (aluno, sheet = false) => (
+    <AlunoDetalhesResponsivo
+      aluno={aluno}
+      className={sheet ? "aluno-details-in-sheet" : "desktop-inline-detail-panel"}
+      inSheet={sheet}
+      contextUrls={page.alunoContextUrls}
+      nomePlano={page.nomePlano}
+      accessRequestAlunoId={page.studentAccessRequestAlunoId}
+      onEditar={page.abrirEdicao}
+      onFechar={() => page.setAlunoSelecionadoId("")}
+      onLiberarAcesso={page.liberarAcessoAluno}
+      onReenviarConvite={page.reenviarConviteAluno}
+      onAtualizarEmailAcesso={page.atualizarEmailAcessoAluno}
+      onRemoverEmailAcesso={page.removerEmailAcessoAluno}
+      onReativarAcesso={page.reativarAcessoAluno}
+      onRevogarAcesso={page.revogarAcessoAluno}
+      onSuspenderAcesso={page.suspenderAcessoAluno}
+      onRecarregarResumo={page.recarregarResumoOperacional}
+      resumoOperacional={page.resumoOperacional}
+      styles={styles}
+    />
+  );
 
   return (
     <div className="app-shell" style={{ display: "flex" }}>
@@ -105,27 +143,7 @@ function AlunosList() {
           onEditar={page.abrirEdicao}
           onExcluir={page.excluirAluno}
           onNovoAluno={page.abrirCadastro}
-          renderInlineDetails={(aluno) => (
-            <AlunoDetalhesResponsivo
-              aluno={aluno}
-              className="desktop-inline-detail-panel"
-              contextUrls={page.alunoContextUrls}
-              nomePlano={page.nomePlano}
-              accessRequestAlunoId={page.studentAccessRequestAlunoId}
-              onEditar={page.abrirEdicao}
-              onFechar={() => page.setAlunoSelecionadoId("")}
-              onLiberarAcesso={page.liberarAcessoAluno}
-              onReenviarConvite={page.reenviarConviteAluno}
-              onAtualizarEmailAcesso={page.atualizarEmailAcessoAluno}
-              onRemoverEmailAcesso={page.removerEmailAcessoAluno}
-              onReativarAcesso={page.reativarAcessoAluno}
-              onRevogarAcesso={page.revogarAcessoAluno}
-              onSuspenderAcesso={page.suspenderAcessoAluno}
-              onRecarregarResumo={page.recarregarResumoOperacional}
-              resumoOperacional={page.resumoOperacional}
-              styles={styles}
-            />
-          )}
+          renderInlineDetails={mobile ? undefined : renderDetalhesAluno}
           selectedAlunoId={page.alunoSelecionadoId}
           totalAlunos={page.alunos.length}
           hasActiveFilters={Boolean(page.busca || page.filtroPlano || page.filtroStatus !== "Todos")}
@@ -168,36 +186,23 @@ function AlunosList() {
                 onEditar={page.abrirEdicao}
                 onExcluir={page.excluirAluno}
                 signals={getListSignals(aluno)}
-              >
-                <InlineDetails
-                  className="mobile-inline-details"
-                  itemId={aluno.id}
-                  selectedItemId={page.alunoSelecionadoId}
-                >
-                  <AlunoDetalhesResponsivo
-                    aluno={aluno}
-                    contextUrls={page.alunoContextUrls}
-                    nomePlano={page.nomePlano}
-                    accessRequestAlunoId={page.studentAccessRequestAlunoId}
-                    onEditar={page.abrirEdicao}
-                    onFechar={() => page.setAlunoSelecionadoId("")}
-                    onLiberarAcesso={page.liberarAcessoAluno}
-                    onReenviarConvite={page.reenviarConviteAluno}
-                    onAtualizarEmailAcesso={page.atualizarEmailAcessoAluno}
-                    onRemoverEmailAcesso={page.removerEmailAcessoAluno}
-                    onReativarAcesso={page.reativarAcessoAluno}
-                    onRevogarAcesso={page.revogarAcessoAluno}
-                    onSuspenderAcesso={page.suspenderAcessoAluno}
-                    onRecarregarResumo={page.recarregarResumoOperacional}
-                    resumoOperacional={page.resumoOperacional}
-                    styles={styles}
-                  />
-                </InlineDetails>
-              </AlunoCardMobile>
+              />
             ))
           )}
         </div>
 
+        {alunoMobile && (
+          <AccessibleModal
+            isOpen
+            title={alunoMobile.nome}
+            onClose={page.fecharDetalhesMobile}
+            className="aluno-details-overlay"
+            contentClassName="aluno-details-sheet"
+            closeOnOverlayClick={false}
+          >
+            {renderDetalhesAluno(alunoMobile, true)}
+          </AccessibleModal>
+        )}
       </div>
     </div>
   );
@@ -462,6 +467,7 @@ function AlunoDetalhesResponsivo({
   accessRequestAlunoId = "",
   className = "",
   contextUrls = {},
+  inSheet = false,
   nomePlano,
   onEditar,
   onFechar,
@@ -477,6 +483,7 @@ function AlunoDetalhesResponsivo({
   styles,
 }) {
   const indicadores = montarResumoOperacionalAluno(aluno, resumoOperacional);
+  const resumoComErro = Object.values(resumoOperacional || {}).some((item) => item?.status === "error");
   const coachSignals = buildCoachWorkflowSignals({
     aluno,
     treinos: resumoOperacional?.treinos?.data || [],
@@ -491,7 +498,7 @@ function AlunoDetalhesResponsivo({
       data-testid="aluno-details"
       style={styles.detalhesAluno}
     >
-      <div
+      {!inSheet && <div
         className="aluno-details-header"
         data-testid="aluno-details-header"
         style={styles.detalhesTopo}
@@ -510,7 +517,7 @@ function AlunoDetalhesResponsivo({
         >
           Fechar
         </button>
-      </div>
+      </div>}
 
       <div className="aluno-details-content" data-testid="aluno-details-content">
         <section
@@ -523,17 +530,17 @@ function AlunoDetalhesResponsivo({
               <h3>Resumo operacional</h3>
               <p style={styles.resumoLista}>Sinais rápidos para orientar a próxima ação.</p>
             </div>
-            <button
+            {resumoComErro && <button
               className="table-button table-button-secondary"
               data-testid="student-summary-retry"
               onClick={onRecarregarResumo}
               type="button"
             >
               Tentar novamente
-            </button>
+            </button>}
           </div>
 
-          <div data-testid="student-summary-grid" style={styles.resumoIndicadoresGrid}>
+          <div className="aluno-summary-grid" data-testid="student-summary-grid" style={styles.resumoIndicadoresGrid}>
             <ResumoIndicador indicador={indicadores.plano} testId="student-summary-plan" styles={styles} />
             <ResumoIndicador indicador={indicadores.tempo} testId="student-summary-time" styles={styles} />
             <ResumoIndicador indicador={indicadores.treino} testId="student-summary-training" styles={styles} />
@@ -658,13 +665,13 @@ function AlunoDetalhesResponsivo({
           >
             Editar aluno
           </button>
-          <button
+          {!inSheet && <button
             className="table-button table-button-secondary"
             onClick={onFechar}
             type="button"
           >
             Recolher detalhes
-          </button>
+          </button>}
         </div>
       </div>
     </section>

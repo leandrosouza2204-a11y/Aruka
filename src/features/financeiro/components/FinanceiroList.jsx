@@ -83,6 +83,9 @@ function FinanceiroList() {
           visaoAcompanhamento={page.visaoAcompanhamento}
         />
 
+        <p className="financeiro-table-scroll-hint" id="financeiro-table-scroll-hint">
+          Role a tabela na horizontal para consultar todas as colunas e ações.
+        </p>
         <FinanceiroTable
           atualizandoId={page.atualizandoId}
           carregando={page.carregando}
