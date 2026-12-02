@@ -1,25 +1,38 @@
-import { useEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./themeContext";
+import { resolveTheme, THEME_STORAGE_KEY } from "./themePreference.js";
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    const temaSalvo = localStorage.getItem("consultoria-theme");
-    return temaSalvo === "dark" ? "dark" : "light";
+  const { pathname } = useLocation();
+  const [preference, setPreference] = useState(() => {
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      return null;
+    }
   });
+  const theme = resolveTheme(preference, pathname);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.dataset.theme = theme;
-    localStorage.setItem("consultoria-theme", theme);
   }, [theme]);
 
   const value = useMemo(
     () => ({
       theme,
       isDark: theme === "dark",
-      toggleTheme: () =>
-        setTheme((temaAtual) => (temaAtual === "dark" ? "light" : "dark")),
+      toggleTheme: () => {
+        const nextTheme = theme === "dark" ? "light" : "dark";
+        setPreference(nextTheme);
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch {
+          // The choice still applies to this session when storage is unavailable.
+        }
+      },
     }),
-    [theme]
+    [theme],
   );
 
   return (

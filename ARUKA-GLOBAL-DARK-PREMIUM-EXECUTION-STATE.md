@@ -2,14 +2,14 @@
 
 ## Estratégia por ciclos — estado atual
 
-Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e46d6213ef1ec4a67d522ba9a08af44`. D0 e D1 seguem concluídos. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
+Branch atual `fix/dark-premium-production-theme`, criada a partir da `main` publicada `1e3326bfdec4116651595a8aca9575eb46714526`. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
 
 | Campo | Estado |
 | --- | --- |
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
-| FOUNDATION_QUALIFICATION_STATUS | PARTIAL — fixture administrativa validada, PWA físico pendente |
-| CURRENT_GATE | HOMOLOGAÇÃO PÓS-PUBLICAÇÃO PELO OPERADOR |
+| FOUNDATION_QUALIFICATION_STATUS | PARTIAL — homologação física identificou inconsistência visual |
+| CURRENT_GATE | HOTFIX 01 — AUTORIZAÇÃO DE PUBLICAÇÃO |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -47,10 +47,22 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | PASS |
 | AUTHENTICATION_REGRESSION_STATUS / AUTHORIZATION_REGRESSION_STATUS / NAVIGATION_REGRESSION_STATUS | PASS |
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS — Chrome local, mobile emulado |
-| LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS — matriz proporcional |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
 | PWA_BROWSER_QA_STATUS / PWA_BROWSER_VALIDATION | PASS |
-| PWA_PHYSICAL_VALIDATION | PENDING_OPERATOR |
+| PWA_PHYSICAL_VALIDATION | PARTIAL_PASS |
+| MOBILE_NAVIGATION_STATUS | PASS |
+| MORE_MENU_GROUPING_STATUS | PASS |
+| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | FAIL no release publicado |
+| ROOT_CAUSE_STATUS | CONFIRMED |
+| ROOT_CAUSE_DESCRIPTION | Gravação automática de `light` e paleta do Mais com tokens de dois temas |
+| THEME_INITIALIZATION_STATUS | PASS no candidato local |
+| LEGACY_PREFERENCE_STATUS | PRESERVED |
+| DARK_PREMIUM_STATUS / LIGHT_THEME_STATUS | PASS no candidato local |
+| MORE_MENU_CONSISTENCY_STATUS | PASS no candidato local |
+| PWA_UPDATE_STATUS | PASS no Chrome local |
+| FUNCTIONAL_REGRESSION_STATUS | PASS no candidato local |
+| HOTFIX_01_STATUS | QUALIFIED_LOCAL |
+| HOTFIX_OFFICIAL_CI_STATUS | PENDING_AUTHORIZATION |
 | RESIDUAL_RISK | ACCEPTED_BY_OPERATOR |
 | PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
 | ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
@@ -59,13 +71,13 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
 | GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
-| PUBLICATION_AUTHORIZATION | AUTHORIZED |
+| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION para o Hotfix 01 |
 | RELEASE_STATUS | PUBLISHED |
 | POST_RELEASE_TECHNICAL_SMOKE | PASS |
 | MAIN_CI_STATUS | PASS |
 | LOCAL_MAIN_STATUS | SYNCHRONIZED |
 | QA_CLEANUP_STATUS | COMPLETE |
-| NEXT_ACTION | OPERATOR_POST_RELEASE_VALIDATION |
+| NEXT_ACTION | OPERATOR_PUBLICATION_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
 | DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
@@ -106,6 +118,22 @@ O CI da `main` passou no commit publicado, incluindo regressão, evidências, ga
 A `main` local foi sincronizada por avanço rápido com `origin/main` no commit publicado. O preview descartável de QA foi encerrado após a aprovação do smoke. As evidências, os worktrees históricos, `References/` e os bancos locais foram preservados.
 
 A missão permanece `IN_PROGRESS` até o operador confirmar a homologação no PWA instalado. As observações visuais seguem para conferência durante o uso habitual.
+
+### Hotfix 01 — consistência do tema
+
+A homologação no Android aprovou a barra Início, Agenda, Alunos, Financeiro e Mais, com Agenda na barra, Treinos no Mais, agrupamento e carregamento. A consistência visual falhou no Mais e nos módulos observados pelo operador. Treinos, Exercícios, Avaliações, Contato com alunos, Gestão Inteligente, Planos, Administração, Logs e Alterar senha apresentaram o visual claro anterior. O Mais apresentou contêiner branco, grupos escuros, ícones dourados, indicador de seleção azul e cabeçalho azul. A classificação inicial da causa foi `UNDER_INVESTIGATION`. Os 1.314 testes continuam como evidência da qualificação anterior.
+
+O pré-fluxo de autenticação gravava `light` em `consultoria-theme` mesmo sem escolha. Os grupos internos do Mais aplicavam tokens escuros sem condicionar ao tema, enquanto o painel e o item ativo usavam a paleta clara. A reprodução autenticada na cópia do build anterior, com perfil novo e sem fixar `dark`, confirmou o fundo branco, o grupo escuro, o ícone dourado e o estado ativo azul relatados. O QA anterior fixava `dark` antes do login e não cobriu adequadamente essa combinação. O GitHub e a Vercel confirmaram o PR #176 e o deployment `dpl_48DUJgNChZxuBY1bYo5KvKeWxdyp`. O HTML público, o CSS e o precache referenciam os mesmos assets publicados. Essa conferência é do deployment e a reprodução é local.
+
+O provedor existente passou a separar o tema efetivo do valor persistido. Na área profissional sem valor válido, resolve Dark Premium a partir da configuração de navegação. Nas rotas públicas e de aluno sem escolha, mantém o padrão claro. Só grava ao alternar o tema. `light` e `dark` já gravados são preservados porque a chave antiga não guarda a origem da escolha. A preferência do sistema não era usada pelo aplicativo. O botão no cabeçalho do Mais usa a mesma ação do menu da sidebar. A paleta do painel, dos grupos, dos controles, do cabeçalho, dos ícones e do estado ativo segue o tema efetivo.
+
+O HTML público do release aponta para `index-Dh7QUKFh.js` e `index-CkcxWBE2.css`, ambos no precache do Service Worker publicado. A reprodução local anterior usou o mesmo CSS publicado. O candidato local compilou `index-CPJdylgU.js` e `index-zXpPqLY3.css` e manteve a estratégia de atualização. A atualização entre builds foi concluída pelo botão **Atualizar** do aplicativo no Chrome. O novo worker assumiu o controle, a sessão e a preferência clara foram mantidas, e a troca para o escuro persistiu após fechar e reabrir. A verificação direta do cache e da atualização no Android do operador fica para depois da publicação.
+
+Lint, build, 571 testes da aplicação e os validadores de Agenda, instalação, atualização e cache do PWA passaram. O Chrome autenticado cobriu Dashboard, Agenda, Alunos, Financeiro, Treinos, Exercícios, Avaliações, Contato com alunos, Gestão Inteligente, Planos, Administração, Logs e Alterar senha nas larguras de 320, 390 e 1440 px, nos dois temas. Foram 78 verificações sem rolagem horizontal da página. O Mais foi verificado nos dois tamanhos mobile e nos dois temas. A regressão cobriu acesso administrativo, modal de detalhes de Logs nos dois temas, estado ativo da navegação, preferências explícitas, login sem preferência e reabertura. [Capturas sintéticas e resultados locais](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-01/index.html)
+
+O candidato local está na branch `fix/dark-premium-production-theme`. Para um perfil que já tem `light`, inclusive quando foi gravado pelo inicializador antigo, a escolha preservada pode ser trocada por **Ativar tema escuro** no Mais. O fluxo oficial de PR, CI, merge e deploy aguarda autorização específica. Banco, migrações, permissões e infraestrutura permanecem como no release publicado. O custo recorrente adicional é de R$ 0,00.
+
+Após o deploy autorizado, abrir o PWA Android já instalado e conferir a atualização. Verificar Dashboard, Mais, Treinos e Exercícios, percorrer os demais módulos e fechar e reabrir o PWA para confirmar a persistência do tema e da sessão.
 
 ### Entrega do Ciclo 01
 

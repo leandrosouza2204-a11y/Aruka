@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FileText, LogOut, MoreHorizontal, Smartphone, X } from "lucide-react";
+import { FileText, LogOut, Moon, MoreHorizontal, Smartphone, Sun, X } from "lucide-react";
 import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
 import { encerrarSessao } from "../services/logoutService";
 import { buscarPerfilUsuario } from "../services/perfisService";
 import { isProfessionalProfile } from "../auth/professionalAccess";
+import { useTheme } from "../theme/useTheme";
 
 function MobileBottomNavigation() {
   const [maisAberto, setMaisAberto] = useState(false);
@@ -14,12 +15,14 @@ function MobileBottomNavigation() {
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   const { requestInstall, showInstallOption } = usePwaInstall();
+  const { isDark, toggleTheme } = useTheme();
   const painelRef = useRef(null);
   const maisButtonRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
   const activeSection = getActiveSection(location.pathname);
+  const themeAction = isDark ? "Ativar tema claro" : "Ativar tema escuro";
 
   useEffect(() => {
     document.body.classList.add("mobile-bottom-nav-mounted");
@@ -126,14 +129,25 @@ function MobileBottomNavigation() {
                 <span>Mais</span>
                 <strong>Acessos adicionais</strong>
               </div>
-              <button
-                aria-label="Fechar menu Mais"
-                className="mobile-more-close"
-                onClick={fecharMais}
-                type="button"
-              >
-                <X size={18} />
-              </button>
+              <div className="mobile-more-header-actions">
+                <button
+                  aria-label={themeAction}
+                  className="mobile-more-theme"
+                  onClick={toggleTheme}
+                  title={themeAction}
+                  type="button"
+                >
+                  {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+                </button>
+                <button
+                  aria-label="Fechar menu Mais"
+                  className="mobile-more-close"
+                  onClick={fecharMais}
+                  type="button"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
             <div className="mobile-more-list">
