@@ -130,7 +130,6 @@ body[data-theme="dark"] .avaliacoes-page .avaliacoes-tabs button {
 
 body[data-theme="dark"] .treinos-page .treinos-library-counter { align-self: start; }
 body[data-theme="dark"] .treinos-page .treinos-library-eyebrow,
-body[data-theme="dark"] .avaliacoes-page .avaliacoes-module-label { color: #93c5fd !important; }
 body[data-theme="dark"] .avaliacoes-page .avaliacoes-tabs button[aria-pressed="true"] {
   background: var(--professional-accent) !important;
   border-color: var(--professional-accent) !important;
@@ -283,7 +282,7 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   body[data-theme="dark"] .aluno-details-sheet .accessible-modal-header,
   body[data-theme="dark"] .aluno-details-sheet .aluno-details-section { border-bottom-color: var(--professional-border) !important; }
 
-  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page, .treinos-page) .page-hero-operational {
+  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page, .treinos-page, .avaliacoes-page, .contact-settings-page) .page-hero-operational {
     align-items: center;
     background: transparent !important;
     border: 0;
@@ -924,6 +923,122 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
     .workout-library-picker-list { gap: 8px !important; margin-top: 8px !important; }
     .workout-library-picker-card { gap: 6px !important; padding: 9px !important; }
     .workout-library-picker-card button { min-height: 44px; }
+  }
+}
+
+@media screen {
+  .avaliacoes-page .avaliacoes-list-card { padding: 14px !important; }
+  .avaliacoes-page .avaliacoes-filtros { gap: 8px !important; margin-top: 8px !important; }
+  .avaliacoes-page .avaliacoes-tabs { margin-bottom: 8px !important; }
+  .avaliacoes-tabs button { min-height: 44px; }
+  .contact-settings-form { gap: 12px; }
+  .contact-settings-feedback:empty { min-height: 0; }
+  .contact-channel-card { border-radius: 8px; gap: 8px; min-width: 0; padding: 16px; }
+  .contact-channel-toggle { flex-shrink: 1; }
+  .contact-channel-toggle input { flex: 0 0 auto; }
+  body[data-theme="dark"] .contact-settings-state {
+    background: var(--professional-surface);
+    border-color: var(--professional-border);
+    color: var(--professional-muted);
+  }
+  body[data-theme="dark"] .contact-settings-state.is-error { color: #fca5a5; }
+  body[data-theme="dark"] .contact-settings-state button {
+    background: #192434;
+    border: 1px solid var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .contact-settings-page :is(button:focus-visible, .contact-channel-toggle:focus-within) {
+    outline: 2px solid var(--professional-accent);
+    outline-offset: 2px;
+  }
+  body[data-theme="dark"] .contact-channel-card input[aria-invalid="true"] { border-color: #fca5a5; }
+  body[data-theme="dark"] .contact-channel-toggle input { accent-color: var(--professional-accent); color-scheme: dark; }
+  body[data-theme="dark"] .avaliacao-mobile-card :is(.mobile-card-header > div > span, .mobile-card-grid small) { color: var(--professional-muted); }
+
+  .assessment-form-dialog {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 48px);
+    min-height: 0;
+    overflow: hidden !important;
+  }
+  .assessment-form-dialog :is(.accessible-modal-header, .accessible-modal-footer) { flex: 0 0 auto; }
+  .assessment-form-dialog .accessible-modal-header { margin-bottom: 8px; }
+  .assessment-form-dialog .accessible-modal-close { height: 44px; width: 44px; }
+  .assessment-form-dialog .accessible-modal-body {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 3px 6px;
+  }
+  .assessment-form-dialog .accessible-modal-footer {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .assessment-form-dialog .assessment-form-section {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+  }
+  .assessment-form-grid > * { min-width: 0; }
+  .assessment-form-dialog :is(input, select, textarea, button):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  body[data-theme="dark"] .assessment-form-dialog :is(input:not([type="file"]), textarea, select, .assessment-photo-select, .assessment-photo-preview) {
+    background: #192434 !important;
+    border-color: var(--professional-border) !important;
+    color: var(--professional-text) !important;
+  }
+  body[data-theme="dark"] .assessment-form-dialog :is(h3, label > span:first-child, .assessment-photo-field > span:first-child) { color: var(--professional-text) !important; }
+  body[data-theme="dark"] .assessment-form-dialog :is(.avaliacao-field-help, .assessment-form-grid > p, .assessment-photo-select > :last-child) { color: var(--professional-muted) !important; }
+  body[data-theme="dark"] .assessment-form-dialog :is(.assessment-photo-error, .app-error) { color: #fca5a5 !important; }
+  body[data-theme="dark"] .assessment-form-dialog .app-error { background: #3a232d; border-color: #57313d; }
+  body[data-theme="dark"] .assessment-form-dialog :is(.assessment-form-section, .accessible-modal-footer) { border-color: var(--professional-border) !important; }
+  body[data-theme="dark"] .assessment-form-dialog [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  body[data-theme="dark"] .assessment-form-dialog :is(input, select, textarea, button):focus-visible { outline-color: var(--professional-accent); }
+  body[data-theme="dark"] .assessment-form-dialog .app-button-primary {
+    background: var(--professional-accent);
+    color: var(--professional-bg);
+  }
+  body[data-theme="dark"] .assessment-form-dialog .app-button-secondary {
+    background: #192434 !important;
+    border-color: var(--professional-border) !important;
+    color: var(--professional-text) !important;
+  }
+  @media (max-width: 768px) {
+    .avaliacoes-page .avaliacoes-tabs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .avaliacoes-tabs button { font-size: 13px; min-width: 0; padding: 6px !important; white-space: normal; }
+    .avaliacoes-page .avaliacao-mobile-card .mobile-card-grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .app-main.contact-settings-page { padding-top: 16px; }
+    .contact-channel-card { padding: 12px; }
+    .contact-channel-header { gap: 4px; }
+    .contact-settings-form { gap: 10px; }
+  }
+  @media (max-width: 640px) {
+    .assessment-form-overlay.accessible-modal-overlay { padding: 0 !important; }
+    .assessment-form-dialog.accessible-modal {
+      border: 0;
+      border-radius: 0;
+      box-sizing: border-box;
+      height: 100dvh;
+      max-height: 100dvh !important;
+      max-width: none !important;
+      padding: max(10px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+      width: 100% !important;
+    }
+    .assessment-form-dialog .accessible-modal-title-block { gap: 2px; }
+    .assessment-form-dialog .accessible-modal-title-block h2 { font-size: 18px; }
+    .assessment-form-dialog .accessible-modal-title-block p { font-size: 12px; }
+    .assessment-form-dialog .accessible-modal-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+    .assessment-form-dialog .accessible-modal-footer button { font-size: 13px; min-height: 44px; min-width: 0; padding-inline: 8px; }
+    .assessment-form-grid :is(input, select, textarea) { font-size: 16px; }
+    .assessment-photo-select { min-height: 78px !important; padding: 10px !important; }
   }
 }
 

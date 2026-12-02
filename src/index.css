@@ -501,10 +501,6 @@ body[data-theme="dark"] .dashboard-agenda-item:hover { background: #172554; bord
 
 .contact-settings-shell { display: flex; min-height: 100dvh; }
 .app-main.contact-settings-page { margin-left: var(--app-sidebar-width); padding: 28px; width: calc(100% - var(--app-sidebar-width)); }
-.contact-settings-heading { margin-bottom: 22px; max-width: 760px; }
-.contact-settings-heading > span { color: #157a57; font-size: 12px; font-weight: 850; letter-spacing: .1em; }
-.contact-settings-heading h1 { color: #111827; font-size: clamp(28px, 4vw, 38px); margin: 5px 0 8px; }
-.contact-settings-heading p { color: #667085; line-height: 1.6; }
 .contact-settings-form { display: grid; gap: 16px; max-width: 760px; }
 @media (min-width: 1200px) {
   .contact-settings-form { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1160px; align-items: start; }
@@ -531,13 +527,10 @@ body[data-theme="dark"] .dashboard-agenda-item:hover { background: #172554; bord
 .contact-settings-save { justify-self: start; min-width: 170px; }
 .contact-settings-save:disabled { cursor: wait; opacity: .65; }
 body[data-theme="dark"] .contact-settings-page { background: var(--professional-bg); color: var(--professional-text); }
-body[data-theme="dark"] .contact-settings-heading h1,
 body[data-theme="dark"] .contact-channel-title strong,
 body[data-theme="dark"] .contact-channel-toggle,
 body[data-theme="dark"] .contact-field-label { color: var(--professional-text); }
-body[data-theme="dark"] .contact-settings-heading > span,
 body[data-theme="dark"] .contact-channel-title > svg { color: var(--professional-accent); }
-body[data-theme="dark"] .contact-settings-heading p,
 body[data-theme="dark"] .contact-channel-title p,
 body[data-theme="dark"] .contact-channel-card small { color: var(--professional-muted); }
 body[data-theme="dark"] .contact-channel-card { background: var(--professional-surface); border-color: var(--professional-border); box-shadow: none; }

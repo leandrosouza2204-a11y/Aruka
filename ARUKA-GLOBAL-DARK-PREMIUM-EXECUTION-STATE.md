@@ -8,7 +8,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_03 — AVALIAÇÕES E CONTATO COM ALUNOS |
+| CURRENT_GATE | CYCLE_03 — AWAITING_VISUAL_APPROVAL |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -19,6 +19,9 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | CYCLE_02_REFINEMENTS_STATUS | PASS |
 | CYCLE_02_FUNCTIONAL_REGRESSION_STATUS | PASS |
 | CYCLE_02_STATUS | COMPLETE |
+| CYCLE_03_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_03_TECHNICAL_QA_STATUS | PASS |
+| CYCLE_03_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
@@ -68,7 +71,15 @@ O [índice visual local do Ciclo 02](reports/post-release-hotfix/screenshots/glo
 - A captura anterior mostrava os sucessos de salvar e entregar juntos porque ambos ficam no provedor pelo tempo de exibição. Agora os avisos de operação de Treinos se substituem e distinguem rascunho, entrega, edição ativa e mudança de estado. A validação do editor aparece dentro do modal. Ao salvar um treino ativo, apareceu apenas **Treino atualizado**.
 - Lint, build e 85 testes pertinentes passaram. O Chrome autenticado verificou 320, 360, 390 e 430 px, além de uma janela com altura reduzida para 405 px, seleção de exercício, foco, descarte, seis etapas do assistente, persistência de treino ativo após recarregar, menu por teclado, arquivamento, filtros desktop e smoke claro. A seleção e o cancelamento do seletor de arquivo foram exercitados localmente. O teste de mídia validou tipos de arquivo em memória, sem envio. A verificação mobile usou emulação, sem teclado físico de dispositivo ou PWA instalado.
 
-O [índice dos refinamentos](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02-refinements/index.html) inclui as capturas e duas imagens consolidadas. O teste de persistência usou um treino sintético, que ficou arquivado no Supabase local. O próximo ciclo autorizado cobre Avaliações e Contato com alunos.
+O checkpoint `5c2e0db` encerrou os refinamentos. O [índice dos refinamentos](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02-refinements/index.html) inclui as capturas e duas imagens consolidadas. O teste de persistência usou um treino sintético, que ficou arquivado no Supabase local.
+
+### Entrega do Ciclo 03
+
+- **Avaliações e anamneses.** Cabeçalho operacional compartilhado, ações de criação junto ao título, seleção clara do tipo de registro, filtros rotulados e indicadores mobile em duas colunas. Os formulários usam o modal acessível com uma região central de rolagem, fechamento de 44 px, foco de retorno e rodapé alcançável a 320 e 390 px. Os erros de preenchimento e salvamento ficam no formulário.
+- **Contato com alunos.** Cabeçalho operacional, canais compactos, duas colunas no desktop e uma no mobile. A validação leva o foco ao campo indicado. Estados de carregamento, falha, retry e sucesso permanecem acessíveis. A ativação continua dependendo da seleção explícita de cada canal.
+- **QA.** Lint, build, 27 testes direcionados e walkthrough autenticado passaram. O Chrome emulado cobriu 320, 390, 1024 e 1440 px no escuro e amostras desktop e mobile no claro. Foram verificados filtros, estado vazio, foco, contexto de aluno, validação, prévia e remoção local de foto sintética, persistência da avaliação e da anamnese e geração de PDF do relatório. Em Contato, o e-mail sintético desativado persistiu após recarregar, a configuração original foi restaurada e o retry recuperou uma falha de carregamento induzida no navegador. A foto usada no teste foi removida antes de salvar.
+
+O [índice visual do Ciclo 03](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-03/index.html) reúne as capturas e o PDF sintético. O preview local está em `http://127.0.0.1:18531/login`. O Ciclo 04 aguarda a revisão visual do operador.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

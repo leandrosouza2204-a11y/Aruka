@@ -163,8 +163,7 @@ export function useAvaliacoesPage() {
     const aluno = alunos.find((item) => item.id === avaliacao.alunoId);
 
     if (!aluno) {
-      toast.aviso("Aluno obrigatório", "Selecione um aluno cadastrado.");
-      return;
+      return "Selecione um aluno cadastrado.";
     }
 
     try {
@@ -196,19 +195,12 @@ export function useAvaliacoesPage() {
         setAlunoSelecionadoId(aluno.id);
         selecionarAba("avaliacoes", { replace: true });
         fecharModalAvaliacao();
+        toast.erro("Fotos pendentes", "A avaliação foi salva, mas revise as fotos antes de continuar.");
+        return;
       }
-      toast.erro(
-        erroSchema
-          ? "Banco de dados desatualizado"
-          : erroFotosParcial
-            ? "Fotos pendentes"
-            : "Não foi possível salvar a avaliação",
-        erroSchema
-          ? "A migration de avaliações precisa ser aplicada antes de salvar estes campos."
-          : erroFotosParcial
-            ? "A avaliação foi salva, mas revise as fotos antes de continuar."
-            : "Verifique aluno e data da avaliação. Se o problema continuar, tente novamente em alguns instantes."
-      );
+      if (erroSchema) return "Banco de dados desatualizado. A migração de avaliações precisa ser aplicada antes de salvar estes campos.";
+      if (erroFotosParcial) return "Fotos pendentes. A avaliação foi salva, mas revise as fotos antes de continuar.";
+      return "Não foi possível salvar a avaliação. Verifique o aluno e a data e tente novamente.";
     }
   }
 
@@ -216,8 +208,7 @@ export function useAvaliacoesPage() {
     const aluno = alunos.find((item) => item.id === anamnese.alunoId);
 
     if (!aluno) {
-      toast.aviso("Aluno obrigatório", "Selecione um aluno cadastrado.");
-      return;
+      return "Selecione um aluno cadastrado.";
     }
 
     try {
@@ -242,10 +233,7 @@ export function useAvaliacoesPage() {
     } catch (error) {
       console.error(error);
       setErro(`Erro ao salvar anamnese: ${error.message}`);
-      toast.erro(
-        "Não foi possível salvar a anamnese",
-        "Tente novamente em alguns instantes."
-      );
+      return "Não foi possível salvar a anamnese. Tente novamente.";
     }
   }
 

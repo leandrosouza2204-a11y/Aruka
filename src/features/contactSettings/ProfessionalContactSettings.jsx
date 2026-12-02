@@ -1,6 +1,7 @@
 import { AlertCircle, CheckCircle2, Mail, MessageCircle, RefreshCcw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import Sidebar from "../../components/Sidebar.jsx";
+import PageHero from "../../components/PageHero.jsx";
 import { EMPTY_CONTACT_SETTINGS, validateContactSettings } from "./contactSettings.js";
 import { buscarMinhaConfiguracaoContato, salvarMinhaConfiguracaoContato } from "../../services/professionalContactSettingsService.js";
 
@@ -49,6 +50,8 @@ function ProfessionalContactSettings() {
     if (!result.valid) {
       setErrors(result.errors);
       setFeedback("Revise os campos indicados antes de salvar.");
+      const invalidField = result.errors.whatsappNumber ? "#contact-whatsapp" : "#contact-email";
+      event.currentTarget.querySelector(invalidField)?.focus();
       return;
     }
     setStatus("saving");
@@ -68,17 +71,18 @@ function ProfessionalContactSettings() {
     <div className="app-shell contact-settings-shell">
       <Sidebar />
       <main className="app-main page-container contact-settings-page">
-        <header className="contact-settings-heading">
-          <span>ATENDIMENTO</span>
-          <h1>Contato com alunos</h1>
-          <p>Escolha quais canais seus alunos vinculados poderão usar. Nenhum contato é publicado sem sua ativação explícita.</p>
-        </header>
+        <PageHero
+          variant="operational"
+          eyebrow="ATENDIMENTO"
+          title="Contato com alunos"
+          description="Ative os canais de atendimento que deseja exibir aos seus alunos vinculados."
+        />
 
         {status === "loading" && <div className="contact-settings-state" role="status">Carregando canais de atendimento...</div>}
         {status === "load-error" && (
           <div className="contact-settings-state is-error" role="alert">
             <AlertCircle aria-hidden="true" size={20} /> Não foi possível carregar suas configurações.
-            <button onClick={load} type="button"><RefreshCcw aria-hidden="true" size={17} /> Tentar novamente</button>
+            <button className="app-button app-button-secondary" onClick={load} type="button"><RefreshCcw aria-hidden="true" size={17} /> Tentar novamente</button>
           </div>
         )}
 
@@ -93,7 +97,7 @@ function ProfessionalContactSettings() {
               label="WhatsApp"
               onChecked={(value) => update("whatsappEnabled", value)}
             >
-              <input aria-describedby={errors.whatsappNumber ? "contact-whatsapp-error" : "contact-whatsapp-help"} aria-invalid={Boolean(errors.whatsappNumber)} id="contact-whatsapp" inputMode="tel" maxLength={30} onChange={(event) => update("whatsappNumber", event.target.value)} placeholder="Ex.: +55 11 99999-9999" type="tel" value={form.whatsappNumber} />
+              <input aria-describedby={errors.whatsappNumber ? "contact-whatsapp-help contact-whatsapp-error" : "contact-whatsapp-help"} aria-invalid={Boolean(errors.whatsappNumber)} id="contact-whatsapp" inputMode="tel" maxLength={30} onChange={(event) => update("whatsappNumber", event.target.value)} placeholder="Ex.: +55 11 99999-9999" type="tel" value={form.whatsappNumber} />
               <small id="contact-whatsapp-help">Use DDD para números brasileiros ou informe o código do país.</small>
               {errors.whatsappNumber && <small className="contact-field-error" id="contact-whatsapp-error">{errors.whatsappNumber}</small>}
             </ContactChannel>
@@ -115,7 +119,7 @@ function ProfessionalContactSettings() {
               {feedback && (status === "ready" && Object.keys(errors).length === 0 ? <CheckCircle2 aria-hidden="true" size={18} /> : <AlertCircle aria-hidden="true" size={18} />)}
               {feedback}
             </div>
-            <button className="contact-settings-save" disabled={status === "saving"} type="submit">
+            <button className="app-button app-button-primary contact-settings-save" disabled={status === "saving"} aria-busy={status === "saving"} type="submit">
               {status === "saving" ? "Salvando..." : "Salvar canais"}
             </button>
           </form>

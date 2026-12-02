@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import AvaliacaoFotoField from "../features/avaliacoes/components/AvaliacaoFotoField";
-import { useToast } from "../hooks/useToast";
+import AccessibleModal from "./AccessibleModal";
 
 const avaliacaoVazia = {
   alunoId: "",
@@ -61,7 +61,8 @@ function AvaliacaoModal({ alunos, avaliacao, alunoIdInicial = "", onClose, onSav
     lateral: { file: null, previewUrl: "", removida: false },
     costas: { file: null, previewUrl: "", removida: false },
   });
-  const toast = useToast();
+  const [erro, setErro] = useState("");
+  const [salvando, setSalvando] = useState(false);
 
   const alunosPorId = useMemo(
     () => new Map(alunos.map((aluno) => [aluno.id, aluno])),
@@ -70,6 +71,7 @@ function AvaliacaoModal({ alunos, avaliacao, alunoIdInicial = "", onClose, onSav
 
   function atualizar(campo, valor) {
     setForm({ ...form, [campo]: valor });
+    if (campo === "alunoId" || campo === "data") setErro("");
   }
 
   function atualizarGrupo(grupo, campo, valor) {
@@ -123,162 +125,178 @@ function AvaliacaoModal({ alunos, avaliacao, alunoIdInicial = "", onClose, onSav
     return form.fotosPreview?.[campo] || form.fotos[campo] || "";
   }
 
-  function salvar() {
+  async function salvar() {
+    if (salvando) return;
     const alunoSelecionado = alunosPorId.get(form.alunoId);
 
     if (!alunoSelecionado || !form.data) {
-      toast.aviso("Avaliação incompleta", "Informe o aluno e a data da avaliação.");
+      setErro("Informe o aluno e a data da avaliação.");
+      document.getElementById(alunoSelecionado ? "avaliacao-date" : "avaliacao-student")?.focus();
       return;
     }
 
-    onSave({
-      ...form,
-      fotosPendentes: {
-        frente: { file: fotosLocais.frente.file, removida: fotosLocais.frente.removida },
-        lateral: { file: fotosLocais.lateral.file, removida: fotosLocais.lateral.removida },
-        costas: { file: fotosLocais.costas.file, removida: fotosLocais.costas.removida },
-      },
-      alunoId: alunoSelecionado.id,
-      aluno: alunoSelecionado.nome,
-      nomeAluno: alunoSelecionado.nome,
-    });
+    setErro("");
+    setSalvando(true);
+    try {
+      const erroAoSalvar = await onSave({
+        ...form,
+        fotosPendentes: {
+          frente: { file: fotosLocais.frente.file, removida: fotosLocais.frente.removida },
+          lateral: { file: fotosLocais.lateral.file, removida: fotosLocais.lateral.removida },
+          costas: { file: fotosLocais.costas.file, removida: fotosLocais.costas.removida },
+        },
+        alunoId: alunoSelecionado.id,
+        aluno: alunoSelecionado.nome,
+        nomeAluno: alunoSelecionado.nome,
+      });
+      if (erroAoSalvar) setErro(erroAoSalvar);
+    } finally {
+      setSalvando(false);
+    }
   }
 
   return (
-    <div style={overlay}>
-      <div className="avaliacao-form-modal" style={modal} data-testid="avaliacao-form">
-        <div style={modalTopo}>
-          <div>
-            <h2 style={titulo}>Avaliação Física</h2>
-            <p style={subtitulo}>Registre medidas, fotos e indicadores corporais.</p>
-          </div>
-          <button onClick={onClose} style={botaoSecundario}>Fechar</button>
-        </div>
+    <AccessibleModal
+      isOpen
+      size="xl"
+      onClose={onClose}
+      closeOnOverlayClick={false}
+      className="assessment-form-overlay"
+      contentClassName="assessment-form-dialog avaliacao-form-modal"
+      title="Avaliação Física"
+      description="Registre medidas, fotos e indicadores corporais."
+      data-testid="avaliacao-form"
+      footer={
+        <>
+          <button className="app-button app-button-secondary" type="button" onClick={onClose}>Cancelar</button>
+          <button className="app-button app-button-primary" type="button" onClick={salvar} disabled={salvando} aria-busy={salvando}>
+            {salvando ? "Salvando..." : "Salvar Avaliação"}
+          </button>
+        </>
+      }
+    >
+      {erro && <p className="app-error" id="avaliacao-form-error" role="alert">{erro}</p>}
 
-        <Secao titulo="Dados básicos">
-          <Campo label="Aluno *" helper="Obrigatorio. O aluno contextual vem selecionado quando o fluxo parte da ficha do aluno.">
-            <select
-              id="avaliacao-student"
-              data-testid="avaliacao-student"
-              value={form.alunoId || ""}
-              onChange={(e) => atualizar("alunoId", e.target.value)}
-              required
-              style={campo}
-            >
-              <option value="">Selecione</option>
-              {alunos.map((aluno) => (
-                <option key={aluno.id} value={aluno.id}>
-                  {aluno.nome}
-                </option>
-              ))}
-            </select>
-          </Campo>
-          <Input label="Data da avaliação" type="date" value={form.data} onChange={(valor) => atualizar("data", valor)} />
-          <Input label="Idade" value={form.idade} onChange={(valor) => atualizar("idade", valor)} />
-          <Campo label="Sexo">
-            <select value={form.sexo} onChange={(e) => atualizar("sexo", e.target.value)} style={campo}>
-              <option value="">Selecione</option>
-              <option value="Masculino">Masculino</option>
-              <option value="Feminino">Feminino</option>
-            </select>
-          </Campo>
-          <Campo label="Status da avaliação">
-            <select value={form.status} onChange={(e) => atualizar("status", e.target.value)} style={campo}>
-              <option value="inicial">Inicial</option>
-              <option value="acompanhamento">Acompanhamento</option>
-              <option value="retorno">Retorno</option>
-              <option value="final">Final</option>
-            </select>
-          </Campo>
-          <Input label="Altura (cm)" value={form.altura} onChange={(valor) => atualizar("altura", valor)} helper="Unidade: cm. Exemplo: 168." />
-          <Input label="Peso atual (kg)" value={form.peso} onChange={(valor) => atualizar("peso", valor)} helper="Unidade: kg. Exemplo: 72,5." />
-        </Secao>
+      <Secao titulo="Dados básicos">
+        <Campo label="Aluno *" helper="Ao abrir pela ficha do aluno, o aluno já vem selecionado.">
+          <select
+            id="avaliacao-student"
+            data-testid="avaliacao-student"
+            value={form.alunoId || ""}
+            onChange={(e) => atualizar("alunoId", e.target.value)}
+            required
+            aria-invalid={Boolean(erro && !form.alunoId)}
+            aria-describedby={erro && !form.alunoId ? "avaliacao-form-error" : undefined}
+            style={campo}
+          >
+            <option value="">Selecione</option>
+            {alunos.map((aluno) => (
+              <option key={aluno.id} value={aluno.id}>
+                {aluno.nome}
+              </option>
+            ))}
+          </select>
+        </Campo>
+        <Input id="avaliacao-date" label="Data da avaliação" type="date" value={form.data} invalid={Boolean(erro && !form.data)} onChange={(valor) => atualizar("data", valor)} />
+        <Input label="Idade" value={form.idade} onChange={(valor) => atualizar("idade", valor)} />
+        <Campo label="Sexo">
+          <select value={form.sexo} onChange={(e) => atualizar("sexo", e.target.value)} style={campo}>
+            <option value="">Selecione</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Feminino">Feminino</option>
+          </select>
+        </Campo>
+        <Campo label="Status da avaliação">
+          <select value={form.status} onChange={(e) => atualizar("status", e.target.value)} style={campo}>
+            <option value="inicial">Inicial</option>
+            <option value="acompanhamento">Acompanhamento</option>
+            <option value="retorno">Retorno</option>
+            <option value="final">Final</option>
+          </select>
+        </Campo>
+        <Input label="Altura (cm)" value={form.altura} onChange={(valor) => atualizar("altura", valor)} helper="Unidade: cm. Exemplo: 168." />
+        <Input label="Peso atual (kg)" value={form.peso} onChange={(valor) => atualizar("peso", valor)} helper="Unidade: kg. Exemplo: 72,5." />
+      </Secao>
 
-        <Secao titulo="Medidas corporais (cm)">
-          <p style={avisoFotos}>Unidade: cm.</p>
-          {medidasCampos.map(([chave, label]) => (
-            <Input
-              key={chave}
-              label={label}
-              value={form.medidas[chave] || ""}
-              onChange={(valor) => atualizarGrupo("medidas", chave, valor)}
-            />
-          ))}
-        </Secao>
-
-        <Secao titulo="Dobras cutâneas (opcional)">
-          <p style={avisoFotos}>Unidade: mm.</p>
-          {dobrasCampos.map(([chave, label]) => (
-            <Input
-              key={chave}
-              label={label}
-              value={form.dobras[chave] || ""}
-              onChange={(valor) => atualizarGrupo("dobras", chave, valor)}
-            />
-          ))}
-        </Secao>
-
-        <Secao titulo="Fotos (opcional)">
-          <p style={avisoFotos}>
-            As fotos sao opcionais e ajudam na comparacao visual da evolucao.
-          </p>
-          <AvaliacaoFotoField
-            id="avaliacao-foto-frente"
-            label="Foto frente"
-            value={fotosLocais.frente.file}
-            previewUrl={previewFoto("frente")}
-            onFileChange={(file) => atualizarFotoLocal("frente", file)}
-            onRemove={() => removerFotoLocal("frente")}
+      <Secao titulo="Medidas corporais (cm)">
+        <p style={avisoFotos}>Unidade: cm.</p>
+        {medidasCampos.map(([chave, label]) => (
+          <Input
+            key={chave}
+            label={label}
+            value={form.medidas[chave] || ""}
+            onChange={(valor) => atualizarGrupo("medidas", chave, valor)}
           />
-          <AvaliacaoFotoField
-            id="avaliacao-foto-lateral"
-            label="Foto lateral"
-            value={fotosLocais.lateral.file}
-            previewUrl={previewFoto("lateral")}
-            onFileChange={(file) => atualizarFotoLocal("lateral", file)}
-            onRemove={() => removerFotoLocal("lateral")}
-          />
-          <AvaliacaoFotoField
-            id="avaliacao-foto-costas"
-            label="Foto costas"
-            value={fotosLocais.costas.file}
-            previewUrl={previewFoto("costas")}
-            onFileChange={(file) => atualizarFotoLocal("costas", file)}
-            onRemove={() => removerFotoLocal("costas")}
-          />
-          <p style={avisoFotos}>
-            As imagens selecionadas serao enviadas ao salvar a avaliacao.
-          </p>
-        </Secao>
+        ))}
+      </Secao>
 
-        <Secao titulo="Observações">
-          <Input label="Objetivo atual" value={form.objetivoAtual} onChange={(valor) => atualizar("objetivoAtual", valor)} />
-          <Input label="Aderência ao treino" value={form.aderenciaTreino} onChange={(valor) => atualizar("aderenciaTreino", valor)} />
-          <Input label="Aderência à dieta" value={form.aderenciaDieta} onChange={(valor) => atualizar("aderenciaDieta", valor)} />
-          <Campo label="Observações do avaliador">
-            <textarea
-              rows="4"
-              value={form.observacoes}
-              onChange={(e) => atualizar("observacoes", e.target.value)}
-              style={{ ...campo, minHeight: "96px", resize: "vertical" }}
-            />
-          </Campo>
-        </Secao>
+      <Secao titulo="Dobras cutâneas (opcional)">
+        <p style={avisoFotos}>Unidade: mm.</p>
+        {dobrasCampos.map(([chave, label]) => (
+          <Input
+            key={chave}
+            label={label}
+            value={form.dobras[chave] || ""}
+            onChange={(valor) => atualizarGrupo("dobras", chave, valor)}
+          />
+        ))}
+      </Secao>
 
-        <div style={rodape}>
-          <button onClick={onClose} style={botaoSecundario}>Cancelar</button>
-          <button onClick={salvar} style={botaoPrimario}>Salvar Avaliação</button>
-        </div>
-      </div>
-    </div>
+      <Secao titulo="Fotos (opcional)">
+        <p style={avisoFotos}>
+          As fotos são opcionais e ajudam a comparar a evolução.
+        </p>
+        <AvaliacaoFotoField
+          id="avaliacao-foto-frente"
+          label="Foto frente"
+          value={fotosLocais.frente.file}
+          previewUrl={previewFoto("frente")}
+          onFileChange={(file) => atualizarFotoLocal("frente", file)}
+          onRemove={() => removerFotoLocal("frente")}
+        />
+        <AvaliacaoFotoField
+          id="avaliacao-foto-lateral"
+          label="Foto lateral"
+          value={fotosLocais.lateral.file}
+          previewUrl={previewFoto("lateral")}
+          onFileChange={(file) => atualizarFotoLocal("lateral", file)}
+          onRemove={() => removerFotoLocal("lateral")}
+        />
+        <AvaliacaoFotoField
+          id="avaliacao-foto-costas"
+          label="Foto costas"
+          value={fotosLocais.costas.file}
+          previewUrl={previewFoto("costas")}
+          onFileChange={(file) => atualizarFotoLocal("costas", file)}
+          onRemove={() => removerFotoLocal("costas")}
+        />
+        <p style={avisoFotos}>
+          As imagens selecionadas serão enviadas ao salvar a avaliação.
+        </p>
+      </Secao>
+
+      <Secao titulo="Observações">
+        <Input label="Objetivo atual" value={form.objetivoAtual} onChange={(valor) => atualizar("objetivoAtual", valor)} />
+        <Input label="Aderência ao treino" value={form.aderenciaTreino} onChange={(valor) => atualizar("aderenciaTreino", valor)} />
+        <Input label="Aderência à dieta" value={form.aderenciaDieta} onChange={(valor) => atualizar("aderenciaDieta", valor)} />
+        <Campo label="Observações do avaliador">
+          <textarea
+            rows="4"
+            value={form.observacoes}
+            onChange={(e) => atualizar("observacoes", e.target.value)}
+            style={{ ...campo, minHeight: "96px", resize: "vertical" }}
+          />
+        </Campo>
+      </Secao>
+    </AccessibleModal>
   );
 }
 
 function Secao({ titulo, children }) {
   return (
-    <section style={secao}>
+    <section className="assessment-form-section" style={secao}>
       <h3 style={secaoTitulo}>{titulo}</h3>
-      <div style={grid}>{children}</div>
+      <div className="assessment-form-grid" style={grid}>{children}</div>
     </section>
   );
 }
@@ -293,50 +311,22 @@ function Campo({ label, children, helper }) {
   );
 }
 
-function Input({ label, value, onChange, type = "text", helper, required = false }) {
+function Input({ id, label, value, onChange, type = "text", helper, required = false, invalid = false }) {
   return (
-    <Campo label={label} helper={helper || (type === "date" ? "Obrigatorio. Informe a data do registro." : "")}>
+    <Campo label={label} helper={helper || (type === "date" ? "Informe a data do registro." : "")}>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required || type === "date"}
+        aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? "avaliacao-form-error" : undefined}
         style={campo}
       />
     </Campo>
   );
 }
-
-const overlay = {
-  position: "fixed",
-  inset: 0,
-  zIndex: 30,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "24px",
-  background: "rgba(17, 24, 39, 0.55)",
-};
-
-const modal = {
-  width: "min(980px, 100%)",
-  maxHeight: "calc(100vh - 48px)",
-  overflowY: "auto",
-  background: "white",
-  borderRadius: "8px",
-  padding: "24px",
-  boxShadow: "0 24px 70px rgba(15, 23, 42, 0.28)",
-};
-
-const modalTopo = {
-  display: "flex",
-  justifyContent: "space-between",
-  gap: "16px",
-  alignItems: "flex-start",
-};
-
-const titulo = { margin: 0, fontSize: "22px" };
-const subtitulo = { color: "#6b7280", fontSize: "14px", marginTop: "5px" };
 
 const secao = {
   borderTop: "1px solid #e5e7eb",
@@ -377,32 +367,6 @@ const avisoFotos = {
   color: "#64748b",
   fontSize: "13px",
   lineHeight: 1.45,
-};
-
-const rodape = {
-  display: "flex",
-  justifyContent: "flex-end",
-  gap: "10px",
-  marginTop: "24px",
-};
-
-const botaoPrimario = {
-  background: "#111827",
-  color: "white",
-  border: "none",
-  padding: "10px 14px",
-  borderRadius: "8px",
-  cursor: "pointer",
-  fontWeight: "700",
-};
-
-const botaoSecundario = {
-  background: "#e5e7eb",
-  color: "#111827",
-  border: "none",
-  padding: "9px 12px",
-  borderRadius: "8px",
-  cursor: "pointer",
 };
 
 export default AvaliacaoModal;
