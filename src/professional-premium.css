@@ -1466,3 +1466,20 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
     break-after: avoid;
   }
 }
+body[data-theme="dark"] .historico-financeiro-modal .financeiro-modal-actions .table-button-primary {
+  background: var(--professional-accent);
+  border-color: var(--professional-accent);
+  color: #111827;
+}
+
+body[data-theme="dark"] .historico-financeiro-modal :is(.financeiro-modal-actions .table-button-secondary, .financeiro-report-details-toggle) {
+  background: var(--professional-surface);
+  border-color: var(--professional-border);
+  color: var(--professional-text);
+}
+
+@media (max-width: 767px) {
+  body[data-theme="dark"] .mobile-more-group .mobile-more-item svg {
+    color: var(--professional-accent);
+  }
+}

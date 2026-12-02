@@ -1,6 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { resolveTheme, THEME_STORAGE_KEY } from "./themePreference.js";
+import { migrateProfessionalTheme, resolveTheme, THEME_MIGRATION_KEY, THEME_STORAGE_KEY } from "./themePreference.js";
+
+function storageWith(entries) {
+  const values = new Map(entries);
+  return {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    values,
+  };
+}
+
+test("legacy values migrate once and preserve subsequent manual choices and session data", () => {
+  for (const legacy of [null, "light", "dark", "invalid"]) {
+    const storage = storageWith([["session", "synthetic-session"]]);
+    if (legacy !== null) storage.setItem(THEME_STORAGE_KEY, legacy);
+    assert.equal(migrateProfessionalTheme(storage), "dark");
+    assert.equal(storage.getItem(THEME_MIGRATION_KEY), "1");
+    assert.equal(storage.getItem("session"), "synthetic-session");
+    for (const choice of ["light", "dark", "light"]) {
+      storage.setItem(THEME_STORAGE_KEY, choice);
+      assert.equal(migrateProfessionalTheme(storage), choice);
+      assert.equal(resolveTheme(migrateProfessionalTheme(storage), "/dashboard"), choice);
+    }
+    assert.equal(storage.getItem("session"), "synthetic-session");
+  }
+});
 
 test("a missing preference defaults to Dark Premium on professional routes", () => {
   for (const path of [
