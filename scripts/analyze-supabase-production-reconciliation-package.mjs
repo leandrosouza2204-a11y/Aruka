@@ -2,6 +2,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  EXECUTABLE_BASELINE_PATH,
+  REFERENCE_BASELINE_PATH,
+  REFERENCE_BASELINE_SHA256,
+  sha256CanonicalText
+} from "./lib/supabase-local-environment.mjs";
 
 const REPORT_DIR = "reports/supabase-production-sync";
 const DOC_PATH = "docs/supabase-production-sync/22-production-reconciliation-package-design.md";
@@ -18,10 +24,6 @@ export const expectedMigrations = [
   ["20260801180000", "harden_workout_templates_updated_at.sql", "Group A utility hardening", "GROUP_A_SECURITY", "REMOTE_PENDING_RECONCILIATION", "CONTROLLED_SQL_FILE", "LOW"]
 ];
 
-function sqlOf(root, filename) {
-  return readFileSync(join(root, "supabase/migrations", filename), "utf8");
-}
-
 function count(pattern, text) {
   return (text.match(pattern) ?? []).length;
 }
@@ -36,14 +38,28 @@ function writeCsv(path, rows, headers) {
 }
 
 export function buildMigrationInventory(root = process.cwd()) {
-  const files = readdirSync(join(root, "supabase/migrations")).filter((file) => /^\d{14}_.+\.sql$/.test(file)).sort();
-  const expectedFiles = expectedMigrations.map(([timestamp, file]) => `${timestamp}_${file}`);
+  if (existsSync(join(root, EXECUTABLE_BASELINE_PATH))) throw new Error("PRODUCTION_PACKAGE_EXECUTABLE_BASELINE");
+  if (!existsSync(join(root, REFERENCE_BASELINE_PATH))) throw new Error("PRODUCTION_PACKAGE_MISSING_REFERENCE_BASELINE");
+
+  // The original package ends with Group A. Subsequent releases have their own inventories.
+  const cutoff = expectedMigrations.at(-1)[0];
+  const files = readdirSync(join(root, "supabase/migrations"))
+    .filter((file) => /^\d{14}_.+\.sql$/.test(file) && file.slice(0, 14) <= cutoff);
+  const expectedFiles = expectedMigrations
+    .filter(([, , , , classification]) => classification !== "BASELINE_REFERENCE_ONLY")
+    .map(([timestamp, file]) => `${timestamp}_${file}`);
   for (const file of expectedFiles) {
     if (!files.includes(file)) throw new Error(`PRODUCTION_PACKAGE_MISSING_MIGRATION:${file}`);
   }
   if (files.length !== expectedFiles.length) throw new Error("PRODUCTION_PACKAGE_UNEXPECTED_MIGRATION_COUNT");
+  if (sha256CanonicalText(root, REFERENCE_BASELINE_PATH) !== REFERENCE_BASELINE_SHA256) {
+    throw new Error("PRODUCTION_PACKAGE_REFERENCE_BASELINE_CHECKSUM_MISMATCH");
+  }
   return expectedMigrations.map(([timestamp, filename, phase, domain, classification, strategy, risk]) => {
-    const sql = sqlOf(root, `${timestamp}_${filename}`);
+    const source = classification === "BASELINE_REFERENCE_ONLY"
+      ? REFERENCE_BASELINE_PATH
+      : join("supabase/migrations", `${timestamp}_${filename}`);
+    const sql = readFileSync(join(root, source), "utf8");
     const dataWrites = count(/\b(insert|update|delete)\b/gi, sql);
     return {
       timestamp,

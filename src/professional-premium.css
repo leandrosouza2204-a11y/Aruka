@@ -1246,6 +1246,19 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   .admin-summary-card[data-tone="muted"] > strong { color: #475569 !important; }
   .admin-users-page .admin-users-panel,
   .admin-logs-page .admin-logs-panel { min-width: 0; padding: 14px !important; }
+  .admin-users-page .app-filter-grid.admin-filters {
+    display: grid;
+    flex: 1 1 100%;
+    gap: 8px;
+    min-width: 0;
+  }
+  .admin-users-page .admin-filters > :is(input, select) { min-width: 0 !important; }
+  @media (min-width: 769px) {
+    .admin-users-page .app-filter-grid.admin-filters {
+      align-items: stretch !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 200px) auto !important;
+    }
+  }
   .admin-logs-page .admin-logs-panel + .admin-logs-panel { margin-top: 10px !important; }
   :is(.admin-users-page, .admin-logs-page) .app-table-scroll { max-width: 100%; }
   .admin-log-card { min-width: 0; }
@@ -1269,6 +1282,12 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   .professional-password-form .app-button { min-height: 44px; }
   .mobile-more-item.is-active { background: #eaf2ff; color: #1d4ed8; }
   body[data-theme="dark"] .mobile-more-item.is-active { background: #2d2930; color: var(--professional-accent); }
+  body[data-theme="dark"] .mobile-more-list > .mobile-more-item:not(.mobile-more-danger) {
+    background: var(--professional-surface);
+    border-color: var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .mobile-more-list > .mobile-more-item:not(.mobile-more-danger) svg { color: var(--professional-muted); }
   body[data-theme="dark"] .admin-permission-loading { background: var(--professional-bg); color: var(--professional-text) !important; }
   body[data-theme="dark"] :is(.admin-users-page, .admin-logs-page) .app-table-scroll { border-color: var(--professional-border); }
   body[data-theme="dark"] :is(.admin-users-page, .admin-logs-page) :is(.app-button-secondary, .table-actions-trigger) {
@@ -1321,6 +1340,7 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   body[data-theme="dark"] .professional-password-form .password-success { background: #16362f; border-color: #295242; color: #a7e6c7; }
   @media (max-width: 768px) {
     :is(.admin-users-page, .admin-logs-page) :is(.admin-filters, .admin-logs-filters) { gap: 8px !important; }
+    .admin-users-page .admin-filters > :is(input, select, button) { min-height: 44px !important; }
     .admin-users-page :is(.admin-summary-card, .admin-users-panel) { padding: 10px !important; }
     .admin-log-details-button { min-height: 44px; }
     .admin-users-mobile-list .admin-user-card {
@@ -1341,6 +1361,45 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
     :is(.admin-user-modal, .admin-transfer-modal, .admin-log-modal) :is(.admin-modal-grid, .admin-log-detail-grid, .admin-log-json-grid, .admin-transfer-summary) { grid-template-columns: minmax(0, 1fr) !important; }
     :is(.admin-user-modal, .admin-transfer-modal) :is(input, select, textarea) { font-size: 16px; min-width: 0; }
     .professional-password-panel { padding: 12px !important; }
+  }
+}
+
+@media screen {
+  .pwa-panel-professional-install {
+    gap: 10px;
+    padding-inline-end: 56px;
+  }
+  .pwa-panel-professional-install :is(.pwa-panel-primary, .pwa-panel-secondary, .pwa-panel-close, .pwa-panel-preference) { min-height: 44px; }
+  .pwa-panel-professional-install .pwa-panel-close { width: 44px; }
+  .pwa-panel-professional-install :is(button, input):focus-visible { outline: 2px solid var(--aruka-primary); outline-offset: 2px; }
+  body[data-theme="dark"] .pwa-panel-professional-install {
+    background: var(--professional-surface);
+    border-color: var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .pwa-panel-professional-install h2 { color: var(--professional-text); }
+  body[data-theme="dark"] .pwa-panel-professional-install :is(p, .pwa-panel-preference) { color: var(--professional-muted); }
+  body[data-theme="dark"] .pwa-panel-professional-install .pwa-panel-icon {
+    background: var(--professional-bg);
+    color: var(--professional-accent);
+  }
+  body[data-theme="dark"] .pwa-panel-professional-install .pwa-panel-primary {
+    background: var(--professional-accent);
+    border-color: var(--professional-accent);
+    color: var(--professional-bg);
+  }
+  body[data-theme="dark"] .pwa-panel-professional-install :is(.pwa-panel-secondary, .pwa-panel-close) {
+    background: var(--professional-bg);
+    border: 1px solid var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .pwa-panel-professional-install :is(button, input):focus-visible { outline-color: var(--professional-accent); }
+  body[data-theme="dark"] .pwa-panel-professional-install .pwa-panel-preference input { accent-color: var(--professional-accent); }
+  @media (max-width: 767px) {
+    body.mobile-bottom-nav-mounted .pwa-panel-professional-install {
+      max-height: calc(100dvh - 96px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
   }
 }
 

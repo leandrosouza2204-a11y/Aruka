@@ -9,7 +9,7 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — fixture administrativa validada, PWA físico pendente |
-| CURRENT_GATE | D7 — QUALIFICAÇÃO DO RC |
+| CURRENT_GATE | D7 — REFINAMENTOS FINAIS E REQUALIFICAÇÃO DO RC |
 | D6_STATUS | EXECUTED_WITH_INDEPENDENT_FAILURE |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -31,11 +31,13 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | CONTACT_ERROR_BACKGROUND_STATUS | PASS |
 | CYCLE_04_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_04_RESIDUAL_STATUS | PASS |
-| CYCLE_04_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
+| CYCLE_04_VISUAL_REVIEW | APPROVED |
+| CYCLE_04_VISUAL_APPROVAL_STATUS | APPROVED |
 | CYCLE_04_RESIDUAL_REFINEMENTS | PASS |
 | CYCLE_04_FUNCTIONAL_REGRESSION | PASS |
 | CYCLE_05_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_05_TECHNICAL_QA_STATUS | PASS |
+| CYCLE_05_VISUAL_REVIEW | RESIDUAL_REFINEMENTS_REQUIRED |
 | CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
 | VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
 | ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
@@ -59,7 +61,7 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
-O próximo passo do operador é revisar o Ciclo 05 na prévia junto das evidências e executar o checklist standalone quando houver um endpoint de QA seguro acessível ao dispositivo. O teste de reconciliação da base segue pendente de correção e nova execução para concluir a qualificação técnica. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+A revisão do operador aprovou Gestão Inteligente, Planos, Alterar senha, Recuperação de senha, navegação inferior, organização funcional e preservação do tema claro. Administração, Logs, itens auxiliares do Mais e aviso de instalação PWA seguem em refinamento. A retomada partiu do HEAD `c921fcc43fb4901a59edde76be4e3fab51e7e2f7`, com código previamente testado em `45868e20a8a996a0d523215b528507d35861025d`. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
 ### Entrega do Ciclo 01
 

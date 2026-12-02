@@ -352,7 +352,7 @@ function AdminUsuarios() {
               </p>
             </div>
 
-            <div className="app-filter-grid admin-filters" style={filtros}>
+            <div className="app-filter-grid admin-filters">
               <input
                 className="app-input"
                 aria-label="Buscar usuários por nome ou e-mail"
@@ -986,12 +986,6 @@ const subtituloLista = {
   color: "#6b7280",
   fontSize: "14px",
   marginTop: "5px",
-};
-
-const filtros = {
-  display: "flex",
-  gap: "10px",
-  flexWrap: "wrap",
 };
 
 const campoFiltro = {
