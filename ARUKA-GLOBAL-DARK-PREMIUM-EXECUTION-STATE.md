@@ -9,8 +9,8 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — fixture administrativa validada, PWA físico pendente |
-| CURRENT_GATE | D7 — REFINAMENTOS FINAIS E REQUALIFICAÇÃO DO RC |
-| D6_STATUS | EXECUTED_WITH_INDEPENDENT_FAILURE |
+| CURRENT_GATE | D7 — REVISÃO VISUAL E VALIDAÇÃO FÍSICA DO PWA |
+| D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -38,8 +38,9 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | CYCLE_05_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_05_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_05_VISUAL_REVIEW | RESIDUAL_REFINEMENTS_REQUIRED |
-| CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
-| VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| CYCLE_05_FINAL_REFINEMENTS | PASS |
+| CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_REVIEW |
+| VISUAL_REVIEW | PENDING_OPERATOR_REVIEW |
 | ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
 | GESTAO_INTELIGENTE_STATUS | PASS |
 | PLANOS_STATUS | PASS |
@@ -49,19 +50,20 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS — matriz proporcional |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
 | PWA_BROWSER_QA_STATUS | PASS |
-| PWA_PHYSICAL_VALIDATION_STATUS | PENDING |
+| PWA_PHYSICAL_VALIDATION_STATUS / PHYSICAL_PWA_VALIDATION | PENDING |
 | PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
 | ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
-| INTEGRATED_TEST_STATUS | 1.309 aprovados de 1.310, uma falha independente |
+| INTEGRATED_TEST_STATUS | PASS — 1.314/1.314, zero falhas e ignorados |
 | LINT_STATUS / BUILD_STATUS | PASS |
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
-| TECHNICAL_RC_STATUS | NOT_QUALIFIED |
-| GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
+| TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
+| GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
+| PRODUCTION_CHANGE_STATUS / DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
-A revisão do operador aprovou Gestão Inteligente, Planos, Alterar senha, Recuperação de senha, navegação inferior, organização funcional e preservação do tema claro. Administração, Logs, itens auxiliares do Mais e aviso de instalação PWA seguem em refinamento. A retomada partiu do HEAD `c921fcc43fb4901a59edde76be4e3fab51e7e2f7`, com código previamente testado em `45868e20a8a996a0d523215b528507d35861025d`. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+A revisão do operador aprovou Gestão Inteligente, Planos, Alterar senha, Recuperação de senha, navegação inferior, organização funcional e preservação do tema claro. Administração, Logs, itens auxiliares do Mais e aviso de instalação PWA foram reavaliados a partir de `c921fcc43fb4901a59edde76be4e3fab51e7e2f7`. Os ajustes passaram no QA. A próxima ação do operador é revisar as capturas do candidato e executar o checklist standalone no aparelho disponível. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
 ### Entrega do Ciclo 01
 
@@ -146,7 +148,7 @@ O smoke financeiro reaproveitou contratação, integral, parcelado, renovação,
 
 ### D7 — qualificação e pendências
 
-O código do build validado está em `45868e20a8a996a0d523215b528507d35861025d`. O checkpoint posterior registra a qualificação e as evidências. A prévia do candidato está em `http://127.0.0.1:18531/login` e serve o bundle `index-a30rNggn.js`.
+O código da primeira rodada de qualificação está em `45868e20a8a996a0d523215b528507d35861025d`, com o bundle `index-a30rNggn.js`.
 
 | Verificação | Comando | Resultado | Exit code |
 | --- | --- | --- | --- |
@@ -158,6 +160,28 @@ O código do build validado está em `45868e20a8a996a0d523215b528507d35861025d`.
 A suíte auxiliar usou `QA_ENVIRONMENT=local_qa` e `QA_BASE_URL=http://127.0.0.1:18531`. A falha `valid package passes` reproduz `PRODUCTION_PACKAGE_MISSING_MIGRATION:20260716090000_baseline_aruka_v1.sql` isoladamente. O validador procura a baseline em `supabase/migrations/`. No checkpoint inicial, o arquivo já estava em `supabase/reference-baselines/`. O pacote precisa reconhecer o local da baseline de referência em uma correção própria. O timeout observado na execução auxiliar concorrente passou isoladamente e na execução em série.
 
 A impressão do relatório selecionado em Avaliações e do relatório geral de Financeiro foi ajustada para liberar a paginação, ocultar a navegação e aplicar fundos claros nos dois temas. A inspeção dos PDFs sintéticos cobriu quatro páginas de Avaliações e cinco de Financeiro em cada tema. No navegador, o PWA passou nas verificações de manifest, Service Worker, bundle do candidato no precache, reload, sessão reaberta em nova aba, logout e proteção de rota. A validação standalone física permanece pendente, com checklist no índice de revisão. [PDFs e checklist físico](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+
+### D7 — refinamentos finais do Ciclo 05
+
+O Chrome conferiu os assets e estilos computados de `45868e20` no tema ativo. Atualizar lista, Limpar, menu de ações e Cancelar em Administração, Atualizar, Limpar, Ver detalhes e Fechar em Logs e a confirmação tonal de bloqueio já estavam corretos. O índice anterior reunia capturas de mais de um checkpoint e parte delas não trazia hash do bundle. As novas capturas e métricas registram os controles no candidato final. [Evidências dos dois builds](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-05-final/index.html)
+
+Administração ganhou filtros na mesma linha a 1440 e 1024 px e alvos de 44 px na coluna mobile. Os ícones de instalação e páginas legais do Mais agora usam a cor secundária do tema escuro. O aviso profissional de instalação usa os tokens do Dashboard, foco visível e ações de 44 px. O Chrome confirmou que o aviso fica acima da barra inferior a 390 e 320 px. As amostras de Administração, Logs e aviso também passaram no tema claro.
+
+O commit `ce2098c` moveu a baseline para `supabase/reference-baselines/`. O validador agora usa o caminho e o checksum canônico do contrato local. O inventário do pacote histórico continua com sete entradas até a migração Group A de `20260801180000`. Os testes adicionais verificam ausência de migração esperada, arquivo inesperado nessa janela, localização da baseline e checksum. O teste positivo mantém as exigências de inventário, estratégia somente de referência e execução de produção desautorizada.
+
+O candidato de código é `f0ddfd43500ccaa2babeabfc9a9fb4e817a834f3`. O preview em `http://127.0.0.1:18531/login` respondeu HTTP 200 com `index-y97E9m8P.js` e `index-CkcxWBE2.css`. O smoke passou nos 16 pontos, incluindo Financeiro, login e recuperação, acesso administrativo legítimo e redirecionamento profissional. A confirmação de bloqueio passou na navegação por teclado e foi cancelada pelo botão. O PWA passou no navegador em contexto seguro, com o bundle final no precache, ação de instalação exercitada com evento simulado e preferência de ocultar mantida após reload. [Smoke e capturas finais](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-05-final/index.html)
+
+| Verificação em `f0ddfd4` | Comando | Resultado | Exit code |
+| --- | --- | --- | --- |
+| Aplicação | `node --test --test-reporter=tap 'src/**/*.test.js'` | 568/568 | 0 |
+| Scripts e Supabase | `node --env-file=../../.env.qa.local --test --test-concurrency=1 --test-reporter=tap 'scripts/**/*.test.mjs' 'supabase/**/*.test.mjs'` | 746/746 | 0 |
+| Lint | `npm.cmd run lint` | PASS | 0 |
+| Build | `node node_modules/vite/bin/vite.js build` com configuração pública do Supabase local | PASS | 0 |
+| Smoke integrado | Chrome e as duas identidades sintéticas locais | 16 pontos aprovados | 0 |
+
+As duas suítes integradas rodaram uma vez no candidato consolidado e passaram nos 1.314 testes, com zero falhas e zero ignorados. O total cresceu pelos quatro casos do validador. A suíte auxiliar usou `QA_ENVIRONMENT=local_qa` e `QA_BASE_URL=http://127.0.0.1:18531`. A regressão financeira incluiu associação contratual e parcelamento na suíte da aplicação, a fixture de cobrança na suíte auxiliar e abertura dos relatórios no smoke. A evidência anterior de contratação e renovação continua aplicável às regras preservadas. [Logs de qualificação](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+
+O PWA físico permanece pendente. A estação serve o preview em loopback e a API local de autenticação respondeu por leitura. O operador pode usar o encaminhamento USB do Chrome se tiver um Android disponível. Para outro aparelho, a alternativa depende de autorização para um endpoint privado de QA com HTTPS confiável e API de teste. [Procedimento e checklist físico](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html#pwa-fisico)
 
 ## Resumo histórico anterior à estratégia por ciclos
 
