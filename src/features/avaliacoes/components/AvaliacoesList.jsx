@@ -376,37 +376,6 @@ const listaTopo = {
 
 const resumoLista = { color: "#6b7280", fontSize: "14px", marginTop: "6px" };
 
-const moduloCards = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-  gap: "14px",
-  marginBottom: "16px",
-};
-
-const moduloCard = {
-  border: "1px solid #e5e7eb",
-  borderRadius: "8px",
-  padding: "16px",
-  background: "#f9fafb",
-};
-
-const moduloBadge = {
-  color: "#2563eb",
-  display: "block",
-  fontSize: "12px",
-  fontWeight: "800",
-  marginBottom: "8px",
-  textTransform: "uppercase",
-};
-
-const moduloTitulo = { fontSize: "18px", margin: "0 0 8px" };
-const moduloTexto = { color: "#4b5563", fontSize: "14px", lineHeight: 1.5, margin: "0 0 14px" };
-const moduloAjuda = {
-  fontSize: "13px",
-  lineHeight: 1.45,
-  margin: "0 0 14px",
-};
-
 const tabs = {
   display: "flex",
   flexWrap: "wrap",
@@ -794,12 +763,6 @@ const styles = {
   linhaCabecalho,
   listaCard,
   listaTopo,
-  moduloBadge,
-  moduloCard,
-  moduloCards,
-  moduloAjuda,
-  moduloTexto,
-  moduloTitulo,
   painel,
   painelTitulo,
   perfilGrid,

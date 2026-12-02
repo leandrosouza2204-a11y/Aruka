@@ -33,6 +33,7 @@ test("centraliza acoes por estado sem exclusao fisica", () => {
   ]);
   assert.deepEqual(getWorkoutLifecycleActions({ lifecycleStatus: "active" }), [
     "view",
+    "edit",
     "complete",
     "archive",
   ]);

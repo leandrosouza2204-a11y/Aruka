@@ -47,6 +47,15 @@ export function visibleDateKeys(dateKey, view) {
   return keys;
 }
 
+export function monthGridDateKeys(dateKey) {
+  const month = agendaRange(dateKey, "mes");
+  const start = startOfWeek(month.startKey);
+  const end = addDays(startOfWeek(addDays(month.endKey, -1)), 7);
+  const keys = [];
+  for (let cursor = start; cursor < end; cursor = addDays(cursor, 1)) keys.push(cursor);
+  return keys;
+}
+
 export function moveAgendaDate(dateKey, view, direction) {
   if (view === "dia") return addDays(dateKey, direction);
   if (view === "semana") return addDays(dateKey, direction * 7);
@@ -76,6 +85,23 @@ export function formatAgendaDate(dateKey, options = {}) {
     year: options.year ? "numeric" : undefined,
     weekday: options.weekday ? "short" : undefined,
   }).format(new Date(`${dateKey}T12:00:00.000Z`));
+}
+
+export function formatAgendaPeriod(dateKey, view) {
+  assertDateKey(dateKey);
+  const date = new Date(`${dateKey}T12:00:00.000Z`);
+  const timeZone = "UTC";
+  if (view === "dia") {
+    return new Intl.DateTimeFormat("pt-BR", { timeZone, day: "2-digit", month: "long", year: "numeric" }).format(date);
+  }
+  if (view === "mes") {
+    const month = new Intl.DateTimeFormat("pt-BR", { timeZone, month: "long", year: "numeric" }).format(date);
+    return month[0].toLocaleUpperCase("pt-BR") + month.slice(1);
+  }
+  const { startKey, endKey } = agendaRange(dateKey, "semana");
+  const lastDay = addDays(endKey, -1);
+  const crossesYear = startKey.slice(0, 4) !== lastDay.slice(0, 4);
+  return `${formatAgendaDate(startKey, { year: crossesYear })} – ${formatAgendaDate(lastDay, { year: true })}`;
 }
 
 export function formatAgendaTime(isoValue, timeZone = AGENDA_TIME_ZONE) {

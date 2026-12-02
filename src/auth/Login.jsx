@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import BrandLogo from "../components/BrandLogo";
 import FooterLegal from "../components/FooterLegal";
+import { useTheme } from "../theme/useTheme";
 import { criarPerfilPadrao } from "../services/perfisService";
 import { supabase, supabaseConfigurado } from "../services/supabase";
 import { claimPendingStudentInvite } from "../services/studentInviteLinkingService";
@@ -11,6 +12,7 @@ import { passwordRecoveryRedirectTo } from "./passwordRecoveryRedirect";
 
 function Login() {
   const navigate = useNavigate();
+  const { isDark } = useTheme();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -124,10 +126,10 @@ function Login() {
   }
 
   return (
-    <div style={pagina}>
-      <form onSubmit={modoRecuperacao ? recuperarSenha : modoCadastro ? cadastrar : entrar} style={card}>
-        <div style={marca}>
-          <BrandLogo variant="full" size="login" />
+    <div className="professional-auth-page" style={pagina}>
+      <form className="professional-auth-card" onSubmit={modoRecuperacao ? recuperarSenha : modoCadastro ? cadastrar : entrar} style={card}>
+        <div className="professional-auth-brand" style={marca}>
+          <BrandLogo variant="full" size={isDark ? "sidebar" : "login"} />
           {modoRecuperacao && <p style={subtitulo}>Receba instruções para redefinir sua senha.</p>}
           <p style={modoRecuperacao ? { ...subtitulo, display: "none" } : subtitulo}>
             {modoCadastro
@@ -151,7 +153,7 @@ function Login() {
         {!modoRecuperacao && (
           <label style={campoGrupo}>
             <span style={label}>Senha</span>
-            <div style={senhaLinha}>
+            <div className="professional-auth-password" style={senhaLinha}>
               <input
                 type={mostrarSenha ? "text" : "password"}
                 value={senha}
@@ -179,8 +181,8 @@ function Login() {
           </p>
         )}
 
-        {erro && <p style={erroTexto}>{erro}</p>}
-        {mensagem && <p style={sucessoTexto}>{mensagem}</p>}
+        {erro && <p className="professional-auth-error" role="alert" style={erroTexto}>{erro}</p>}
+        {mensagem && <p className="professional-auth-success" role="status" style={sucessoTexto}>{mensagem}</p>}
 
         <button type="submit" disabled={carregando} style={botao}>
           {carregando

@@ -11,6 +11,7 @@ function TreinosHeader({
   return (
     <>
       <PageHero
+        variant="operational"
         eyebrow="TREINOS"
         title="Sistema de treinos"
         description="Crie, organize e acompanhe rotinas de treino personalizadas."

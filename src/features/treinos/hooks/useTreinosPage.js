@@ -208,18 +208,21 @@ export function useTreinosPage() {
   }, [alunoIdParametro]);
 
   function abrirNovoTreino() {
+    toast.dismissGroup("workout-operation");
     setTreinoEditando(null);
     setTreinoBase(criarTreinoBaseContextual(alunoContextual));
     setModalAberto(true);
   }
 
   function abrirEdicao(treino) {
+    toast.dismissGroup("workout-operation");
     setTreinoEditando(treino);
     setTreinoBase(null);
     setModalAberto(true);
   }
 
   function abrirBibliotecaModelos() {
+    toast.dismissGroup("workout-operation");
     setModalModelosAberto(true);
   }
 
@@ -257,12 +260,10 @@ export function useTreinosPage() {
       const treinoSalvo = await adicionarTreinoSupabase(payload);
       await carregarDados();
       setTreinoSelecionadoId(treinoSalvo?.id || "");
-      toast.sucesso("Treino criado como rascunho", "Revise a ficha antes de entregar ao aluno.");
       return treinoSalvo;
     } catch (error) {
       console.error(error);
       setErro(criarErroTreinos("save", error));
-      toast.erro("Não foi possível aplicar o modelo", error.message || "Revise os dados e tente novamente.");
       throw error;
     } finally {
       setAplicandoModelo(false);
@@ -280,7 +281,7 @@ export function useTreinosPage() {
       const treinoEntregue = await entregarTreinoSupabase(id);
       await carregarDados({ silencioso: true });
       setTreinoSelecionadoId(treinoEntregue?.id || id);
-      toast.sucesso(feedback.successTitle, feedback.successDescription);
+      showWorkoutSuccess(feedback.successTitle, feedback.successDescription);
       return treinoEntregue;
     } catch (error) {
       console.error(error);
@@ -309,7 +310,7 @@ export function useTreinosPage() {
       const treinoAtualizado = await alterarEstadoTreinoSupabase(id, lifecycleStatus);
       await carregarDados({ silencioso: true });
       setTreinoSelecionadoId(treinoAtualizado?.id || id);
-      toast.sucesso(feedback.successTitle, feedback.successDescription);
+      showWorkoutSuccess(feedback.successTitle, feedback.successDescription);
       return treinoAtualizado;
     } catch (error) {
       console.error(error);
@@ -404,7 +405,7 @@ export function useTreinosPage() {
         "Aluno obrigatório",
         "Selecione um aluno cadastrado para vincular o treino."
       );
-      return;
+      return false;
     }
 
     try {
@@ -433,17 +434,23 @@ export function useTreinosPage() {
       await carregarDados();
       setTreinoSelecionadoId(treinoSalvo?.id || "");
       fecharModal();
-      toast.sucesso("Treino salvo", "A ficha foi salva com sucesso.");
+      if (editingActiveWorkout) {
+        showWorkoutSuccess("Treino atualizado", "A prescrição ativa foi atualizada.");
+      } else if (!treinoEditando?.id || treinoEditando.lifecycleStatus === WORKOUT_LIFECYCLE_STATUS.DRAFT) {
+        showWorkoutSuccess("Rascunho salvo", "A ficha está disponível para revisão.");
+      } else {
+        showWorkoutSuccess("Treino salvo", "A ficha foi atualizada.");
+      }
       return true;
     } catch (error) {
       console.error(error);
       setErro(criarErroTreinos("save", error));
-      toast.erro(
-        "Não foi possível salvar o treino",
-        "Tente novamente em alguns instantes."
-      );
       return false;
     }
+  }
+
+  function showWorkoutSuccess(titulo, descricao) {
+    toast.showToast({ titulo, descricao, tipo: "sucesso", group: "workout-operation" });
   }
 
   async function duplicarTreino(treino) {

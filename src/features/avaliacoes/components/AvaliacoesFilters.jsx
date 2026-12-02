@@ -11,6 +11,7 @@ function AvaliacoesFilters({
       <input
         className="app-input"
         data-testid="avaliacoes-search"
+        aria-label="Buscar avaliações por nome do aluno"
         placeholder="Buscar por nome do aluno"
         value={busca}
         onChange={(event) => onBuscaChange(event.target.value)}
@@ -19,6 +20,7 @@ function AvaliacoesFilters({
       <select
         className="app-select"
         data-testid="avaliacoes-student-filter"
+        aria-label="Filtrar por aluno"
         value={filtroAluno}
         onChange={(event) => onFiltroAlunoChange(event.target.value)}
         style={styles.campo}

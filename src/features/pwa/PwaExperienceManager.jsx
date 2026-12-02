@@ -215,6 +215,7 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
         actionRef={installActionRef}
         hideBannerChecked={hideBannerChecked}
         onHideBannerChange={setHideBannerChecked}
+        professionalInstall={role === "professional"}
       />
     );
   }
@@ -244,12 +245,13 @@ function PwaPanel({
   actionRef,
   hideBannerChecked = false,
   onHideBannerChange,
+  professionalInstall = false,
 }) {
   const hasHideBannerOption = typeof onHideBannerChange === "function";
 
   return (
     <section
-      className="pwa-panel"
+      className={`pwa-panel${professionalInstall ? " pwa-panel-professional-install" : ""}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby="pwa-panel-title"

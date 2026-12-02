@@ -21,7 +21,7 @@ function FinanceiroTable({
   visaoAcompanhamento,
 }) {
   return (
-    <div className="app-table-scroll desktop-table financeiro-table">
+    <div className="app-table-scroll desktop-table financeiro-table" role="region" aria-label="Tabela de pagamentos" aria-describedby="financeiro-table-scroll-hint" tabIndex={0}>
       <table className="app-table financeiro-desktop-table" style={styles.tabela}>
         <colgroup>
           <col className="financeiro-col-aluno" />
@@ -42,7 +42,7 @@ function FinanceiroTable({
             <th style={styles.header}>Plano</th>
             <th className="cell-nowrap" style={styles.header}>Contrato</th>
             <th className="cell-nowrap" style={styles.header}>Parcela</th>
-            <th className="cell-nowrap" style={styles.header}>Valor parcela</th>
+            <th style={styles.header}>Valor parcela</th>
             <th className="cell-nowrap" style={styles.header}>Recebido</th>
             <th className="cell-nowrap" style={styles.header}>Vencimento</th>
             <th style={styles.header}>Cobrança</th>
@@ -201,7 +201,7 @@ function VencimentoInfo({ registro }) {
   return (
     <span className="financeiro-pagamento-info">
       <span>Parcela</span>
-      <strong>{formatarData(registro.proximoVencimento)}</strong>
+        <strong className="financeiro-payment-date">{formatarData(registro.proximoVencimento)}</strong>
     </span>
   );
 }
@@ -211,7 +211,7 @@ function PagamentoInfo({ registro }) {
     return (
       <span className="financeiro-pagamento-info">
         <span>Pago</span>
-        <strong>{formatarData(registro.pagamentoCiclo?.dataPagamento)}</strong>
+        <strong className="financeiro-payment-date">{formatarData(registro.pagamentoCiclo?.dataPagamento)}</strong>
       </span>
     );
   }
@@ -227,7 +227,7 @@ function PagamentoInfo({ registro }) {
   return (
     <span className="financeiro-pagamento-info">
       <span>Recebido em</span>
-      <strong>{formatarData(registro.pagamentoCiclo?.dataPagamento)}</strong>
+      <strong className="financeiro-payment-date">{formatarData(registro.pagamentoCiclo?.dataPagamento)}</strong>
     </span>
   );
 }
@@ -243,7 +243,7 @@ function PagamentoParceladoInfo({ registro }) {
     return (
       <span className="financeiro-pagamento-info">
         <span>Próxima parcela {registro.proximaParcela}/{registro.totalParcelas}</span>
-        <strong>Vence em {formatarData(registro.proximoVencimento)}</strong>
+        <strong>Vence em <span className="financeiro-payment-date">{formatarData(registro.proximoVencimento)}</span></strong>
       </span>
     );
   }
@@ -253,11 +253,11 @@ function PagamentoParceladoInfo({ registro }) {
       <span>
         Parcela paga {registro.ultimaParcelaPaga}/{registro.totalParcelas}
       </span>
-      <strong>Pago em {formatarData(registro.dataUltimoPagamento)}</strong>
+      <strong>Pago em <span className="financeiro-payment-date">{formatarData(registro.dataUltimoPagamento)}</span></strong>
       {!registro.quitado && (
         <span>
           Próxima {registro.proximaParcela}/{registro.totalParcelas} em{" "}
-          {formatarData(registro.proximoVencimento)}
+          <span className="financeiro-payment-date">{formatarData(registro.proximoVencimento)}</span>
         </span>
       )}
     </span>

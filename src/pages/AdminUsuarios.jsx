@@ -4,6 +4,7 @@ import EmptyState from "../components/EmptyState";
 import LoadingState from "../components/LoadingState";
 import LoadingFallback from "../components/LoadingFallback";
 import PageHero from "../components/PageHero";
+import AccessibleModal from "../components/AccessibleModal";
 import TableActions, { TableActionItem } from "../components/TableActions";
 import { useConfirm } from "../hooks/useConfirm";
 import { formatarData } from "../data/alunosUtils";
@@ -301,47 +302,48 @@ function AdminUsuarios() {
 
       <main className="admin-users-page app-main page-container" style={conteudo}>
         <PageHero
+          variant="operational"
           eyebrow="ADMINISTRAÇÃO"
-          title="Operacao comercial"
-          description="Acompanhe liberacoes beta, assinaturas, vencimentos e bloqueios sem misturar billing SaaS com financeiro dos alunos."
+          title="Operação comercial"
+          description="Acompanhe liberações beta, assinaturas, vencimentos e bloqueios de profissionais."
           actions={
-            <button onClick={carregarUsuarios} style={botaoSecundario}>
+            <button type="button" className="app-button app-button-secondary" onClick={carregarUsuarios} disabled={carregando} aria-busy={carregando}>
               Atualizar lista
             </button>
           }
         />
 
-        <div className="admin-summary-grid" style={cards}>
+        <div className="admin-summary-grid" style={cards} aria-label="Resumo das contas comerciais">
           <CardResumo titulo="Total" valor={resumo.total} />
-          <CardResumo titulo="Aguardando" valor={resumo.aguardando} destaque="#f59e0b" />
-          <CardResumo titulo="Ativos" valor={resumo.ativos} destaque="#16a34a" />
-          <CardResumo titulo="Beta/Teste" valor={resumo.betaTeste} destaque="#2563eb" />
+          <CardResumo titulo="Aguardando" valor={resumo.aguardando} tone="warning" />
+          <CardResumo titulo="Ativos" valor={resumo.ativos} tone="success" />
+          <CardResumo titulo="Beta/Teste" valor={resumo.betaTeste} tone="info" />
           <CardResumo
-            titulo="Proximos do vencimento"
+            titulo="Próximos do vencimento"
             valor={resumo.proximosVencimento}
-            destaque="#b45309"
+            tone="warning"
           />
-          <CardResumo titulo="Em tolerancia" valor={resumo.grace} destaque="#b45309" />
-          <CardResumo titulo="Suspensos" valor={resumo.suspensos} destaque="#dc2626" />
+          <CardResumo titulo="Em tolerância" valor={resumo.grace} tone="warning" />
+          <CardResumo titulo="Suspensos" valor={resumo.suspensos} tone="danger" />
           <CardResumo
             titulo="Cancelamento agendado"
             valor={resumo.cancelamentoAgendado}
-            destaque="#6b7280"
+            tone="muted"
           />
-          <CardResumo titulo="Vencidos" valor={resumo.vencidos} destaque="#dc2626" />
-          <CardResumo titulo="Cancelados" valor={resumo.cancelados} destaque="#6b7280" />
-          <CardResumo titulo="Bloqueados" valor={resumo.bloqueados} destaque="#dc2626" />
+          <CardResumo titulo="Vencidos" valor={resumo.vencidos} tone="danger" />
+          <CardResumo titulo="Cancelados" valor={resumo.cancelados} tone="muted" />
+          <CardResumo titulo="Bloqueados" valor={resumo.bloqueados} tone="danger" />
         </div>
 
-        <div style={avisoOperacional}>
-          Pagamentos SaaS sao confirmados fora do Aruka neste ciclo. O acesso
+        <div className="admin-operational-note" style={avisoOperacional}>
+          Pagamentos SaaS são confirmados fora do Aruka. O acesso
           dos alunos continua independente do estado comercial do profissional.
         </div>
 
-        {erro && <div className="app-error">{erro}</div>}
-        {mensagem && <div className="app-success">{mensagem}</div>}
+        {erro && <div className="app-error" role="alert">{erro}</div>}
+        {mensagem && <div className="app-success" role="status">{mensagem}</div>}
 
-        <section style={painel}>
+        <section className="app-card admin-users-panel" style={painel} aria-busy={carregando}>
           <div style={listaTopo}>
             <div>
               <h2>Profissionais e contas comerciais</h2>
@@ -350,8 +352,10 @@ function AdminUsuarios() {
               </p>
             </div>
 
-            <div className="app-filter-grid admin-filters" style={filtros}>
+            <div className="app-filter-grid admin-filters">
               <input
+                className="app-input"
+                aria-label="Buscar usuários por nome ou e-mail"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
                 placeholder="Buscar por nome ou e-mail"
@@ -359,6 +363,8 @@ function AdminUsuarios() {
               />
 
               <select
+                className="app-select"
+                aria-label="Filtrar usuários por situação comercial"
                 value={filtro}
                 onChange={(e) => setFiltro(e.target.value)}
                 style={campoFiltro}
@@ -370,7 +376,7 @@ function AdminUsuarios() {
                 ))}
               </select>
 
-              <button onClick={limparFiltros} style={botaoSecundario}>
+              <button type="button" className="app-button app-button-secondary" onClick={limparFiltros}>
                 Limpar
               </button>
             </div>
@@ -398,7 +404,7 @@ function AdminUsuarios() {
                       <LoadingState texto="Carregando usuários..." />
                     </td>
                   </tr>
-                ) : usuariosFiltrados.length === 0 ? (
+                ) : erro && usuarios.length === 0 ? null : usuariosFiltrados.length === 0 ? (
                   <tr>
                     <td style={estadoVazio} colSpan="8">
                       <EmptyState
@@ -417,12 +423,12 @@ function AdminUsuarios() {
                       onBeta={liberarComoBeta}
                       onBloquear={bloquearUsuario}
                       onCancelarAssinatura={cancelarAssinatura}
-                      onEditar={setUsuarioEditando}
+                      onEditar={(usuario) => { setErro(""); setUsuarioEditando(usuario); }}
                       onLifecycle={executarLifecycle}
                       onReativar={reativarUsuario}
                       onRemoverAdmin={removerAdmin}
                       onTornarAdmin={tornarAdmin}
-                      onTransferir={setUsuarioTransferindo}
+                      onTransferir={(usuario) => { setErro(""); setUsuarioTransferindo(usuario); }}
                     />
                   ))
                 )}
@@ -435,7 +441,7 @@ function AdminUsuarios() {
               <div className="mobile-list-card">
                 <LoadingState texto="Carregando usuários..." />
               </div>
-            ) : usuariosFiltrados.length === 0 ? (
+            ) : erro && usuarios.length === 0 ? null : usuariosFiltrados.length === 0 ? (
               <div className="mobile-list-card">
                 <EmptyState
                   titulo="Nenhum usuário encontrado."
@@ -452,12 +458,12 @@ function AdminUsuarios() {
                   onBeta={liberarComoBeta}
                   onBloquear={bloquearUsuario}
                   onCancelarAssinatura={cancelarAssinatura}
-                  onEditar={setUsuarioEditando}
+                  onEditar={(usuario) => { setErro(""); setUsuarioEditando(usuario); }}
                   onLifecycle={executarLifecycle}
                   onReativar={reativarUsuario}
                   onRemoverAdmin={removerAdmin}
                   onTornarAdmin={tornarAdmin}
-                  onTransferir={setUsuarioTransferindo}
+                  onTransferir={(usuario) => { setErro(""); setUsuarioTransferindo(usuario); }}
                 />
               ))
             )}
@@ -468,6 +474,7 @@ function AdminUsuarios() {
       {usuarioEditando && (
         <Suspense fallback={<LoadingFallback texto="Carregando formulário..." variant="modal" />}>
           <AdminUsuarioModal
+            erroExterno={erro}
             usuario={usuarioEditando}
             onClose={() => setUsuarioEditando(null)}
             onSave={salvarEdicao}
@@ -478,6 +485,7 @@ function AdminUsuarios() {
 
       {usuarioTransferindo && (
         <TransferirAcessoModal
+          erroExterno={erro}
           usuario={usuarioTransferindo}
           onClose={() => setUsuarioTransferindo(null)}
           onSave={transferirAcesso}
@@ -652,7 +660,7 @@ function UsuarioCard({
         </span>
       </div>
       <div className="card-row">
-        <span className="card-label">Atencao</span>
+        <span className="card-label">Atenção</span>
         <span className={classeBadgeAtencao(estado.attentionTone)}>
           {estado.attentionLabel}
         </span>
@@ -750,7 +758,7 @@ function UsuarioCard({
   );
 }
 
-function TransferirAcessoModal({ usuario, onClose, onSave, salvando }) {
+function TransferirAcessoModal({ usuario, onClose, onSave, salvando, erroExterno }) {
   const [novoEmail, setNovoEmail] = useState("");
   const [identidadeValidada, setIdentidadeValidada] = useState(false);
   const [confirmacao, setConfirmacao] = useState("");
@@ -792,22 +800,30 @@ function TransferirAcessoModal({ usuario, onClose, onSave, salvando }) {
   }
 
   return (
-    <div style={modalOverlay}>
-      <form onSubmit={enviar} style={modalTransferencia}>
-        <div style={modalTopo}>
-          <div>
-            <h2 style={modalTitulo}>Transferir acesso da conta</h2>
-            <p style={modalTexto}>
-              Altere o e-mail de login mantendo a conta e os dados vinculados.
-            </p>
-          </div>
-          <button type="button" onClick={onClose} style={botaoSecundario}>
-            Cancelar
+    <AccessibleModal
+      isOpen
+      onClose={onClose}
+      title="Transferir acesso da conta"
+      description="Altere o e-mail de login mantendo a conta e os dados vinculados."
+      className="professional-form-overlay"
+      contentClassName="professional-form-dialog admin-transfer-modal"
+      closeOnOverlayClick={false}
+      closeOnEscape={!salvando}
+      showCloseButton={!salvando}
+      data-testid="admin-transfer"
+      footer={
+        <>
+          <button className="app-button app-button-secondary" type="button" onClick={onClose} disabled={salvando}>Cancelar</button>
+          <button className="app-button app-button-danger" type="submit" form="admin-transfer-form" disabled={salvando} aria-busy={salvando}>
+            {salvando ? "Transferindo..." : "Transferir acesso"}
           </button>
-        </div>
-
-        <div style={resumoTransferencia}>
-          <InfoTransferencia label="Nome do usuario" valor={usuario.nome || "Sem nome"} />
+        </>
+      }
+    >
+      <form id="admin-transfer-form" onSubmit={enviar} className="admin-transfer-form">
+        {(erro || erroExterno) && <div className="app-error" role="alert">{erro || erroExterno}</div>}
+        <div className="admin-transfer-summary" style={resumoTransferencia}>
+          <InfoTransferencia label="Nome do usuário" valor={usuario.nome || "Sem nome"} />
           <InfoTransferencia label="E-mail atual" valor={usuario.email} />
           <InfoTransferencia
             label="Estado comercial"
@@ -849,18 +865,8 @@ function TransferirAcessoModal({ usuario, onClose, onSave, salvando }) {
           />
         </label>
 
-        {erro && <div style={erroBox}>{erro}</div>}
-
-        <div style={modalAcoes}>
-          <button type="button" onClick={onClose} style={botaoSecundario} disabled={salvando}>
-            Cancelar
-          </button>
-          <button type="submit" style={botaoPerigo} disabled={salvando}>
-            {salvando ? "Transferindo..." : "Transferir acesso"}
-          </button>
-        </div>
       </form>
-    </div>
+    </AccessibleModal>
   );
 }
 
@@ -873,11 +879,11 @@ function InfoTransferencia({ label, valor }) {
   );
 }
 
-function CardResumo({ titulo, valor, destaque = "#111827" }) {
+function CardResumo({ titulo, valor, tone }) {
   return (
-    <div style={card}>
+    <div className="app-card admin-summary-card" data-tone={tone} style={card}>
       <span style={cardTitulo}>{titulo}</span>
-      <strong style={{ ...cardValor, color: destaque }}>{valor}</strong>
+      <strong style={cardValor}>{valor}</strong>
     </div>
   );
 }
@@ -960,16 +966,6 @@ const cardValor = {
   marginTop: "10px",
 };
 
-const erroBox = {
-  background: "#fef2f2",
-  border: "1px solid #fecaca",
-  borderRadius: "8px",
-  color: "#991b1b",
-  fontWeight: "700",
-  marginTop: "16px",
-  padding: "12px",
-};
-
 const painel = {
   background: "white",
   border: "1px solid #e5e7eb",
@@ -990,12 +986,6 @@ const subtituloLista = {
   color: "#6b7280",
   fontSize: "14px",
   marginTop: "5px",
-};
-
-const filtros = {
-  display: "flex",
-  gap: "10px",
-  flexWrap: "wrap",
 };
 
 const campoFiltro = {
@@ -1047,59 +1037,6 @@ const estadoVazio = {
   textAlign: "center",
 };
 
-const botaoSecundario = {
-  background: "#e5e7eb",
-  color: "#111827",
-  border: "none",
-  borderRadius: "8px",
-  cursor: "pointer",
-  fontWeight: "700",
-  padding: "10px 14px",
-};
-
-const modalOverlay = {
-  alignItems: "center",
-  background: "rgba(15, 23, 42, 0.58)",
-  display: "flex",
-  inset: 0,
-  justifyContent: "center",
-  padding: "20px",
-  position: "fixed",
-  zIndex: 60,
-};
-
-const modalTransferencia = {
-  background: "white",
-  borderRadius: "12px",
-  boxShadow: "0 24px 70px rgba(15, 23, 42, 0.3)",
-  display: "grid",
-  gap: "16px",
-  maxHeight: "calc(100vh - 40px)",
-  overflowY: "auto",
-  padding: "22px",
-  width: "min(620px, 100%)",
-};
-
-const modalTopo = {
-  alignItems: "flex-start",
-  display: "flex",
-  gap: "16px",
-  justifyContent: "space-between",
-};
-
-const modalTitulo = {
-  color: "#111827",
-  fontSize: "22px",
-  margin: 0,
-};
-
-const modalTexto = {
-  color: "#6b7280",
-  fontSize: "14px",
-  lineHeight: 1.45,
-  marginTop: "6px",
-};
-
 const resumoTransferencia = {
   background: "#f8fafc",
   border: "1px solid #e5e7eb",
@@ -1148,23 +1085,6 @@ const checkboxLinha = {
   fontWeight: "700",
   gap: "10px",
   lineHeight: 1.4,
-};
-
-const modalAcoes = {
-  display: "flex",
-  flexWrap: "wrap",
-  gap: "10px",
-  justifyContent: "flex-end",
-};
-
-const botaoPerigo = {
-  background: "#dc2626",
-  border: "none",
-  borderRadius: "8px",
-  color: "white",
-  cursor: "pointer",
-  fontWeight: "800",
-  padding: "10px 14px",
 };
 
 export default AdminUsuarios;

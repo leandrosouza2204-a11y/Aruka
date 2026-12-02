@@ -93,7 +93,7 @@ function TreinosList() {
         >
           <div className="app-card-header" style={styles.libraryHeader}>
             <div>
-              <span style={styles.libraryEyebrow}>Biblioteca</span>
+              <span className="treinos-library-eyebrow" style={styles.libraryEyebrow}>Biblioteca</span>
               <h2 style={styles.libraryTitle}>Biblioteca de treinos</h2>
               <p style={styles.librarySubtitle}>
                 Gerencie as rotinas criadas para seus alunos.
@@ -172,7 +172,7 @@ function TreinosList() {
             data-testid="treinos-empty-state"
             style={styles.semTreinoCard}
           >
-            <div style={styles.semTreinoIcone}>
+            <div className="treino-library-icon" style={styles.semTreinoIcone}>
               <Dumbbell size={22} />
             </div>
             <div>
@@ -830,10 +830,6 @@ const detalhesCard = {
 };
 
 const detalhesHero = {
-  background:
-    "linear-gradient(135deg, rgba(15, 23, 42, 0.99), rgba(29, 78, 216, 0.94))",
-  boxShadow: "0 18px 42px rgba(30, 64, 175, 0.22)",
-  color: "white",
   display: "flex",
   justifyContent: "space-between",
   alignItems: "flex-start",
@@ -850,7 +846,6 @@ const detalhesTitulo = {
 };
 
 const detalhesEyebrow = {
-  color: "#bfdbfe",
   display: "block",
   fontSize: "12px",
   fontWeight: "850",
@@ -860,7 +855,6 @@ const detalhesEyebrow = {
 };
 
 const detalhesSubtitulo = {
-  color: "rgba(255, 255, 255, 0.76)",
   fontSize: "15px",
   marginTop: "8px",
 };

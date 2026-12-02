@@ -30,6 +30,7 @@ function Planos() {
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
+  const [erroFormulario, setErroFormulario] = useState("");
   const toast = useToast();
   const { confirmar } = useConfirm();
 
@@ -69,11 +70,13 @@ function Planos() {
   }, [busca, filtroStatus, planos]);
 
   function abrirNovoPlano() {
+    setErroFormulario("");
     setPlanoEditando(null);
     setModalAberto(true);
   }
 
   function abrirEdicao(plano) {
+    setErroFormulario("");
     setPlanoEditando(plano);
     setModalAberto(true);
   }
@@ -85,7 +88,7 @@ function Planos() {
 
   async function salvarPlano(plano) {
     setSalvando(true);
-    setErro("");
+    setErroFormulario("");
 
     try {
       if (planoEditando) {
@@ -99,15 +102,9 @@ function Planos() {
       fecharModal();
     } catch (error) {
       console.error(error);
-      const planoDuplicado = erroEhPlanoDuplicado(error);
-      const mensagem = planoDuplicado ? MENSAGEM_PLANO_DUPLICADO : error.message;
-
-      setErro(`Erro ao salvar plano: ${mensagem}`);
-      if (planoDuplicado) {
-        toast.erro("Nome de plano duplicado", "Já existe um plano com esse nome.");
-        return;
-      }
-      toast.erro("Não foi possível salvar o plano", "Tente novamente em alguns instantes.");
+      setErroFormulario(erroEhPlanoDuplicado(error)
+        ? MENSAGEM_PLANO_DUPLICADO
+        : "Não foi possível salvar o plano. Tente novamente em alguns instantes.");
     } finally {
       setSalvando(false);
     }
@@ -157,26 +154,46 @@ function Planos() {
     setFiltroStatus("todos");
   }
 
+  const filtrosAtivos = Boolean(busca.trim()) || filtroStatus !== "todos";
+  const estadoSemPlanos = filtrosAtivos ? (
+    <EmptyState
+      titulo="Nenhum plano encontrado."
+      descricao="Ajuste a busca ou limpe os filtros."
+      acaoLabel="Limpar filtros"
+      onAcao={limparFiltros}
+    />
+  ) : (
+    <EmptyState
+      titulo="Nenhum plano criado."
+      descricao="Crie planos para padronizar duração, valor e disponibilidade."
+      acaoLabel="Novo plano"
+      onAcao={abrirNovoPlano}
+    />
+  );
+
   return (
     <div className="app-shell" style={{ display: "flex" }}>
       <Sidebar />
 
-      <div className="planos-page app-main page-container" style={conteudo}>
+      <main className="planos-page app-main page-container" style={conteudo}>
         <PageHero
+          variant="operational"
           eyebrow="PLANOS"
           title="Planos personalizados"
           description="Cadastre e gerencie planos, valores e parcelamentos da sua consultoria."
           meta={`${planosFiltrados.length} de ${planos.length} planos exibidos`}
           actions={
-            <button onClick={abrirNovoPlano} style={botaoPrimario}>
-              + Novo Plano
+            <button type="button" className="app-button app-button-primary" onClick={abrirNovoPlano}>
+              + Novo plano
             </button>
           }
         />
 
-        <section className="app-card" style={listaCard}>
+        <section className="app-card planos-filter-card" style={listaCard} aria-label="Filtros de planos">
           <div className="app-filter-grid planos-filtros" style={filtros}>
             <input
+              className="app-input"
+              aria-label="Buscar por plano"
               placeholder="Buscar por plano"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
@@ -184,6 +201,8 @@ function Planos() {
             />
 
             <select
+              className="app-select"
+              aria-label="Filtrar por situação"
               value={filtroStatus}
               onChange={(e) => setFiltroStatus(e.target.value)}
               style={campo}
@@ -193,13 +212,13 @@ function Planos() {
               <option value="inativos">Inativos</option>
             </select>
 
-            <button onClick={limparFiltros} style={botaoSecundario}>
+            <button type="button" className="app-button app-button-secondary" onClick={limparFiltros}>
               Limpar
             </button>
           </div>
         </section>
 
-        {erro && <div className="app-error">{erro}</div>}
+        {erro && <div className="app-error" role="alert">{erro}</div>}
 
         <div className="app-table-scroll desktop-table planos-table">
           <table className="app-table" style={tabela}>
@@ -269,12 +288,7 @@ function Planos() {
               {!carregando && planosFiltrados.length === 0 && (
                 <tr>
                   <td style={estadoVazio} colSpan="7">
-                    <EmptyState
-                      titulo="Nenhum plano criado."
-                      descricao="Crie planos para padronizar duração, valor e disponibilidade."
-                      acaoLabel="Novo plano"
-                      onAcao={() => setModalAberto(true)}
-                    />
+                    {estadoSemPlanos}
                   </td>
                 </tr>
               )}
@@ -289,12 +303,7 @@ function Planos() {
             </div>
           ) : planosFiltrados.length === 0 ? (
             <div className="mobile-list-card">
-              <EmptyState
-                titulo="Nenhum plano criado."
-                descricao="Crie planos para padronizar duração, valor e disponibilidade."
-                acaoLabel="Novo plano"
-                onAcao={() => setModalAberto(true)}
-              />
+              {estadoSemPlanos}
             </div>
           ) : (
             planosFiltrados.map((plano) => (
@@ -315,12 +324,13 @@ function Planos() {
               plano={planoEditando}
               planosExistentes={planos}
               salvando={salvando}
+              erroFormulario={erroFormulario}
               onClose={fecharModal}
               onSave={salvarPlano}
             />
           </Suspense>
         )}
-      </div>
+      </main>
     </div>
   );
 }
@@ -329,10 +339,7 @@ function PlanoCard({ plano, onEditar, onAlternarStatus, onExcluir }) {
   return (
     <article className="mobile-list-card plano-mobile-card">
       <div className="mobile-card-header">
-        <div>
-          <span className="card-label">Nome do plano</span>
-          <strong className="card-value card-title">{plano.nome || "-"}</strong>
-        </div>
+        <h2 className="card-value card-title">{plano.nome || "-"}</h2>
         <span
           className={`status-badge ${
             plano.ativo ? "status-badge-success" : "status-badge-muted"
@@ -342,24 +349,21 @@ function PlanoCard({ plano, onEditar, onAlternarStatus, onExcluir }) {
         </span>
       </div>
 
-      <div className="card-row card-row-block">
-        <span className="card-label">Descrição</span>
-        <strong className="card-value">{plano.descricao || "-"}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Duração</span>
-        <strong className="card-value">
-          {plano.duracaoMeses} {plano.duracaoMeses === 1 ? "mês" : "meses"}
-        </strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Valor</span>
-        <strong className="card-value card-money">{formatarMoeda(plano.valor)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Parcelamento</span>
-        <strong className="card-value">{formatarParcelamento(plano)}</strong>
-      </div>
+      {plano.descricao && <p className="app-muted plano-card-description">{plano.descricao}</p>}
+      <dl className="plano-card-values">
+        <div>
+          <dt className="card-label">Duração</dt>
+          <dd className="card-value">{plano.duracaoMeses} {plano.duracaoMeses === 1 ? "mês" : "meses"}</dd>
+        </div>
+        <div>
+          <dt className="card-label">Valor total</dt>
+          <dd className="card-value card-money">{formatarMoeda(plano.valor)}</dd>
+        </div>
+        <div className="plano-card-installments">
+          <dt className="card-label">Parcelamento</dt>
+          <dd className="card-value">{formatarParcelamento(plano)}</dd>
+        </div>
+      </dl>
 
       <div className="card-actions">
         <button
@@ -453,25 +457,6 @@ const estadoVazio = {
   ...celula,
   color: "#6b7280",
   textAlign: "center",
-};
-
-const botaoPrimario = {
-  background: "#111827",
-  color: "white",
-  border: "none",
-  padding: "11px 14px",
-  borderRadius: "8px",
-  cursor: "pointer",
-  fontWeight: "700",
-};
-
-const botaoSecundario = {
-  background: "#e5e7eb",
-  color: "#111827",
-  border: "none",
-  padding: "8px 12px",
-  borderRadius: "6px",
-  cursor: "pointer",
 };
 
 export default Planos;

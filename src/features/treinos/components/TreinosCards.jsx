@@ -10,11 +10,13 @@ import TableActions, { TableActionItem } from "../../../components/TableActions"
 import { formatarData } from "../hooks/useTreinosPage";
 import {
   getWorkoutPrimaryLifecycleAction,
+  getWorkoutLifecycleActions,
   getWorkoutRelevantDate,
 } from "../utils/workoutLifecyclePresentation";
 import TreinosEmptyState from "./TreinosEmptyState";
 import WorkoutLifecycleActionItems from "./WorkoutLifecycleActions";
 import WorkoutLifecycleBadge from "./WorkoutLifecycleBadge";
+import { fitnessLabel } from "../../../utils/fitnessPresentation";
 
 function TreinosCards({
   acaoTreino,
@@ -34,7 +36,7 @@ function TreinosCards({
 }) {
   if (carregando) {
     return (
-      <div style={styles.libraryLoading}>
+      <div className="treinos-library-loading" style={styles.libraryLoading}>
         <LoadingState texto="Carregando treinos..." />
       </div>
     );
@@ -65,6 +67,7 @@ function TreinosCards({
         const temAcaoEmAndamento = Boolean(acaoTreino || lifecycleActionInProgress);
         const dataRelevante = getWorkoutRelevantDate(treino);
         const primaryAction = getWorkoutPrimaryLifecycleAction(treino);
+        const hasMoreActions = getWorkoutLifecycleActions(treino).some((action) => action !== primaryAction);
 
         return (
           <article
@@ -78,7 +81,7 @@ function TreinosCards({
             }}
           >
             <div style={styles.treinoCardTop}>
-              <div style={styles.treinoCardIcon}>
+              <div className="treino-library-icon" style={styles.treinoCardIcon}>
                 <Dumbbell size={18} />
               </div>
               <WorkoutLifecycleBadge treino={treino} />
@@ -86,18 +89,18 @@ function TreinosCards({
 
             <div>
               <h3 style={styles.treinoCardTitulo}>{treino.rotina || "Ficha de treino"}</h3>
-          <p style={styles.treinoCardAluno}>{treino.aluno || "Aluno não informado"}</p>
+              <p className="app-muted" style={styles.treinoCardAluno}>{treino.aluno || "Aluno não informado"}</p>
             </div>
 
             <div style={styles.treinoBadges}>
               <Badge icon={<Target size={13} />} texto={treino.objetivo || "Sem objetivo"} />
-              <Badge icon={<Layers3 size={13} />} texto={treino.nivel || "Sem nivel"} />
+              <Badge icon={<Layers3 size={13} />} texto={fitnessLabel(treino.nivel) || "Sem nível"} />
             </div>
 
-            <div style={styles.treinoMetaGrid}>
+            <div className="treino-library-meta-grid" style={styles.treinoMetaGrid}>
               <Meta
                 icon={<CalendarClock size={15} />}
-                label="Revisao"
+                label="Revisão"
                 valor={formatarData(dataRelevante.value)}
                 styles={styles}
                 labelOverride={dataRelevante.label}
@@ -125,7 +128,7 @@ function TreinosCards({
                 <Eye size={15} />
                 {primaryActionLabel(primaryAction, lifecycleActionInProgress)}
               </button>
-              <TableActions label={`Mais acoes de ${treino.rotina || "treino"}`} testIdPrefix="treino">
+              {hasMoreActions && <TableActions label={`Mais ações de ${treino.rotina || "treino"}`} testIdPrefix="treino">
                 <WorkoutLifecycleActionItems
                   ItemComponent={TableActionItem}
                   actionInProgress={lifecycleActionInProgress || acaoAtual}
@@ -137,7 +140,7 @@ function TreinosCards({
                     else onLifecycleAction(action, selectedWorkout);
                   }}
                 />
-              </TableActions>
+              </TableActions>}
             </div>
           </article>
         );

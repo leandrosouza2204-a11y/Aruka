@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { visibleNavigationGroups } from "../src/components/professionalNavigation.js";
 
 const migration = read("supabase/migrations/20261021001403_professional_agenda.sql");
 const grantMigration = read("supabase/migrations/20261021153551_agenda_least_privilege_grants.sql");
@@ -36,9 +37,24 @@ for (const rpc of ["agenda_criar_compromisso", "agenda_atualizar_compromisso", "
 }
 
 assert.match(app, /path="\/agenda"[\s\S]*?<ProfessionalRoute>[\s\S]*?<Agenda \/>/, "agenda route must require professional access");
-assert.match(sidebar, /to="\/agenda"[\s\S]*?label="Agenda"/, "desktop sidebar must expose Agenda");
-assert.match(mobileNav, /mobile-more-list[\s\S]*?to="\/agenda"/, "mobile Agenda must live under Mais");
-assert.doesNotMatch(mobileNav, /<BottomLink[\s\S]{0,120}to="\/agenda"/, "Agenda must not become a sixth fixed mobile tab");
+const professionalGroups = visibleNavigationGroups({ professional: true, admin: false });
+const desktopAgenda = professionalGroups.flatMap(group => group.items).filter(item => item.to === "/agenda");
+assert.deepEqual(desktopAgenda.map(item => item.label), ["Agenda"], "desktop sidebar must expose Agenda once");
+assert.match(sidebar, /visibleNavigationGroups\([^)]+\)\.map\(group[\s\S]*?group\.items\.map[\s\S]*?<MenuLink key=\{to\} to=\{to\}[^\n]*label=\{label\}/, "sidebar must render the shared professional navigation");
+assert.deepEqual(
+  professionalGroups[0].items.map(item => item.to),
+  ["/dashboard", "/agenda", "/alunos", "/financeiro"],
+  "Agenda must be one of the four primary mobile links beside Mais",
+);
+assert.ok(professionalGroups.slice(1).every(group => group.items.every(item => item.to !== "/agenda")), "Mais must not duplicate Agenda");
+const mobileBar = mobileNav.match(/className="mobile-bottom-nav">([\s\S]*?)<\/nav>/)?.[1] ?? "";
+assert.match(mobileBar, /visibleNavigationGroups\([^)]+\)\[0\]\.items\.map[\s\S]*?<BottomLink key=\{to\}[^\n]*to=\{to\}/, "the mobile bar must render the primary links");
+assert.match(mobileBar, /<span>Mais<\/span>/, "Mais must remain available in the mobile bar");
+assert.match(mobileNav, /className="mobile-more-list">[\s\S]*?visibleNavigationGroups\([^)]+\)\.slice\(1\)\.map/, "Mais must use the remaining navigation groups");
+assert.ok(
+  visibleNavigationGroups({ professional: false, admin: false }).every(group => group.items.every(item => item.to !== "/agenda")),
+  "the Agenda link must stay hidden without professional access",
+);
 assert.match(page, /\['dia', 'Dia'\],[\s\S]*\['semana', 'Semana'\],[\s\S]*\['mes', 'Mês'\]/, "day/week/month views must be available");
 assert.match(form, /Somente esta ocorrência/);
 assert.match(form, /Esta e as próximas da série/);

@@ -4,7 +4,7 @@ import ModalBase from "./ModalBase";
 
 function RelatorioGeralModal({ ranking, onClose, styles }) {
   return (
-    <ModalBase onClose={onClose} styles={styles} size="xl">
+    <ModalBase onClose={onClose} styles={styles} size="xl" contentClassName="financeiro-general-report-modal">
       <div className="financeiro-modal-topo" style={styles.modalTopo}>
         <div>
           <h2 style={styles.modalTitulo}>Relatórios financeiros</h2>

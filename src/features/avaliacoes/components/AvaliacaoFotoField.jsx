@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 const ACCEPT = "image/jpeg,image/png,image/webp";
 const TIPOS_PERMITIDOS = new Set(["image/jpeg", "image/png", "image/webp"]);
 const TAMANHO_MAXIMO = 8 * 1024 * 1024;
-const MENSAGEM_ERRO = "Selecione uma imagem JPG, PNG ou WEBP de ate 8 MB.";
+const MENSAGEM_ERRO = "Selecione uma imagem JPG, PNG ou WEBP de até 8 MB.";
 
 function AvaliacaoFotoField({
   label,
@@ -16,6 +16,7 @@ function AvaliacaoFotoField({
   id,
 }) {
   const inputRef = useRef(null);
+  const actionRef = useRef(null);
   const [erro, setErro] = useState("");
   const temPreview = Boolean(previewUrl);
   const nomeArquivo = value?.name || "";
@@ -37,20 +38,23 @@ function AvaliacaoFotoField({
 
     setErro("");
     onFileChange?.(arquivo);
+    requestAnimationFrame(() => actionRef.current?.focus());
   }
 
   function removerFoto() {
     setErro("");
     onRemove?.();
+    requestAnimationFrame(() => actionRef.current?.focus());
   }
 
   return (
-    <div style={container}>
+    <div className="assessment-photo-field" style={container}>
       <span style={labelStyle}>{label}</span>
       <input
         ref={inputRef}
         id={id}
         type="file"
+        tabIndex={-1}
         accept={accept}
         disabled={disabled}
         onChange={handleChange}
@@ -58,26 +62,26 @@ function AvaliacaoFotoField({
       />
 
       {temPreview ? (
-        <div style={previewBox}>
-          <img src={previewUrl} alt={`Preview de ${label}`} style={imagem} />
+        <div className="assessment-photo-preview" style={previewBox}>
+          <img src={previewUrl} alt={`Prévia de ${label.toLowerCase()}`} style={imagem} />
           <div style={acoes}>
-            <button type="button" onClick={abrirSeletor} disabled={disabled} style={botaoSecundario}>
+            <button ref={actionRef} className="app-button app-button-secondary" type="button" onClick={abrirSeletor} disabled={disabled} style={botaoSecundario}>
               Trocar imagem
             </button>
-            <button type="button" onClick={removerFoto} disabled={disabled} style={botaoRemover}>
+            <button className="app-button app-button-danger" type="button" onClick={removerFoto} disabled={disabled} style={botaoRemover}>
               Remover imagem
             </button>
           </div>
           {nomeArquivo ? <span style={arquivoNome}>{nomeArquivo}</span> : null}
         </div>
       ) : (
-        <button type="button" onClick={abrirSeletor} disabled={disabled} style={seletor}>
+        <button ref={actionRef} className="assessment-photo-select" aria-label={`Selecionar imagem · ${label}`} type="button" onClick={abrirSeletor} disabled={disabled} style={seletor}>
           <span style={textoPrincipal}>Selecionar imagem</span>
           <span style={textoSecundario}>JPG, PNG ou WEBP</span>
         </button>
       )}
 
-      {erro ? <span style={erroStyle}>{erro}</span> : null}
+      {erro ? <span className="assessment-photo-error" role="alert" style={erroStyle}>{erro}</span> : null}
     </div>
   );
 }

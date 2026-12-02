@@ -1,27 +1,8 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import {
-  LayoutDashboard,
-  Users,
-  DollarSign,
-  Tags,
-  ShieldCheck,
-  Dumbbell,
-  ClipboardCheck,
-  LogOut,
-  KeyRound,
-  Menu,
-  Moon,
-  FileText,
-  BookOpenCheck,
-  ListChecks,
-  Scale,
-  Sun,
-  Smartphone,
-  MessageCircle,
-  CalendarDays,
-} from "lucide-react";
+import { LogOut, KeyRound, Menu, Moon, FileText, Sun, Smartphone, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
 import { encerrarSessao } from "../services/logoutService";
 import { supabase } from "../services/supabase";
@@ -32,6 +13,7 @@ import { useTheme } from "../theme/useTheme";
 // Sidebar visual aprovada no rebranding Aruka. Evitar alterações visuais sem nova validação.
 function Sidebar() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [recolhida, setRecolhida] = useState(() => localStorage.getItem("aruka-sidebar-collapsed") === "true");
   const [usuario, setUsuario] = useState(null);
   const [perfil, setPerfil] = useState(null);
   const [logoutError, setLogoutError] = useState("");
@@ -42,12 +24,18 @@ function Sidebar() {
   const { isDark, toggleTheme } = useTheme();
   const { requestInstall, showInstallOption } = usePwaInstall();
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => navigationItemIsActive(location.pathname, path);
   const nomeUsuario =
     usuario?.user_metadata?.nome || usuario?.user_metadata?.name || "";
   const emailUsuario = usuario?.email || "";
   const usuarioAdmin = perfil?.role === "admin" || perfil?.tipoAcesso === "admin";
   const usuarioProfissional = isProfessionalProfile(perfil);
+
+  useEffect(() => {
+    document.body.classList.toggle("professional-sidebar-collapsed", recolhida);
+    localStorage.setItem("aruka-sidebar-collapsed", String(recolhida));
+    return () => document.body.classList.remove("professional-sidebar-collapsed");
+  }, [recolhida]);
 
   useEffect(() => {
     let ativo = true;
@@ -133,6 +121,9 @@ function Sidebar() {
   return (
     <div className="app-sidebar" style={styles.sidebar}>
       <div className="app-sidebar-header" style={styles.header}>
+        <button className="professional-sidebar-collapse" type="button" onClick={() => setRecolhida(value => !value)} aria-label={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-expanded={!recolhida}>
+          {recolhida ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+        </button>
         <div ref={menuRef} style={styles.menuArea}>
           <button
             type="button"
@@ -229,92 +220,15 @@ function Sidebar() {
         </div>
       </div>
 
-      <nav className="app-sidebar-nav app-sidebar-primary-nav" style={styles.nav}>
-        <MenuLink
-          to="/dashboard"
-          active={isActive("/dashboard")}
-          icon={<LayoutDashboard size={21} />}
-          label="Dashboard"
-        />
-        {usuarioProfissional && (
-          <MenuLink
-            to="/agenda"
-            active={isActive("/agenda")}
-            icon={<CalendarDays size={21} />}
-            label="Agenda"
-          />
-        )}
-        <MenuLink
-          to="/alunos"
-          active={isActive("/alunos")}
-          icon={<Users size={21} />}
-          label="Alunos"
-        />
-        {usuarioProfissional && (
-          <MenuLink
-            to="/contato-alunos"
-            active={isActive("/contato-alunos")}
-            icon={<MessageCircle size={21} />}
-            label="Contato com alunos"
-          />
-        )}
-        <MenuLink
-          to="/financeiro"
-          active={isActive("/financeiro")}
-          icon={<DollarSign size={21} />}
-          label="Financeiro"
-        />
-        {usuarioProfissional && (
-          <MenuLink
-            to="/gestao-inteligente"
-            active={isActive("/gestao-inteligente")}
-            icon={<Scale size={21} />}
-            label="Gestão Inteligente"
-          />
-        )}
-        <MenuLink
-          to="/planos"
-          active={isActive("/planos")}
-          icon={<Tags size={21} />}
-          label="Planos"
-        />
-        <MenuLink
-          to="/avaliacoes"
-          active={isActive("/avaliacoes")}
-          icon={<ClipboardCheck size={21} />}
-          label="Avaliações"
-        />
-        <MenuLink
-          to="/treinos"
-          active={isActive("/treinos")}
-          icon={<Dumbbell size={21} />}
-          label="Treinos"
-        />
-        <MenuLink
-          to="/exercicios"
-          active={isActive("/exercicios")}
-          icon={<BookOpenCheck size={21} />}
-          label="Exercícios"
-        />
-        {usuarioAdmin && (
-          <>
-            <div className="nav-section-label" style={styles.navSection}>
-              Administração
-            </div>
-            <MenuLink
-              to="/admin/usuarios"
-              active={isActive("/admin/usuarios")}
-              icon={<ShieldCheck size={21} />}
-              label="Usuários"
-            />
-            <MenuLink
-              to="/admin/logs"
-              active={isActive("/admin/logs")}
-              icon={<ListChecks size={21} />}
-              label="Logs"
-            />
-          </>
-        )}
+      <nav className="app-sidebar-nav app-sidebar-primary-nav" style={styles.nav} aria-label="Navegação profissional">
+        {visibleNavigationGroups({ professional: usuarioProfissional, admin: usuarioAdmin }).map(group => (
+          <div className="professional-nav-group" key={group.label}>
+            <div className="nav-section-label" style={styles.navSection}>{group.label}</div>
+            {group.items.map(({ to, label, icon: Icon }) => (
+              <MenuLink key={to} to={to} active={isActive(to)} icon={<Icon size={21} />} label={label} />
+            ))}
+          </div>
+        ))}
       </nav>
 
       <div className="app-sidebar-footer" style={styles.footer}>
@@ -337,6 +251,8 @@ function MenuLink({ to, active, icon, label }) {
   return (
     <Link
       to={to}
+      title={label}
+      aria-current={active ? "page" : undefined}
       className={`app-sidebar-link${active ? " app-sidebar-link-active" : ""}`}
       style={{
         ...styles.link,

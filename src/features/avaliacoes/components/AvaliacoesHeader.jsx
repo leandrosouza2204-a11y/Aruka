@@ -14,25 +14,28 @@ function AvaliacoesHeader({
   return (
     <>
       <PageHero
+        variant="operational"
         eyebrow="AVALIAÇÕES"
         title="Avaliações e anamneses"
-        description="Registre medidas, composição corporal, fotos e informações de contexto para acompanhar seus alunos."
-        meta={`${quantidadeExibida} registros exibidos`}
+        description="Acompanhe medidas, composição corporal e o histórico de seus alunos."
+        meta={`${quantidadeExibida} ${quantidadeExibida === 1 ? "registro exibido" : "registros exibidos"}`}
         actions={
           <>
             <button
-              className="app-button app-button-primary"
+              className={`app-button app-button-${abaAtiva === "avaliacoes" ? "primary" : "secondary"}`}
               onClick={onNovaAvaliacao}
-              style={styles.botaoPrimario}
+              style={abaAtiva === "avaliacoes" ? styles.botaoPrimario : styles.botaoSecundario}
               type="button"
+              data-testid="avaliacoes-create-assessment"
             >
               + Nova avaliação
             </button>
             <button
-              className="app-button app-button-secondary"
+              className={`app-button app-button-${abaAtiva === "anamneses" ? "primary" : "secondary"}`}
               onClick={onNovaAnamnese}
-              style={styles.botaoSecundario}
+              style={abaAtiva === "anamneses" ? styles.botaoPrimario : styles.botaoSecundario}
               type="button"
+              data-testid="avaliacoes-create-anamnese"
             >
               + Nova anamnese
             </button>
@@ -41,49 +44,11 @@ function AvaliacoesHeader({
       />
 
       <section className="avaliacoes-list-card app-card" style={styles.listaCard}>
-        <div style={styles.moduloCards}>
-          <div style={styles.moduloCard}>
-            <span style={styles.moduloBadge}>Avaliação física</span>
-            <h2 style={styles.moduloTitulo}>Avaliação física</h2>
-            <p style={styles.moduloTexto}>
-              Registre medidas, composição corporal e fotos para acompanhar a evolução ao longo do tempo.
-            </p>
-            <p className="app-muted" style={styles.moduloAjuda}>
-              Use como histórico de acompanhamento, sem prometer resultado automático.
-            </p>
-            <button
-              className="app-button app-button-primary"
-              onClick={onNovaAvaliacao}
-              style={styles.botaoPrimario}
-              type="button"
-            >
-              Nova avaliação
-            </button>
-          </div>
-
-          <div style={styles.moduloCard}>
-            <span style={styles.moduloBadge}>Anamnese</span>
-            <h2 style={styles.moduloTitulo}>Anamnese</h2>
-            <p style={styles.moduloTexto}>
-              Reúna informações sobre objetivos, histórico e condições relevantes antes do acompanhamento.
-            </p>
-            <p className="app-muted" style={styles.moduloAjuda}>
-              Use para organizar contexto, rotina e preferências sem linguagem de diagnóstico médico.
-            </p>
-            <button
-              className="app-button app-button-secondary"
-              onClick={onNovaAnamnese}
-              style={styles.botaoSecundario}
-              type="button"
-            >
-              Nova anamnese
-            </button>
-          </div>
-        </div>
-
-        <div className="avaliacoes-tabs" style={styles.tabs}>
+        <div className="avaliacoes-tabs" role="group" aria-label="Tipo de registro" style={styles.tabs}>
           <button
             type="button"
+            aria-pressed={abaAtiva === "avaliacoes"}
+            data-testid="avaliacoes-tab-assessments"
             onClick={() => onAbaChange("avaliacoes")}
             style={{
               ...styles.tabButton,
@@ -94,6 +59,8 @@ function AvaliacoesHeader({
           </button>
           <button
             type="button"
+            aria-pressed={abaAtiva === "anamneses"}
+            data-testid="avaliacoes-tab-anamneses"
             onClick={() => onAbaChange("anamneses")}
             style={{
               ...styles.tabButton,

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useConfirm } from "../../../hooks/useConfirm";
 import { useToast } from "../../../hooks/useToast";
@@ -93,6 +93,7 @@ export function useAlunosPage() {
   const [formErrors, setFormErrors] = useState({});
   const [validationAttempt, setValidationAttempt] = useState(0);
   const [resumoOperacional, setResumoOperacional] = useState(criarResumoInicial());
+  const resumoRequest = useRef(0);
   const [studentAccessRequestAlunoId, setStudentAccessRequestAlunoId] = useState("");
   const [salvando, setSalvando] = useState(false);
   const toast = useToast();
@@ -224,6 +225,7 @@ export function useAlunosPage() {
   }, [alunoSelecionado, searchParams]);
 
   const carregarResumoOperacional = useCallback(async function carregarResumoOperacional() {
+    const request = ++resumoRequest.current;
     if (!alunoSelecionado?.id) {
       setResumoOperacional(criarResumoInicial());
       return;
@@ -250,6 +252,7 @@ export function useAlunosPage() {
       ),
     ]);
 
+    if (request !== resumoRequest.current) return;
     setResumoOperacional({
       treinos: normalizarResultadoResumo(treinos),
       avaliacoes: normalizarResultadoResumo(avaliacoes),
@@ -274,8 +277,20 @@ export function useAlunosPage() {
       carregarResumoOperacional();
     }, 0);
 
-    return () => window.clearTimeout(carregamentoResumo);
+    return () => {
+      window.clearTimeout(carregamentoResumo);
+      resumoRequest.current += 1;
+    };
   }, [carregarResumoOperacional]);
+
+  function fecharDetalhesMobile() {
+    if (searchParams.has("alunoId")) {
+      const params = new URLSearchParams(searchParams);
+      params.delete("alunoId");
+      setSearchParams(params, { replace: true });
+    }
+    setAlunoSelecionadoId("");
+  }
 
   function atualizarForm(campo, valor) {
     if (formErrors[campo]) {
@@ -650,6 +665,7 @@ export function useAlunosPage() {
     atualizarEmailAcessoAluno,
     removerEmailAcessoAluno,
     recarregarResumoOperacional: carregarResumoOperacional,
+    fecharDetalhesMobile,
     resumoOperacional,
     contratos,
     salvarAluno,

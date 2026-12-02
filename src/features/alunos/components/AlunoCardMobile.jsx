@@ -6,7 +6,6 @@ import { formatarAtencaoCobranca } from "../../financeiro/utils/billingAttention
 
 function AlunoCardMobile({
   aluno,
-  children,
   isExpanded = false,
   nomePlano,
   onDetalhes,
@@ -28,25 +27,27 @@ function AlunoCardMobile({
         <span className={classeStatusAluno(aluno.status)}>{aluno.status}</span>
       </div>
 
-      <div className="card-row">
-        <span className="card-label">WhatsApp</span>
-        <strong className="card-value">{aluno.whatsapp || "-"}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Plano</span>
-        <strong className="card-value">{nomePlano(aluno.plano)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Valor</span>
-        <strong className="card-value card-money">{formatarMoeda(aluno.valor)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Vencimento</span>
-        <strong className="card-value">{formatarData(aluno.vencimento)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Cobrança</span>
-        <strong className="card-value">{formatarAtencaoCobranca(aluno.atencaoCobranca)}</strong>
+      <div className="aluno-card-facts">
+        <div className="card-row">
+          <span className="card-label">WhatsApp</span>
+          <strong className="card-value">{aluno.whatsapp || "-"}</strong>
+        </div>
+        <div className="card-row">
+          <span className="card-label">Plano</span>
+          <strong className="card-value">{nomePlano(aluno.plano)}</strong>
+        </div>
+        <div className="card-row">
+          <span className="card-label">Valor</span>
+          <strong className="card-value card-money">{formatarMoeda(aluno.valor)}</strong>
+        </div>
+        <div className="card-row">
+          <span className="card-label">Vencimento</span>
+          <strong className="card-value">{formatarData(aluno.vencimento)}</strong>
+        </div>
+        <div className="card-row aluno-card-billing">
+          <span className="card-label">Cobrança</span>
+          <strong className="card-value">{formatarAtencaoCobranca(aluno.atencaoCobranca)}</strong>
+        </div>
       </div>
 
       {signals.length > 0 && (
@@ -62,6 +63,7 @@ function AlunoCardMobile({
       <div className="card-actions">
         <button
           aria-expanded={isExpanded}
+          aria-haspopup="dialog"
           onClick={() => onDetalhes(aluno.id)}
           className="table-button table-button-secondary"
           data-testid="aluno-action-details"
@@ -93,8 +95,6 @@ function AlunoCardMobile({
           </TableActionItem>
         </TableActions>
       </div>
-
-      {children}
     </article>
   );
 }

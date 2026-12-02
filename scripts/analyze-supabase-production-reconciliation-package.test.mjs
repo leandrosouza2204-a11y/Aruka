@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPackage, validatePackage } from "./analyze-supabase-production-reconciliation-package.mjs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { buildMigrationInventory, buildPackage, expectedMigrations, validatePackage } from "./analyze-supabase-production-reconciliation-package.mjs";
+import { EXECUTABLE_BASELINE_PATH, REFERENCE_BASELINE_PATH } from "./lib/supabase-local-environment.mjs";
 
 const valid = {
   baseline_strategy: "BASELINE_REFERENCE_ONLY",
@@ -56,4 +60,45 @@ test("valid package passes", () => {
   const pkg = buildPackage();
   assert.equal(pkg.result.decision, "READY_FOR_PRODUCTION_RECONCILIATION_PACKAGE_REVIEW");
   assert.equal(pkg.result.migration_count, 7);
+  assert.equal(pkg.inventory[0].filename, "20260716090000_baseline_aruka_v1.sql");
+  assert.equal(pkg.inventory[0].apply_strategy, "SKIP_REFERENCE_ONLY");
+  assert.ok(pkg.inventory[0].object_count > 0);
+  assert.equal(pkg.result.production_execution_authorized, "NO");
+});
+
+function packageFixture(t) {
+  const root = mkdtempSync(join(tmpdir(), "aruka-reconciliation-package-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "supabase/migrations"), { recursive: true });
+  mkdirSync(join(root, dirname(REFERENCE_BASELINE_PATH)), { recursive: true });
+  writeFileSync(join(root, REFERENCE_BASELINE_PATH), "-- synthetic reference\n");
+  for (const [timestamp, filename] of expectedMigrations.slice(1)) {
+    writeFileSync(join(root, "supabase/migrations", `${timestamp}_${filename}`), "-- synthetic migration\n");
+  }
+  return root;
+}
+
+test("a missing executable migration still fails the historical package", (t) => {
+  const root = packageFixture(t);
+  const migration = "20260801180000_harden_workout_templates_updated_at.sql";
+  rmSync(join(root, "supabase/migrations", migration));
+  assert.throws(() => buildMigrationInventory(root), /PRODUCTION_PACKAGE_MISSING_MIGRATION:20260801180000/);
+});
+
+test("an extra executable migration in the historical window still fails", (t) => {
+  const root = packageFixture(t);
+  writeFileSync(join(root, "supabase/migrations/20260728040000_unexpected.sql"), "-- synthetic migration\n");
+  assert.throws(() => buildMigrationInventory(root), /PRODUCTION_PACKAGE_UNEXPECTED_MIGRATION_COUNT/);
+});
+
+test("the package requires a reference baseline outside executable migrations", (t) => {
+  const root = packageFixture(t);
+  rmSync(join(root, REFERENCE_BASELINE_PATH));
+  assert.throws(() => buildMigrationInventory(root), /PRODUCTION_PACKAGE_MISSING_REFERENCE_BASELINE/);
+  writeFileSync(join(root, EXECUTABLE_BASELINE_PATH), "-- executable baseline must fail\n");
+  assert.throws(() => buildMigrationInventory(root), /PRODUCTION_PACKAGE_EXECUTABLE_BASELINE/);
+});
+
+test("a modified reference baseline fails its canonical checksum", (t) => {
+  assert.throws(() => buildMigrationInventory(packageFixture(t)), /PRODUCTION_PACKAGE_REFERENCE_BASELINE_CHECKSUM_MISMATCH/);
 });

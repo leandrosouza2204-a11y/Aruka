@@ -48,7 +48,7 @@ function RenovacaoPlanoModal({
           <ResumoItem label="Plano atual" valor={planoAtual?.nome || registro.nomePlano} styles={styles} />
           <ResumoItem label="Vencimento atual" valor={formatarData(registro.aluno.vencimento)} styles={styles} />
 
-          <label style={styles.campoGrupo}>
+          <label className="renovacao-modal-field-wide" style={styles.campoGrupo}>
             <span style={styles.labelCampo}>Novo plano</span>
             <select
               value={form.novoPlanoId}
@@ -97,7 +97,7 @@ function RenovacaoPlanoModal({
 
           {novoPlanoPermitePagamento ? (
             <>
-              <label style={{ ...styles.campoGrupo, justifyContent: "center" }}>
+              <label className="renovacao-modal-field-wide" style={{ ...styles.campoGrupo, justifyContent: "center" }}>
                 <span style={styles.labelCampo}>Pagamento recebido agora</span>
                 <select
                   value={form.modoPagamento}

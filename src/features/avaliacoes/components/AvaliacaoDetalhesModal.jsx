@@ -218,7 +218,7 @@ function AvaliacaoDetalhesModal({
       )}
 
       {relatorioAtivo && (
-        <section ref={relatorioRef} className="app-card" style={styles.relatorioContainer}>
+        <section ref={relatorioRef} className="app-card avaliacoes-print-report" style={styles.relatorioContainer}>
           <div className="app-card-header" style={styles.relatorioTopo}>
             <div>
               <h3 style={styles.relatorioTitulo}>
