@@ -9,7 +9,7 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — fixture administrativa validada, PWA físico pendente |
-| CURRENT_GATE | D7 — REVISÃO VISUAL E VALIDAÇÃO FÍSICA DO PWA |
+| CURRENT_GATE | RELEASE AUTORIZADO — PUSH, PR E CI OFICIAL |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -39,8 +39,8 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | CYCLE_05_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_05_VISUAL_REVIEW | RESIDUAL_REFINEMENTS_REQUIRED |
 | CYCLE_05_FINAL_REFINEMENTS | PASS |
-| CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_REVIEW |
-| VISUAL_REVIEW | PENDING_OPERATOR_REVIEW |
+| CYCLE_05_VISUAL_APPROVAL_STATUS | APPROVED_WITH_OBSERVATIONS |
+| VISUAL_REVIEW | APPROVED_WITH_OBSERVATIONS |
 | ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
 | GESTAO_INTELIGENTE_STATUS | PASS |
 | PLANOS_STATUS | PASS |
@@ -49,21 +49,41 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS — Chrome local, mobile emulado |
 | LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS — matriz proporcional |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
-| PWA_BROWSER_QA_STATUS | PASS |
-| PWA_PHYSICAL_VALIDATION_STATUS / PHYSICAL_PWA_VALIDATION | PENDING |
+| PWA_BROWSER_QA_STATUS / PWA_BROWSER_VALIDATION | PASS |
+| PWA_PHYSICAL_VALIDATION | DEFERRED_TO_POST_RELEASE |
+| RESIDUAL_RISK | ACCEPTED_BY_OPERATOR |
 | PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
 | ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
 | INTEGRATED_TEST_STATUS | PASS — 1.314/1.314, zero falhas e ignorados |
 | LINT_STATUS / BUILD_STATUS | PASS |
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
-| GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | NOT_READY |
-| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
+| GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
+| PUBLICATION_AUTHORIZATION | AUTHORIZED |
+| RELEASE_STATUS | READY_FOR_RELEASE |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS / DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
-A revisão do operador aprovou Gestão Inteligente, Planos, Alterar senha, Recuperação de senha, navegação inferior, organização funcional e preservação do tema claro. Administração, Logs, itens auxiliares do Mais e aviso de instalação PWA foram reavaliados a partir de `c921fcc43fb4901a59edde76be4e3fab51e7e2f7`. Os ajustes passaram no QA. A próxima ação do operador é revisar as capturas do candidato e executar o checklist standalone no aparelho disponível. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+O operador aprovou a revisão visual com observações e autorizou a publicação em 2 de dezembro de 2026. Aceitou o risco residual da validação standalone pendente e transferiu a homologação física para o uso habitual do PWA após a publicação. As evidências do candidato e dos ciclos anteriores permanecem disponíveis. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+
+### Decisão de publicação e preflight
+
+O HEAD da retomada era `880c2c8fc0fd06b7a398579959495c5bfda68ece`, com o mesmo código de `f0ddfd43500ccaa2babeabfc9a9fb4e817a834f3`. A `origin/main` consultada no GitHub estava em `8f2fe105ef2d1d21385c28d45c71f8dccf7460e2`, ancestral do candidato. O diff passou na checagem de whitespace, no inventário histórico de arquivos e na busca dirigida por credenciais. O repositório preserva as migrações, o checksum canônico da baseline de referência e a configuração de CI e hospedagem. O CI oficial usa uma instância efêmera do Supabase no runner.
+
+As observações da revisão são o aparente escurecimento ou transparência nos modais de bloqueio e detalhes de Logs e um pequeno texto azul no cabeçalho do Mais. A relação das duas primeiras com a animação é uma hipótese. A homologação vai conferir os modais abertos e estabilizados e o cabeçalho do Mais em uso real, cancelando a confirmação administrativa.
+
+O deployment anterior estável para recuperação é `dpl_BxRUJCuGfyTLhAkYi6GM4rYD8LjR`, da main `8f2fe105ef2d1d21385c28d45c71f8dccf7460e2`. A Vercel o reportou como Ready com o domínio de produção associado. Em P0 ou P1, avaliar a recuperação por esse deployment com o operador conforme a causa e o impacto. [Deployment anterior](https://aruka-4bt5v7jh6-leandrosouzafitness.vercel.app)
+
+### Homologação pelo operador após a publicação
+
+1. Abra o PWA já instalado no aparelho habitual e observe a atualização natural. Confirme a atualização se o aplicativo a oferecer.
+2. Verifique a sessão e a barra inferior com Início, Agenda, Alunos, Financeiro e Mais.
+3. Abra a Agenda diretamente, acesse Treinos pelo Mais e navegue por Alunos e Financeiro.
+4. Confira rolagem, formulários, teclado virtual e modais. Feche e reabra o aplicativo e confirme a persistência da sessão.
+5. No desktop, abra e cancele a confirmação de bloqueio, abra os detalhes de Logs e confira o cabeçalho do Mais no mobile. Registre aparelho, navegador e qualquer regressão observada.
+
+Indisponibilidade geral, perda de dados, falha de segurança ou erro financeiro crítico são P0. Bloqueio de login, módulo essencial ou PWA são P1. Problemas localizados de interação são P2 e inconsistências estéticas são P3. P0 e P1 exigem avaliação imediata de contenção.
 
 ### Entrega do Ciclo 01
 
