@@ -24,7 +24,7 @@ function HistoricoFinanceiroModal({ registro, onClose, onRelatorio, styles }) {
         </div>
         <div className="financeiro-modal-actions" style={styles.modalAcoes}>
           <button onClick={onRelatorio} className="table-button table-button-primary">Relatório</button>
-          <button onClick={onClose} style={styles.botaoNeutro}>Fechar</button>
+          <button onClick={onClose} className="table-button table-button-secondary">Fechar</button>
         </div>
       </div>
 

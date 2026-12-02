@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./themeContext";
-import { resolveTheme, THEME_STORAGE_KEY } from "./themePreference.js";
+import { isProfessionalThemeRoute, migrateProfessionalTheme, resolveTheme, THEME_STORAGE_KEY } from "./themePreference.js";
 
 export function ThemeProvider({ children }) {
   const { pathname } = useLocation();
@@ -12,7 +12,19 @@ export function ThemeProvider({ children }) {
       return null;
     }
   });
-  const theme = resolveTheme(preference, pathname);
+  const [professionalEntered, setProfessionalEntered] = useState(false);
+  const enteringProfessional = isProfessionalThemeRoute(pathname) && !professionalEntered;
+  let currentPreference = preference;
+  if (enteringProfessional) {
+    try {
+      currentPreference = migrateProfessionalTheme(window.localStorage);
+    } catch {
+      currentPreference = null;
+    }
+    setPreference(currentPreference);
+    setProfessionalEntered(true);
+  }
+  const theme = resolveTheme(currentPreference, pathname);
 
   useLayoutEffect(() => {
     document.body.dataset.theme = theme;

@@ -1,5 +1,9 @@
 # Experiência profissional Dark Premium
 
+## Missão futura — Global Light Premium Professional Experience Unification
+
+Após o encerramento da missão Dark Premium, planeja-se uma identidade clara que compartilhe estrutura, hierarquia, tipografia, espaçamento, componentes, cards, formulários, tabelas, indicadores, modais, navegação, responsividade e acessibilidade com o tema escuro. A diferenciação usará principalmente tokens semânticos de cores, superfícies, contraste e sombras. A paleta final depende da aprovação visual do operador. O Dark Premium permanece como padrão profissional.
+
 O Dashboard publicado é a referência visual. A missão mantém os fluxos, permissões e dados existentes e organiza a navegação profissional em Principal, Acompanhamento de alunos, Gestão do negócio e Conta e segurança.
 
 ## Estratégia por ciclos

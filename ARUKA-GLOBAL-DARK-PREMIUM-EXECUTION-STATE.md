@@ -2,14 +2,14 @@
 
 ## Estratégia por ciclos — estado atual
 
-Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `main` publicada `1e3326bfdec4116651595a8aca9575eb46714526`. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
+Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publicada `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e`. Os registros anteriores mantêm a história do release original e do Hotfix 01. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
 
 | Campo | Estado |
 | --- | --- |
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — homologação física identificou inconsistência visual |
-| CURRENT_GATE | HOTFIX 01 — HOMOLOGAÇÃO NO PWA INSTALADO |
+| CURRENT_GATE | HOTFIX 02 — AUTORIZAÇÃO DE PUBLICAÇÃO |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -49,10 +49,10 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS — Chrome local, mobile emulado |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
 | PWA_BROWSER_QA_STATUS / PWA_BROWSER_VALIDATION | PASS |
-| PWA_PHYSICAL_VALIDATION | PENDING_OPERATOR |
+| PWA_PHYSICAL_VALIDATION | PARTIAL_PASS |
 | MOBILE_NAVIGATION_STATUS | PASS |
 | MORE_MENU_GROUPING_STATUS | PASS |
-| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | Aguardando homologação física do Hotfix 01 |
+| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | Residuais observados na homologação do Hotfix 01 |
 | ROOT_CAUSE_STATUS | CONFIRMED |
 | ROOT_CAUSE_DESCRIPTION | Gravação automática de `light` e paleta do Mais com tokens de dois temas |
 | THEME_INITIALIZATION_STATUS | PASS no candidato local |
@@ -61,7 +61,20 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | MORE_MENU_CONSISTENCY_STATUS | PASS no candidato local |
 | PWA_UPDATE_STATUS | PASS no Chrome local |
 | FUNCTIONAL_REGRESSION_STATUS | PASS no candidato local |
-| HOTFIX_01_STATUS | PENDING_OPERATOR_VALIDATION |
+| HOTFIX_01_STATUS | PARTIAL_PASS_WITH_MINOR_VISUAL_RESIDUALS |
+| HOTFIX_01_PRIMARY_OBJECTIVE | PASS |
+| HOTFIX_02_SCOPE | DEFAULT_THEME_AND_MINOR_VISUAL_RESIDUALS |
+| DEFAULT_PROFESSIONAL_THEME | DARK_PREMIUM |
+| LEGACY_THEME_MIGRATION_STATUS | PASS local |
+| THEME_MIGRATION_IDEMPOTENCY_STATUS | PASS local |
+| POST_MIGRATION_PREFERENCE_PERSISTENCE | PASS local |
+| SESSION_PRESERVATION_STATUS | PASS local |
+| FINANCIAL_VISUAL_REFINEMENT_STATUS | PASS local |
+| MORE_MENU_VISUAL_STATUS | PASS local |
+| LIGHT_THEME_FUNCTIONAL_REGRESSION | PASS direcionado local |
+| LIGHT_PREMIUM_FUTURE_MISSION | PLANNED |
+| HOTFIX_02_TECHNICAL_STATUS / HOTFIX_02_RC_STATUS | PASS / QUALIFIED local |
+| HOTFIX_02_PUBLICATION_STATUS | NOT_PUBLISHED |
 | HOTFIX_01_TECHNICAL_STATUS | PASS |
 | HOTFIX_OFFICIAL_CI_STATUS | PASS no check obrigatório do PR #177 |
 | HOTFIX_01_PUBLICATION_STATUS | PUBLISHED |
@@ -74,13 +87,13 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
 | GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
-| PUBLICATION_AUTHORIZATION | AUTHORIZED para `b3f596690aa18c70ad9b30d27302fe68485e7c77` |
+| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION para Hotfix 02 |
 | RELEASE_STATUS | PUBLISHED |
 | POST_RELEASE_TECHNICAL_SMOKE | PASS |
 | MAIN_CI_STATUS | PASS no release anterior. O push do Hotfix 01 ficou fora dos filtros do workflow da main |
 | LOCAL_MAIN_STATUS | SYNCHRONIZED em `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e` |
 | QA_CLEANUP_STATUS | COMPLETE |
-| NEXT_ACTION | PENDING_OPERATOR_VALIDATION |
+| NEXT_ACTION | AWAITING_PUBLICATION_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
 | DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
@@ -121,6 +134,16 @@ O CI da `main` passou no commit publicado, incluindo regressão, evidências, ga
 A `main` local foi sincronizada por avanço rápido com `origin/main` no commit publicado. O preview descartável de QA foi encerrado após a aprovação do smoke. As evidências, os worktrees históricos, `References/` e os bancos locais foram preservados.
 
 A missão permanece `IN_PROGRESS` até o operador confirmar a homologação no PWA instalado. As observações visuais seguem para conferência durante o uso habitual.
+
+### Hotfix 02 — padrão profissional e residuais financeiros
+
+Na homologação Android do Hotfix 01, o operador confirmou login, atualização natural, alternância para escuro, barra inferior, agrupamento do Mais, Agenda nas visualizações demonstradas, Alunos, Financeiro e acesso ao histórico. O tema escuro exigiu seleção manual e o histórico apresentou controles visuais residuais. O resultado é `PARTIAL_PASS_WITH_MINOR_VISUAL_RESIDUALS`.
+
+O provedor existente aplica uma migração local versionada ao entrar na área profissional. Um valor legado `light`, `dark`, ausente ou inválido resulta em `dark` na primeira migração. A chave de versão impede reaplicação e preserva as escolhas manuais posteriores. A migração altera apenas as duas chaves visuais. Os botões do histórico usam ações primária dourada e secundária escura. Os ícones dos módulos no Mais usam o dourado e a saída mantém sua cor semântica.
+
+G2, G3 e G4 passaram localmente. Lint, build e 14 testes direcionados de tema e finanças passaram. O Chrome autenticado usou fixtures sintéticas e verificou o Mais em 320 e 390 px, o histórico em 320, 390 e 1440 px, ambos os temas, detalhes expandidos e recolhidos e abertura do relatório. O build `index-CPJdylgU.js` do Hotfix 01 foi atualizado pelo botão do PWA para `index-iLHA9Drr.js`, com migração automática de `light` e sessão preservada. Uma escolha clara sobreviveu à reabertura, ao logout e novo login e a uma segunda atualização local simulada por uma revisão do Service Worker. O teste é em Chrome com mobile emulado. [Evidências sintéticas locais](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-02/index.html)
+
+G5 qualificou o candidato local. O fluxo oficial de PR, CI, merge e deploy depende de autorização específica. A homologação física do Hotfix 02 permanece pendente. Banco, migrations SQL e infraestrutura seguem sem alterações. Custo recorrente adicional de R$ 0,00.
 
 ### Hotfix 01 — consistência do tema
 
