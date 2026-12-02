@@ -27,4 +27,6 @@ O Ciclo 03 concluiu a implementação e o QA técnico de Avaliações, Anamnese 
 
 A revisão externa recomendou aprovação dos Ciclos 02 e 03 com ressalvas. O início do Ciclo 04 validou a superfície do treino selecionado, a borda e as ações destrutivas de Avaliações, além do fundo e da navegação no estado de erro de Contato. O escopo principal do Ciclo 04 permanece Gestão Inteligente e Planos, seguido de Administração, Logs e Alterar senha no Ciclo 05.
 
+O Ciclo 04 concluiu a implementação e o QA técnico de Gestão Inteligente e Planos. Foram verificados o gráfico e os indicadores de estimativa, os seis painéis existentes, o carregamento e retry, e a criação, edição e inativação de um plano com parcelas sintéticas. Lint, build e 86 testes direcionados passaram. O Ciclo 05 aguarda a revisão visual. [Índice visual do Ciclo 04](../../reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04/index.html)
+
 O [estado da execução](../../ARUKA-GLOBAL-DARK-PREMIUM-EXECUTION-STATE.md) registra implementação, QA técnico e aprovação visual em campos distintos. Uma classificação técnica como `CORRECTED_AND_VALIDATED` registra evidência de QA. A decisão estética cabe ao operador. O RC global permanece `NOT_READY`, e a publicação depende de autorização própria.

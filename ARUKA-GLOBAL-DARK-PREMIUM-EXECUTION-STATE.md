@@ -8,7 +8,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_04 — GESTÃO INTELIGENTE E PLANOS |
+| CURRENT_GATE | CYCLE_04 — AWAITING_VISUAL_APPROVAL |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -26,7 +26,16 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | CYCLE_03_RESIDUAL_REFINEMENTS | PASS |
 | CONTACT_ERROR_NAVIGATION_STATUS | PASS |
 | CONTACT_ERROR_BACKGROUND_STATUS | PASS |
-| CYCLE_04_IMPLEMENTATION_STATUS | IN_PROGRESS |
+| CYCLE_04_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_04_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| GESTAO_INTELIGENTE_STATUS | PASS |
+| PLANOS_STATUS | PASS |
+| ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | DEFERRED_TO_CYCLE_05 |
+| DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS |
+| LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS |
+| FINANCIAL_REGRESSION_STATUS / FUNCTIONAL_REGRESSION_STATUS | PASS — QA direcionado |
+| LINT_STATUS / BUILD_STATUS / TEST_STATUS | PASS |
+| VISUAL_EVIDENCE_STATUS | COMPLETE |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
@@ -34,7 +43,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 
 Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. A revisão do operador considerou satisfatória a direção visual do Ciclo 01 e autorizou avançar ao Ciclo 02 após estas correções e o QA direcionado.
 
-Pendências da fundação. O Ciclo 04 recebe a Gestão Inteligente com dados preenchidos. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
+Pendências da fundação. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
 
 ### Entrega do Ciclo 01
 
@@ -88,12 +97,20 @@ O [índice visual do Ciclo 03](reports/post-release-hotfix/screenshots/global-da
 
 ### Ciclo 04 — refinamentos residuais
 
+O checkpoint `16ac601` registra os refinamentos residuais. As capturas foram verificadas novamente no build final.
+
 - O card do treino selecionado usa a superfície do tema e destaque dourado discreto no escuro. A ação WhatsApp mantém o verde funcional.
 - A tabela de Avaliações usa o token de borda compartilhado. Excluir avaliação e Remover imagem usam perigo tonal com foco, hover e estado desabilitado. O Chrome local confirmou abertura e cancelamento da confirmação e remoção de uma prévia sintética sem gravação.
 - Na reprodução da captura de Contato após recarregar, o erro do RPC apareceu antes de o perfil terminar de carregar. A Agenda retornou enquanto o erro ainda estava visível. O cenário agora aguarda o perfil pelo conjunto completo de links antes de capturar. A navegação estabilizada mostrou Início, Agenda, Alunos, Financeiro e Mais. O contêiner recebeu a mesma superfície do conteúdo até a barra inferior e o retry recuperou a falha. As permissões continuam derivadas do perfil existente.
 - Build local, 26 testes direcionados e walkthrough autenticado dos residuais passaram. As [capturas locais](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04-residuals/) registram treino, tabela, ações destrutivas e erro de Contato. Os testes anteriores de persistência foram reaproveitados.
 
-O escopo principal do Ciclo 04 é Gestão Inteligente e Planos. Administração, Logs e Alterar senha seguem atribuídos ao Ciclo 05.
+### Entrega do Ciclo 04
+
+- **Gestão Inteligente.** Cabeçalho operacional, seis abas acessíveis por teclado, estados de carga, vazio, falha e retry, e formulários com validação visível. Indicadores e gráfico usam os resultados do cálculo existente e identificam os valores como estimados. Na fixture com repasse de 15%, a interface exibiu R$ 100,00, R$ 15,00 e R$ 85,00. Com repasse fixo de R$ 150,00, o resultado de −R$ 50,00 apareceu abaixo do zero. O QA usou quatro serviços e cinco locais sintéticos da rotina local existente.
+- **Planos.** Cabeçalho compacto, filtros rotulados, tabela contida, estados vazios contextualizados e formulário com foco, validação inline e rodapé alcançável. O plano sintético de R$ 600,00 em três parcelas de R$ 200,00 persistiu após recarregar. O QA editou e inativou a fixture e cancelou a confirmação de exclusão. O plano ficou inativo no ambiente local.
+- **Validação.** Lint, build e 86 testes direcionados passaram, incluindo comparações, rentabilidade, contratação e parcelamento. O QA autenticado cobriu 1440, 1024, 390 e 320 px no escuro, sidebar recolhida a 1024 px e smoke claro desktop e mobile. Os testes mobile foram emulados. Administração, Logs e Alterar senha seguem no Ciclo 05, conforme o escopo vigente.
+
+O [índice visual do Ciclo 04](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04/index.html) reúne 17 capturas e três imagens consolidadas. O preview `http://127.0.0.1:18531/login` foi verificado contra o build final. A próxima ação é a revisão visual do Ciclo 04. O RC global segue `NOT_READY`.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

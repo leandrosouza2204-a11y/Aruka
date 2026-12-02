@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useToast } from "../hooks/useToast";
+import { useRef, useState } from "react";
+import AccessibleModal from "./AccessibleModal";
 import {
   limparNomePlano,
   MENSAGEM_PLANO_DUPLICADO,
@@ -19,16 +19,18 @@ const planoVazio = {
   valorParcelaManual: false,
 };
 
-function PlanoModal({ plano, planosExistentes = [], onClose, onSave, salvando }) {
+function PlanoModal({ plano, planosExistentes = [], onClose, onSave, salvando, erroFormulario }) {
   const [form, setForm] = useState(() => normalizarForm({ ...planoVazio, ...plano }));
   const [erros, setErros] = useState({});
-  const toast = useToast();
+  const nomeRef = useRef(null);
+  const duracaoRef = useRef(null);
+  const parcelasRef = useRef(null);
 
   function atualizar(campo, valor) {
     const proximoForm = { ...form, [campo]: valor };
 
-    if (campo === "nome" && erros.nome) {
-      setErros({ ...erros, nome: "" });
+    if (erros[campo]) {
+      setErros({ ...erros, [campo]: "" });
     }
 
     if (
@@ -46,6 +48,7 @@ function PlanoModal({ plano, planosExistentes = [], onClose, onSave, salvando })
   }
 
   function alternarParcelamento(ativo) {
+    setErros((atuais) => ({ ...atuais, quantidadeParcelas: "" }));
     const quantidadeParcelas = ativo
       ? Math.max(Number(form.quantidadeParcelas || form.duracaoMeses || 2), 2)
       : 1;
@@ -68,28 +71,26 @@ function PlanoModal({ plano, planosExistentes = [], onClose, onSave, salvando })
     const nomeLimpo = limparNomePlano(form.nome);
 
     if (!nomeLimpo) {
-      setErros({ ...erros, nome: "Informe o nome do plano." });
-      toast.aviso("Nome obrigatorio", "Informe o nome do plano.");
+      setErros({ nome: "Informe o nome do plano." });
+      nomeRef.current?.focus();
       return;
     }
 
     if (planoTemNomeDuplicado(planosExistentes, nomeLimpo, plano?.id)) {
-      setErros({ ...erros, nome: MENSAGEM_PLANO_DUPLICADO });
-      toast.aviso("Nome de plano duplicado", "Já existe um plano com esse nome.");
-      return;
-    }
-    if (!form.nome.trim()) {
-      toast.aviso("Nome obrigatório", "Informe o nome do plano.");
+      setErros({ nome: MENSAGEM_PLANO_DUPLICADO });
+      nomeRef.current?.focus();
       return;
     }
 
     if (Number(form.duracaoMeses || 0) <= 0) {
-      toast.aviso("Duração inválida", "Informe uma duração válida.");
+      setErros({ duracaoMeses: "Informe uma duração válida." });
+      duracaoRef.current?.focus();
       return;
     }
 
     if (form.permiteParcelamento && Number(form.quantidadeParcelas || 0) <= 1) {
-      toast.aviso("Parcelamento inválido", "Informe pelo menos 2 parcelas.");
+      setErros({ quantidadeParcelas: "Informe pelo menos 2 parcelas." });
+      parcelasRef.current?.focus();
       return;
     }
 
@@ -114,133 +115,142 @@ function PlanoModal({ plano, planosExistentes = [], onClose, onSave, salvando })
   }
 
   return (
-    <div style={overlay}>
-      <div style={modal}>
-        <div style={modalTopo}>
-          <div>
-            <h2 style={titulo}>{plano?.id ? "Editar Plano" : "Novo Plano"}</h2>
-            <p style={subtitulo}>Defina preço, duração, parcelamento e disponibilidade.</p>
-          </div>
-
-          <button onClick={onClose} style={botaoSecundario}>
-            Fechar
-          </button>
-        </div>
-
-        <div style={formGrid}>
-          <Campo label="Nome do plano">
-            <input
-              value={form.nome}
-              onChange={(e) => atualizar("nome", e.target.value)}
-              onBlur={() => atualizar("nome", limparNomePlano(form.nome))}
-              placeholder="Ex: Mensal"
-              style={erros.nome ? { ...campo, ...campoErro } : campo}
-            />
-            {erros.nome && <span style={mensagemErro}>{erros.nome}</span>}
-          </Campo>
-
-          <Campo label="Duração em meses">
-            <input
-              type="number"
-              min="1"
-              value={form.duracaoMeses}
-              onChange={(e) => atualizar("duracaoMeses", e.target.value)}
-              style={campo}
-            />
-          </Campo>
-
-          <Campo label="Valor total do plano">
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              value={form.valor}
-              onChange={(e) => atualizar("valor", e.target.value)}
-              style={campo}
-            />
-          </Campo>
-
-          <Campo label="Status">
-            <select
-              value={form.ativo ? "ativo" : "inativo"}
-              onChange={(e) => atualizar("ativo", e.target.value === "ativo")}
-              style={campo}
-            >
-              <option value="ativo">Ativo</option>
-              <option value="inativo">Inativo</option>
-            </select>
-          </Campo>
-
-          <label className="plan-installment-toggle" style={switchCard}>
-            <input
-              type="checkbox"
-              checked={form.permiteParcelamento}
-              onChange={(e) => alternarParcelamento(e.target.checked)}
-            />
-            <span className="plan-installment-content">
-              <strong>Permitir parcelamento</strong>
-              <small>Quando ativo, o Financeiro acompanha parcelas separadas do vencimento final do plano.</small>
-            </span>
-          </label>
-
-          {form.permiteParcelamento && (
-            <>
-              <Campo label="Quantidade de parcelas">
-                <input
-                  type="number"
-                  min="2"
-                  value={form.quantidadeParcelas}
-                  onChange={(e) => atualizar("quantidadeParcelas", e.target.value)}
-                  style={campo}
-                />
-              </Campo>
-
-              <Campo label="Valor por parcela">
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={form.valorParcela}
-                  onChange={(e) => atualizarValorParcela(e.target.value)}
-                  style={campo}
-                />
-              </Campo>
-
-              <Campo label="Intervalo entre parcelas">
-                <select
-                  value={form.intervaloParcelasMeses}
-                  onChange={(e) => atualizar("intervaloParcelasMeses", e.target.value)}
-                  style={campo}
-                >
-                  <option value="1">Mensal</option>
-                  <option value="2">A cada 2 meses</option>
-                  <option value="3">A cada 3 meses</option>
-                </select>
-              </Campo>
-            </>
-          )}
-
-          <Campo label="Descrição">
-            <textarea
-              rows="3"
-              value={form.descricao}
-              onChange={(e) => atualizar("descricao", e.target.value)}
-              placeholder="Detalhes, condições ou observações do plano"
-              style={{ ...campo, minHeight: "84px", resize: "vertical" }}
-            />
-          </Campo>
-        </div>
-
-        <div style={rodape}>
-          <button onClick={onClose} style={botaoSecundario}>
-            Cancelar
-          </button>
-          <button onClick={salvar} style={botaoPrimario} disabled={salvando}>
+    <AccessibleModal
+      isOpen
+      onClose={onClose}
+      size="lg"
+      initialFocusRef={nomeRef}
+      closeOnOverlayClick={false}
+      className="professional-form-overlay"
+      contentClassName="professional-form-dialog plano-form-modal"
+      title={plano?.id ? "Editar Plano" : "Novo Plano"}
+      description="Defina preço, duração e parcelamento."
+      data-testid="plano-form"
+      footer={
+        <>
+          <button className="app-button app-button-secondary" type="button" onClick={onClose}>Cancelar</button>
+          <button className="app-button app-button-primary" type="button" onClick={salvar} disabled={salvando} aria-busy={salvando}>
             {salvando ? "Salvando..." : "Salvar Plano"}
           </button>
-        </div>
+        </>
+      }
+    >
+      {erroFormulario && <p className="app-error" role="alert">{erroFormulario}</p>}
+      <div className="plano-form-grid" style={formGrid}>
+        <Campo label="Nome do plano">
+          <input
+            ref={nomeRef}
+            value={form.nome}
+            onChange={(e) => atualizar("nome", e.target.value)}
+            onBlur={() => atualizar("nome", limparNomePlano(form.nome))}
+            placeholder="Ex: Mensal"
+            aria-invalid={Boolean(erros.nome)}
+            aria-describedby={erros.nome ? "plano-name-error" : undefined}
+            style={campo}
+          />
+          {erros.nome && <span className="plano-field-error" id="plano-name-error" role="alert">{erros.nome}</span>}
+        </Campo>
+
+        <Campo label="Duração em meses">
+          <input
+            ref={duracaoRef}
+            type="number"
+            min="1"
+            value={form.duracaoMeses}
+            onChange={(e) => atualizar("duracaoMeses", e.target.value)}
+            aria-invalid={Boolean(erros.duracaoMeses)}
+            aria-describedby={erros.duracaoMeses ? "plano-duration-error" : undefined}
+            style={campo}
+          />
+          {erros.duracaoMeses && <span className="plano-field-error" id="plano-duration-error" role="alert">{erros.duracaoMeses}</span>}
+        </Campo>
+
+        <Campo label="Valor total do plano">
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            value={form.valor}
+            onChange={(e) => atualizar("valor", e.target.value)}
+            style={campo}
+          />
+        </Campo>
+
+        <Campo label="Status">
+          <select
+            value={form.ativo ? "ativo" : "inativo"}
+            onChange={(e) => atualizar("ativo", e.target.value === "ativo")}
+            style={campo}
+          >
+            <option value="ativo">Ativo</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </Campo>
+
+        <label className="plan-installment-toggle" style={switchCard}>
+          <input
+            type="checkbox"
+            checked={form.permiteParcelamento}
+            onChange={(e) => alternarParcelamento(e.target.checked)}
+          />
+          <span className="plan-installment-content">
+            <strong>Permitir parcelamento</strong>
+            <small>Quando ativo, o Financeiro acompanha parcelas separadas do vencimento final do plano.</small>
+          </span>
+        </label>
+
+        {form.permiteParcelamento && (
+          <>
+            <Campo label="Quantidade de parcelas">
+              <input
+                ref={parcelasRef}
+                type="number"
+                min="2"
+                value={form.quantidadeParcelas}
+                onChange={(e) => atualizar("quantidadeParcelas", e.target.value)}
+                aria-invalid={Boolean(erros.quantidadeParcelas)}
+                aria-describedby={erros.quantidadeParcelas ? "plano-installments-error" : undefined}
+                style={campo}
+              />
+              {erros.quantidadeParcelas && <span className="plano-field-error" id="plano-installments-error" role="alert">{erros.quantidadeParcelas}</span>}
+            </Campo>
+
+            <Campo label="Valor por parcela">
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={form.valorParcela}
+                onChange={(e) => atualizarValorParcela(e.target.value)}
+                style={campo}
+              />
+            </Campo>
+
+            <Campo label="Intervalo entre parcelas">
+              <select
+                value={form.intervaloParcelasMeses}
+                onChange={(e) => atualizar("intervaloParcelasMeses", e.target.value)}
+                style={campo}
+              >
+                <option value="1">Mensal</option>
+                <option value="2">A cada 2 meses</option>
+                <option value="3">A cada 3 meses</option>
+              </select>
+            </Campo>
+          </>
+        )}
+
+        <Campo label="Descrição">
+          <textarea
+            rows="3"
+            value={form.descricao}
+            onChange={(e) => atualizar("descricao", e.target.value)}
+            placeholder="Detalhes, condições ou observações do plano"
+            style={{ ...campo, minHeight: "84px", resize: "vertical" }}
+          />
+        </Campo>
       </div>
-    </div>
+    </AccessibleModal>
   );
 }
 
@@ -278,42 +288,11 @@ function calcularValorParcela(valor, quantidadeParcelas) {
   return parcelas > 0 ? (total / parcelas).toFixed(2) : "";
 }
 
-const overlay = {
-  position: "fixed",
-  inset: 0,
-  zIndex: 30,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "24px",
-  background: "rgba(17, 24, 39, 0.55)",
-};
-
-const modal = {
-  width: "min(720px, 100%)",
-  maxHeight: "calc(100vh - 48px)",
-  overflowY: "auto",
-  background: "white",
-  borderRadius: "8px",
-  padding: "24px",
-  boxShadow: "0 24px 70px rgba(15, 23, 42, 0.28)",
-};
-
-const modalTopo = {
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "flex-start",
-  gap: "16px",
-};
-
-const titulo = { margin: 0, fontSize: "22px" };
-const subtitulo = { color: "#6b7280", fontSize: "14px", marginTop: "5px" };
-
 const formGrid = {
   display: "grid",
   gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
   gap: "14px",
-  marginTop: "22px",
+  marginTop: "8px",
 };
 
 const campoGrupo = { display: "flex", flexDirection: "column", gap: "6px" };
@@ -330,45 +309,8 @@ const campo = {
   outline: "none",
 };
 
-const campoErro = {
-  borderColor: "#dc2626",
-  boxShadow: "0 0 0 1px rgba(220, 38, 38, 0.18)",
-};
-
-const mensagemErro = {
-  color: "#b91c1c",
-  fontSize: "12px",
-  fontWeight: "700",
-};
-
 const switchCard = {
   gridColumn: "1 / -1",
-};
-
-const rodape = {
-  display: "flex",
-  justifyContent: "flex-end",
-  gap: "10px",
-  marginTop: "24px",
-};
-
-const botaoPrimario = {
-  background: "#111827",
-  color: "white",
-  border: "none",
-  padding: "10px 14px",
-  borderRadius: "8px",
-  cursor: "pointer",
-  fontWeight: "700",
-};
-
-const botaoSecundario = {
-  background: "#e5e7eb",
-  color: "#111827",
-  border: "none",
-  padding: "9px 12px",
-  borderRadius: "8px",
-  cursor: "pointer",
 };
 
 export default PlanoModal;

@@ -22,4 +22,62 @@ export default function ProfitabilityOverview({ onNavigate }) {
 }
 
 function Empty({ title, action, onAction }) { return <section className="smart-management-empty-state"><Calculator size={30} aria-hidden="true" /><h2>{title}</h2><button type="button" className="btn btn-primary" onClick={onAction}>{action}</button></section>; }
-function Result({ result }) { const metrics = [["Receita da sessão", result.grossRevenue], ["Repasse", result.transferAmount], ["Receita após repasse", result.netAfterTransfer], ...(result.netHourlyRate === null ? [] : [["Valor por hora", result.netHourlyRate, true]])]; return <div className="smart-management-profitability-result" aria-live="polite"><div className="smart-management-profitability-metrics">{metrics.map(([label, value, hourly]) => <div className={`smart-management-profitability-metric ${value < 0 ? "is-negative" : ""}`} key={label}><span>{label}</span><strong>{formatMoney(value / 100)}{hourly ? "/h" : ""}</strong></div>)}</div>{result.netAfterTransfer < 0 && <p className="smart-management-profitability-note">Receita após repasse negativa.</p>}<section className="smart-management-breakdown"><h3>Como o resultado foi calculado</h3><ol>{result.breakdown.map((item) => <li key={item.key}><strong>{item.label}</strong><b>{formatMoney(item.value / 100)}{item.key === "hourly" ? "/h" : ""}</b></li>)}</ol></section><p className="smart-management-profitability-note">Valores estimados pelas regras cadastradas. Não representam receita recebida.</p></div>; }
+function Result({ result }) {
+  const sessionMetrics = [
+    { id: "gross", label: "Receita da sessão", value: result.grossRevenue },
+    { id: "transfer", label: "Repasse", value: result.transferAmount },
+    { id: "net", label: "Receita após repasse", value: result.netAfterTransfer },
+  ];
+  const metrics = result.netHourlyRate === null ? sessionMetrics : [
+    ...sessionMetrics, { id: "hourly", label: "Valor por hora", value: result.netHourlyRate, unit: "/h" },
+  ];
+
+  return (
+    <div className="smart-management-profitability-result" aria-live="polite">
+      <p className="smart-management-profitability-note">Valores estimados pelas regras cadastradas. Não representam receita recebida.</p>
+      <div className="smart-management-profitability-metrics">
+        {metrics.map(({ id, label, value, unit }) => (
+          <div className={`smart-management-profitability-metric ${value < 0 ? "is-negative" : ""}`} key={id}>
+            <span>{label}</span><strong>{formatMoney(value / 100)}{unit}</strong>
+          </div>
+        ))}
+      </div>
+      {result.netAfterTransfer < 0 && <p className="smart-management-profitability-note">Receita após repasse negativa.</p>}
+      <SessionEstimateChart metrics={sessionMetrics} />
+      <section className="smart-management-breakdown">
+        <h3>Como o resultado foi calculado</h3>
+        <ol>{result.breakdown.map((item) => (
+          <li key={item.key}>
+            <strong>{item.label}</strong><b>{formatMoney(item.value / 100)}{item.key === "hourly" ? "/h" : ""}</b>
+          </li>
+        ))}</ol>
+      </section>
+    </div>
+  );
+}
+
+function SessionEstimateChart({ metrics }) {
+  const hasNegative = metrics.some(({ value }) => value < 0);
+  const largestMagnitude = Math.max(1, ...metrics.map(({ value }) => Math.abs(value)));
+
+  return (
+    <figure className="smart-management-estimate-chart" data-negative-scale={hasNegative}>
+      <figcaption>Comparação dos valores estimados por atendimento</figcaption>
+      <ul>
+        {metrics.map(({ id, label, value }) => (
+          <li key={id}>
+            <div><span>{label}</span><strong>{formatMoney(value / 100)}</strong></div>
+            <div className="smart-management-chart-track" aria-hidden="true">
+              <span
+                className="smart-management-chart-bar"
+                data-metric={id}
+                data-negative={value < 0}
+                style={{ width: `${(Math.abs(value) / largestMagnitude) * (hasNegative ? 50 : 100)}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}

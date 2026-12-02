@@ -282,7 +282,7 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   body[data-theme="dark"] .aluno-details-sheet .accessible-modal-header,
   body[data-theme="dark"] .aluno-details-sheet .aluno-details-section { border-bottom-color: var(--professional-border) !important; }
 
-  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page, .treinos-page, .avaliacoes-page, .contact-settings-page) .page-hero-operational {
+  body[data-theme="dark"] :is(.agenda-page, .alunos-page, .financeiro-page, .treinos-page, .avaliacoes-page, .contact-settings-page, .planos-page, .smart-management-page) .page-hero-operational {
     align-items: center;
     background: transparent !important;
     border: 0;
@@ -955,51 +955,51 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   body[data-theme="dark"] .contact-channel-toggle input { accent-color: var(--professional-accent); color-scheme: dark; }
   body[data-theme="dark"] .avaliacao-mobile-card :is(.mobile-card-header > div > span, .mobile-card-grid small) { color: var(--professional-muted); }
 
-  .assessment-form-dialog {
+  :is(.assessment-form-dialog, .professional-form-dialog) {
     display: flex;
     flex-direction: column;
     max-height: calc(100dvh - 48px);
     min-height: 0;
     overflow: hidden !important;
   }
-  .assessment-form-dialog :is(.accessible-modal-header, .accessible-modal-footer) { flex: 0 0 auto; }
-  .assessment-form-dialog .accessible-modal-header { margin-bottom: 8px; }
-  .assessment-form-dialog .accessible-modal-close { height: 44px; width: 44px; }
-  .assessment-form-dialog .accessible-modal-body {
+  :is(.assessment-form-dialog, .professional-form-dialog) :is(.accessible-modal-header, .accessible-modal-footer) { flex: 0 0 auto; }
+  :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-header { margin-bottom: 8px; }
+  :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-close { height: 44px; width: 44px; }
+  :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-body {
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 3px 6px;
   }
-  .assessment-form-dialog .accessible-modal-footer {
+  :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-footer {
     border-top: 1px solid #e5e7eb;
     margin-top: 8px;
     padding-top: 8px;
   }
-  .assessment-form-dialog .assessment-form-section {
+  :is(.assessment-form-dialog, .professional-form-dialog) .assessment-form-section {
     margin-top: 14px !important;
     padding-top: 12px !important;
   }
   .assessment-form-grid > * { min-width: 0; }
-  .assessment-form-dialog :is(input, select, textarea, button):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-  body[data-theme="dark"] .assessment-form-dialog :is(input:not([type="file"]), textarea, select, .assessment-photo-select, .assessment-photo-preview) {
+  :is(.assessment-form-dialog, .professional-form-dialog) :is(input, select, textarea, button):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) :is(input:not([type="file"], [type="checkbox"], [type="radio"]), textarea, select, .assessment-photo-select, .assessment-photo-preview) {
     background: #192434 !important;
     border-color: var(--professional-border) !important;
     color: var(--professional-text) !important;
   }
-  body[data-theme="dark"] .assessment-form-dialog :is(h3, label > span:first-child, .assessment-photo-field > span:first-child) { color: var(--professional-text) !important; }
-  body[data-theme="dark"] .assessment-form-dialog :is(.avaliacao-field-help, .assessment-form-grid > p, .assessment-photo-select > :last-child) { color: var(--professional-muted) !important; }
-  body[data-theme="dark"] .assessment-form-dialog :is(.assessment-photo-error, .app-error) { color: #fca5a5 !important; }
-  body[data-theme="dark"] .assessment-form-dialog .app-error { background: #3a232d; border-color: #57313d; }
-  body[data-theme="dark"] .assessment-form-dialog :is(.assessment-form-section, .accessible-modal-footer) { border-color: var(--professional-border) !important; }
-  body[data-theme="dark"] .assessment-form-dialog [aria-invalid="true"] { border-color: #fca5a5 !important; }
-  body[data-theme="dark"] .assessment-form-dialog :is(input, select, textarea, button):focus-visible { outline-color: var(--professional-accent); }
-  body[data-theme="dark"] .assessment-form-dialog .app-button-primary {
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) :is(h3, label > span:first-child, .assessment-photo-field > span:first-child) { color: var(--professional-text) !important; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) :is(.avaliacao-field-help, .assessment-form-grid > p, .assessment-photo-select > :last-child) { color: var(--professional-muted) !important; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) :is(.assessment-photo-error, .app-error) { color: #fca5a5 !important; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) .app-error { background: #3a232d; border-color: #57313d; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) :is(.assessment-form-section, .accessible-modal-footer) { border-color: var(--professional-border) !important; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) :is(input, select, textarea, button):focus-visible { outline-color: var(--professional-accent); }
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) .app-button-primary {
     background: var(--professional-accent);
     color: var(--professional-bg);
   }
-  body[data-theme="dark"] .assessment-form-dialog .app-button-secondary {
+  body[data-theme="dark"] :is(.assessment-form-dialog, .professional-form-dialog) .app-button-secondary {
     background: #192434 !important;
     border-color: var(--professional-border) !important;
     color: var(--professional-text) !important;
@@ -1018,8 +1018,8 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
     .contact-settings-form { gap: 10px; }
   }
   @media (max-width: 640px) {
-    .assessment-form-overlay.accessible-modal-overlay { padding: 0 !important; }
-    .assessment-form-dialog.accessible-modal {
+    :is(.assessment-form-overlay, .professional-form-overlay).accessible-modal-overlay { padding: 0 !important; }
+    :is(.assessment-form-dialog, .professional-form-dialog).accessible-modal {
       border: 0;
       border-radius: 0;
       box-sizing: border-box;
@@ -1029,14 +1029,14 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
       padding: max(10px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
       width: 100% !important;
     }
-    .assessment-form-dialog .accessible-modal-title-block { gap: 2px; }
-    .assessment-form-dialog .accessible-modal-title-block h2 { font-size: 18px; }
-    .assessment-form-dialog .accessible-modal-title-block p { font-size: 12px; }
-    .assessment-form-dialog .accessible-modal-footer {
+    :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-title-block { gap: 2px; }
+    :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-title-block h2 { font-size: 18px; }
+    :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-title-block p { font-size: 12px; }
+    :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-footer {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     }
-    .assessment-form-dialog .accessible-modal-footer button { font-size: 13px; min-height: 44px; min-width: 0; padding-inline: 8px; }
+    :is(.assessment-form-dialog, .professional-form-dialog) .accessible-modal-footer button { font-size: 13px; min-height: 44px; min-width: 0; padding-inline: 8px; }
     .assessment-form-grid :is(input, select, textarea) { font-size: 16px; }
     .assessment-photo-select { min-height: 78px !important; padding: 10px !important; }
   }
@@ -1071,24 +1071,140 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
     color: var(--professional-text) !important;
   }
   body[data-theme="dark"] .avaliacoes-page .app-table-scroll { border-color: var(--professional-border); }
-  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog) :is(.table-button-danger, .app-button-danger) {
+  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog, .planos-page, .smart-management-page) :is(.table-button-danger, .app-button-danger, .btn-danger) {
     background: #32242e !important;
     border: 1px solid #5d3544 !important;
     color: #fca5a5 !important;
   }
-  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog) :is(.table-button-danger, .app-button-danger):enabled:hover {
+  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog, .planos-page, .smart-management-page) :is(.table-button-danger, .app-button-danger, .btn-danger):enabled:hover {
     background: #492c37 !important;
   }
-  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog) :is(.table-button-danger, .app-button-danger):focus-visible {
+  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog, .planos-page, .smart-management-page) :is(.table-button-danger, .app-button-danger, .btn-danger):focus-visible {
     outline: 2px solid #fca5a5;
     outline-offset: 2px;
   }
-  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog) :is(.table-button-danger, .app-button-danger):disabled {
+  body[data-theme="dark"] :is(.avaliacoes-page, .assessment-form-dialog, .planos-page, .smart-management-page) :is(.table-button-danger, .app-button-danger, .btn-danger):disabled {
     opacity: .6;
   }
-  body[data-theme="dark"]:has(.avaliacoes-page) .table-menu-item-danger { color: #fca5a5 !important; }
-  body[data-theme="dark"]:has(.avaliacoes-page) .table-menu-item-danger:enabled:hover { background: #492c37; }
+  body[data-theme="dark"]:has(.avaliacoes-page, .planos-page) .table-menu-item-danger { color: #fca5a5 !important; }
+  body[data-theme="dark"]:has(.avaliacoes-page, .planos-page) .table-menu-item-danger:enabled:hover { background: #492c37; }
   body[data-theme="dark"] .contact-settings-shell { background: var(--professional-bg); }
+}
+
+@media screen {
+  .smart-management-shell { display: flex; min-height: 100dvh; }
+  .smart-management-page .smart-management-area-tabs { max-width: 100%; margin-bottom: 12px; width: 100%; }
+  .smart-management-page .smart-management-area-tabs button { flex: 1 1 auto; min-width: 0; padding: 5px 9px; }
+  .smart-management-page #smart-management-panel:has(.smart-management-empty-state .btn-primary) > .smart-management-panel-actions { display: none; }
+  .smart-management-profitability .smart-management-profitability-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  }
+  .smart-management-estimate-chart {
+    background: var(--aruka-surface);
+    border: 1px solid var(--aruka-border);
+    border-radius: 8px;
+    margin: 0;
+    padding: 14px;
+  }
+  .smart-management-estimate-chart figcaption { font-weight: 800; margin-bottom: 12px; }
+  .smart-management-estimate-chart ul { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .smart-management-estimate-chart li > :first-child {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    gap: 4px 8px;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .smart-management-chart-track {
+    background: var(--aruka-bg);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .smart-management-chart-bar { background: #2563eb; bottom: 0; left: 0; position: absolute; top: 0; }
+  .smart-management-chart-bar[data-metric="transfer"] { background: #64748b; }
+  .smart-management-chart-bar[data-metric="net"] { background: #0f766e; }
+  .smart-management-estimate-chart[data-negative-scale="true"] .smart-management-chart-bar { left: 50%; }
+  .smart-management-estimate-chart[data-negative-scale="true"] .smart-management-chart-track::after {
+    background: currentColor;
+    content: "";
+    inset: 0 auto 0 calc(50% - .5px);
+    opacity: .45;
+    position: absolute;
+    width: 1px;
+  }
+  .smart-management-estimate-chart[data-negative-scale="true"] .smart-management-chart-bar[data-negative="true"] {
+    background: #be123c;
+    left: auto;
+    right: 50%;
+  }
+  .planos-page .planos-filter-card { padding: 10px !important; }
+  .planos-page .planos-filtros { gap: 8px !important; }
+  .planos-page .planos-table { max-width: 100%; }
+  .plano-form-grid > * { min-width: 0; }
+  .plano-field-error { color: #991b1b; font-size: 13px; font-weight: 700; }
+  .plano-form-modal [aria-invalid="true"] { border-color: #b91c1c !important; }
+  body[data-theme="dark"] .planos-page .planos-table { border-color: var(--professional-border); }
+  body[data-theme="dark"] .plano-form-modal .plano-field-error { color: #fca5a5; }
+  body[data-theme="dark"] .plano-form-modal [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  body[data-theme="dark"] .smart-management-shell { background: var(--professional-bg); }
+  body[data-theme="dark"] .smart-management-page :is(.smart-management-profitability-metric, .smart-management-simulator-inputs, .smart-management-scenario-card, .smart-management-comparison-summary, .smart-management-comparison-row, .smart-management-location-comparator-controls, .smart-management-commercial-summary, .smart-management-breakdown, .smart-management-estimate-chart) {
+    background: var(--professional-surface);
+    border-color: var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .smart-management-page :is(.smart-management-profitability-metric span, .smart-management-profitability-note, .smart-management-profitability-estimate, .smart-management-profitability-form label, .smart-management-location-selector :is(p, small), .smart-management-simulator-inputs p, .smart-management-comparison-summary p, .smart-management-comparison-row span, .smart-management-simulator-actions label, .smart-management-breakdown li span) { color: var(--professional-muted); }
+  body[data-theme="dark"] .smart-management-page :is(.smart-management-profitability-metric strong, .smart-management-location-selector legend, .smart-management-comparison-row strong, .smart-management-commercial-summary strong, .smart-management-breakdown li :is(b, strong)) { color: var(--professional-text); }
+  body[data-theme="dark"] .smart-management-page :is(.smart-management-location-selector, .smart-management-location-selector label, .smart-management-breakdown li) { border-color: var(--professional-border); }
+  body[data-theme="dark"] .smart-management-page :is(.smart-management-location-selector label.is-selected, .smart-management-scenario-card.is-highlighted, .smart-management-comparison-row.is-highlighted) {
+    background: #192434;
+    border-color: var(--professional-accent);
+  }
+  body[data-theme="dark"] .smart-management-page .smart-management-profitability-invalid { background: #302831; border-color: #653f50; color: #fca5a5; }
+  body[data-theme="dark"] .smart-management-page .smart-management-profitability-metric.is-negative { border-color: #653f50; }
+  body[data-theme="dark"] .smart-management-page :is(.smart-management-error, .smart-management-profitability-metric.is-negative strong) { color: #fca5a5 !important; }
+  body[data-theme="dark"] .smart-management-chart-track { background: var(--professional-bg); }
+  body[data-theme="dark"] .smart-management-chart-bar { background: #93c5fd; }
+  body[data-theme="dark"] .smart-management-chart-bar[data-metric="transfer"] { background: var(--professional-muted); }
+  body[data-theme="dark"] .smart-management-chart-bar[data-metric="net"] { background: #5cd9ae; }
+  body[data-theme="dark"] .smart-management-chart-bar[data-negative="true"] { background: #fca5a5 !important; }
+  body[data-theme="dark"] :is(.smart-management-page, .smart-management-form-modal) .btn-primary {
+    background: var(--professional-accent);
+    border-color: var(--professional-accent);
+    color: var(--professional-bg);
+  }
+  body[data-theme="dark"] :is(.smart-management-page, .smart-management-form-modal) .btn-secondary {
+    background: #192434;
+    border-color: var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .smart-management-form-modal :is(.smart-management-tier-row, .smart-management-icon-button) {
+    background: #192434;
+    border-color: var(--professional-border);
+    color: var(--professional-text);
+  }
+  body[data-theme="dark"] .smart-management-form-modal :is(.smart-management-amount-input span, .smart-management-tier-header p) { color: var(--professional-muted); }
+  body[data-theme="dark"] :is(.plano-form-modal, .smart-management-form-modal, .smart-management-page) :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--professional-accent);
+    color-scheme: dark;
+  }
+  @media (max-width: 1024px) {
+    .smart-management-page .smart-management-area-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .smart-management-page .smart-management-area-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .smart-management-page .smart-management-area-tabs button { font-size: 13px; }
+    .smart-management-profitability .smart-management-profitability-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .smart-management-profitability-metric { padding: 9px; }
+    .smart-management-profitability-metric strong { font-size: 16px; }
+    .plano-form-grid { gap: 10px !important; grid-template-columns: minmax(0, 1fr) !important; }
+    .plano-form-grid :is(input, select, textarea) { font-size: 16px; }
+  }
 }
 
 @media print {
