@@ -141,7 +141,14 @@ function MobileBottomNavigation() {
                 <section className="mobile-more-group" key={group.label} aria-label={group.label}>
                   <h3>{group.label}</h3>
                   {group.items.map(({ to, label, icon: Icon }) => (
-                    <MoreLink key={to} to={to} icon={<Icon size={18} />} label={label} onNavigate={fecharMais} />
+                    <MoreLink
+                      key={to}
+                      to={to}
+                      icon={<Icon size={18} />}
+                      label={label}
+                      active={navigationItemIsActive(location.pathname, to)}
+                      onNavigate={fecharMais}
+                    />
                   ))}
                 </section>
               ))}
@@ -206,9 +213,14 @@ function BottomLink({ active, icon, label, to }) {
   );
 }
 
-function MoreLink({ icon, label, onNavigate, to }) {
+function MoreLink({ active, icon, label, onNavigate, to }) {
   return (
-    <Link className="mobile-more-item" onClick={onNavigate} to={to}>
+    <Link
+      aria-current={active ? "page" : undefined}
+      className={`mobile-more-item${active ? " is-active" : ""}`}
+      onClick={onNavigate}
+      to={to}
+    >
       {icon}
       <span>{label}</span>
     </Link>

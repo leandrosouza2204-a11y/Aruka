@@ -8,7 +8,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_05 — ADMINISTRAÇÃO, LOGS E SEGURANÇA |
+| CURRENT_GATE | D6 — QA INTEGRADO DO BUILD LOCAL |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -30,13 +30,13 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | CYCLE_04_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
 | CYCLE_04_RESIDUAL_REFINEMENTS | PASS |
 | CYCLE_04_FUNCTIONAL_REGRESSION | PASS |
-| CYCLE_05_IMPLEMENTATION_STATUS | IN_PROGRESS |
-| CYCLE_05_TECHNICAL_QA_STATUS | PENDING |
+| CYCLE_05_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_05_TECHNICAL_QA_STATUS | PASS — complemento no smoke final |
 | CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
 | ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
 | GESTAO_INTELIGENTE_STATUS | PASS |
 | PLANOS_STATUS | PASS |
-| ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | IN_PROGRESS |
+| ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | PASS |
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS |
 | LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS |
 | FINANCIAL_REGRESSION_STATUS / FUNCTIONAL_REGRESSION_STATUS | PASS — QA direcionado |
@@ -119,6 +119,12 @@ O checkpoint `16ac601` registra os refinamentos residuais. As capturas foram ver
 O [índice visual do Ciclo 04](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04/index.html) reúne 17 capturas e três imagens consolidadas. A revisão externa considerou a direção visual satisfatória e o operador autorizou avançar ao Ciclo 05. Os refinamentos dos Ciclos 02 e 03 foram encerrados com a validação já registrada.
 
 Os ajustes residuais do Ciclo 04 deram espaço interno ao detalhamento da rentabilidade, reutilizaram o badge Ativo de Planos, aplicaram o esquema escuro às barras de rolagem nativas nos módulos e compactaram os cartões mobile. O Chrome local confirmou as condições e ações em 390 e 320 px e o tema claro. A conferência usou o plano sintético existente, por leitura. [Capturas residuais](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-05-residuals/)
+
+### Implementação do Ciclo 05
+
+Administração e Logs usam cabeçalhos operacionais, filtros acessíveis, superfícies do tema, tabelas contidas, ações tonais e modais com retorno de foco. O teste abriu e cancelou uma confirmação administrativa. O log sintético foi filtrado, detalhado e conferido após recarregar. Alterar senha usa os controles compartilhados, requisitos anunciados e erros no campo correspondente.
+
+O QA local comparou o profissional e o administrador sintéticos. As rotas restritas redirecionaram o profissional sem renderizar conteúdo administrativo. A fixture autorizada abriu as duas rotas e mostrou os links em Gestão do negócio. O fluxo de senha rejeitou senha fraca, confirmação divergente e senha atual incorreta, aceitou uma troca real, autenticou com a nova senha e restaurou a credencial da fixture. Login, retorno da recuperação e logout passaram. As regras de autorização e senha foram preservadas.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

@@ -86,14 +86,17 @@ function AdminLogs() {
 
       <main className="admin-logs-page app-main page-container" style={conteudo}>
         <PageHero
+          variant="operational"
           eyebrow="ADMINISTRAÇÃO"
           title="Logs administrativos"
           description="Acompanhe ações sensíveis realizadas por administradores na Aruka."
           actions={
             <button
               type="button"
+              className="app-button app-button-secondary"
               onClick={() => carregarLogs(filtros)}
-              style={botaoSecundario}
+              disabled={carregando}
+              aria-busy={carregando}
             >
               Atualizar
             </button>
@@ -101,7 +104,7 @@ function AdminLogs() {
         />
 
         {erro && (
-          <div className="app-error">
+          <div className="app-error" role="alert">
             Não foi possível carregar os logs administrativos. Verifique suas permissões ou tente novamente em instantes.
           </div>
         )}
@@ -171,22 +174,22 @@ function AdminLogs() {
             </div>
 
             <div className="admin-logs-filter-actions" style={acoesFiltro}>
-              <button type="submit" style={botaoPrimario}>
+              <button type="submit" className="app-button app-button-primary" disabled={carregando}>
                 Filtrar
               </button>
-              <button type="button" onClick={limparFiltros} style={botaoSecundario}>
+              <button type="button" className="app-button app-button-secondary" onClick={limparFiltros} disabled={carregando}>
                 Limpar
               </button>
             </div>
           </form>
         </section>
 
-        <section className="admin-logs-panel" style={painel}>
+        <section className="admin-logs-panel admin-logs-results" style={painel} aria-busy={carregando}>
           <div style={listaTopo}>
             <div>
               <h2 style={secaoTitulo}>Eventos registrados</h2>
               <p style={subtituloLista}>
-                {carregando ? "Carregando..." : `${logs.length} evento(s) exibido(s)`}
+                {carregando ? "Carregando..." : `${logs.length} ${logs.length === 1 ? "evento exibido" : "eventos exibidos"}`}
               </p>
             </div>
           </div>
@@ -194,7 +197,7 @@ function AdminLogs() {
           <div className="mobile-card-list admin-logs-mobile-list" style={mobileList}>
             {carregando ? (
               <LoadingState texto="Carregando logs..." />
-            ) : logs.length === 0 ? (
+            ) : erro ? null : logs.length === 0 ? (
               <EmptyState
                 titulo="Nenhum log administrativo encontrado."
                 descricao="Ajuste os filtros ou execute uma ação administrativa para gerar registros."
@@ -230,7 +233,7 @@ function AdminLogs() {
                       <LoadingState texto="Carregando logs..." />
                     </td>
                   </tr>
-                ) : logs.length === 0 ? (
+                ) : erro ? null : logs.length === 0 ? (
                   <tr>
                     <td style={estadoVazio} colSpan="7">
                       <EmptyState
@@ -250,17 +253,17 @@ function AdminLogs() {
                       </td>
                       <td className="cell-wide" style={td}>
                         <strong>{log.adminNome || "Admin"}</strong>
-                        <span style={muted}>{mascararEmail(log.adminEmail) || log.adminUserId}</span>
+                        <span className="app-muted" style={muted}>{mascararEmail(log.adminEmail) || log.adminUserId}</span>
                       </td>
                       <td className="cell-wide" style={td}>
                         <strong>{log.targetNome || "Usuário"}</strong>
-                        <span style={muted}>
+                        <span className="app-muted" style={muted}>
                           {mascararEmail(log.targetEmail) || log.targetUserId || "-"}
                         </span>
                       </td>
                       <td style={td}>
                         <strong>{log.entidade || "-"}</strong>
-                        <span style={muted}>{log.entidadeId || "-"}</span>
+                        <span className="app-muted" style={muted}>{log.entidadeId || "-"}</span>
                       </td>
                       <td className="cell-wide" style={td}>
                         <span style={userAgent} title={log.userAgent || "-"}>
@@ -270,8 +273,8 @@ function AdminLogs() {
                       <td style={td}>
                         <button
                           type="button"
+                          className="app-button app-button-secondary"
                           onClick={() => setLogDetalhado(log)}
-                          style={botaoDetalhes}
                         >
                           Ver detalhes
                         </button>
@@ -313,9 +316,8 @@ function LogCard({ log, onDetalhes }) {
       />
       <button
         type="button"
-        className="admin-log-details-button"
+        className="app-button app-button-secondary admin-log-details-button"
         onClick={onDetalhes}
-        style={botaoDetalhes}
       >
         Ver detalhes
       </button>
@@ -340,10 +342,11 @@ function AdminLogDetailsModal({ log, onClose }) {
       title="Detalhes do log"
       description={formatarAcao(log.acao)}
       size="xl"
-      contentClassName="admin-log-modal"
+      className="professional-form-overlay"
+      contentClassName="professional-form-dialog admin-log-modal"
+      data-testid="admin-log-details"
     >
-        <span style={eyebrow}>Auditoria</span>
-        <div style={detalhesGrid}>
+        <div className="admin-log-detail-grid" style={detalhesGrid}>
           <Info label="Data" valor={formatarDataHora(log.createdAt)} />
           <Info label="Admin" valor={log.adminNome || mascararEmail(log.adminEmail) || log.adminUserId} />
           <Info
@@ -354,7 +357,7 @@ function AdminLogDetailsModal({ log, onClose }) {
           <Info label="User agent" valor={formatarUserAgent(log.userAgent)} />
         </div>
 
-        <div style={jsonGrid}>
+        <div className="admin-log-json-grid" style={jsonGrid}>
           <JsonBox titulo="Dados anteriores" valor={sanitizarLogDetalhes(log.dadosAnteriores)} />
           <JsonBox titulo="Dados novos" valor={sanitizarLogDetalhes(log.dadosNovos)} />
         </div>
@@ -374,7 +377,7 @@ function JsonBox({ titulo, valor }) {
 function Info({ label, valor }) {
   return (
     <div style={infoItem}>
-      <span style={labelCampo}>{label}</span>
+      <span className="app-muted" style={labelCampo}>{label}</span>
       <strong style={infoValor}>{valor || "-"}</strong>
     </div>
   );
@@ -455,13 +458,6 @@ const conteudo = {
   width: "calc(100% - 260px)",
 };
 
-const eyebrow = {
-  color: "#2563eb",
-  fontSize: "12px",
-  fontWeight: "900",
-  textTransform: "uppercase",
-};
-
 const painel = {
   background: "white",
   border: "1px solid #e5e7eb",
@@ -513,40 +509,6 @@ const acoesFiltro = {
   display: "flex",
   gap: "10px",
   justifyContent: "flex-end",
-};
-
-const botaoPrimario = {
-  background: "#111827",
-  border: "none",
-  borderRadius: "8px",
-  color: "white",
-  cursor: "pointer",
-  fontWeight: "800",
-  minHeight: "42px",
-  padding: "9px 14px",
-};
-
-const botaoSecundario = {
-  background: "#e5e7eb",
-  border: "none",
-  borderRadius: "8px",
-  color: "#111827",
-  cursor: "pointer",
-  fontWeight: "700",
-  minHeight: "42px",
-  padding: "9px 14px",
-};
-
-const botaoDetalhes = {
-  background: "#eff6ff",
-  border: "1px solid #bfdbfe",
-  borderRadius: "8px",
-  color: "#1d4ed8",
-  cursor: "pointer",
-  fontSize: "12px",
-  fontWeight: "800",
-  minHeight: "34px",
-  padding: "7px 10px",
 };
 
 const listaTopo = {

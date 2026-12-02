@@ -13,6 +13,7 @@ function AlterarSenhaForm() {
   const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState("");
+  const [campoInvalido, setCampoInvalido] = useState("");
   const [sucesso, setSucesso] = useState("");
 
   const requisitos = useMemo(
@@ -46,23 +47,40 @@ function AlterarSenhaForm() {
   const senhasDiferentes = Boolean(confirmacao) && novaSenha !== confirmacao;
   const mostrarAvisoSenhaFraca = Boolean(novaSenha) && !senhaValida;
 
+  function atualizarCampo(campo, setter, valor) {
+    setter(valor);
+    if (campoInvalido === campo) {
+      setCampoInvalido("");
+      setErro("");
+    }
+    if (sucesso) setSucesso("");
+  }
+
   async function alterarSenha(e) {
     e.preventDefault();
     setErro("");
+    setCampoInvalido("");
     setSucesso("");
+    const formElement = e.currentTarget;
+
+    function informarErro(campo, mensagem) {
+      setErro(mensagem);
+      setCampoInvalido(campo);
+      formElement.elements.namedItem(campo)?.focus();
+    }
 
     if (!senhaAtual.trim()) {
-      setErro("Informe sua senha atual.");
+      informarErro("current-password", "Informe sua senha atual.");
       return;
     }
 
     if (!senhaValida) {
-      setErro("A nova senha ainda não atende aos requisitos de segurança.");
+      informarErro("new-password", "A nova senha ainda não atende aos requisitos de segurança.");
       return;
     }
 
     if (!confirmacaoValida) {
-      setErro("A confirmação da nova senha não confere.");
+      informarErro("confirm-password", "A confirmação da nova senha não confere.");
       return;
     }
 
@@ -83,7 +101,8 @@ function AlterarSenhaForm() {
       });
 
       if (erroLogin) {
-        throw new Error("Senha atual incorreta. Confira e tente novamente.");
+        informarErro("current-password", "Senha atual incorreta. Confira e tente novamente.");
+        return;
       }
 
       const { error: erroAtualizacao } = await supabase.auth.updateUser({
@@ -95,6 +114,9 @@ function AlterarSenhaForm() {
       setSenhaAtual("");
       setNovaSenha("");
       setConfirmacao("");
+      setMostrarSenhaAtual(false);
+      setMostrarNovaSenha(false);
+      setMostrarConfirmacao(false);
       setSucesso("Senha alterada com sucesso.");
     } catch (error) {
       setErro(error.message || "Não foi possível alterar a senha.");
@@ -104,95 +126,105 @@ function AlterarSenhaForm() {
   }
 
   return (
-    <form className="professional-password-form" onSubmit={alterarSenha} style={form}>
+    <form className="professional-password-form" onSubmit={alterarSenha} style={form} aria-busy={carregando}>
       <CampoSenha
+        id="current-password"
+        autoComplete="current-password"
         label="Senha atual"
         value={senhaAtual}
-        onChange={setSenhaAtual}
+        onChange={(valor) => atualizarCampo("current-password", setSenhaAtual, valor)}
         mostrar={mostrarSenhaAtual}
         onToggle={() => setMostrarSenhaAtual(!mostrarSenhaAtual)}
+        erro={campoInvalido === "current-password"}
+        describedBy={campoInvalido === "current-password" ? "password-submit-error" : undefined}
       />
 
       <CampoSenha
+        id="new-password"
         label="Nova senha"
         value={novaSenha}
-        onChange={setNovaSenha}
+        onChange={(valor) => atualizarCampo("new-password", setNovaSenha, valor)}
         mostrar={mostrarNovaSenha}
         onToggle={() => setMostrarNovaSenha(!mostrarNovaSenha)}
+        erro={mostrarAvisoSenhaFraca || campoInvalido === "new-password"}
+        describedBy={campoInvalido === "new-password" ? "password-requirements password-submit-error" : "password-requirements"}
       />
 
-      <div className="professional-password-requirements" style={requisitosBox}>
+      <ul id="password-requirements" className="professional-password-requirements" style={requisitosBox}>
         {requisitos.map((item) => (
-          <div key={item.texto} style={requisitoItem}>
+          <li key={item.texto} style={requisitoItem}>
             <span
+              aria-hidden="true"
               style={{
                 ...requisitoMarcador,
                 background: item.ok ? "#16a34a" : "#d1d5db",
               }}
             />
             <span className={item.ok ? "password-requirement-met" : "password-requirement-pending"} style={{ color: item.ok ? "#166534" : "#6b7280" }}>
+              <span className="sr-only">{item.ok ? "Atendido. " : "Pendente. "}</span>
               {item.texto}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <CampoSenha
+        id="confirm-password"
         label="Confirmar nova senha"
         value={confirmacao}
-        onChange={setConfirmacao}
+        onChange={(valor) => atualizarCampo("confirm-password", setConfirmacao, valor)}
         mostrar={mostrarConfirmacao}
         onToggle={() => setMostrarConfirmacao(!mostrarConfirmacao)}
-        erro={senhasDiferentes}
+        erro={senhasDiferentes || campoInvalido === "confirm-password"}
+        describedBy={campoInvalido === "confirm-password" ? "password-submit-error" : senhasDiferentes && !erro ? "password-confirm-warning" : undefined}
       />
 
-      {senhasDiferentes && (
-        <div style={alertaValidacao}>A confirmação da nova senha não confere.</div>
+      {senhasDiferentes && !erro && (
+        <p className="password-validation" id="password-confirm-warning">A confirmação da nova senha não confere.</p>
       )}
+      {erro && <div className="app-error password-validation" id="password-submit-error" role="alert">{erro}</div>}
+      {sucesso && <div className="app-success password-success" role="status">{sucesso}</div>}
 
-      {mostrarAvisoSenhaFraca && (
-        <div style={alertaValidacao}>
-          A nova senha ainda não atende todos os requisitos de segurança.
-        </div>
-      )}
-
-      {erro && <div style={erroBox}>{erro}</div>}
-      {sucesso && <div style={sucessoBox}>{sucesso}</div>}
-
-      <button type="submit" disabled={carregando} style={botaoPrimario}>
+      <button type="submit" disabled={carregando} className="app-button app-button-primary">
         {carregando ? "Alterando..." : "Alterar senha"}
       </button>
     </form>
   );
 }
 
-function CampoSenha({ label, value, onChange, mostrar, onToggle, erro = false }) {
+function CampoSenha({ id, label, value, onChange, mostrar, onToggle, erro = false, describedBy, autoComplete = "new-password" }) {
   return (
-    <label style={campoGrupo}>
-      <span style={labelCampo}>{label}</span>
+    <div style={campoGrupo}>
+      <label htmlFor={id} style={labelCampo}>{label}</label>
       <div className="professional-auth-password" style={senhaLinha}>
         <input
+          id={id}
+          name={id}
           type={mostrar ? "text" : "password"}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={erro || undefined}
+          aria-describedby={describedBy}
           style={{
             ...campo,
-            borderColor: erro ? "#dc2626" : campo.border,
+            borderColor: erro ? "#dc2626" : undefined,
             background: erro ? "#fef2f2" : campo.background,
           }}
-          autoComplete="new-password"
+          autoComplete={autoComplete}
         />
         <button
           type="button"
+          className="password-visibility"
           onClick={onToggle}
           style={botaoIcone}
           aria-label={`${mostrar ? "Ocultar" : "Mostrar"} ${label.toLowerCase()}`}
+          aria-controls={id}
+          aria-pressed={mostrar}
         >
           {mostrar ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
         </button>
       </div>
-    </label>
+    </div>
   );
 }
 
@@ -246,6 +278,7 @@ const requisitosBox = {
   borderRadius: "8px",
   display: "grid",
   gap: "8px",
+  margin: 0,
   padding: "12px",
 };
 
@@ -261,47 +294,6 @@ const requisitoMarcador = {
   display: "inline-block",
   height: "9px",
   width: "9px",
-};
-
-const erroBox = {
-  background: "#fef2f2",
-  border: "1px solid #fecaca",
-  borderRadius: "8px",
-  color: "#991b1b",
-  fontSize: "14px",
-  fontWeight: "700",
-  padding: "12px",
-};
-
-const sucessoBox = {
-  background: "#ecfdf5",
-  border: "1px solid #bbf7d0",
-  borderRadius: "8px",
-  color: "#166534",
-  fontSize: "14px",
-  fontWeight: "700",
-  padding: "12px",
-};
-
-const alertaValidacao = {
-  background: "#fff7ed",
-  border: "1px solid #fed7aa",
-  borderRadius: "8px",
-  color: "#9a3412",
-  fontSize: "14px",
-  fontWeight: "700",
-  padding: "10px 12px",
-};
-
-const botaoPrimario = {
-  background: "#111827",
-  color: "white",
-  border: "none",
-  borderRadius: "8px",
-  cursor: "pointer",
-  fontWeight: "800",
-  minHeight: "44px",
-  padding: "10px 14px",
 };
 
 export default AlterarSenhaForm;
