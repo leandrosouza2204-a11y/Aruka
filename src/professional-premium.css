@@ -1292,12 +1292,19 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   body[data-theme="dark"] :is(.admin-user-modal, .admin-transfer-modal, .admin-log-modal) :is(strong, h2, h3) { color: var(--professional-text) !important; }
   body[data-theme="dark"] .admin-user-modal .admin-form-section { border-color: var(--professional-border) !important; }
   body[data-theme="dark"] .admin-log-json-box pre { background: var(--professional-bg) !important; border-color: var(--professional-border) !important; }
-  body[data-theme="dark"] :is(.admin-users-page .table-button-danger, .admin-transfer-modal .app-button-danger) {
+  body[data-theme="dark"] :is(.admin-users-page .table-button-danger, .admin-transfer-modal .app-button-danger),
+  body[data-theme="dark"]:has(.admin-users-page) .confirm-dialog-modal .btn-danger {
     background: #32242e !important;
     border: 1px solid #5d3544 !important;
     color: #fca5a5 !important;
   }
-  body[data-theme="dark"] :is(.admin-users-page .table-button-danger, .admin-transfer-modal .app-button-danger):enabled:hover { background: #492c37 !important; }
+  body[data-theme="dark"] :is(.admin-users-page .table-button-danger, .admin-transfer-modal .app-button-danger):enabled:hover,
+  body[data-theme="dark"]:has(.admin-users-page) .confirm-dialog-modal .btn-danger:enabled:hover { background: #492c37 !important; }
+  body[data-theme="dark"]:has(.admin-users-page) .confirm-dialog-modal .btn-secondary {
+    background: #192434;
+    border-color: var(--professional-border);
+    color: var(--professional-text);
+  }
   body[data-theme="dark"]:has(.admin-users-page) .table-menu-item-danger { color: #fca5a5 !important; }
   body[data-theme="dark"]:has(.admin-users-page) .table-menu-item-danger:enabled:hover { background: #492c37; }
   body[data-theme="dark"] .professional-password-form .password-visibility {
@@ -1350,4 +1357,61 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   }
   body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) { background: white !important; color: black !important; }
   body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) :is(.app-card, .mobile-list-card, .app-table, .app-table th, .app-table td, h1, h2, h3, .card-value, .card-title) { background: white !important; color: black !important; border-color: #777 !important; }
+
+  .avaliacoes-page:has(.desktop-detail-panel .avaliacoes-print-report) {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .avaliacoes-page:has(.desktop-detail-panel .avaliacoes-print-report) > :not(.desktop-detail-panel),
+  .desktop-detail-panel .avaliacoes-details-card:has(> .avaliacoes-print-report) > :not(.avaliacoes-print-report),
+  .avaliacoes-print-report .app-card-header > button,
+  body:has(> .financeiro-modal-overlay .financeiro-general-report-modal) > :not(.financeiro-modal-overlay),
+  .financeiro-general-report-modal :is(button, input, select) {
+    display: none !important;
+  }
+  .avaliacoes-page .desktop-detail-panel:has(.avaliacoes-print-report),
+  .desktop-detail-panel .avaliacoes-details-card:has(> .avaliacoes-print-report),
+  .desktop-detail-panel .avaliacoes-print-report,
+  body:has(> .financeiro-modal-overlay .financeiro-general-report-modal),
+  .financeiro-modal-overlay:has(.financeiro-general-report-modal),
+  .financeiro-modal-overlay .financeiro-modal.financeiro-general-report-modal,
+  .financeiro-general-report-modal :is(.accessible-modal-body, .financeiro-modal-content, .financeiro-modal-scroll) {
+    background: white !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+    height: auto !important;
+    margin: 0 !important;
+    max-height: none !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    position: static !important;
+    width: 100% !important;
+  }
+  .desktop-detail-panel .avaliacoes-print-report > section > div,
+  .financeiro-general-report-modal .financeiro-general-ranking-grid {
+    display: block !important;
+  }
+  body .avaliacoes-page .desktop-detail-panel .avaliacoes-print-report *,
+  body .financeiro-modal-overlay .financeiro-modal.financeiro-general-report-modal * {
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #172033 !important;
+    overflow-wrap: anywhere;
+  }
+  .avaliacoes-print-report > section > div > div,
+  .financeiro-general-report-modal .financeiro-ranking-card,
+  .financeiro-general-report-modal .financeiro-ranking-row {
+    break-inside: avoid;
+  }
+  .avaliacoes-print-report > section > div > *,
+  .financeiro-general-report-modal .financeiro-ranking-card {
+    margin-bottom: 8pt;
+  }
+  :is(.avaliacoes-print-report, .financeiro-general-report-modal) :is(h2, h3, h4) {
+    break-after: avoid;
+  }
 }
