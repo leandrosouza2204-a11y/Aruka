@@ -1,5 +1,7 @@
 # Experiência profissional Dark Premium
 
+O Hotfix 02 foi publicado pelo PR #178 após autorização do operador e aprovação do CI obrigatório. O merge `aebed274b0a25ff53e52781e64893bd3b2566b1f` está em produção e o smoke técnico passou. A missão permanece em andamento até a homologação do PWA Android instalado. [Estado e evidências](../../ARUKA-GLOBAL-DARK-PREMIUM-EXECUTION-STATE.md#hotfix-02--padrão-profissional-e-residuais-financeiros) · [PR #178](https://github.com/leandrosouza2204-a11y/Aruka/pull/178)
+
 ## Missão futura — Global Light Premium Professional Experience Unification
 
 Após o encerramento da missão Dark Premium, planeja-se uma identidade clara que compartilhe estrutura, hierarquia, tipografia, espaçamento, componentes, cards, formulários, tabelas, indicadores, modais, navegação, responsividade e acessibilidade com o tema escuro. A diferenciação usará principalmente tokens semânticos de cores, superfícies, contraste e sombras. A paleta final depende da aprovação visual do operador. O Dark Premium permanece como padrão profissional.

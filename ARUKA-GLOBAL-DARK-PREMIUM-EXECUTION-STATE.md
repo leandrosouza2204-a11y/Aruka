@@ -9,7 +9,7 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — homologação física identificou inconsistência visual |
-| CURRENT_GATE | HOTFIX 02 — AUTORIZAÇÃO DE PUBLICAÇÃO |
+| CURRENT_GATE | HOTFIX 02 — HOMOLOGAÇÃO ANDROID |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -74,7 +74,10 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | LIGHT_THEME_FUNCTIONAL_REGRESSION | PASS direcionado local |
 | LIGHT_PREMIUM_FUTURE_MISSION | PLANNED |
 | HOTFIX_02_TECHNICAL_STATUS / HOTFIX_02_RC_STATUS | PASS / QUALIFIED local |
-| HOTFIX_02_PUBLICATION_STATUS | NOT_PUBLISHED |
+| HOTFIX_02_PUBLICATION_STATUS | PUBLISHED |
+| HOTFIX_02_PRODUCTION_SMOKE_STATUS | PASS |
+| HOTFIX_02_PHYSICAL_VALIDATION | PENDING |
+| G6_STATUS / G7_STATUS | COMPLETE / PENDING_OPERATOR_VALIDATION |
 | HOTFIX_01_TECHNICAL_STATUS | PASS |
 | HOTFIX_OFFICIAL_CI_STATUS | PASS no check obrigatório do PR #177 |
 | HOTFIX_01_PUBLICATION_STATUS | PUBLISHED |
@@ -87,13 +90,13 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
 | GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
-| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION para Hotfix 02 |
+| PUBLICATION_AUTHORIZATION | AUTHORIZED para `a8121f1a1b98c5ad0219250d7632e75c5c0aa7a0` |
 | RELEASE_STATUS | PUBLISHED |
 | POST_RELEASE_TECHNICAL_SMOKE | PASS |
-| MAIN_CI_STATUS | PASS no release anterior. O push do Hotfix 01 ficou fora dos filtros do workflow da main |
-| LOCAL_MAIN_STATUS | SYNCHRONIZED em `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e` |
+| MAIN_CI_STATUS | Não disparado no merge do Hotfix 02 pelos filtros existentes |
+| LOCAL_MAIN_STATUS | SYNCHRONIZED em `aebed274b0a25ff53e52781e64893bd3b2566b1f` |
 | QA_CLEANUP_STATUS | COMPLETE |
-| NEXT_ACTION | AWAITING_PUBLICATION_AUTHORIZATION |
+| NEXT_ACTION | AWAITING_ANDROID_PHYSICAL_VALIDATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
 | DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
@@ -143,7 +146,11 @@ O provedor existente aplica uma migração local versionada ao entrar na área p
 
 G2, G3 e G4 passaram localmente. Lint, build e 14 testes direcionados de tema e finanças passaram. O Chrome autenticado usou fixtures sintéticas e verificou o Mais em 320 e 390 px, o histórico em 320, 390 e 1440 px, ambos os temas, detalhes expandidos e recolhidos e abertura do relatório. O build `index-CPJdylgU.js` do Hotfix 01 foi atualizado pelo botão do PWA para `index-iLHA9Drr.js`, com migração automática de `light` e sessão preservada. Uma escolha clara sobreviveu à reabertura, ao logout e novo login e a uma segunda atualização local simulada por uma revisão do Service Worker. O teste é em Chrome com mobile emulado. [Evidências sintéticas locais](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-02/index.html)
 
-G5 qualificou o candidato local. O fluxo oficial de PR, CI, merge e deploy depende de autorização específica. A homologação física do Hotfix 02 permanece pendente. Banco, migrations SQL e infraestrutura seguem sem alterações. Custo recorrente adicional de R$ 0,00.
+G5 qualificou o candidato local `a8121f1a1b98c5ad0219250d7632e75c5c0aa7a0`, cuja publicação foi autorizada pelo operador em 2 de dezembro de 2026. O PR #178 passou no check obrigatório `validation` e foi integrado como `aebed274b0a25ff53e52781e64893bd3b2566b1f`. A árvore do merge corresponde integralmente à do candidato autorizado. O deployment automático `dpl_FWfDMvN5RTtv23itTdP8S17od1VM` está `READY` em produção e associado ao domínio oficial. A `main` local e `origin/main` estão sincronizadas nesse merge. O workflow de push da `main` não foi disparado porque o diff ficou fora dos filtros existentes. [PR #178](https://github.com/leandrosouza2204-a11y/Aruka/pull/178) · [CI obrigatório](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46985530322) · [Produção](https://www.aruka.com.br)
+
+O Preview `dpl_9LW9xJkLCt5PLxATdESrTLzFzWtK` e o smoke de produção passaram sem credenciais. O domínio oficial e o deployment imutável entregaram HTML, JavaScript `index-CJJu8ABo.js`, CSS `index-B1rUWTBW.css`, manifest e Service Worker iguais. Rotas públicas, redirecionamentos protegidos, quatro ícones, Workbox e precache foram conferidos. A navegação sem autenticação por uma rota profissional aciona a migração de tema antes do redirecionamento ao login. [Preview](https://aruka-m9j6xgcxp-leandrosouzafitness.vercel.app) · [Deployment](https://aruka-86npbawr6-leandrosouzafitness.vercel.app) · [Smoke local](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-02/production-smoke.json)
+
+A homologação física do Hotfix 02 permanece pendente. No PWA Android existente, aplicar a atualização, confirmar sessão e Dark Premium, conferir Mais e histórico financeiro e verificar a persistência das escolhas de tema após fechar e reabrir. Se o aparelho já estiver escuro, a migração do valor legado permanece comprovada pelo teste local entre builds. Banco, migrations SQL e infraestrutura seguem sem alterações. Custo recorrente adicional de R$ 0,00.
 
 ### Hotfix 01 — consistência do tema
 
