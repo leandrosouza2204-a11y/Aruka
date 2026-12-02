@@ -8,7 +8,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_03 — AWAITING_VISUAL_APPROVAL |
+| CURRENT_GATE | CYCLE_04 — GESTÃO INTELIGENTE E PLANOS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -21,7 +21,12 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | CYCLE_02_STATUS | COMPLETE |
 | CYCLE_03_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_03_TECHNICAL_QA_STATUS | PASS |
-| CYCLE_03_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| CYCLE_03_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
+| CYCLE_02_RESIDUAL_REFINEMENTS | PASS |
+| CYCLE_03_RESIDUAL_REFINEMENTS | PASS |
+| CONTACT_ERROR_NAVIGATION_STATUS | PASS |
+| CONTACT_ERROR_BACKGROUND_STATUS | PASS |
+| CYCLE_04_IMPLEMENTATION_STATUS | IN_PROGRESS |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
@@ -79,7 +84,16 @@ O checkpoint `5c2e0db` encerrou os refinamentos. O [índice dos refinamentos](re
 - **Contato com alunos.** Cabeçalho operacional, canais compactos, duas colunas no desktop e uma no mobile. A validação leva o foco ao campo indicado. Estados de carregamento, falha, retry e sucesso permanecem acessíveis. A ativação continua dependendo da seleção explícita de cada canal.
 - **QA.** Lint, build, 27 testes direcionados e walkthrough autenticado passaram. O Chrome emulado cobriu 320, 390, 1024 e 1440 px no escuro e amostras desktop e mobile no claro. Foram verificados filtros, estado vazio, foco, contexto de aluno, validação, prévia e remoção local de foto sintética, persistência da avaliação e da anamnese e geração de PDF do relatório. Em Contato, o e-mail sintético desativado persistiu após recarregar, a configuração original foi restaurada e o retry recuperou uma falha de carregamento induzida no navegador. A foto usada no teste foi removida antes de salvar.
 
-O [índice visual do Ciclo 03](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-03/index.html) reúne as capturas e o PDF sintético. O preview local está em `http://127.0.0.1:18531/login`. O Ciclo 04 aguarda a revisão visual do operador.
+O [índice visual do Ciclo 03](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-03/index.html) reúne as capturas e o PDF sintético. O preview local está em `http://127.0.0.1:18531/login`. A revisão externa recomendou aprovação com ressalvas, tratadas no início do Ciclo 04.
+
+### Ciclo 04 — refinamentos residuais
+
+- O card do treino selecionado usa a superfície do tema e destaque dourado discreto no escuro. A ação WhatsApp mantém o verde funcional.
+- A tabela de Avaliações usa o token de borda compartilhado. Excluir avaliação e Remover imagem usam perigo tonal com foco, hover e estado desabilitado. O Chrome local confirmou abertura e cancelamento da confirmação e remoção de uma prévia sintética sem gravação.
+- Na reprodução da captura de Contato após recarregar, o erro do RPC apareceu antes de o perfil terminar de carregar. A Agenda retornou enquanto o erro ainda estava visível. O cenário agora aguarda o perfil pelo conjunto completo de links antes de capturar. A navegação estabilizada mostrou Início, Agenda, Alunos, Financeiro e Mais. O contêiner recebeu a mesma superfície do conteúdo até a barra inferior e o retry recuperou a falha. As permissões continuam derivadas do perfil existente.
+- Build local, 26 testes direcionados e walkthrough autenticado dos residuais passaram. As [capturas locais](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04-residuals/) registram treino, tabela, ações destrutivas e erro de Contato. Os testes anteriores de persistência foram reaproveitados.
+
+O escopo principal do Ciclo 04 é Gestão Inteligente e Planos. Administração, Logs e Alterar senha seguem atribuídos ao Ciclo 05.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

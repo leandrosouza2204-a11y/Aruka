@@ -830,10 +830,6 @@ const detalhesCard = {
 };
 
 const detalhesHero = {
-  background:
-    "linear-gradient(135deg, rgba(15, 23, 42, 0.99), rgba(29, 78, 216, 0.94))",
-  boxShadow: "0 18px 42px rgba(30, 64, 175, 0.22)",
-  color: "white",
   display: "flex",
   justifyContent: "space-between",
   alignItems: "flex-start",
@@ -850,7 +846,6 @@ const detalhesTitulo = {
 };
 
 const detalhesEyebrow = {
-  color: "#bfdbfe",
   display: "block",
   fontSize: "12px",
   fontWeight: "850",
@@ -860,7 +855,6 @@ const detalhesEyebrow = {
 };
 
 const detalhesSubtitulo = {
-  color: "rgba(255, 255, 255, 0.76)",
   fontSize: "15px",
   marginTop: "8px",
 };
