@@ -2,13 +2,15 @@
 
 ## Estratégia por ciclos — estado atual
 
-Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e39e246186` é a fundação do Ciclo 01. D0 e D1 seguem concluídos. As verificações de D2 a D7 estão no histórico. Os próximos ciclos constam em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
+Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e46d6213ef1ec4a67d522ba9a08af44`. D0 e D1 seguem concluídos. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
 
 | Campo | Estado |
 | --- | --- |
+| MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
-| FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | D6 — QA INTEGRADO DO BUILD LOCAL |
+| FOUNDATION_QUALIFICATION_STATUS | PARTIAL — fixture administrativa validada, PWA físico pendente |
+| CURRENT_GATE | D7 — QUALIFICAÇÃO DO RC |
+| D6_STATUS | EXECUTED_WITH_INDEPENDENT_FAILURE |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -22,34 +24,42 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | CYCLE_03_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_03_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_03_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
+| CYCLE_03_STATUS | COMPLETE |
 | CYCLE_02_RESIDUAL_REFINEMENTS | PASS |
 | CYCLE_03_RESIDUAL_REFINEMENTS | PASS |
 | CONTACT_ERROR_NAVIGATION_STATUS | PASS |
 | CONTACT_ERROR_BACKGROUND_STATUS | PASS |
 | CYCLE_04_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_04_RESIDUAL_STATUS | PASS |
 | CYCLE_04_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
 | CYCLE_04_RESIDUAL_REFINEMENTS | PASS |
 | CYCLE_04_FUNCTIONAL_REGRESSION | PASS |
 | CYCLE_05_IMPLEMENTATION_STATUS | COMPLETE |
-| CYCLE_05_TECHNICAL_QA_STATUS | PASS — complemento no smoke final |
+| CYCLE_05_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
 | ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
 | GESTAO_INTELIGENTE_STATUS | PASS |
 | PLANOS_STATUS | PASS |
 | ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | PASS |
-| DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS |
-| LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS |
-| FINANCIAL_REGRESSION_STATUS / FUNCTIONAL_REGRESSION_STATUS | PASS — QA direcionado |
-| LINT_STATUS / BUILD_STATUS / TEST_STATUS | PASS |
+| AUTHENTICATION_REGRESSION_STATUS / AUTHORIZATION_REGRESSION_STATUS / NAVIGATION_REGRESSION_STATUS | PASS |
+| DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS — Chrome local, mobile emulado |
+| LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS — matriz proporcional |
+| FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
+| PWA_BROWSER_QA_STATUS | PASS |
+| PWA_PHYSICAL_VALIDATION_STATUS | PENDING |
+| PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
+| ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
+| INTEGRATED_TEST_STATUS | 1.309 aprovados de 1.310, uma falha independente |
+| LINT_STATUS / BUILD_STATUS | PASS |
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
+| TECHNICAL_RC_STATUS | NOT_QUALIFIED |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
-Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. A revisão do operador considerou satisfatória a direção visual do Ciclo 01 e autorizou avançar ao Ciclo 02 após estas correções e o QA direcionado.
-
-Pendências da fundação. A fixture administrativa foi provisionada pelo mecanismo existente de Auth e perfil no Supabase local. O modo standalone do PWA segue sem teste físico para a qualificação global.
+O próximo passo do operador é revisar o Ciclo 05 na prévia junto das evidências e executar o checklist standalone quando houver um endpoint de QA seguro acessível ao dispositivo. O teste de reconciliação da base segue pendente de correção e nova execução para concluir a qualificação técnica. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
 ### Entrega do Ciclo 01
 
@@ -125,6 +135,27 @@ Os ajustes residuais do Ciclo 04 deram espaço interno ao detalhamento da rentab
 Administração e Logs usam cabeçalhos operacionais, filtros acessíveis, superfícies do tema, tabelas contidas, ações tonais e modais com retorno de foco. O teste abriu e cancelou uma confirmação administrativa. O log sintético foi filtrado, detalhado e conferido após recarregar. Alterar senha usa os controles compartilhados, requisitos anunciados e erros no campo correspondente.
 
 O QA local comparou o profissional e o administrador sintéticos. As rotas restritas redirecionaram o profissional sem renderizar conteúdo administrativo. A fixture autorizada abriu as duas rotas e mostrou os links em Gestão do negócio. O fluxo de senha rejeitou senha fraca, confirmação divergente e senha atual incorreta, aceitou uma troca real, autenticou com a nova senha e restaurou a credencial da fixture. Login, retorno da recuperação e logout passaram. As regras de autorização e senha foram preservadas.
+
+### D6 — validação integrada
+
+O smoke autenticado abrangeu Dashboard, Agenda, Alunos, Financeiro, Treinos, Exercícios, Avaliações, Anamneses, Contato com alunos, Gestão Inteligente, Planos, Administração, Logs e Alterar senha, além de Login e Recuperação. O Chrome conferiu erro e retry controlados de Administração e Logs, foco inicial e de retorno, Escape, filtros, estados vazios, histórico, reload, links diretos e os rótulos e estados ativos do menu. A matriz do Ciclo 05 cobriu 1440, 1024, 390 e 320 px no escuro e amostras no claro. A verificação de acessibilidade foi proporcional aos componentes, com contraste das ações, foco, rótulos, erros, modais, alvos e contenção da rolagem. [Índice visual do Ciclo 05](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-05/index.html)
+
+O smoke financeiro reaproveitou contratação, integral, parcelado, renovação, cancelamento sem gravação, retry com a mesma chave, histórico e consumidores do QA local anterior. A suíte atual cobriu associação contratual e parcelamento em centavos, incluindo primeira e última parcelas e resíduo de arredondamento. Gestão Inteligente e Planos passaram no QA dos residuais. As gravações desta retomada foram limitadas às fixtures sintéticas locais autorizadas.
+
+### D7 — qualificação e pendências
+
+O código do build validado está em `45868e20a8a996a0d523215b528507d35861025d`. O checkpoint posterior registra a qualificação e as evidências. A prévia do candidato está em `http://127.0.0.1:18531/login` e serve o bundle `index-a30rNggn.js`.
+
+| Verificação | Comando | Resultado | Exit code |
+| --- | --- | --- | --- |
+| Aplicação | `node --test --test-reporter=tap 'src/**/*.test.js'` | 568/568, zero falhas e ignorados. O teste histórico de ações de treino ativo passou | 0 |
+| Scripts e Supabase | `node --env-file=../../.env.qa.local --test --test-concurrency=1 --test-reporter=tap 'scripts/**/*.test.mjs' 'supabase/**/*.test.mjs'` | 741/742, uma falha independente, zero ignorados | 1 |
+| Lint | `npm.cmd run lint` | PASS | 0 |
+| Build de produção para QA | `node node_modules/vite/bin/vite.js build` com a configuração de API e chave pública obtidas de `readLocalSupabaseRuntime()` | PASS | 0 |
+
+A suíte auxiliar usou `QA_ENVIRONMENT=local_qa` e `QA_BASE_URL=http://127.0.0.1:18531`. A falha `valid package passes` reproduz `PRODUCTION_PACKAGE_MISSING_MIGRATION:20260716090000_baseline_aruka_v1.sql` isoladamente. O validador procura a baseline em `supabase/migrations/`. No checkpoint inicial, o arquivo já estava em `supabase/reference-baselines/`. O pacote precisa reconhecer o local da baseline de referência em uma correção própria. O timeout observado na execução auxiliar concorrente passou isoladamente e na execução em série.
+
+A impressão do relatório selecionado em Avaliações e do relatório geral de Financeiro foi ajustada para liberar a paginação, ocultar a navegação e aplicar fundos claros nos dois temas. A inspeção dos PDFs sintéticos cobriu quatro páginas de Avaliações e cinco de Financeiro em cada tema. No navegador, o PWA passou nas verificações de manifest, Service Worker, bundle do candidato no precache, reload, sessão reaberta em nova aba, logout e proteção de rota. A validação standalone física permanece pendente, com checklist no índice de revisão. [PDFs e checklist físico](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
 ## Resumo histórico anterior à estratégia por ciclos
 

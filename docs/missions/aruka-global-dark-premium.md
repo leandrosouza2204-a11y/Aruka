@@ -4,7 +4,7 @@ O Dashboard publicado é a referência visual. A missão mantém os fluxos, perm
 
 ## Estratégia por ciclos
 
-A fundação da implementação está concluída e a qualificação da fundação é parcial. D0 e D1 estão concluídos. Os resultados de D2 a D7 são evidências técnicas históricas. Cada ciclo requalifica a interface e os fluxos que afeta.
+A fundação da implementação está concluída e sua qualificação é parcial. D0 e D1 estão concluídos. Cada ciclo requalifica a interface e os fluxos que afeta. Os checkpoints de D2 a D7 registram as verificações de cada etapa.
 
 | Ciclo | Escopo |
 | --- | --- |
@@ -12,8 +12,8 @@ A fundação da implementação está concluída e a qualificação da fundaçã
 | 02 | Treinos e Exercícios |
 | 03 | Avaliações e Contato com alunos |
 | 04 | Gestão Inteligente e Planos |
-| 05 | Administração, Logs e Alterar senha |
-| 06 | Login, recuperação de senha e regressão global para qualificar o RC |
+| 05 | Administração, Logs, Alterar senha e revisão complementar de Login e Recuperação |
+| D6–D7 | Validação integrada e qualificação global do RC |
 
 O Ciclo 01 concluiu a implementação, o QA técnico e os refinamentos da revisão visual. A revisão considerou a direção satisfatória, com ajustes de calendário, ficha mobile de alunos, tabela financeira e texto de cobrança. O operador autorizou a continuidade para Treinos e Exercícios após as correções, a validação dirigida e o checkpoint do Ciclo 01.
 
@@ -28,5 +28,9 @@ O Ciclo 03 concluiu a implementação e o QA técnico de Avaliações, Anamnese 
 A revisão externa recomendou aprovação dos Ciclos 02 e 03 com ressalvas. O início do Ciclo 04 validou a superfície do treino selecionado, a borda e as ações destrutivas de Avaliações, além do fundo e da navegação no estado de erro de Contato. O escopo principal do Ciclo 04 permanece Gestão Inteligente e Planos, seguido de Administração, Logs e Alterar senha no Ciclo 05.
 
 O Ciclo 04 concluiu a implementação e o QA técnico de Gestão Inteligente e Planos. Lint, build e 86 testes direcionados passaram. A revisão externa considerou a direção satisfatória e o operador autorizou o Ciclo 05. Os ajustes residuais de detalhamento, status, rolagem nativa e cartões mobile passaram no Chrome local. [Índice visual do Ciclo 04](../../reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04/index.html)
+
+O Ciclo 05 concluiu a implementação e o QA de Administração, Logs e Alterar senha. O administrador sintético autorizado abriu as rotas e o profissional foi redirecionado. A troca de senha e a restauração da credencial da fixture foram verificadas no Supabase local. As capturas cobrem os estados principais dos módulos, a navegação dos dois perfis e os residuais do Ciclo 04. [Índice visual do Ciclo 05](../../reports/post-release-hotfix/screenshots/global-dark-premium-cycle-05/index.html)
+
+No build do candidato, o smoke passou nos 16 pontos da matriz. A suíte da aplicação passou integralmente e a suíte auxiliar reproduziu a falha preexistente de localização da baseline de referência. A qualificação técnica permanece pendente da correção desse teste. A aprovação visual e o PWA standalone físico aguardam o operador. [Prévia, PDFs e checklist do aparelho](../../reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
 O [estado da execução](../../ARUKA-GLOBAL-DARK-PREMIUM-EXECUTION-STATE.md) registra implementação, QA técnico e aprovação visual em campos distintos. Uma classificação técnica como `CORRECTED_AND_VALIDATED` registra evidência de QA. A decisão estética cabe ao operador. O RC global permanece `NOT_READY`, e a publicação depende de autorização própria.
