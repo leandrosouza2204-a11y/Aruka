@@ -9,7 +9,7 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — fixture administrativa validada, PWA físico pendente |
-| CURRENT_GATE | RELEASE AUTORIZADO — PUSH, PR E CI OFICIAL |
+| CURRENT_GATE | HOMOLOGAÇÃO PÓS-PUBLICAÇÃO PELO OPERADOR |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -50,7 +50,7 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS — matriz proporcional |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
 | PWA_BROWSER_QA_STATUS / PWA_BROWSER_VALIDATION | PASS |
-| PWA_PHYSICAL_VALIDATION | DEFERRED_TO_POST_RELEASE |
+| PWA_PHYSICAL_VALIDATION | PENDING_OPERATOR |
 | RESIDUAL_RISK | ACCEPTED_BY_OPERATOR |
 | PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
 | ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
@@ -60,9 +60,15 @@ Branch `feat/global-dark-premium`. A retomada do Ciclo 05 partiu de `6b04e7b67e4
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
 | GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
 | PUBLICATION_AUTHORIZATION | AUTHORIZED |
-| RELEASE_STATUS | READY_FOR_RELEASE |
+| RELEASE_STATUS | PUBLISHED |
+| POST_RELEASE_TECHNICAL_SMOKE | PASS |
+| MAIN_CI_STATUS | PASS |
+| LOCAL_MAIN_STATUS | SYNCHRONIZED |
+| QA_CLEANUP_STATUS | COMPLETE |
+| NEXT_ACTION | OPERATOR_POST_RELEASE_VALIDATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
-| PRODUCTION_CHANGE_STATUS / DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
+| PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
+| DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
 O operador aprovou a revisão visual com observações e autorizou a publicação em 2 de dezembro de 2026. Aceitou o risco residual da validação standalone pendente e transferiu a homologação física para o uso habitual do PWA após a publicação. As evidências do candidato e dos ciclos anteriores permanecem disponíveis. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
@@ -86,6 +92,20 @@ O deployment anterior estável para recuperação é `dpl_BxRUJCuGfyTLhAkYi6GM4r
 5. No desktop, abra e cancele a confirmação de bloqueio, abra os detalhes de Logs e confira o cabeçalho do Mais no mobile. Registre aparelho, navegador e qualquer regressão observada.
 
 Indisponibilidade geral, perda de dados, falha de segurança ou erro financeiro crítico são P0. Bloqueio de login, módulo essencial ou PWA são P1. Problemas localizados de interação são P2 e inconsistências estéticas são P3. P0 e P1 exigem avaliação imediata de contenção.
+
+### Publicação e smoke técnico
+
+O PR #176 foi integrado em 2 de dezembro de 2026 às 11h32 em São Paulo. O merge `1e3326bfdec4116651595a8aca9575eb46714526` tem a mesma árvore do HEAD aprovado do PR, `e63e27f0eb136e1b5ab0c6434d121809fac3e96d`. O código da aplicação corresponde a `f0ddfd43500ccaa2babeabfc9a9fb4e817a834f3`. O check obrigatório `validation` do PR passou. [PR integrado](https://github.com/leandrosouza2204-a11y/Aruka/pull/176) · [CI do PR](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46901500180)
+
+O registro do GitHub para o commit integrado aponta para o deployment automático `dpl_48DUJgNChZxuBY1bYo5KvKeWxdyp`. A Vercel confirmou o mesmo deployment como `READY`, no ambiente production e associado ao domínio oficial. [Produção](https://www.aruka.com.br) · [Deployment](https://aruka-mk2bs8h1s-leandrosouzafitness.vercel.app)
+
+O smoke foi executado em perfil descartável do Chrome, sem sessão. Página inicial, Login, Termos e Política de Privacidade carregaram por HTTPS. Dashboard, Financeiro e Logs redirecionaram para Login. O HTML, os assets `index-Dh7QUKFh.js` e `index-CkcxWBE2.css`, o manifest, quatro ícones, o arquivo do Service Worker e o Workbox responderam HTTP 200. O precache referencia o bundle publicado. A navegação não registrou erros JavaScript não tratados nem falhas HTTP em assets críticos.
+
+O CI da `main` passou no commit publicado, incluindo regressão, evidências, gates consolidados e cleanup do runner. A execução registrou um aviso sobre a versão do Node das ações, com conclusão `success`. [CI da main](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46903748331)
+
+A `main` local foi sincronizada por avanço rápido com `origin/main` no commit publicado. O preview descartável de QA foi encerrado após a aprovação do smoke. As evidências, os worktrees históricos, `References/` e os bancos locais foram preservados.
+
+A missão permanece `IN_PROGRESS` até o operador confirmar a homologação no PWA instalado. As observações visuais seguem para conferência durante o uso habitual.
 
 ### Entrega do Ciclo 01
 
@@ -203,7 +223,7 @@ O candidato de código é `f0ddfd43500ccaa2babeabfc9a9fb4e817a834f3`. O preview 
 
 As duas suítes integradas rodaram uma vez no candidato consolidado e passaram nos 1.314 testes, com zero falhas e zero ignorados. O total cresceu pelos quatro casos do validador. A suíte auxiliar usou `QA_ENVIRONMENT=local_qa` e `QA_BASE_URL=http://127.0.0.1:18531`. A regressão financeira incluiu associação contratual e parcelamento na suíte da aplicação, a fixture de cobrança na suíte auxiliar e abertura dos relatórios no smoke. A evidência anterior de contratação e renovação continua aplicável às regras preservadas. [Logs de qualificação](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
-O PWA físico permanece pendente. A estação serve o preview em loopback e a API local de autenticação respondeu por leitura. O operador pode usar o encaminhamento USB do Chrome se tiver um Android disponível. Para outro aparelho, a alternativa depende de autorização para um endpoint privado de QA com HTTPS confiável e API de teste. [Procedimento e checklist físico](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html#pwa-fisico)
+Na rodada local, o preview em loopback e a API de autenticação responderam por leitura. A possibilidade de teste físico por USB foi registrada como opção de QA local. A decisão de publicação transferiu a homologação física para o PWA instalado no aparelho habitual e mantém o teste pendente até a confirmação do operador. [Checklist pós-publicação](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html#pwa-fisico)
 
 ## Resumo histórico anterior à estratégia por ciclos
 
