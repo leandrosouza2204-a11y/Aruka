@@ -8,7 +8,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_04 — AWAITING_VISUAL_APPROVAL |
+| CURRENT_GATE | CYCLE_05 — ADMINISTRAÇÃO, LOGS E SEGURANÇA |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
@@ -27,10 +27,16 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | CONTACT_ERROR_NAVIGATION_STATUS | PASS |
 | CONTACT_ERROR_BACKGROUND_STATUS | PASS |
 | CYCLE_04_IMPLEMENTATION_STATUS | COMPLETE |
-| CYCLE_04_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| CYCLE_04_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
+| CYCLE_04_RESIDUAL_REFINEMENTS | PASS |
+| CYCLE_04_FUNCTIONAL_REGRESSION | PASS |
+| CYCLE_05_IMPLEMENTATION_STATUS | IN_PROGRESS |
+| CYCLE_05_TECHNICAL_QA_STATUS | PENDING |
+| CYCLE_05_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
 | GESTAO_INTELIGENTE_STATUS | PASS |
 | PLANOS_STATUS | PASS |
-| ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | DEFERRED_TO_CYCLE_05 |
+| ADMINISTRACAO_STATUS / LOGS_STATUS / ACCOUNT_SECURITY_STATUS | IN_PROGRESS |
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS |
 | LIGHT_THEME_STATUS / DARK_THEME_STATUS | PASS |
 | FINANCIAL_REGRESSION_STATUS / FUNCTIONAL_REGRESSION_STATUS | PASS — QA direcionado |
@@ -43,7 +49,7 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 
 Implementação, QA técnico e aprovação visual têm registros próprios. `CORRECTED_AND_VALIDATED` é uma classificação técnica. A revisão do operador considerou satisfatória a direção visual do Ciclo 01 e autorizou avançar ao Ciclo 02 após estas correções e o QA direcionado.
 
-Pendências da fundação. O Ciclo 05 recebe a fixture administrativa ausente. O modo standalone do PWA segue sem teste físico para a qualificação global.
+Pendências da fundação. A fixture administrativa foi provisionada pelo mecanismo existente de Auth e perfil no Supabase local. O modo standalone do PWA segue sem teste físico para a qualificação global.
 
 ### Entrega do Ciclo 01
 
@@ -110,7 +116,9 @@ O checkpoint `16ac601` registra os refinamentos residuais. As capturas foram ver
 - **Planos.** Cabeçalho compacto, filtros rotulados, tabela contida, estados vazios contextualizados e formulário com foco, validação inline e rodapé alcançável. O plano sintético de R$ 600,00 em três parcelas de R$ 200,00 persistiu após recarregar. O QA editou e inativou a fixture e cancelou a confirmação de exclusão. O plano ficou inativo no ambiente local.
 - **Validação.** Lint, build e 86 testes direcionados passaram, incluindo comparações, rentabilidade, contratação e parcelamento. O QA autenticado cobriu 1440, 1024, 390 e 320 px no escuro, sidebar recolhida a 1024 px e smoke claro desktop e mobile. Os testes mobile foram emulados. Administração, Logs e Alterar senha seguem no Ciclo 05, conforme o escopo vigente.
 
-O [índice visual do Ciclo 04](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04/index.html) reúne 17 capturas e três imagens consolidadas. O preview `http://127.0.0.1:18531/login` foi verificado contra o build final. A próxima ação é a revisão visual do Ciclo 04. O RC global segue `NOT_READY`.
+O [índice visual do Ciclo 04](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-04/index.html) reúne 17 capturas e três imagens consolidadas. A revisão externa considerou a direção visual satisfatória e o operador autorizou avançar ao Ciclo 05. Os refinamentos dos Ciclos 02 e 03 foram encerrados com a validação já registrada.
+
+Os ajustes residuais do Ciclo 04 deram espaço interno ao detalhamento da rentabilidade, reutilizaram o badge Ativo de Planos, aplicaram o esquema escuro às barras de rolagem nativas nos módulos e compactaram os cartões mobile. O Chrome local confirmou as condições e ações em 390 e 320 px e o tema claro. A conferência usou o plano sintético existente, por leitura. [Capturas residuais](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-05-residuals/)
 
 ## Resumo histórico anterior à estratégia por ciclos
 

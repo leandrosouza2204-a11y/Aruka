@@ -339,10 +339,7 @@ function PlanoCard({ plano, onEditar, onAlternarStatus, onExcluir }) {
   return (
     <article className="mobile-list-card plano-mobile-card">
       <div className="mobile-card-header">
-        <div>
-          <span className="card-label">Nome do plano</span>
-          <strong className="card-value card-title">{plano.nome || "-"}</strong>
-        </div>
+        <h2 className="card-value card-title">{plano.nome || "-"}</h2>
         <span
           className={`status-badge ${
             plano.ativo ? "status-badge-success" : "status-badge-muted"
@@ -352,24 +349,21 @@ function PlanoCard({ plano, onEditar, onAlternarStatus, onExcluir }) {
         </span>
       </div>
 
-      <div className="card-row card-row-block">
-        <span className="card-label">Descrição</span>
-        <strong className="card-value">{plano.descricao || "-"}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Duração</span>
-        <strong className="card-value">
-          {plano.duracaoMeses} {plano.duracaoMeses === 1 ? "mês" : "meses"}
-        </strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Valor</span>
-        <strong className="card-value card-money">{formatarMoeda(plano.valor)}</strong>
-      </div>
-      <div className="card-row">
-        <span className="card-label">Parcelamento</span>
-        <strong className="card-value">{formatarParcelamento(plano)}</strong>
-      </div>
+      {plano.descricao && <p className="app-muted plano-card-description">{plano.descricao}</p>}
+      <dl className="plano-card-values">
+        <div>
+          <dt className="card-label">Duração</dt>
+          <dd className="card-value">{plano.duracaoMeses} {plano.duracaoMeses === 1 ? "mês" : "meses"}</dd>
+        </div>
+        <div>
+          <dt className="card-label">Valor total</dt>
+          <dd className="card-value card-money">{formatarMoeda(plano.valor)}</dd>
+        </div>
+        <div className="plano-card-installments">
+          <dt className="card-label">Parcelamento</dt>
+          <dd className="card-value">{formatarParcelamento(plano)}</dd>
+        </div>
+      </dl>
 
       <div className="card-actions">
         <button

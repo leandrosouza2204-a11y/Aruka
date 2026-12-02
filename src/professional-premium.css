@@ -1207,6 +1207,30 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   }
 }
 
+@media screen {
+  @media (forced-colors: none) {
+    :root:has(body[data-theme="dark"] :is(.smart-management-page, .planos-page)) { color-scheme: dark; }
+  }
+  .smart-management-page .smart-management-breakdown {
+    border: 1px solid var(--aruka-border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .smart-management-breakdown ol { margin-top: 6px; }
+  .smart-management-breakdown li { gap: 6px 16px; padding-block: 10px; }
+  .smart-management-breakdown li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .planos-mobile-cards .plano-mobile-card { gap: 10px; padding: 12px; }
+  .plano-mobile-card .mobile-card-header { align-items: flex-start; gap: 8px; }
+  .plano-mobile-card h2.card-title { font-size: 16px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+  .plano-card-description { font-size: 13px; margin: 0; overflow-wrap: anywhere; }
+  .plano-card-values { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .plano-card-values dd { margin: 0; overflow-wrap: anywhere; }
+  .plano-card-installments { border-top: 1px solid var(--aruka-border); grid-column: 1 / -1; padding-top: 8px; }
+  .plano-mobile-card .card-actions { gap: 6px; }
+  .plano-mobile-card .card-actions button { min-height: 44px; }
+  body[data-theme="dark"] :is(.smart-management-page .smart-management-breakdown, .plano-card-installments) { border-color: var(--professional-border); }
+}
+
 @media print {
   body:has(.app-main:is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page)) {
     background: white !important;
