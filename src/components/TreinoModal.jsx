@@ -3,7 +3,10 @@ import ExercicioCard from "./ExercicioCard";
 import { BookOpenCheck, Search, X } from "lucide-react";
 import TreinoSalvarModeloModal from "../features/treinos/components/TreinoSalvarModeloModal";
 import { useConfirm } from "../hooks/useConfirm";
-import { useToast } from "../hooks/useToast";
+import useModalVisualViewport from "../hooks/useModalVisualViewport";
+import ResponsiveSecondaryFilters from "./ResponsiveSecondaryFilters";
+import ExerciseLibraryBadges from "../features/exerciseLibrary/components/ExerciseLibraryBadges";
+import { fitnessLabel } from "../utils/fitnessPresentation";
 import { trapModalFocus } from "../utils/modalAccessibility";
 import { buscarBibliotecaExerciciosSupabase } from "../services/exerciseLibraryService";
 import {
@@ -72,6 +75,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
   const [salvandoModelo, setSalvandoModelo] = useState(false);
   const [salvandoTreino, setSalvandoTreino] = useState(false);
   const [errosValidacao, setErrosValidacao] = useState({});
+  const [editorMessage, setEditorMessage] = useState(null);
   const [pickerDiaId, setPickerDiaId] = useState("");
   const [pickerExercicios, setPickerExercicios] = useState([]);
   const [pickerFiltros, setPickerFiltros] = useState({
@@ -84,13 +88,14 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
   const [pickerCarregando, setPickerCarregando] = useState(false);
   const [pickerErro, setPickerErro] = useState("");
   const modalRef = useRef(null);
+  const overlayRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
   const alunoRef = useRef(null);
   const rotinaRef = useRef(null);
   const adicionarDiaRef = useRef(null);
   const adicionarExercicioRef = useRef(null);
-  const toast = useToast();
   const { confirmar } = useConfirm();
+  useModalVisualViewport(overlayRef);
 
   const titulo = treino?.id ? "Editar Treino" : "Cadastro de Treino";
   const editingActiveWorkout = treino?.lifecycleStatus === "active" || treino?.lifecycle_status === "active";
@@ -123,10 +128,10 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
     }
 
     const discard = await confirmar({
-      titulo: "Descartar alteracoes?",
+      titulo: "Descartar alterações?",
       descricao: "Você possui alterações não salvas. Ao sair, essas alterações serão perdidas.",
       textoCancelar: "Continuar editando",
-      textoConfirmar: "Descartar alteracoes",
+      textoConfirmar: "Descartar alterações",
       variante: "perigo",
       testIdPrefix: "treino-discard",
     });
@@ -138,9 +143,12 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
 
   useEffect(() => {
     previouslyFocusedRef.current = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     modalRef.current?.querySelector("select, input, textarea, button")?.focus?.();
 
     return () => {
+      document.body.style.overflow = previousOverflow;
       previouslyFocusedRef.current?.focus?.();
     };
   }, []);
@@ -183,7 +191,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
 
   function adicionarDia() {
     if (!novoDia.nome.trim()) {
-      toast.aviso("Nome obrigatório", "Informe o nome do dia de treino.");
+      setEditorMessage({ text: "Informe o nome do dia de treino.", error: true });
       return;
     }
 
@@ -201,6 +209,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
       ],
     });
     setNovoDia(diaVazio);
+    setEditorMessage(null);
     setErrosValidacao((atuais) => ({ ...atuais, days: undefined }));
   }
 
@@ -234,9 +243,10 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
     const exercicio = manualWorkoutExercise(exercicioPorDia[diaId] || exercicioVazio);
 
     if (!exercicio.nome.trim()) {
-      toast.aviso("Nome obrigatório", "Informe o nome do exercício.");
+      setEditorMessage({ text: "Informe o nome do exercício.", error: true });
       return;
     }
+    setEditorMessage(null);
 
     const diasAtualizados = form.dias.map((dia) => {
       if (dia.id !== diaId) return dia;
@@ -322,7 +332,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
     });
     setErrosValidacao((atuais) => ({ ...atuais, exercises: undefined }));
     setPickerDiaId("");
-    toast.sucesso("Exercício adicionado", `${exercicio.nome} entrou no treino.`);
+    setEditorMessage({ text: `${exercicio.nome} entrou no treino.` });
   }
 
   function moverExercicio(diaId, exercicioId, direcao) {
@@ -379,11 +389,11 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
 
   async function salvarTreino() {
     if (salvandoTreino) return;
+    setEditorMessage(null);
     const validacao = validateTreinoEditorState(estadoAtual, alunos);
 
     if (!validacao.ok) {
       setErrosValidacao(validacao.errors);
-      toast.aviso("Treino incompleto", Object.values(validacao.errors)[0]);
       window.setTimeout(() => focarPrimeiroErro(validacao.errors), 0);
       return;
     }
@@ -408,6 +418,8 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
       });
       if (salvo !== false) {
         setInitialSnapshot(normalizeTreinoEditorState(estadoAtual));
+      } else {
+        setEditorMessage({ text: "Não foi possível salvar o treino. Tente novamente.", error: true });
       }
     } finally {
       setSalvandoTreino(false);
@@ -441,10 +453,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
     );
 
     if (!form.dias.length || totalExercicios === 0) {
-      toast.aviso(
-        "Modelo incompleto",
-        "Inclua pelo menos um dia com exercicio antes de salvar como modelo."
-      );
+      setEditorMessage({ text: "Inclua pelo menos um dia com exercício antes de salvar como modelo.", error: true });
       return;
     }
 
@@ -459,7 +468,7 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
   }
 
   return (
-    <div className="treino-modal-overlay" style={overlay} onMouseDown={handleOverlayMouseDown}>
+    <div ref={overlayRef} className="treino-modal-overlay" style={overlay} onMouseDown={handleOverlayMouseDown}>
       <div
         ref={modalRef}
         className="treino-editor-modal"
@@ -476,18 +485,30 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
             <div style={tituloLinha}>
               <h2 id="treino-editor-title" style={tituloModal}>{titulo}</h2>
               {isDirty && (
-                <span style={dirtyIndicator} data-testid="treino-editor-dirty-indicator">
-                  Alteracoes nao salvas
+                <span className="treino-editor-dirty" style={dirtyIndicator} data-testid="treino-editor-dirty-indicator">
+                  Alterações não salvas
                 </span>
               )}
             </div>
             <p style={subtitulo}>Monte a rotina, os dias e os exercícios.</p>
           </div>
 
-          <button onClick={() => requestCloseEditor("close")} style={botaoSecundario} data-testid="treino-editor-close">
-            Fechar
+          <button
+            type="button"
+            className="app-button app-button-secondary workout-dialog-close"
+            aria-label="Fechar editor de treino"
+            onClick={() => requestCloseEditor("close")}
+            data-testid="treino-editor-close"
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
+
+        {editorMessage && (
+          <p className={`treino-editor-message${editorMessage.error ? " is-error" : ""}`} role={editorMessage.error ? "alert" : "status"}>
+            {editorMessage.text}
+          </p>
+        )}
 
         <div className="treino-editor-scroll" data-testid="treino-editor-scroll">
           {Object.values(errosValidacao).filter(Boolean).length > 0 && (
@@ -833,8 +854,16 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
         </div>
 
         <div className="treino-editor-footer" style={rodape} data-testid="treino-editor-footer">
-          <button onClick={() => requestCloseEditor("cancel")} style={botaoSecundario} data-testid="treino-editor-cancel">
-            Cancelar
+          <button
+            type="button"
+            className="treino-editor-submit"
+            onClick={salvarTreino}
+            style={salvandoTreino ? botaoDesabilitado : botaoPrimario}
+            disabled={salvandoTreino}
+            aria-busy={salvandoTreino}
+            data-testid="treino-editor-save"
+          >
+            {salvandoTreino ? "Salvando..." : "Salvar treino"}
           </button>
           {onSaveTemplate && (
             <button
@@ -845,14 +874,8 @@ function TreinoModal({ alunos, treino, onClose, onSave, onSaveTemplate }) {
               Salvar como modelo
             </button>
           )}
-          <button
-            className="treino-editor-submit"
-            onClick={salvarTreino}
-            style={salvandoTreino ? botaoDesabilitado : botaoPrimario}
-            disabled={salvandoTreino}
-            data-testid="treino-editor-save"
-          >
-            {salvandoTreino ? "Salvando..." : "Salvar Treino"}
+          <button type="button" onClick={() => requestCloseEditor("cancel")} style={botaoSecundario} data-testid="treino-editor-cancel">
+            Cancelar
           </button>
         </div>
       </div>
@@ -894,6 +917,10 @@ function ExerciseLibraryPicker({
 }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
+  const overlayRef = useRef(null);
+  useModalVisualViewport(overlayRef);
+  const activeCount = [filtros.origem, filtros.grupoMuscular, filtros.categoria, filtros.midia]
+    .filter((value) => value !== "todos").length;
 
   useEffect(() => {
     const previousFocus = document.activeElement;
@@ -902,7 +929,7 @@ function ExerciseLibraryPicker({
   }, []);
 
   return (
-    <div className="workout-library-picker-overlay" style={pickerOverlay}>
+    <div ref={overlayRef} className="workout-library-picker-overlay" style={pickerOverlay}>
       <div
         ref={dialogRef}
         className="workout-library-picker"
@@ -920,7 +947,7 @@ function ExerciseLibraryPicker({
           }
         }}
       >
-        <div style={pickerHeader}>
+        <div className="workout-library-picker-header" style={pickerHeader}>
           <div>
             <h3 id="workout-library-picker-title" style={pickerTitle}>Biblioteca de exercícios</h3>
             <p style={subtitulo}>Selecione um exercício oficial ou pessoal para adicionar ao treino.</p>
@@ -929,7 +956,7 @@ function ExerciseLibraryPicker({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            style={pickerIconButton}
+            className="app-button app-button-secondary workout-dialog-close"
             aria-label="Fechar biblioteca"
             data-testid="workout-library-picker-close"
           >
@@ -952,66 +979,69 @@ function ExerciseLibraryPicker({
               />
             </span>
           </label>
-          <label style={campoGrupo}>
-            <span style={labelCampo}>Origem</span>
-            <select
-              aria-label="Filtrar biblioteca por origem"
-              value={filtros.origem}
-              onChange={(event) => onChangeFiltro("origem", event.target.value)}
-              style={campo}
-              data-testid="workout-library-picker-origin"
-            >
-              <option value="todos">Todas</option>
-              <option value="official">Oficial</option>
-              <option value="personal">Pessoal</option>
-            </select>
-          </label>
-          <label style={campoGrupo}>
-            <span style={labelCampo}>Grupo</span>
-            <select
-              aria-label="Filtrar biblioteca por grupo muscular"
-              value={filtros.grupoMuscular}
-              onChange={(event) => onChangeFiltro("grupoMuscular", event.target.value)}
-              style={campo}
-              data-testid="workout-library-picker-muscle"
-            >
-              <option value="todos">Todos</option>
-              {opcoes.gruposMusculares.map((grupo) => (
-                <option key={grupo} value={grupo}>{grupo}</option>
-              ))}
-            </select>
-          </label>
-          <label style={campoGrupo}>
-            <span style={labelCampo}>Categoria</span>
-            <select
-              aria-label="Filtrar biblioteca por categoria"
-              value={filtros.categoria}
-              onChange={(event) => onChangeFiltro("categoria", event.target.value)}
-              style={campo}
-              data-testid="workout-library-picker-category"
-            >
-              <option value="todos">Todas</option>
-              {opcoes.categorias.map((categoria) => (
-                <option key={categoria} value={categoria}>{categoria}</option>
-              ))}
-            </select>
-          </label>
-          <label style={campoGrupo}>
-            <span style={labelCampo}>Mídia</span>
-            <select
-              aria-label="Filtrar biblioteca por mídia"
-              value={filtros.midia}
-              onChange={(event) => onChangeFiltro("midia", event.target.value)}
-              style={campo}
-              data-testid="workout-library-picker-media"
-            >
-              <option value="todos">Todas</option>
-              <option value="com_midia">Com mídia</option>
-              <option value="sem_midia">Sem mídia</option>
-            </select>
-          </label>
+          <ResponsiveSecondaryFilters activeCount={activeCount} testId="workout-library-picker-more-filters">
+            <label style={campoGrupo}>
+              <span style={labelCampo}>Origem</span>
+              <select
+                aria-label="Filtrar biblioteca por origem"
+                value={filtros.origem}
+                onChange={(event) => onChangeFiltro("origem", event.target.value)}
+                style={campo}
+                data-testid="workout-library-picker-origin"
+              >
+                <option value="todos">Todas</option>
+                <option value="official">Oficial</option>
+                <option value="personal">Pessoal</option>
+              </select>
+            </label>
+            <label style={campoGrupo}>
+              <span style={labelCampo}>Grupo</span>
+              <select
+                aria-label="Filtrar biblioteca por grupo muscular"
+                value={filtros.grupoMuscular}
+                onChange={(event) => onChangeFiltro("grupoMuscular", event.target.value)}
+                style={campo}
+                data-testid="workout-library-picker-muscle"
+              >
+                <option value="todos">Todos</option>
+                {opcoes.gruposMusculares.map((grupo) => (
+                  <option key={grupo} value={grupo}>{fitnessLabel(grupo)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={campoGrupo}>
+              <span style={labelCampo}>Categoria</span>
+              <select
+                aria-label="Filtrar biblioteca por categoria"
+                value={filtros.categoria}
+                onChange={(event) => onChangeFiltro("categoria", event.target.value)}
+                style={campo}
+                data-testid="workout-library-picker-category"
+              >
+                <option value="todos">Todas</option>
+                {opcoes.categorias.map((categoria) => (
+                  <option key={categoria} value={categoria}>{fitnessLabel(categoria)}</option>
+                ))}
+              </select>
+            </label>
+            <label style={campoGrupo}>
+              <span style={labelCampo}>Mídia</span>
+              <select
+                aria-label="Filtrar biblioteca por mídia"
+                value={filtros.midia}
+                onChange={(event) => onChangeFiltro("midia", event.target.value)}
+                style={campo}
+                data-testid="workout-library-picker-media"
+              >
+                <option value="todos">Todas</option>
+                <option value="com_midia">Com mídia</option>
+                <option value="sem_midia">Sem mídia</option>
+              </select>
+            </label>
+          </ResponsiveSecondaryFilters>
         </div>
 
+        <div className="workout-library-picker-scroll">
         {erro && (
           <div className="app-error" style={pickerError}>
             <span>{erro}</span>
@@ -1038,15 +1068,12 @@ function ExerciseLibraryPicker({
               >
                 <div style={pickerCardBody}>
                   <div style={pickerBadges}>
-                    <span style={exercicio.origem === "personal" ? pickerBadgePersonal : pickerBadgeOfficial}>
-                      {exercicio.origemLabel}
-                    </span>
-                    <span style={pickerMediaBadge}>{exercicio.midia.label}</span>
+                    <ExerciseLibraryBadges exercise={exercicio} />
                   </div>
                   <h4 style={pickerCardTitle}>{exercicio.nome}</h4>
                   <p style={pickerCardText}>{exercicio.descricao || exercicio.instrucoes || "Sem descrição cadastrada."}</p>
                   <p style={pickerCardMeta}>
-                    {[exercicio.grupoMuscular, exercicio.categoria].filter(Boolean).join(" · ") || "Sem classificação"}
+                    {[exercicio.grupoMuscular, exercicio.categoria].filter(Boolean).map(fitnessLabel).join(" · ") || "Sem classificação"}
                   </p>
                 </div>
                 <button
@@ -1054,6 +1081,7 @@ function ExerciseLibraryPicker({
                   onClick={() => onSelect(exercicio)}
                   style={botaoPrimario}
                   data-testid="workout-library-picker-select"
+                  className="app-button app-button-primary"
                 >
                   Adicionar
                 </button>
@@ -1061,6 +1089,7 @@ function ExerciseLibraryPicker({
             ))}
           </div>
         )}
+        </div>
       </div>
     </div>
   );
@@ -1347,19 +1376,6 @@ const pickerTitle = {
   margin: 0,
 };
 
-const pickerIconButton = {
-  alignItems: "center",
-  background: "#f3f4f6",
-  border: "1px solid #e5e7eb",
-  borderRadius: "8px",
-  color: "#111827",
-  cursor: "pointer",
-  display: "inline-flex",
-  height: "38px",
-  justifyContent: "center",
-  width: "38px",
-};
-
 const pickerFilters = {
   display: "grid",
   gap: "10px",
@@ -1422,33 +1438,6 @@ const pickerBadges = {
   display: "flex",
   flexWrap: "wrap",
   gap: "6px",
-};
-
-const pickerBadgeOfficial = {
-  background: "#ecfdf5",
-  border: "1px solid #bbf7d0",
-  borderRadius: "999px",
-  color: "#166534",
-  fontSize: "12px",
-  fontWeight: "750",
-  padding: "4px 8px",
-};
-
-const pickerBadgePersonal = {
-  ...pickerBadgeOfficial,
-  background: "#eff6ff",
-  border: "1px solid #bfdbfe",
-  color: "#1d4ed8",
-};
-
-const pickerMediaBadge = {
-  background: "#f8fafc",
-  border: "1px solid #e2e8f0",
-  borderRadius: "999px",
-  color: "#475569",
-  fontSize: "12px",
-  fontWeight: "750",
-  padding: "4px 8px",
 };
 
 const pickerCardTitle = {

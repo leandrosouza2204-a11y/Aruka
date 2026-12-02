@@ -23,7 +23,10 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
     if (!rect) return;
 
     const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
+    const bottomNav = document.querySelector(".mobile-bottom-nav");
+    const viewportHeight = bottomNav?.getClientRects().length
+      ? Math.min(window.innerHeight, bottomNav.getBoundingClientRect().top)
+      : window.innerHeight;
     const menuWidth = Math.min(MENU_WIDTH, viewportWidth - MENU_MARGIN * 2);
     const left = Math.min(
       Math.max(MENU_MARGIN, rect.right - menuWidth),
@@ -38,10 +41,10 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
     );
     const maxHeight = Math.min(360, espacoDisponivel);
     const top = abrirParaCima
-      ? Math.max(MENU_MARGIN, rect.top - MENU_OFFSET - maxHeight)
+      ? Math.min(viewportHeight - MENU_MARGIN, rect.top - MENU_OFFSET)
       : Math.min(rect.bottom + MENU_OFFSET, viewportHeight - MENU_MARGIN - maxHeight);
 
-    setPosicao({ left, top, maxHeight });
+    setPosicao({ left, top, maxHeight, transform: abrirParaCima ? "translateY(-100%)" : undefined });
   }
 
   function alternarMenu(event) {
@@ -55,15 +58,28 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
   }
 
   function fecharComTeclado(event) {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" || event.key === "Tab") {
       event.stopPropagation();
       fecharMenu();
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
+      return;
     }
+
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    const items = [...menuRef.current.querySelectorAll('[role="menuitem"]:not(:disabled)')];
+    if (!items.length) return;
+    event.preventDefault();
+    const current = items.indexOf(document.activeElement);
+    if (event.key === "Home") items[0].focus();
+    else if (event.key === "End") items.at(-1).focus();
+    else if (event.key === "ArrowDown") items[(current + 1) % items.length].focus();
+    else items[(current - 1 + items.length) % items.length].focus();
   }
 
   useEffect(() => {
     if (!aberto) return undefined;
+
+    menuRef.current?.querySelector('[role="menuitem"]:not(:disabled)')?.focus({ preventScroll: true });
 
     function fecharAoClicarFora(event) {
       if (
@@ -76,7 +92,8 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
       fecharMenu();
     }
 
-    function fecharAoReposicionar() {
+    function fecharAoReposicionar(event) {
+      if (event.target instanceof Node && menuRef.current?.contains(event.target)) return;
       fecharMenu();
     }
 
@@ -102,7 +119,10 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
   }, [aberto]);
 
   return (
-    <TableActionsContext.Provider value={fecharMenu}>
+    <TableActionsContext.Provider value={{
+      close: fecharMenu,
+      focusTrigger: () => triggerRef.current?.focus({ preventScroll: true }),
+    }}>
       <div className="table-actions-menu">
         <button
           ref={triggerRef}
@@ -133,6 +153,7 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
                 left: posicao.left,
                 top: posicao.top,
                 maxHeight: posicao.maxHeight,
+                transform: posicao.transform,
               }}
             >
               {children}
@@ -151,14 +172,15 @@ export function TableActionItem({
   variant = "secondary",
   ...props
 }) {
-  const fecharMenu = useContext(TableActionsContext);
+  const menu = useContext(TableActionsContext);
 
   function handleClick(event) {
     event.stopPropagation();
+    menu?.focusTrigger();
     onClick?.(event);
 
     if (!event.defaultPrevented) {
-      fecharMenu?.();
+      menu?.close();
     }
   }
 

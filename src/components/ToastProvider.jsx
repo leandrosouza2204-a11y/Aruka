@@ -9,11 +9,18 @@ export function ToastProvider({ children }) {
     setToasts((atuais) => atuais.filter((toast) => toast.id !== id));
   }, []);
 
+  const dismissGroup = useCallback((group) => {
+    setToasts((current) => current.filter((toast) => toast.group !== group));
+  }, []);
+
   const showToast = useCallback(
-    ({ titulo, descricao = "", tipo = "info", duracao = 4200 }) => {
+    ({ titulo, descricao = "", tipo = "info", duracao = 4200, group }) => {
       const id = crypto.randomUUID();
 
-      setToasts((atuais) => [...atuais, { id, titulo, descricao, tipo }]);
+      setToasts((current) => [
+        ...current.filter((toast) => !group || toast.group !== group),
+        { id, titulo, descricao, tipo, group },
+      ]);
 
       window.setTimeout(() => removerToast(id), duracao);
       return id;
@@ -28,8 +35,9 @@ export function ToastProvider({ children }) {
       aviso: (titulo, descricao) => showToast({ titulo, descricao, tipo: "aviso" }),
       info: (titulo, descricao) => showToast({ titulo, descricao, tipo: "info" }),
       showToast,
+      dismissGroup,
     }),
-    [showToast]
+    [dismissGroup, showToast]
   );
 
   return (

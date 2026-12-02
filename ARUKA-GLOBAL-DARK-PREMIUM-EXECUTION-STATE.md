@@ -8,14 +8,17 @@ Branch `feat/global-dark-premium`. O checkpoint `c40baa2c3a14ef2dbf065746f79a22e
 | --- | --- |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL |
-| CURRENT_GATE | CYCLE_02 — AWAITING_VISUAL_APPROVAL |
+| CURRENT_GATE | CYCLE_03 — AVALIAÇÕES E CONTATO COM ALUNOS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
 | CYCLE_01_REFINEMENT_QA_STATUS | PASS |
 | CYCLE_02_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_02_TECHNICAL_QA_STATUS | PASS |
-| CYCLE_02_VISUAL_APPROVAL_STATUS | PENDING_OPERATOR_APPROVAL |
+| CYCLE_02_VISUAL_REVIEW | APPROVED_WITH_REFINEMENTS |
+| CYCLE_02_REFINEMENTS_STATUS | PASS |
+| CYCLE_02_FUNCTIONAL_REGRESSION_STATUS | PASS |
+| CYCLE_02_STATUS | COMPLETE |
 | GLOBAL_DARK_PREMIUM_RC_STATUS | NOT_READY |
 | PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
@@ -56,7 +59,16 @@ A revisão partiu de `5477ec46f16e40b36ab13cc4815e4d2802e16105`. O checkpoint `b
 - **QA direcionado.** Lint, build e 148 testes passaram. O walkthrough autenticado no Chrome cobriu os dois módulos no escuro a 1440, 1366, 1024, 390 e 320 px e no claro a 1440 e 390 px, sem rolagem horizontal da página. Foram verificados carregamento das listagens, filtros sem resultados e limpeza, assistente de modelos, editor, erros de preenchimento obrigatório, seleção de exercícios, descarte, mídia do cadastro e foco inicial dos modais.
 - **Persistência e ações.** Um treino sintético vinculado a `QA Local Student` passou por Em revisão, Ativo, Concluído e Arquivado. A edição no estado Ativo manteve o aluno bloqueado e a alteração persistiu após recarregar. Os menus dos quatro estados corresponderam às ações esperadas. O registro sintético permaneceu arquivado no Supabase local.
 
-O [índice visual local do Ciclo 02](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02/index.html) reúne as capturas autenticadas. O preview atualizado está em `http://127.0.0.1:18531/login`. O Ciclo 03 aguarda aprovação visual explícita do operador.
+O [índice visual local do Ciclo 02](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02/index.html) reúne as capturas autenticadas do checkpoint `3ce8c32`. O operador aprovou a direção visual com refinamentos e autorizou o início do Ciclo 03 após a validação dirigida. O preview local está em `http://127.0.0.1:18531/login`.
+
+### Refinamentos aprovados do Ciclo 02
+
+- O editor usa a largura disponível no mobile, com fechamento de 44 px no cabeçalho, área central rolável, rodapé em duas linhas e ajuste à área visível. O assistente mantém as seis etapas, explica o gênero uma vez e agrupa filtros no mobile. O seletor compartilha indicadores de origem e mídia com a biblioteca. As duas bibliotecas conservam as ações existentes. Arquivados oferecem **Visualizar** como ação única.
+- Os três modos de mídia são exclusivos no contrato existente. O formulário exibe os campos do modo selecionado e um só seletor nativo no upload. A validação do arquivo, o limite de 100 MB e a integração de armazenamento permanecem no fluxo existente.
+- A captura anterior mostrava os sucessos de salvar e entregar juntos porque ambos ficam no provedor pelo tempo de exibição. Agora os avisos de operação de Treinos se substituem e distinguem rascunho, entrega, edição ativa e mudança de estado. A validação do editor aparece dentro do modal. Ao salvar um treino ativo, apareceu apenas **Treino atualizado**.
+- Lint, build e 85 testes pertinentes passaram. O Chrome autenticado verificou 320, 360, 390 e 430 px, além de uma janela com altura reduzida para 405 px, seleção de exercício, foco, descarte, seis etapas do assistente, persistência de treino ativo após recarregar, menu por teclado, arquivamento, filtros desktop e smoke claro. A seleção e o cancelamento do seletor de arquivo foram exercitados localmente. O teste de mídia validou tipos de arquivo em memória, sem envio. A verificação mobile usou emulação, sem teclado físico de dispositivo ou PWA instalado.
+
+O [índice dos refinamentos](reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02-refinements/index.html) inclui as capturas e duas imagens consolidadas. O teste de persistência usou um treino sintético, que ficou arquivado no Supabase local. O próximo ciclo autorizado cobre Avaliações e Contato com alunos.
 
 ## Resumo histórico anterior à estratégia por ciclos
 

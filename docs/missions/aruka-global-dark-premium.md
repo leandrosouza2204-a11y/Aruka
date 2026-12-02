@@ -19,6 +19,8 @@ O Ciclo 01 concluiu a implementação, o QA técnico e os refinamentos da revis�
 
 O Ciclo 02 concluiu a implementação e o QA técnico de Treinos e Exercícios. A entrega reúne cabeçalhos, filtros e cartões compactos, superfícies dos formulários e modais integradas ao tema e foco inicial nos modais. Lint, build, 148 testes direcionados e o walkthrough autenticado passaram. O walkthrough confirmou a edição e a persistência de um treino ativo com o aluno preservado, além das ações permitidas nos quatro estados. A expectativa histórica incorreta do teste de Treinos foi atualizada conforme a regra documentada.
 
-A [revisão visual local do Ciclo 02](../../reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02/index.html) reúne as capturas com dados sintéticos. O Ciclo 03 aguarda aprovação visual explícita do operador.
+A [revisão visual local do Ciclo 02](../../reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02/index.html) reúne as capturas com dados sintéticos. O operador aprovou a direção visual com refinamentos e autorizou o avanço para Avaliações e Contato com alunos após a validação dirigida dos ajustes do Ciclo 02.
+
+O Ciclo 02 está concluído. O QA dos refinamentos verificou o editor em quatro larguras mobile, as seis etapas do assistente, o seletor de exercícios, os três modos exclusivos de mídia e as ações e notificações de treino ativo e arquivado. Lint, build e 85 testes pertinentes passaram. [Índice dos refinamentos](../../reports/post-release-hotfix/screenshots/global-dark-premium-cycle-02-refinements/index.html)
 
 O [estado da execução](../../ARUKA-GLOBAL-DARK-PREMIUM-EXECUTION-STATE.md) registra implementação, QA técnico e aprovação visual em campos distintos. Uma classificação técnica como `CORRECTED_AND_VALIDATED` registra evidência de QA. A decisão estética cabe ao operador. O RC global permanece `NOT_READY`, e a publicação depende de autorização própria.

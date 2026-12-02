@@ -11,12 +11,14 @@ import {
   Search,
   SlidersHorizontal,
   Trash2,
-  UploadCloud,
   X,
 } from "lucide-react";
 import Sidebar from "../../../components/Sidebar";
 import LoadingState from "../../../components/LoadingState";
 import EmptyState from "../../../components/EmptyState";
+import ResponsiveSecondaryFilters from "../../../components/ResponsiveSecondaryFilters";
+import { fitnessLabel } from "../../../utils/fitnessPresentation";
+import ExerciseLibraryBadges from "./ExerciseLibraryBadges";
 import { useExerciseLibraryPage } from "../hooks/useExerciseLibraryPage";
 
 function ExerciseLibraryPage() {
@@ -149,6 +151,8 @@ function ExerciseLibraryPage() {
 }
 
 function ExerciseLibraryFilters({ page }) {
+  const { origem, grupoMuscular, midia } = page.filtros;
+  const activeCount = [origem, grupoMuscular, midia].filter((value) => value !== "todos").length;
   return (
     <div className="exercise-library-filters" data-testid="exercise-library-filters" style={styles.filters}>
       <label style={styles.searchLabel}>
@@ -165,58 +169,60 @@ function ExerciseLibraryFilters({ page }) {
         />
       </label>
 
-      <select
-        className="app-select"
-        aria-label="Filtrar por origem"
-        data-testid="exercise-library-origin-filter"
-        value={page.filtros.origem}
-        onChange={(event) => page.atualizarFiltro("origem", event.target.value)}
-        style={styles.field}
-      >
-        <option value="todos">Todas as origens</option>
-        <option value="official">Oficiais</option>
-        <option value="personal">Pessoais</option>
-      </select>
+      <ResponsiveSecondaryFilters activeCount={activeCount} testId="exercise-library-more-filters">
+        <select
+          className="app-select"
+          aria-label="Filtrar por origem"
+          data-testid="exercise-library-origin-filter"
+          value={page.filtros.origem}
+          onChange={(event) => page.atualizarFiltro("origem", event.target.value)}
+          style={styles.field}
+        >
+          <option value="todos">Todas as origens</option>
+          <option value="official">Oficiais</option>
+          <option value="personal">Pessoais</option>
+        </select>
 
-      <select
-        className="app-select"
-        aria-label="Filtrar por grupo muscular"
-        data-testid="exercise-library-muscle-filter"
-        value={page.filtros.grupoMuscular}
-        onChange={(event) => page.atualizarFiltro("grupoMuscular", event.target.value)}
-        style={styles.field}
-      >
-        <option value="todos">Todos os grupos</option>
-        {page.opcoesFiltro.gruposMusculares.map((grupo) => (
-          <option key={grupo} value={grupo}>
-            {grupo}
-          </option>
-        ))}
-      </select>
+        <select
+          className="app-select"
+          aria-label="Filtrar por grupo muscular"
+          data-testid="exercise-library-muscle-filter"
+          value={page.filtros.grupoMuscular}
+          onChange={(event) => page.atualizarFiltro("grupoMuscular", event.target.value)}
+          style={styles.field}
+        >
+          <option value="todos">Todos os grupos</option>
+          {page.opcoesFiltro.gruposMusculares.map((grupo) => (
+            <option key={grupo} value={grupo}>
+              {fitnessLabel(grupo)}
+            </option>
+          ))}
+        </select>
 
-      <select
-        className="app-select"
-        aria-label="Filtrar por mídia"
-        data-testid="exercise-library-media-filter"
-        value={page.filtros.midia}
-        onChange={(event) => page.atualizarFiltro("midia", event.target.value)}
-        style={styles.field}
-      >
-        <option value="todos">Todas as mídias</option>
-        <option value="com_midia">Com mídia</option>
-        <option value="sem_midia">Sem mídia</option>
-      </select>
+        <select
+          className="app-select"
+          aria-label="Filtrar por mídia"
+          data-testid="exercise-library-media-filter"
+          value={page.filtros.midia}
+          onChange={(event) => page.atualizarFiltro("midia", event.target.value)}
+          style={styles.field}
+        >
+          <option value="todos">Todas as mídias</option>
+          <option value="com_midia">Com mídia</option>
+          <option value="sem_midia">Sem mídia</option>
+        </select>
 
-      <button
-        type="button"
-        className="app-button app-button-neutral"
-        data-testid="exercise-library-clear-filters"
-        onClick={page.limparFiltros}
-        style={styles.clearButton}
-      >
-        <SlidersHorizontal size={15} />
-        Limpar
-      </button>
+        <button
+          type="button"
+          className="app-button app-button-neutral"
+          data-testid="exercise-library-clear-filters"
+          onClick={page.limparFiltros}
+          style={styles.clearButton}
+        >
+          <SlidersHorizontal size={15} />
+          Limpar
+        </button>
+      </ResponsiveSecondaryFilters>
     </div>
   );
 }
@@ -228,7 +234,7 @@ function ExerciseLibraryCard({ exercicio, page }) {
 
   return (
     <article className="exercise-library-card" data-testid="exercise-library-card" style={styles.card}>
-      <div className="exercise-library-thumbnail" style={thumbnailUrl ? styles.thumbWithImage : styles.thumb} aria-hidden="true">
+      <div className={`exercise-library-thumbnail${exercicio.possuiMidia ? "" : " is-without-media"}`} style={thumbnailUrl ? styles.thumbWithImage : styles.thumb} aria-hidden="true">
         {thumbnailUrl && <img src={thumbnailUrl} alt="" loading="lazy" style={styles.thumbImage} />}
         <span style={thumbnailUrl ? styles.thumbIconOverlay : undefined}>
           {exercicio.possuiMidia ? <Film size={24} /> : <Dumbbell size={24} />}
@@ -237,12 +243,7 @@ function ExerciseLibraryCard({ exercicio, page }) {
 
       <div className="exercise-library-card-body" style={styles.cardBody}>
         <div className="exercise-library-card-meta" style={styles.cardTop}>
-          <span
-            className={`status-badge ${exercicio.origem === "personal" ? "status-badge-info" : "status-badge-success"}`}
-          >
-            {exercicio.origemLabel}
-          </span>
-          <span className="exercise-library-media-label" style={styles.mediaPill}>{exercicio.midia.label}</span>
+          <ExerciseLibraryBadges exercise={exercicio} />
         </div>
 
         <h3 style={styles.cardTitle}>{exercicio.nome || "Exercício sem nome"}</h3>
@@ -251,8 +252,8 @@ function ExerciseLibraryCard({ exercicio, page }) {
         </p>
 
         <div className="exercise-library-taxonomy" style={styles.metaGrid}>
-          <Meta label="Grupo" valor={exercicio.grupoMuscular || "Não informado"} />
-          <Meta label="Categoria" valor={exercicio.categoria || "Não informada"} />
+          <Meta label="Grupo" valor={fitnessLabel(exercicio.grupoMuscular) || "Não informado"} />
+          <Meta label="Categoria" valor={fitnessLabel(exercicio.categoria) || "Não informada"} />
         </div>
 
         {isPersonal && (
@@ -393,7 +394,7 @@ function ExerciseLibraryFormModal({ page }) {
             error={page.errosFormulario.instrucoes}
             onChange={(valor) => page.atualizarFormulario("instrucoes", valor)}
           />
-          <fieldset style={styles.mediaFieldset}>
+          <fieldset className="exercise-library-media-fieldset" style={styles.mediaFieldset}>
             <legend style={styles.formLabel}>Mídia</legend>
             <div className="exercise-library-media-options" style={styles.mediaOptions}>
               <MediaOption label="Sem mídia" value="none" page={page} />
@@ -401,14 +402,16 @@ function ExerciseLibraryFormModal({ page }) {
               <MediaOption label="Upload" value="upload" page={page} />
             </div>
           </fieldset>
-          <CampoTexto
-            id="exercise-youtube"
-            label="Vídeo do YouTube"
-            value={page.formulario.youtubeInput}
-            error={youtubeError}
-            helper="Cole o link do vídeo ou informe o ID do YouTube."
-            onChange={(valor) => page.atualizarFormulario("youtubeInput", valor)}
-          />
+          {page.formulario.mediaMode === "youtube" && (
+            <CampoTexto
+              id="exercise-youtube"
+              label="Vídeo do YouTube"
+              value={page.formulario.youtubeInput}
+              error={youtubeError}
+              helper="Cole o link do vídeo ou informe o ID do YouTube."
+              onChange={(valor) => page.atualizarFormulario("youtubeInput", valor)}
+            />
+          )}
 
           {youtubeMedia && (
             <div className="exercise-library-youtube-preview" style={styles.youtubePreview}>
@@ -479,14 +482,11 @@ function UploadVideoField({ page }) {
 
   return (
     <div className="exercise-library-upload" style={styles.uploadBox}>
-      <label className="exercise-library-upload-button" htmlFor="exercise-upload-video" style={styles.uploadButton}>
-        <UploadCloud size={17} />
-        <span>Selecionar vídeo</span>
-      </label>
       <input
         id="exercise-upload-video"
         type="file"
         accept="video/mp4,video/webm"
+        aria-label="Selecionar vídeo"
         aria-describedby={describedBy}
         aria-invalid={Boolean(page.errosFormulario.uploadFile)}
         onChange={(event) => page.selecionarArquivoVideo(event.target.files?.[0] || null)}
@@ -848,14 +848,6 @@ const styles = {
     gap: "8px",
     justifyContent: "space-between",
   },
-  mediaPill: {
-    background: "#f3f4f6",
-    borderRadius: "999px",
-    color: "#4b5563",
-    fontSize: "12px",
-    fontWeight: "800",
-    padding: "6px 9px",
-  },
   cardTitle: {
     color: "#0f172a",
     fontSize: "18px",
@@ -1055,21 +1047,6 @@ const styles = {
     gap: "9px",
     minWidth: 0,
     padding: "12px",
-  },
-  uploadButton: {
-    alignItems: "center",
-    background: "#e0f2fe",
-    border: "1px solid #7dd3fc",
-    borderRadius: "8px",
-    color: "#075985",
-    cursor: "pointer",
-    display: "inline-flex",
-    fontWeight: "850",
-    gap: "8px",
-    justifyContent: "center",
-    minHeight: "42px",
-    padding: "9px 12px",
-    width: "fit-content",
   },
   fileInput: {
     maxWidth: "100%",

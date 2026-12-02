@@ -1,7 +1,10 @@
-import { ChevronLeft, Dumbbell, Layers3, MoreVertical, Sparkles } from "lucide-react";
+import { ChevronLeft, Dumbbell, Layers3, MoreVertical, Sparkles, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { trapModalFocus } from "../../../utils/modalAccessibility";
+import { fitnessLabel } from "../../../utils/fitnessPresentation";
+import useModalVisualViewport from "../../../hooks/useModalVisualViewport";
+import ResponsiveSecondaryFilters from "../../../components/ResponsiveSecondaryFilters";
 import {
   DIVISOES_MODELO_TREINO,
   GENEROS_MODELO_TREINO,
@@ -31,7 +34,7 @@ import {
 } from "../utils/workoutTemplateApplication";
 import TreinoSalvarModeloModal from "./TreinoSalvarModeloModal";
 
-const etapas = ["Genero", "Divisao", "Modelo", "Aluno", "Previa", "Resultado"];
+const etapas = ["Gênero", "Divisão", "Modelo", "Aluno", "Prévia", "Resultado"];
 const FLOW_BY_STEP = ["selectingTemplate", "selectingTemplate", "selectingTemplate", "selectingStudent", "previewing", "success"];
 const ORIGENS = [
   { value: "all", label: "Todos" },
@@ -73,9 +76,12 @@ function TreinoTemplatesModal({
   const [menuAbertoId, setMenuAbertoId] = useState("");
   const submissionRef = useRef({ active: false, result: null });
   const modalRef = useRef(null);
+  const overlayRef = useRef(null);
+  const scrollRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
   const modalTitleId = useId();
+  useModalVisualViewport(overlayRef);
   const discoveryState = useMemo(
     () => readTemplateDiscoveryStateFromUrl(searchParams),
     [searchParams]
@@ -156,12 +162,19 @@ function TreinoTemplatesModal({
 
   useEffect(() => {
     previouslyFocusedRef.current = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
     return () => {
+      document.body.style.overflow = previousOverflow;
       previouslyFocusedRef.current?.focus?.();
     };
   }, []);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [etapa]);
 
   useEffect(() => {
     function handleKeyDown(event) {
@@ -289,7 +302,7 @@ function TreinoTemplatesModal({
     (etapa === 4 && applicationPreview.validation.ok);
 
   return (
-    <div className="treino-template-overlay">
+    <div className="treino-template-overlay" ref={overlayRef}>
       <section
         className="treino-template-modal"
         ref={modalRef}
@@ -303,14 +316,21 @@ function TreinoTemplatesModal({
       >
         <header className="treino-template-header">
           <div>
-            <span className="treino-template-step">
+            <span className="treino-template-step" aria-live="polite">
               Etapa {etapa + 1} de {etapas.length}: {etapas[etapa]}
             </span>
             <h2 id={modalTitleId}>Aplicar modelo ao aluno</h2>
             <p>{avisoModeloEditavel}</p>
           </div>
-          <button ref={closeButtonRef} type="button" onClick={onClose} className="treino-template-close">
-            Fechar
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar assistente de modelos"
+            disabled={isSubmitting}
+            className="app-button app-button-secondary treino-template-close workout-dialog-close"
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         </header>
 
@@ -324,9 +344,12 @@ function TreinoTemplatesModal({
           ))}
         </div>
 
-        <div className="treino-template-scroll" data-testid="treino-template-scroll">
+        <div ref={scrollRef} className="treino-template-scroll" data-testid="treino-template-scroll">
           {etapa === 0 && (
-            <TemplateChoice title="Genero de referencia">
+            <TemplateChoice
+              title="Gênero de referência"
+              description="Organiza os modelos por perfil. Você pode aplicar o modelo a qualquer aluno."
+            >
               {[...GENEROS_MODELO_TREINO, "Unissex", "Todos"].map((item) => (
                 <ChoiceButton
                   key={item}
@@ -337,14 +360,13 @@ function TreinoTemplatesModal({
                     setMenuAbertoId("");
                   }}
                   title={item}
-                  subtitle="Perfil de organizacao. Nao limita o aluno selecionado."
                 />
               ))}
             </TemplateChoice>
           )}
 
           {etapa === 1 && (
-            <TemplateChoice title="Divisao de treino">
+            <TemplateChoice title="Divisão de treino">
               {[...DIVISOES_MODELO_TREINO, "Outro"].map((item) => (
                 <ChoiceButton
                   key={item}
@@ -369,9 +391,9 @@ function TreinoTemplatesModal({
                     <span>Buscar modelos</span>
                     <input
                       className="app-input"
-                      aria-label="Buscar modelos por nome ou descricao"
+                      aria-label="Buscar modelos por nome ou descrição"
                       data-testid="template-search"
-                      placeholder="Nome ou descricao"
+                      placeholder="Nome ou descrição"
                       value={discoveryState.query}
                       onChange={(event) =>
                         atualizarDescoberta({ query: event.target.value }, { replace: true })
@@ -389,7 +411,11 @@ function TreinoTemplatesModal({
                   </button>
                 </div>
 
-                <div className="treino-template-filter-grid">
+                <ResponsiveSecondaryFilters
+                  activeCount={totalFiltrosAtivos}
+                  className="treino-template-filter-grid"
+                  testId="template-more-filters"
+                >
                   <label>
                     <span>Origem</span>
                     <select
@@ -408,10 +434,10 @@ function TreinoTemplatesModal({
                   </label>
 
                   <label>
-                    <span>Divisao</span>
+                    <span>Divisão</span>
                     <select
                       className="app-select"
-                      aria-label="Filtrar modelos por divisao"
+                      aria-label="Filtrar modelos por divisão"
                       data-testid="template-filter-split"
                       value={discoveryState.split}
                       onChange={(event) => {
@@ -447,10 +473,10 @@ function TreinoTemplatesModal({
                   </label>
 
                   <label>
-                    <span>Nivel</span>
+                    <span>Nível</span>
                     <select
                       className="app-select"
-                      aria-label="Filtrar modelos por nivel"
+                      aria-label="Filtrar modelos por nível"
                       data-testid="template-filter-level"
                       value={discoveryState.level}
                       onChange={(event) => atualizarDescoberta({ level: event.target.value })}
@@ -458,7 +484,7 @@ function TreinoTemplatesModal({
                       <option value="">Todos</option>
                       {discoveryOptions.levels.map((level) => (
                         <option key={level} value={level}>
-                          {level}
+                          {fitnessLabel(level)}
                         </option>
                       ))}
                     </select>
@@ -476,7 +502,7 @@ function TreinoTemplatesModal({
                       <option value="">Todos</option>
                       {discoveryOptions.muscleGroups.map((group) => (
                         <option key={group} value={group}>
-                          {group}
+                          {fitnessLabel(group)}
                         </option>
                       ))}
                     </select>
@@ -498,14 +524,14 @@ function TreinoTemplatesModal({
                       ))}
                     </select>
                   </label>
-                </div>
+                </ResponsiveSecondaryFilters>
 
                 <div className="treino-template-results-bar" aria-live="polite">
                   <strong data-testid="template-results-count">
                     {formatarContagem(paginacao.totalItems)}
                   </strong>
                   {totalFiltrosAtivos > 0 && (
-                    <span>{totalFiltrosAtivos} filtros ativos</span>
+                    <span className="treino-template-active-count">{totalFiltrosAtivos} {totalFiltrosAtivos === 1 ? "filtro ativo" : "filtros ativos"}</span>
                   )}
                 </div>
               </div>
@@ -523,24 +549,33 @@ function TreinoTemplatesModal({
 
               <div className="treino-template-models">
                 {modelos.map((modelo) => (
-                  <button
-                    type="button"
+                  <article
                     key={modelo.id}
                     className={`treino-template-card${modeloSelecionado?.id === modelo.id ? " is-selected" : ""}`}
-                    data-testid={modelo.isSystem ? "treino-template-card" : "custom-template-card"}
                     data-template-origin={modelo.isSystem ? "official" : "custom"}
-                    onClick={() => selecionarModelo(modelo)}
                   >
-                    <span className="treino-template-card-topline">
-                      <span className="treino-template-card-icon">{iconeModelo(modelo.divisao)}</span>
-                      <span className={`treino-template-badge ${modelo.isSystem ? "is-official" : "is-custom"}`}>
-                        {modelo.isSystem ? "Oficial" : "Meu modelo"}
+                    <button
+                      type="button"
+                      className="treino-template-card-select"
+                      aria-pressed={modeloSelecionado?.id === modelo.id}
+                      data-testid={modelo.isSystem ? "treino-template-card" : "custom-template-card"}
+                      onClick={() => selecionarModelo(modelo)}
+                      >
+                      <span className="treino-template-card-topline">
+                        <span className="treino-template-card-icon">{iconeModelo(modelo.divisao)}</span>
+                        <span className={`treino-template-badge ${modelo.isSystem ? "is-official" : "is-custom"}`}>
+                          {modelo.isSystem ? "Oficial" : "Meu modelo"}
+                        </span>
                       </span>
-                    </span>
+                      <strong>{modelo.nome}</strong>
+                      <small>{modelo.dias.length} dias · {fitnessLabel(modelo.nivel) || "Sem nível"}</small>
+                      <span>{modelo.descricao || "Modelo pessoal salvo a partir do editor."}</span>
+                      <span>{resumoGrupos(modelo)}</span>
+                    </button>
                     <span className="treino-template-actions">
                       <button
                         type="button"
-                        aria-label={`Abrir acoes de ${modelo.nome}`}
+                        aria-label={`Abrir ações de ${modelo.nome}`}
                         aria-expanded={menuAbertoId === modelo.id}
                         aria-controls={`template-actions-${modelo.id}`}
                         data-testid={modelo.isSystem ? "official-template-actions-trigger" : "custom-template-actions-trigger"}
@@ -615,11 +650,7 @@ function TreinoTemplatesModal({
                         </span>
                       )}
                     </span>
-                    <strong>{modelo.nome}</strong>
-                    <small>{modelo.dias.length} dias - {modelo.nivel || "Sem nivel"}</small>
-                    <p>{modelo.descricao || "Modelo pessoal salvo a partir do editor."}</p>
-                    <span>{resumoGrupos(modelo)}</span>
-                  </button>
+                  </article>
                 ))}
               </div>
 
@@ -627,13 +658,13 @@ function TreinoTemplatesModal({
                 <div className="treino-template-empty" data-testid="custom-template-empty-state">
                   <strong>
                     {modelosCombinados.length === 0
-                      ? "Nenhum modelo disponivel."
+                      ? "Nenhum modelo disponível."
                       : "Nenhum modelo encontrado."}
                   </strong>
                   <span>
                     {modelosCombinados.length === 0
-                      ? "A biblioteca ainda nao possui modelos para exibir."
-                      : "Ajuste a busca ou limpe os filtros para ver mais opcoes."}
+                      ? "A biblioteca ainda não possui modelos para exibir."
+                      : "Ajuste a busca ou limpe os filtros para ver mais opções."}
                   </span>
                   {modelosCombinados.length > 0 && (
                     <button
@@ -652,23 +683,23 @@ function TreinoTemplatesModal({
                   <button
                     type="button"
                     className="app-button app-button-secondary"
-                    aria-label="Pagina anterior de modelos"
+                    aria-label="Página anterior de modelos"
                     disabled={!paginacao.hasPrevious}
                     onClick={() => atualizarDescoberta({ page: paginacao.currentPage - 1 })}
                   >
                     Anterior
                   </button>
                   <span>
-                    Pagina {paginacao.currentPage} de {paginacao.totalPages}
+                    Página {paginacao.currentPage} de {paginacao.totalPages}
                   </span>
                   <button
                     type="button"
                     className="app-button app-button-secondary"
-                    aria-label="Proxima pagina de modelos"
+                    aria-label="Próxima página de modelos"
                     disabled={!paginacao.hasNext}
                     onClick={() => atualizarDescoberta({ page: paginacao.currentPage + 1 })}
                   >
-                    Proxima
+                    Próxima
                   </button>
                 </div>
               )}
@@ -704,7 +735,7 @@ function TreinoTemplatesModal({
               </label>
 
               <label>
-                <span>Data de inicio</span>
+                <span>Data de início</span>
                 <input
                   type="date"
                   value={dataInicio}
@@ -719,7 +750,7 @@ function TreinoTemplatesModal({
               <ApplicationSummary preview={applicationPreview} />
               <Preview modelo={modeloSelecionado} preview={applicationPreview} />
               <p className="treino-template-privacy">
-                Um novo treino sera criado para o aluno selecionado a partir deste modelo.
+                Um novo treino será criado para o aluno selecionado a partir deste modelo.
               </p>
             </div>
           )}
@@ -743,7 +774,7 @@ function TreinoTemplatesModal({
             {isSubmitting ? "Aplicando modelo ao aluno..." : ""}
           </div>
 
-          {etapa < 4 && modeloSelecionado && <Preview modelo={modeloSelecionado} preview={applicationPreview} compacto={etapa < 2} />}
+          {etapa >= 2 && etapa < 4 && modeloSelecionado && <Preview modelo={modeloSelecionado} preview={applicationPreview} />}
         </div>
 
         <footer className="treino-template-footer">
@@ -799,10 +830,11 @@ function TreinoTemplatesModal({
   );
 }
 
-function TemplateChoice({ title, children }) {
+function TemplateChoice({ title, description, children }) {
   return (
     <div>
       <h3 className="treino-template-section-title">{title}</h3>
+      {description && <p className="treino-template-choice-description app-muted">{description}</p>}
       <div className="treino-template-choice-grid">{children}</div>
     </div>
   );
@@ -814,10 +846,11 @@ function ChoiceButton({ active, onClick, title, subtitle }) {
       type="button"
       className={`treino-template-choice${active ? " is-selected" : ""}`}
       onClick={onClick}
+      aria-pressed={active}
       data-testid="treino-template-choice"
     >
       <strong>{title}</strong>
-      <span>{subtitle}</span>
+      {subtitle && <span>{subtitle}</span>}
     </button>
   );
 }
@@ -829,9 +862,9 @@ function ApplicationSummary({ preview }) {
       <span>Modelo: {preview.templateName} ({preview.templateOriginLabel})</span>
       <span>Aluno: {preview.studentLabel}</span>
       <span>Objetivo: {preview.objective}</span>
-      <span>Nivel: {preview.level}</span>
-      <span>Divisao: {preview.split}</span>
-      <span>{preview.dayCount} dias - {preview.exerciseCount} exercicios</span>
+      <span>Nível: {fitnessLabel(preview.level)}</span>
+      <span>Divisão: {preview.split}</span>
+      <span>{preview.dayCount} dias · {preview.exerciseCount} exercícios</span>
       {preview.sanitizedDetails && <span>{preview.sanitizedDetails}</span>}
       {preview.mainExercises.length > 0 && (
         <span>Principais: {preview.mainExercises.join(", ")}</span>
@@ -847,16 +880,16 @@ function ApplicationSummary({ preview }) {
   );
 }
 
-function Preview({ modelo, preview, compacto = false }) {
+function Preview({ modelo, preview }) {
   const dias = preview?.days || modelo.dias || [];
   return (
-    <div className={`treino-template-preview${compacto ? " is-compact" : ""}`} data-testid="treino-template-preview">
-      <h3>Preview do modelo</h3>
+    <div className="treino-template-preview" data-testid="treino-template-preview">
+      <h3>Prévia do modelo</h3>
       {dias.map((dia) => (
-        <details key={`${modelo.id}-${dia.nome}`} open={!compacto}>
+        <details key={`${modelo.id}-${dia.nome}`} open>
           <summary>
             <strong>{dia.nome}</strong>
-            <span>{dia.exercicios.length} exercicios</span>
+            <span>{dia.exercicios.length} exercícios</span>
           </summary>
           <div>
             <p>{dia.descricao}</p>
@@ -864,7 +897,7 @@ function Preview({ modelo, preview, compacto = false }) {
               <article key={`${dia.nome}-${exercicio.nome}`}>
                 <strong>{exercicio.nome}</strong>
                 <span>
-                  {exercicio.series} series - {exercicio.repeticoes} reps - {exercicio.descanso}
+                  {exercicio.series} séries · {exercicio.repeticoes} reps · {exercicio.descanso}
                 </span>
                 {exercicio.observacoes && <small>{exercicio.observacoes}</small>}
               </article>
@@ -883,10 +916,10 @@ function iconeModelo(divisao) {
 }
 
 function descricaoDivisao(divisao) {
-  if (divisao === "Full Body") return "Tres sessoes de corpo inteiro.";
-  if (divisao === "Upper/Lower") return "Quatro sessoes alternando superiores e inferiores.";
+  if (divisao === "Full Body") return "Três sessões de corpo inteiro.";
+  if (divisao === "Upper/Lower") return "Quatro sessões alternando superiores e inferiores.";
   if (divisao === "Outro") return "Estrutura livre criada a partir do editor.";
-  return `${divisao.length} sessoes por grupos musculares.`;
+  return `${divisao.length} sessões por grupos musculares.`;
 }
 
 function resumoGrupos(modelo) {
