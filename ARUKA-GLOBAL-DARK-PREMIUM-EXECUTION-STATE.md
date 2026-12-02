@@ -2,14 +2,14 @@
 
 ## Estratégia por ciclos — estado atual
 
-Branch atual `fix/dark-premium-production-theme`, criada a partir da `main` publicada `1e3326bfdec4116651595a8aca9575eb46714526`. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
+Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `main` publicada `1e3326bfdec4116651595a8aca9575eb46714526`. A estratégia e as entregas estão em [Experiência profissional Dark Premium](docs/missions/aruka-global-dark-premium.md).
 
 | Campo | Estado |
 | --- | --- |
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — homologação física identificou inconsistência visual |
-| CURRENT_GATE | HOTFIX 01 — AUTORIZAÇÃO DE PUBLICAÇÃO |
+| CURRENT_GATE | HOTFIX 01 — CHECK OBRIGATÓRIO DO PR #177 |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -62,7 +62,9 @@ Branch atual `fix/dark-premium-production-theme`, criada a partir da `main` publ
 | PWA_UPDATE_STATUS | PASS no Chrome local |
 | FUNCTIONAL_REGRESSION_STATUS | PASS no candidato local |
 | HOTFIX_01_STATUS | QUALIFIED_LOCAL |
-| HOTFIX_OFFICIAL_CI_STATUS | PENDING_AUTHORIZATION |
+| HOTFIX_OFFICIAL_CI_STATUS | Execução manual aprovada. Check obrigatório do PR pendente |
+| HOTFIX_01_PUBLICATION_STATUS | Aguardando o check obrigatório do PR #177 |
+| PRODUCTION_SMOKE_STATUS | Aguardando o deploy do Hotfix 01 |
 | RESIDUAL_RISK | ACCEPTED_BY_OPERATOR |
 | PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
 | ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
@@ -71,13 +73,13 @@ Branch atual `fix/dark-premium-production-theme`, criada a partir da `main` publ
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
 | GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
-| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION para o Hotfix 01 |
+| PUBLICATION_AUTHORIZATION | AUTHORIZED para `b3f596690aa18c70ad9b30d27302fe68485e7c77` |
 | RELEASE_STATUS | PUBLISHED |
 | POST_RELEASE_TECHNICAL_SMOKE | PASS |
 | MAIN_CI_STATUS | PASS |
 | LOCAL_MAIN_STATUS | SYNCHRONIZED |
 | QA_CLEANUP_STATUS | COMPLETE |
-| NEXT_ACTION | OPERATOR_PUBLICATION_AUTHORIZATION |
+| NEXT_ACTION | ACOMPANHAR_CI_OFICIAL_DO_PR_177 |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
 | DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
@@ -131,9 +133,13 @@ O HTML público do release aponta para `index-Dh7QUKFh.js` e `index-CkcxWBE2.css
 
 Lint, build, 571 testes da aplicação e os validadores de Agenda, instalação, atualização e cache do PWA passaram. O Chrome autenticado cobriu Dashboard, Agenda, Alunos, Financeiro, Treinos, Exercícios, Avaliações, Contato com alunos, Gestão Inteligente, Planos, Administração, Logs e Alterar senha nas larguras de 320, 390 e 1440 px, nos dois temas. Foram 78 verificações sem rolagem horizontal da página. O Mais foi verificado nos dois tamanhos mobile e nos dois temas. A regressão cobriu acesso administrativo, modal de detalhes de Logs nos dois temas, estado ativo da navegação, preferências explícitas, login sem preferência e reabertura. [Capturas sintéticas e resultados locais](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-01/index.html)
 
-O candidato local está na branch `fix/dark-premium-production-theme`. Para um perfil que já tem `light`, inclusive quando foi gravado pelo inicializador antigo, a escolha preservada pode ser trocada por **Ativar tema escuro** no Mais. O fluxo oficial de PR, CI, merge e deploy aguarda autorização específica. Banco, migrações, permissões e infraestrutura permanecem como no release publicado. O custo recorrente adicional é de R$ 0,00.
+O candidato está na branch `fix/dark-premium-production-theme`. Para um perfil que já tem `light`, inclusive quando foi gravado pelo inicializador antigo, a escolha preservada pode ser trocada por **Ativar tema escuro** no Mais. Banco, migrações, permissões e infraestrutura permanecem como no release publicado. O custo recorrente adicional é de R$ 0,00.
 
-Após o deploy autorizado, abrir o PWA Android já instalado e conferir a atualização. Verificar Dashboard, Mais, Treinos e Exercícios, percorrer os demais módulos e fechar e reabrir o PWA para confirmar a persistência do tema e da sessão.
+Em 2 de dezembro de 2026, o operador autorizou a publicação de `b3f596690aa18c70ad9b30d27302fe68485e7c77`. O PR #177 foi aberto com esse HEAD sobre a `main` publicada. O Preview `dpl_GBXMMpJZdLczte2C4W1D9oH4xXHJ` está `READY` e a Vercel confirmou a origem no commit autorizado. O smoke sem sessão passou em sete rotas e verificou HTML, JS, CSS, manifest e Service Worker. [PR #177](https://github.com/leandrosouza2204-a11y/Aruka/pull/177) · [Preview](https://aruka-4qa6vkkpl-leandrosouzafitness.vercel.app)
+
+Durante um incidente em Actions e webhooks, o GitHub não enfileirou o check `validation` do PR após a abertura e a reabertura. A execução do workflow oficial por `workflow_dispatch` no SHA autorizado concluiu com sucesso, incluindo lint, build, regressão e os gates efêmeros. A proteção da `main` exige a execução associada ao PR. [Incidente do GitHub](https://stspg.io/1vhl5mtky7g3) · [Execução manual aprovada](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46934057527) · [Regras de associação de checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+
+Após o deploy, abrir o PWA Android já instalado e aplicar a atualização disponível. Em **Mais**, selecionar **Ativar tema escuro** quando o tema claro estiver ativo. Conferir Dashboard, Treinos, Exercícios e os demais módulos. Fechar completamente e reabrir o PWA para confirmar a persistência do tema e da sessão.
 
 ### Entrega do Ciclo 01
 
