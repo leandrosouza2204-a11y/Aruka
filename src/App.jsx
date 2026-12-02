@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
+import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import SubscriptionRoute from "./auth/SubscriptionRoute";
 import ProfessionalRoute from "./auth/ProfessionalRoute";
@@ -49,7 +49,7 @@ const StudentEntryRoute = lazy(() => import("./features/studentExperienceV2/guar
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Suspense fallback={<LoadingFallback texto="Carregando página..." variant="route" />}>
         <Routes>
@@ -336,7 +336,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-    </BrowserRouter>
+    </>
   );
 }
 

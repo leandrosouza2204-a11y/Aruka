@@ -1280,14 +1280,6 @@ body[data-theme="dark"] .smart-management-page .smart-management-area-tabs butto
   .professional-password-form ul { list-style: none; }
   .professional-password-form input { font-size: 16px; min-width: 0; }
   .professional-password-form .app-button { min-height: 44px; }
-  .mobile-more-item.is-active { background: #eaf2ff; color: #1d4ed8; }
-  body[data-theme="dark"] .mobile-more-item.is-active { background: #2d2930; color: var(--professional-accent); }
-  body[data-theme="dark"] .mobile-more-list > .mobile-more-item:not(.mobile-more-danger) {
-    background: var(--professional-surface);
-    border-color: var(--professional-border);
-    color: var(--professional-text);
-  }
-  body[data-theme="dark"] .mobile-more-list > .mobile-more-item:not(.mobile-more-danger) svg { color: var(--professional-muted); }
   body[data-theme="dark"] .admin-permission-loading { background: var(--professional-bg); color: var(--professional-text) !important; }
   body[data-theme="dark"] :is(.admin-users-page, .admin-logs-page) .app-table-scroll { border-color: var(--professional-border); }
   body[data-theme="dark"] :is(.admin-users-page, .admin-logs-page) :is(.app-button-secondary, .table-actions-trigger) {
