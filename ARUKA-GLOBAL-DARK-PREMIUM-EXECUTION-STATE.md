@@ -9,7 +9,7 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | MISSION_STATUS | IN_PROGRESS |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
 | FOUNDATION_QUALIFICATION_STATUS | PARTIAL — homologação física identificou inconsistência visual |
-| CURRENT_GATE | HOTFIX 01 — CHECK OBRIGATÓRIO DO PR #177 |
+| CURRENT_GATE | HOTFIX 01 — HOMOLOGAÇÃO NO PWA INSTALADO |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
@@ -49,10 +49,10 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS — Chrome local, mobile emulado |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
 | PWA_BROWSER_QA_STATUS / PWA_BROWSER_VALIDATION | PASS |
-| PWA_PHYSICAL_VALIDATION | PARTIAL_PASS |
+| PWA_PHYSICAL_VALIDATION | PENDING_OPERATOR |
 | MOBILE_NAVIGATION_STATUS | PASS |
 | MORE_MENU_GROUPING_STATUS | PASS |
-| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | FAIL no release publicado |
+| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | Aguardando homologação física do Hotfix 01 |
 | ROOT_CAUSE_STATUS | CONFIRMED |
 | ROOT_CAUSE_DESCRIPTION | Gravação automática de `light` e paleta do Mais com tokens de dois temas |
 | THEME_INITIALIZATION_STATUS | PASS no candidato local |
@@ -61,10 +61,11 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | MORE_MENU_CONSISTENCY_STATUS | PASS no candidato local |
 | PWA_UPDATE_STATUS | PASS no Chrome local |
 | FUNCTIONAL_REGRESSION_STATUS | PASS no candidato local |
-| HOTFIX_01_STATUS | QUALIFIED_LOCAL |
-| HOTFIX_OFFICIAL_CI_STATUS | Execução manual aprovada. Check obrigatório do PR pendente |
-| HOTFIX_01_PUBLICATION_STATUS | Aguardando o check obrigatório do PR #177 |
-| PRODUCTION_SMOKE_STATUS | Aguardando o deploy do Hotfix 01 |
+| HOTFIX_01_STATUS | PENDING_OPERATOR_VALIDATION |
+| HOTFIX_01_TECHNICAL_STATUS | PASS |
+| HOTFIX_OFFICIAL_CI_STATUS | PASS no check obrigatório do PR #177 |
+| HOTFIX_01_PUBLICATION_STATUS | PUBLISHED |
+| PRODUCTION_SMOKE_STATUS | PASS |
 | RESIDUAL_RISK | ACCEPTED_BY_OPERATOR |
 | PRINT_EXPORT_STATUS | PASS — Avaliações e Financeiro |
 | ACCESSIBILITY_QA_STATUS | PASS — controles e estados da matriz proporcional |
@@ -76,10 +77,10 @@ Branch do candidato `fix/dark-premium-production-theme`, criada a partir da `mai
 | PUBLICATION_AUTHORIZATION | AUTHORIZED para `b3f596690aa18c70ad9b30d27302fe68485e7c77` |
 | RELEASE_STATUS | PUBLISHED |
 | POST_RELEASE_TECHNICAL_SMOKE | PASS |
-| MAIN_CI_STATUS | PASS |
-| LOCAL_MAIN_STATUS | SYNCHRONIZED |
+| MAIN_CI_STATUS | PASS no release anterior. O push do Hotfix 01 ficou fora dos filtros do workflow da main |
+| LOCAL_MAIN_STATUS | SYNCHRONIZED em `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e` |
 | QA_CLEANUP_STATUS | COMPLETE |
-| NEXT_ACTION | ACOMPANHAR_CI_OFICIAL_DO_PR_177 |
+| NEXT_ACTION | PENDING_OPERATOR_VALIDATION |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
 | DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
@@ -123,7 +124,7 @@ A missão permanece `IN_PROGRESS` até o operador confirmar a homologação no P
 
 ### Hotfix 01 — consistência do tema
 
-A homologação no Android aprovou a barra Início, Agenda, Alunos, Financeiro e Mais, com Agenda na barra, Treinos no Mais, agrupamento e carregamento. A consistência visual falhou no Mais e nos módulos observados pelo operador. Treinos, Exercícios, Avaliações, Contato com alunos, Gestão Inteligente, Planos, Administração, Logs e Alterar senha apresentaram o visual claro anterior. O Mais apresentou contêiner branco, grupos escuros, ícones dourados, indicador de seleção azul e cabeçalho azul. A classificação inicial da causa foi `UNDER_INVESTIGATION`. Os 1.314 testes continuam como evidência da qualificação anterior.
+A homologação no Android do release anterior teve resultado `PARTIAL_PASS`. Aprovou a barra Início, Agenda, Alunos, Financeiro e Mais, com Agenda na barra, Treinos no Mais, agrupamento e carregamento. A consistência visual falhou no Mais e nos módulos observados pelo operador. Treinos, Exercícios, Avaliações, Contato com alunos, Gestão Inteligente, Planos, Administração, Logs e Alterar senha apresentaram o visual claro anterior. O Mais apresentou contêiner branco, grupos escuros, ícones dourados, indicador de seleção azul e cabeçalho azul. A classificação inicial da causa foi `UNDER_INVESTIGATION`. Os 1.314 testes continuam como evidência da qualificação anterior.
 
 O pré-fluxo de autenticação gravava `light` em `consultoria-theme` mesmo sem escolha. Os grupos internos do Mais aplicavam tokens escuros sem condicionar ao tema, enquanto o painel e o item ativo usavam a paleta clara. A reprodução autenticada na cópia do build anterior, com perfil novo e sem fixar `dark`, confirmou o fundo branco, o grupo escuro, o ícone dourado e o estado ativo azul relatados. O QA anterior fixava `dark` antes do login e não cobriu adequadamente essa combinação. O GitHub e a Vercel confirmaram o PR #176 e o deployment `dpl_48DUJgNChZxuBY1bYo5KvKeWxdyp`. O HTML público, o CSS e o precache referenciam os mesmos assets publicados. Essa conferência é do deployment e a reprodução é local.
 
@@ -137,9 +138,11 @@ O candidato está na branch `fix/dark-premium-production-theme`. Para um perfil 
 
 Em 2 de dezembro de 2026, o operador autorizou a publicação de `b3f596690aa18c70ad9b30d27302fe68485e7c77`. O PR #177 foi aberto com esse HEAD sobre a `main` publicada. O Preview `dpl_GBXMMpJZdLczte2C4W1D9oH4xXHJ` está `READY` e a Vercel confirmou a origem no commit autorizado. O smoke sem sessão passou em sete rotas e verificou HTML, JS, CSS, manifest e Service Worker. [PR #177](https://github.com/leandrosouza2204-a11y/Aruka/pull/177) · [Preview](https://aruka-4qa6vkkpl-leandrosouzafitness.vercel.app)
 
-Durante um incidente em Actions e webhooks, o GitHub não enfileirou o check `validation` do PR após a abertura e a reabertura. A execução do workflow oficial por `workflow_dispatch` no SHA autorizado concluiu com sucesso, incluindo lint, build, regressão e os gates efêmeros. A proteção da `main` exige a execução associada ao PR. [Incidente do GitHub](https://stspg.io/1vhl5mtky7g3) · [Execução manual aprovada](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46934057527) · [Regras de associação de checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+Durante um incidente em Actions e webhooks, o GitHub atrasou o check `validation` do PR. A execução do workflow oficial por `workflow_dispatch` no SHA autorizado concluiu com sucesso, incluindo lint, build, regressão e os gates efêmeros. Após a recuperação, o check obrigatório do evento `pull_request` passou. O PR #177 foi integrado às 16h18 de 2 de dezembro de 2026 em São Paulo, com a proteção da `main` ativa. A árvore do merge `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e` é idêntica à do candidato autorizado. A `main` local e `origin/main` apontam para o mesmo merge. [Incidente do GitHub](https://stspg.io/1vhl5mtky7g3) · [Execução manual aprovada](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46934057527) · [Check obrigatório do PR](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46949653588)
 
-Após o deploy, abrir o PWA Android já instalado e aplicar a atualização disponível. Em **Mais**, selecionar **Ativar tema escuro** quando o tema claro estiver ativo. Conferir Dashboard, Treinos, Exercícios e os demais módulos. Fechar completamente e reabrir o PWA para confirmar a persistência do tema e da sessão.
+O deployment automático `dpl_7WvNq2oRU8criQgAFBKrGkPGeVJd` está `READY` em produção. A origem Git informada pela Vercel para o domínio oficial é o merge `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e`. O smoke sem sessão confirmou Página inicial, Login, Termos e Política de Privacidade por HTTPS, e o redirecionamento de Dashboard, Financeiro e Logs para Login. O HTML, os assets `index-B1luZLGZ.js` e `index-zXpPqLY3.css`, o manifest e o Service Worker do domínio oficial são idênticos aos do deployment imutável. Quatro ícones e o Workbox responderam HTTP 200, o precache contém JS e CSS, e a navegação não registrou erros JavaScript não tratados nem falhas HTTP em assets críticos. [Domínio oficial](https://www.aruka.com.br) · [Deployment de produção](https://aruka-rjyhpf0zu-leandrosouzafitness.vercel.app) · [Resultado local do smoke](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-01/production-smoke.json)
+
+A missão permanece `IN_PROGRESS` enquanto o operador homologa o PWA Android já instalado. Abrir o aplicativo e aplicar a atualização disponível. Em **Mais**, selecionar **Ativar tema escuro** quando o tema claro estiver ativo. Conferir Dashboard, Treinos, Exercícios e os demais módulos. Fechar completamente e reabrir o PWA para confirmar a persistência do tema e da sessão.
 
 ### Entrega do Ciclo 01
 
