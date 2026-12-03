@@ -1,4 +1,30 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C02
+
+C00_TECHNICAL_STATUS = QUALIFIED
+C00_VISUAL_STATUS = APPROVED
+C00_STATUS = COMPLETE_LOCAL
+C01_TECHNICAL_STATUS = QUALIFIED
+C01_VISUAL_STATUS = APPROVED
+C01_STATUS = COMPLETE_LOCAL
+C00_C01_CHECKPOINT_COMMIT = 50b388d
+C00_C01_CHECKPOINT_STATUS = COMPLETE
+C02_STATUS = AWAITING_VISUAL_APPROVAL
+C02_TECHNICAL_STATUS = QUALIFIED
+C02_VISUAL_STATUS = PENDING_OPERATOR_REVIEW
+CONTINUATION_STATUS = AWAITING_OPERATOR_REVIEW
+CHECKPOINT_C02 = PENDING (git add falhou: Unable to create C:/Projetos/ConsultoriaFitness/.git/worktrees/global-light-premium/index.lock: Permission denied; nada staged)
+MISSION_STATUS = IN_PROGRESS
+PUBLICATION_AUTHORIZATION = PENDING_AUTHORIZATION
+NEXT_CYCLE = C03 (autorização pendente)
+
+Operador aprovou C00, C01 e a direção Light Premium híbrida: sidebar e cabeçalho institucionais escuros com logotipo branco, conteúdo claro, barra inferior e Mais claros, estados ativos dourados. Nenhum desses ciclos foi publicado por esta missão.
+
+FUNC-DASH-001 — P2 — INVESTIGATION_PENDING: investigar recuperação do Dashboard pelo botão “Tentar novamente” após falha controlada de alunos. A nova carga voltou a falhar nos dois temas; remoção da falha e reload recuperaram a tela. Causa UNKNOWN; existência na baseline e relação causal com diff visual NOT_ESTABLISHED. Fora do escopo C02.
+
+C02 inventário: Sidebar.jsx e professionalNavigation.js gerenciam sidebar, grupos, links e estado ativo; MobileBottomNavigation.jsx gerencia barra inferior, Mais, overlay, foco, Escape e safe area; index.css e professional-premium.css definem estilos existentes; dashboardAnalytics.css possui ajustes de navegação específicos dark. O azul do item ativo light vem das regras mobile em index.css e o ícone da sidebar depende de regra anteriormente condicionada a dark.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — finalização técnica C00/C01
 
 MISSION_STATUS = IN_PROGRESS
@@ -112,3 +138,22 @@ PUBLICATION_AUTHORIZATION = PENDING_AUTHORIZATION
 NEXT_CYCLE = C02 (após os gates técnicos restantes e aprovação visual)
 CHECKPOINT_COMMIT = PENDING (condicionado à conclusão dos gates técnicos)
 NEXT_ACTION = Exercitar loading, erros, modais e reinício completo do navegador; completar comparação Dark e regressão funcional conforme escopo, atualizar gates e então criar checkpoint local.
+
+## C02 — implementação e QA em 2026-12-03
+
+A folha `src/theme/navigationLightPremium.css`, importada após os tokens, limita as novas regras a `body[data-theme="light"]`: sidebar institucional mantém fundo e marca, item ativo unifica ícone e texto dourados; barra inferior usa superfície branca, dourado textual e seleção champanhe; Mais usa superfícies e bordas dos tokens Light, ícones dourados, foco e scrollbar discretos. Regras Dark, rotas, permissões e componentes React não foram alterados. Em viewport mobile a sidebar oculta sua navegação primária; não existe drawer de módulos separado, logo MOBILE_DRAWER_STATUS = NOT_APPLICABLE.
+
+Gates evidenciados: HYBRID_SHELL_STATUS = PASS; DESKTOP_SIDEBAR_STATUS = PASS (expandida/recolhida em 1440); MOBILE_HEADER_STATUS = PASS (capturas 390/320); MOBILE_BOTTOM_NAVIGATION_STATUS = PASS (ordem, cores e alvo de 61 x 50 px em 320); MORE_MENU_LIGHT_STATUS = PASS (grupos, scrollbar, foco e fechamento); MORE_MENU_DARK_REGRESSION_STATUS = PASS com cobertura visual proporcional; ACTIVE_NAVIGATION_STATUS = PASS para Dashboard, Agenda, Alunos, Financeiro e Treinos/Mais; LEGACY_BLUE_NAVIGATION_STATUS = PASS para estados ativos Light capturados; NAVIGATION_PERMISSIONS_STATUS = PASS para testes existentes e perfil sintético profissional, sem perfil admin sintético nesta rodada; THEME_SWITCH_STATUS = PASS; THEME_PREFERENCE_PERSISTENCE = PASS para reload; NAVIGATION_ACCESSIBILITY_STATUS = PASS para foco inicial, Escape, restauração, scroll, alvos e contraste calculado (4,80:1 dourado no champanhe e 9,51:1 dourado no fundo escuro aproximado); NAVIGATION_RESPONSIVENESS_STATUS = PASS para overflow do documento nas nove larguras solicitadas; PWA_SAFE_AREA_STATUS = PASS para preservação do CSS existente e teste em navegador com inset zero; inset não zero em aparelho não testado; DASHBOARD_REGRESSION_STATUS = PASS para seis indicadores e comparação visual dirigida; DARK_PREMIUM_REGRESSION_STATUS = PASS por escopo CSS exclusivo light e capturas, sem comparação integral; LINT_STATUS = PASS; BUILD_STATUS = PASS; TARGETED_TEST_STATUS = PASS (8 testes unitários, scripts de navegador); VISUAL_EVIDENCE_STATUS = PASS para 13 capturas aplicáveis e índice.
+
+Limitações: acesso direto a Treinos, voltar, avançar e reload em Agenda passaram; não foram exercitados todos os deep links, perfis administrativos ou safe areas físicas. Não foi realizado teste físico Android/iOS; teste de contraste não substitui auditoria completa WCAG. O perfil profissional sintético não mostrou Administração ou Logs; as regras condicionais existentes têm teste unitário. Resultados em `reports/global-light-premium/screenshots/c02/results.json`; índice em `reports/global-light-premium/screenshots/c02/index.html` com comparação ao ciclo anterior. Evidências de rotas mostram apenas barra para evitar dados pessoais. Drawer de módulos não aplicável. O achado FUNC-DASH-001 permanece separado.
+
+C02_TECHNICAL_STATUS = QUALIFIED (com limitações descritas; checkpoint pendente)
+C02_VISUAL_STATUS = PENDING_OPERATOR_REVIEW
+C02_STATUS = AWAITING_VISUAL_APPROVAL
+CONTINUATION_STATUS = AWAITING_OPERATOR_REVIEW
+CHECKPOINT_C02 = PENDING (git add falhou: Unable to create C:/Projetos/ConsultoriaFitness/.git/worktrees/global-light-premium/index.lock: Permission denied; nada staged)
+NEXT_CYCLE = C03
+NEXT_CYCLE_AUTHORIZATION = PENDING
+DATABASE_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00

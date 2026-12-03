@@ -1,0 +1,292 @@
+{
+  "widths": [
+    {
+      "width": 1920,
+      "client": 1905,
+      "scroll": 1905
+    },
+    {
+      "width": 1440,
+      "client": 1425,
+      "scroll": 1425
+    },
+    {
+      "width": 1366,
+      "client": 1351,
+      "scroll": 1351
+    },
+    {
+      "width": 1024,
+      "client": 1009,
+      "scroll": 1009
+    },
+    {
+      "width": 768,
+      "client": 753,
+      "scroll": 753
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    }
+  ],
+  "routes": {
+    "/agenda": {
+      "label": "Agenda",
+      "active": "page"
+    },
+    "/alunos": {
+      "label": "Alunos",
+      "active": "page"
+    },
+    "/financeiro": {
+      "label": "Financeiro",
+      "active": "page"
+    }
+  },
+  "themes": {
+    "dark": {
+      "theme": "dark",
+      "sidebar": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255) rgba(255, 255, 255, 0.06) rgb(255, 255, 255) rgb(255, 255, 255)"
+      },
+      "sidebarActive": {
+        "bg": "rgba(232, 184, 90, 0.13)",
+        "color": "rgb(241, 245, 249)",
+        "border": "rgba(232, 184, 90, 0.32)"
+      },
+      "sidebarIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgb(232, 184, 90)"
+      },
+      "bottom": {
+        "bg": "rgb(17, 27, 41)",
+        "color": "rgb(229, 231, 235)",
+        "border": "rgb(40, 51, 68)"
+      },
+      "active": {
+        "bg": "rgba(232, 184, 90, 0.13)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgba(232, 184, 90, 0.35)"
+      },
+      "activeIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgb(232, 184, 90)"
+      },
+      "more": null,
+      "dashboard": {
+        "bg": "rgb(11, 18, 32)",
+        "color": "rgb(248, 250, 252)",
+        "border": "rgb(248, 250, 252)"
+      }
+    },
+    "light": {
+      "theme": "light",
+      "sidebar": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255) rgba(255, 255, 255, 0.06) rgb(255, 255, 255) rgb(255, 255, 255)"
+      },
+      "sidebarActive": {
+        "bg": "rgba(232, 184, 90, 0.13)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgba(232, 184, 90, 0.38)"
+      },
+      "sidebarIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgb(232, 184, 90)"
+      },
+      "bottom": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(17, 24, 39)",
+        "border": "rgb(17, 24, 39)"
+      },
+      "active": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 238)",
+        "border": "rgb(0, 0, 238)"
+      },
+      "activeIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 238)",
+        "border": "rgb(0, 0, 238)"
+      },
+      "more": null,
+      "dashboard": {
+        "bg": "rgb(245, 244, 240)",
+        "color": "rgb(23, 32, 46)",
+        "border": "rgb(23, 32, 46)"
+      }
+    },
+    "mobileLight": {
+      "theme": "light",
+      "sidebar": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255) rgb(255, 255, 255) rgba(255, 255, 255, 0.08)"
+      },
+      "sidebarActive": {
+        "bg": "rgba(232, 184, 90, 0.13)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgba(232, 184, 90, 0.38)"
+      },
+      "sidebarIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgb(232, 184, 90)"
+      },
+      "bottom": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(17, 24, 39)",
+        "border": "rgb(225, 222, 214)"
+      },
+      "active": {
+        "bg": "rgb(245, 236, 217)",
+        "color": "rgb(133, 97, 31)",
+        "border": "rgb(216, 191, 143)"
+      },
+      "activeIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(133, 97, 31)",
+        "border": "rgb(133, 97, 31)"
+      },
+      "more": null,
+      "dashboard": {
+        "bg": "rgb(245, 244, 240)",
+        "color": "rgb(23, 32, 46)",
+        "border": "rgb(23, 32, 46)"
+      }
+    },
+    "moreLight": {
+      "theme": "light",
+      "sidebar": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255) rgb(255, 255, 255) rgba(255, 255, 255, 0.08)"
+      },
+      "sidebarActive": {
+        "bg": "rgba(232, 184, 90, 0.13)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgba(232, 184, 90, 0.38)"
+      },
+      "sidebarIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(232, 184, 90)",
+        "border": "rgb(232, 184, 90)"
+      },
+      "bottom": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(17, 24, 39)",
+        "border": "rgb(225, 222, 214)"
+      },
+      "active": {
+        "bg": "rgb(245, 236, 217)",
+        "color": "rgb(133, 97, 31)",
+        "border": "rgb(216, 191, 143)"
+      },
+      "activeIcon": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(133, 97, 31)",
+        "border": "rgb(133, 97, 31)"
+      },
+      "more": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(23, 32, 46)",
+        "border": "rgb(225, 222, 214)"
+      },
+      "dashboard": {
+        "bg": "rgb(245, 244, 240)",
+        "color": "rgb(23, 32, 46)",
+        "border": "rgb(23, 32, 46)"
+      }
+    }
+  },
+  "more": {
+    "groups": [
+      "Acompanhamento de alunos",
+      "Gestão do negócio",
+      "Conta e segurança"
+    ],
+    "links": [
+      "Treinos",
+      "Exercícios",
+      "Avaliações",
+      "Contato com alunos",
+      "Gestão Inteligente",
+      "Planos",
+      "Alterar senha",
+      "Instalar aplicativo",
+      "Termos de Uso",
+      "Política de Privacidade",
+      "Sair"
+    ],
+    "scroll": true,
+    "lock": "hidden"
+  },
+  "dashboardKpisEqual": true,
+  "accessibility": {
+    "metrics": {
+      "items": [
+        {
+          "name": "Início",
+          "w": 61,
+          "h": 50
+        },
+        {
+          "name": "Agenda",
+          "w": 61,
+          "h": 50
+        },
+        {
+          "name": "Alunos",
+          "w": 61,
+          "h": 50
+        },
+        {
+          "name": "Financeiro",
+          "w": 61,
+          "h": 50
+        },
+        {
+          "name": "Mais",
+          "w": 61,
+          "h": 50
+        }
+      ],
+      "paddingBottom": "8px"
+    },
+    "focusOnOpen": true,
+    "scroll": {
+      "reachable": true,
+      "locked": true,
+      "scrollTop": 171
+    },
+    "escapeAndFocusRestored": true,
+    "contrast": {
+      "goldOnChampagne": 4.8,
+      "goldOnDark": 9.51
+    }
+  },
+  "directHistoryReload": "PASS: direct /treinos, agenda, back, forward and reload in light"
+}

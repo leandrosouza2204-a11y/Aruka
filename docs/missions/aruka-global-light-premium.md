@@ -23,3 +23,9 @@ Esses pontos não bloqueiam a revisão dos ciclos C00/C01. C02 só começa após
 ## Finalização técnica de C00/C01
 
 Os cenários adicionais de loading, erro, recuperação por recarga, tooltip nativo, fila, período, agenda e modal foram exercitados nos dois temas; a preferência foi confirmada após fechamento e reabertura do navegador com o mesmo perfil. Detalhes e limitações constam no estado vigente e em `results.json`. Os ciclos estão tecnicamente qualificados e aguardam homologação visual. O botão de repetição no cenário de falha controlada não recuperou a carga em nenhum dos temas; investigação funcional separada foi registrada sem alterar regras nesta missão.
+
+## C02 — autorização e identidade híbrida
+
+Operador aprovou C00 e C01 no checkpoint local 50b388d e autorizou C02. A direção Light mantém sidebar e cabeçalho escuros com marca branca, conteúdo claro, barra inferior e Mais claros e seleção dourada. C03, publicação, push e PR não estão autorizados. FUNC-DASH-001 permanece P2 / INVESTIGATION_PENDING, sem causa ou relação com o diff visual estabelecidas.
+
+C02 implementa os estilos Light opt-in do shell híbrido em `src/theme/navigationLightPremium.css`, preservando a navegação e o Dark. As evidências e limitações constam no execution state e no índice `reports/global-light-premium/screenshots/c02/index.html`. A aprovação visual de C02 e a autorização para C03 permanecem pendentes.

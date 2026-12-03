@@ -8,6 +8,7 @@ import { ThemeProvider } from "./theme/ThemeContext.jsx";
 import "./index.css";
 import "./professional-premium.css";
 import "./theme/lightPremium.css";
+import "./theme/navigationLightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
