@@ -1,0 +1,44 @@
+/* C06: opt-in Light presentation for the existing financial experience. */
+body[data-theme="light"] .financeiro-page { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] .financeiro-page .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text)!important; min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] .financeiro-page .page-hero::before { display:none; }
+body[data-theme="light"] .financeiro-page .page-hero h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] .financeiro-page .page-hero p { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .financeiro-page .page-hero-eyebrow { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .financeiro-page :is(.financeiro-summary-card,.financeiro-payments-filters,.financeiro-table,.mobile-list-card,.app-empty-state) { background:var(--lp-surface)!important; border:1px solid var(--lp-border)!important; box-shadow:none!important; color:var(--lp-text); }
+body[data-theme="light"] .financeiro-page .financeiro-summary-card { padding:16px!important; min-width:0; }
+body[data-theme="light"] .financeiro-page .financeiro-summary-value { color:var(--lp-text)!important; white-space:nowrap; overflow-wrap:normal; font-size:clamp(16px,1.5vw,22px)!important; }
+body[data-theme="light"] .financeiro-page .financeiro-summary-card:nth-child(2) .financeiro-summary-value { color:var(--lp-success)!important; }
+body[data-theme="light"] .financeiro-page .financeiro-summary-card:nth-child(3) .financeiro-summary-value { color:var(--lp-warning)!important; }
+body[data-theme="light"] .financeiro-page .financeiro-summary-card.has-alert .financeiro-summary-value { color:var(--lp-danger)!important; }
+body[data-theme="light"] .financeiro-page :is(.financeiro-filtros input,.financeiro-filtros select) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .financeiro-page .financeiro-payment-views button { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] .financeiro-page .financeiro-payment-views button[aria-pressed="true"] { background:var(--lp-action)!important; border-color:var(--lp-action)!important; }
+body[data-theme="light"] .financeiro-page .financeiro-reports-action { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] .financeiro-page .financeiro-filtros button { background:var(--lp-surface-secondary)!important; border:1px solid var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.financeiro-page,.financeiro-modal) .app-table th { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] :is(.financeiro-page,.financeiro-modal) .app-table td { background:var(--lp-surface); border-color:var(--lp-border)!important; color:var(--lp-text); }
+body[data-theme="light"] .financeiro-modal { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .financeiro-modal :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .financeiro-modal :is(.financeiro-report-section,.financeiro-ranking-card,.financeiro-history-table,.app-empty-state) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; box-shadow:none!important; }
+body[data-theme="light"] .financeiro-modal :is(.pagamento-modal-footer,.renovacao-modal-footer) button:last-child { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .financeiro-modal :is(.table-button-primary) { background:var(--lp-action)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.financeiro-page,.financeiro-modal) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] .financeiro-page .loading-spinner { border-color:var(--lp-border); border-top-color:var(--lp-accent-text); }
+@media(min-width:641px) { body[data-theme="light"] .financeiro-page .financeiro-summary-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important; gap:16px!important; } }
+@media(min-width:769px) { body[data-theme="light"] .financeiro-page .financeiro-desktop-table { min-width:1220px; } body[data-theme="light"] .financeiro-page .financeiro-col-acoes { width:190px; } body[data-theme="light"] .financeiro-page .financeiro-table { scrollbar-color:var(--lp-scrollbar) var(--lp-surface-secondary); scrollbar-width:thin; } }
+@media(max-width:640px) {
+  body[data-theme="light"] .financeiro-page .page-hero { padding:14px; margin-bottom:10px; }
+  body[data-theme="light"] .financeiro-page .financeiro-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+  body[data-theme="light"] .financeiro-page .financeiro-summary-card { padding:12px!important; }
+  body[data-theme="light"] .financeiro-page .financeiro-summary-card:first-child { grid-column:1 / -1; }
+  body[data-theme="light"] .financeiro-page .financeiro-summary-value { font-size:clamp(16px,4.3vw,19px)!important; }
+  body[data-theme="light"] .pagamento-modal .financeiro-modal-topo { flex-wrap:nowrap!important; align-items:flex-start!important; }
+  body[data-theme="light"] .pagamento-modal .financeiro-modal-topo > div:first-child { flex:1 1 auto; }
+  body[data-theme="light"] .pagamento-modal .financeiro-modal-topo > button { flex:0 0 auto!important; width:auto!important; min-width:64px; padding:8px 10px!important; }
+  body[data-theme="light"] .pagamento-modal .pagamento-modal-footer { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px!important; }
+  body[data-theme="light"] .pagamento-modal .pagamento-modal-footer > button { width:100%!important; min-width:0; min-height:44px; }
+  body[data-theme="light"] .pagamento-modal .pagamento-modal-grid > * { min-width:0; }
+  body[data-theme="light"] .pagamento-modal .pagamento-modal-grid :is(input,select,textarea) { min-width:0; width:100%; }
+}
+@media(min-width:380px) and (max-width:640px) { body[data-theme="light"] .pagamento-modal .pagamento-modal-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; } }

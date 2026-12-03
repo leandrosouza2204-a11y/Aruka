@@ -1,4 +1,62 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C06
+
+C00_STATUS = COMPLETE
+C01_STATUS = COMPLETE
+C02_STATUS = COMPLETE
+C03_STATUS = COMPLETE
+C04_STATUS = COMPLETE
+C05_TECHNICAL_QUALIFICATION = PASS
+C05_OPERATOR_VISUAL_APPROVAL = APPROVED
+C05_CHECKPOINT_STATUS = PASS
+C05_CHECKPOINT_COMMIT = 1f9b82e
+C05_STATUS = COMPLETE
+C06_TECHNICAL_QUALIFICATION = PASS (dirigida, limitações abaixo)
+C06_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+C06_OPERATOR_VISUAL_APPROVAL = PENDING
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+NEXT_CYCLE_AUTHORIZATION = APPROVED (C06)
+C06_G0 = PASS (branch feat/global-light-premium, HEAD 1f9b82e, working tree limpa; preview e backend QA respondem; histórico post-release consultado)
+C06_G1 = PASS dirigido: capturas Dark/Light desktop/mobile, histórico e pagamento; 5 indicadores, filtros e 38 linhas do mesmo escopo registrados em baseline-results.json. Histórico por aluno e relatórios existem; gráfico financeiro independente não identificado.
+C06_G2_G6 = PASS dirigido: folha Light isolada aplicada, indicadores, filtros, tabela, histórico, relatórios, pagamento e renovação; pagamentos e renovação não confirmados. Gráfico financeiro independente não identificado no módulo.
+C06_G7 = PASS dirigido: 13 testes de domínio financeiro e Dashboard, incluindo vínculo contratual e parcelas; testes históricos de escrita não repetidos.
+C06_G8 = PASS para baseline registrada: indicadores e 38 linhas com mesmos filtros/escopo iguais antes/depois e entre temas; não implica auditoria financeira completa.
+C06_G9 = PASS dirigido: dez larguras na página sem overflow horizontal; formulário em 320/360/390/430 dentro da viewport.
+C06_G10 = PASS dirigido: pagamento com foco inicial, contenção de Tab, Escape e retorno; confirmação destrutiva abriu com foco em Cancelar e foi cancelada sem escrita.
+C06_G11 = LIMITATION: persistência financeira real não executada, isolamento não comprovado.
+C06_G12 = PASS proporcional: comparação de dados entre temas e capturas Dark desktop/mobile, inclusive modal de pagamento; smoke de Dashboard/Alunos/Agenda/Financeiro pela sidebar.
+C06_G13 = PASS: FUNC-NAV-001 resolvido e pendências FUNC-DASH-001/FUNC-AVAL-001 preservadas.
+C06_G14_G15 = PASS dirigido: 13 testes financeiros, lint, build, diff check, resultados e evidências; limitações abaixo.
+C06_G16 = OPERATOR_ACTION_REQUIRED (checkpoint local)
+FUNC_NAV_001_STATUS = RESOLVED
+FUNC_DASH_001_STATUS = INVESTIGATION_PENDING
+FUNC_AVAL_001_STATUS = DEFERRED_FUNCTIONAL_BACKLOG
+FINANCIAL_BUSINESS_LOGIC_CHANGE_STATUS = NONE
+PERSISTENCE_QA_STATUS = LIMITATION (isolamento completo não comprovado)
+LOCAL_SYNTHETIC_QA_WRITE_STATUS = NOT_RUN
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+PERMISSIONS_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+PUBLICATION_STATUS = NOT_PUBLISHED
+NEXT_CYCLE = C07 (não autorizado)
+NEXT_CYCLE_AUTHORIZATION_C07 = PENDING
+FINANCIAL_VALUE_EQUIVALENCE_STATUS = PASS (baseline registrada e escopo de pendências entre temas)
+FINANCIAL_DOMAIN_REGRESSION_STATUS = PASS (13 testes dirigidos; não é auditoria financeira)
+FINANCIAL_CHARTS_STATUS = NOT_APPLICABLE (nenhum gráfico financeiro independente identificado)
+ACCESSIBILITY_QA_STATUS = PASS dirigido (não constitui auditoria WCAG integral)
+DARK_REGRESSION_STATUS = PASS proporcional
+CROSS_MODULE_REGRESSION_STATUS = PASS dirigido
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (index.lock: Permission denied; staging não realizado)
+CHECKPOINT_COMMIT = NONE
+
+O operador aprovou visualmente C05 e autorizou C06. A abordagem é visual; lógica, consultas e valores financeiros não foram alterados. O formulário de pagamento reproduziu defaults da baseline observada sem salvar. As comparações abrangem a mesma conta sintética, filtros e registros capturados; não são auditoria de todos os estados financeiros. O teste de renovação cancelou sem salvar; nenhum pagamento, exclusão, mensagem ou upload remoto foi executado. Trackpad, dispositivos físicos, teclado virtual e safe areas físicas não foram testados. Capturas e resultados em `reports/global-light-premium/screenshots/c06/`. Pendências FUNC-DASH-001 e FUNC-AVAL-001 permanecem no backlog. Nenhuma publicação foi realizada.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C05
 
 C00_STATUS = COMPLETE
@@ -412,3 +470,34 @@ DARK_REGRESSION_STATUS = PENDING
 FUNCTIONAL_REGRESSION_STATUS = IN_PROGRESS
 PERSISTENCE_QA_STATUS = LIMITATION (Docker inacessível anteriormente, isolamento completo não comprovado; sem escrita local)
 LOCAL_SYNTHETIC_QA_WRITE_STATUS = NOT_RUN
+## C06 — refinamento visual final (2026-12-03)
+
+Regras Light de Financeiro ajustadas para preservar valores monetários em uma linha por meio de grade adaptativa e tipografia limitada; indicadores mobile em 1 + 2 + 2, cores semânticas preservadas. A coluna de ações foi ampliada e permanece acessível pelo scroll interno. O modal de pagamento mobile recebeu cabeçalho e rodapé compactos e campos em duas colunas quando há espaço. Não houve alteração da lógica financeira.
+
+QA novo: matriz de dez larguras de 1920 a 320 px, caixas e valores dos indicadores, limites dos grupos de ações com rolagem, sidebar recolhida, modal em 390/320 e respectivos valores iniciais, Dark representativo e filtro de pendências. Os cinco indicadores e filtros coincidiram; as 38 linhas capturadas coincidiram como multiconjunto, admitindo ordem diferente em empates. Filtro pendente: 22 linhas iguais nos dois temas. Os 13 testes de domínio e evidências anteriores foram reaproveitados, não reexecutados nem recontados. Evidências refinadas e históricas: `reports/global-light-premium/screenshots/c06/index.html` e `refinement-results.json`.
+
+Limitações: sem teste em dispositivo físico, teclado virtual ou safe area física; cobertura dirigida de acessibilidade e Dark, não auditoria integral. Isolamento completo do banco local não comprovado: nenhuma escrita de negócio ou operação financeira foi executada.
+
+C06_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+C06_TECHNICAL_QUALIFICATION = PASS (escopo e limitações registrados)
+C06_OPERATOR_VISUAL_APPROVAL = PENDING
+MONETARY_VALUE_INTEGRITY_STATUS = PASS (valores e larguras capturados)
+FINANCIAL_KPI_RESPONSIVENESS_STATUS = PASS
+FINANCIAL_TABLE_ACTIONS_STATUS = PASS (scroll interno)
+MOBILE_KPI_LAYOUT_STATUS = PASS
+MOBILE_PAYMENT_MODAL_STATUS = PASS (QA dirigido sem gravação)
+FINANCIAL_VALUE_EQUIVALENCE_STATUS = PASS (escopo sintético registrado; empates podem reordenar)
+FINANCIAL_BUSINESS_LOGIC_CHANGE_STATUS = NONE
+DARK_REGRESSION_STATUS = PASS (verificação dirigida)
+ACCESSIBILITY_QA_STATUS = PASS (dirigido; não auditoria WCAG integral)
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (index.lock anteriormente negado; tentativa final registrada no relatório)
+CHECKPOINT_COMMIT = NONE
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+PUBLICATION_STATUS = NOT_PUBLISHED
+NEXT_ACTION = operador concluir checkpoint local e revisar evidências visuais; não iniciar C07 sem autorização.

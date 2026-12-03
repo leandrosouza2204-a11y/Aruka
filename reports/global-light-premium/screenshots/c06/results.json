@@ -1,0 +1,18 @@
+{
+  "cycle": "C06",
+  "status": "AWAITING_OPERATOR_VISUAL_APPROVAL",
+  "refinement": "PASS: monetary indicators do not wrap or clip at the ten tested widths; table actions fit the scrollable area; mobile KPI grid and payment modal measured at 390 and 320; see refinement-results.json",
+  "refinementEquivalence": "PASS: five indicators, filters and scope unchanged; 38 captured rows equal as a multiset, with possible changes in ordering among tied rows; pending filter has 22 rows across themes",
+  "refinementDark": "PASS directed: Light-scoped CSS and representative Dark screenshot; not a pixel-perfect audit",
+  "refinementChecks": "PASS: lint, build and git diff --check",
+  "baseline": "PASS: same synthetic account and scope, five indicators and 38 rows; see baseline-results.json",
+  "equivalence": "PASS for recorded indicators, filters and rows before/after and Dark/Light; see candidate-results.json",
+  "financialDomain": "PASS: 13 existing directed tests; not a financial audit",
+  "responsiveness": "PASS directed: page document overflow at ten widths and payment form bounds at four mobile widths",
+  "accessibility": "PASS directed: payment initial focus, focus trap, Escape and return; destructive confirmation opened and cancelled, no real operation",
+  "crossModule": "PASS: Dashboard, Alunos, Agenda, Financeiro by sidebar",
+  "charts": "NOT_APPLICABLE: no standalone financial chart identified in this module; report contains existing indicators and rankings",
+  "persistence": "LIMITATION: isolation not fully verified; no business writes, payments, renewals, external messages or remote uploads",
+  "limitations": ["No physical devices, virtual keyboard, physical safe areas or trackpad tested", "Not an audit of all financial paths or a full WCAG audit", "Visual equivalence covers the recorded scope and synthetic dataset, not every possible financial state"],
+  "publication": "NOT_PUBLISHED"
+}

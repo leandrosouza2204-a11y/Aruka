@@ -1,4 +1,11 @@
 # ARUKA — Global Light Premium
+## Estado vigente — C06
+
+C05 aprovado pelo operador e concluído no checkpoint `1f9b82e`. C06 autorizado para a identidade Light do Financeiro, sem mudanças de cálculos, consultas ou persistência. FUNC-NAV-001 permanece resolvido; FUNC-DASH-001 e FUNC-AVAL-001 permanecem no backlog. C07 e publicação não estão autorizados.
+
+C06 tecnicamente qualificado por verificações dirigidas e aguardando aprovação visual do operador. Indicadores e linhas da baseline sintética coincidiram antes/depois e entre temas; histórico, pagamento, renovação e confirmação foram abertos sem gravação. O escopo e as limitações de persistência, acessibilidade e dados estão no execution state e nas evidências C06. Gráfico financeiro independente não foi identificado no módulo.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C05
 
 C04 aprovado pelo operador e concluído no checkpoint `87e1115`. C05 autorizado: primeiro reproduzir, corrigir e qualificar FUNC-NAV-001; depois Avaliações e Contato com alunos. Publicação e C06 permanecem não autorizados. Persistência real e integrações externas permanecem fora do QA por isolamento não comprovado.
