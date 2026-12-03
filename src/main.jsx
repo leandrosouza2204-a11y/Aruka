@@ -7,6 +7,7 @@ import { ToastProvider } from "./components/ToastProvider.jsx";
 import { ThemeProvider } from "./theme/ThemeContext.jsx";
 import "./index.css";
 import "./professional-premium.css";
+import "./theme/lightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

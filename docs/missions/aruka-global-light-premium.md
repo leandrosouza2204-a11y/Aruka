@@ -1,0 +1,25 @@
+﻿# ARUKA — Global Light Premium
+
+Missão incremental da área profissional. Dark Premium permanece padrão; Light Premium é escolhido manualmente. Baseline, decisões, gates e retomada estão no [execution state](../../ARUKA-GLOBAL-LIGHT-PREMIUM-EXECUTION-STATE.md).
+
+C00: fundação visual e arquitetura de temas. C01: Dashboard profissional. C02: navegação global. C03: alunos e agenda. C04: treinos e exercícios. C05: avaliações e contato. C06: financeiro. C07: gestão inteligente e planos. C08: administração e logs. C09: autenticação e segurança. C10: homologação integrada.
+
+Nesta fase somente C00 e C01 estão autorizados. A revisão visual do operador é obrigatória antes de C02. Sem publicação, PR, migração de banco ou infraestrutura nesta etapa.
+
+## C00 e C01 — evidências e revisão
+
+A base semântica está em `src/theme/lightPremium.css`; a aplicação é opt-in no Dashboard. O provedor e a migração versionada continuam inalterados. A comparação amostral de estilos Dark com a baseline, os testes de alternância e persistência, as larguras e as limitações estão registrados no execution state. As capturas reais e o índice lado a lado estão em `reports/global-light-premium/screenshots/c00-c01/`. A revisão visual do operador continua pendente e C02 não foi iniciado.
+
+## Backlog controlado — C02 (não executar em C00/C01)
+
+- Remover o azul legado do item ativo da barra inferior no Light Premium e uniformizar ícone, texto, borda e fundo com dourado.
+- Corrigir a inconsistência entre ícone azul e texto dourado da sidebar.
+- Avaliar a manutenção da sidebar e do cabeçalho institucional escuros no Light.
+- Homologar o menu Mais nos dois temas.
+- Avaliar contraste das barras de rolagem.
+
+Esses pontos não bloqueiam a revisão dos ciclos C00/C01. C02 só começa após aprovação visual do operador.
+
+## Finalização técnica de C00/C01
+
+Os cenários adicionais de loading, erro, recuperação por recarga, tooltip nativo, fila, período, agenda e modal foram exercitados nos dois temas; a preferência foi confirmada após fechamento e reabertura do navegador com o mesmo perfil. Detalhes e limitações constam no estado vigente e em `results.json`. Os ciclos estão tecnicamente qualificados e aguardam homologação visual. O botão de repetição no cenário de falha controlada não recuperou a carga em nenhum dos temas; investigação funcional separada foi registrada sem alterar regras nesta missão.
