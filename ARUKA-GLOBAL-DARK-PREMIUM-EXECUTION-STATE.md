@@ -6,12 +6,15 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 
 | Campo | Estado |
 | --- | --- |
-| MISSION_STATUS | IN_PROGRESS |
+| MISSION_STATUS / MISSION_CLOSURE_STATUS / GLOBAL_DARK_PREMIUM_STATUS | COMPLETE |
+| OPERATOR_HOMOLOGATION / OPERATOR_FINAL_APPROVAL | APPROVED |
+| PHYSICAL_VALIDATION_RESULT | 12/12 |
 | FOUNDATION_IMPLEMENTATION_STATUS | COMPLETE |
-| FOUNDATION_QUALIFICATION_STATUS | PARTIAL — homologação física identificou inconsistência visual |
-| CURRENT_GATE | HOTFIX 02 — AUTORIZAÇÃO DE PUBLICAÇÃO |
+| FOUNDATION_QUALIFICATION_STATUS | COMPLETE |
+| CURRENT_GATE | MISSÃO CONCLUÍDA |
 | D6_STATUS | PASS |
 | CYCLE_01_IMPLEMENTATION_STATUS | COMPLETE |
+| CYCLE_01_STATUS / CYCLE_04_STATUS / CYCLE_05_STATUS | COMPLETE |
 | CYCLE_01_TECHNICAL_QA_STATUS | PASS |
 | CYCLE_01_VISUAL_APPROVAL_STATUS | REVIEWED_WITH_REFINEMENTS |
 | CYCLE_01_REFINEMENT_QA_STATUS | PASS |
@@ -40,7 +43,7 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | CYCLE_05_VISUAL_REVIEW | RESIDUAL_REFINEMENTS_REQUIRED |
 | CYCLE_05_FINAL_REFINEMENTS | PASS |
 | CYCLE_05_VISUAL_APPROVAL_STATUS | APPROVED_WITH_OBSERVATIONS |
-| VISUAL_REVIEW | APPROVED_WITH_OBSERVATIONS |
+| VISUAL_REVIEW | APPROVED |
 | ADMIN_FIXTURE_STATUS | LOCAL_AUTHORIZED |
 | GESTAO_INTELIGENTE_STATUS | PASS |
 | PLANOS_STATUS | PASS |
@@ -49,10 +52,10 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | DESKTOP_QA_STATUS / MOBILE_QA_STATUS | PASS — Chrome local, mobile emulado |
 | FINANCIAL_REGRESSION_STATUS | PASS — D6 e evidências reutilizadas |
 | PWA_BROWSER_QA_STATUS / PWA_BROWSER_VALIDATION | PASS |
-| PWA_PHYSICAL_VALIDATION | PARTIAL_PASS |
+| PWA_PHYSICAL_VALIDATION | PASS |
 | MOBILE_NAVIGATION_STATUS | PASS |
 | MORE_MENU_GROUPING_STATUS | PASS |
-| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | Residuais observados na homologação do Hotfix 01 |
+| VISUAL_CONSISTENCY_STATUS / GLOBAL_THEME_STATUS | PASS |
 | ROOT_CAUSE_STATUS | CONFIRMED |
 | ROOT_CAUSE_DESCRIPTION | Gravação automática de `light` e paleta do Mais com tokens de dois temas |
 | THEME_INITIALIZATION_STATUS | PASS no candidato local |
@@ -61,7 +64,7 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | MORE_MENU_CONSISTENCY_STATUS | PASS no candidato local |
 | PWA_UPDATE_STATUS | PASS no Chrome local |
 | FUNCTIONAL_REGRESSION_STATUS | PASS no candidato local |
-| HOTFIX_01_STATUS | PARTIAL_PASS_WITH_MINOR_VISUAL_RESIDUALS |
+| HOTFIX_01_STATUS | COMPLETE |
 | HOTFIX_01_PRIMARY_OBJECTIVE | PASS |
 | HOTFIX_02_SCOPE | DEFAULT_THEME_AND_MINOR_VISUAL_RESIDUALS |
 | DEFAULT_PROFESSIONAL_THEME | DARK_PREMIUM |
@@ -74,7 +77,11 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | LIGHT_THEME_FUNCTIONAL_REGRESSION | PASS direcionado local |
 | LIGHT_PREMIUM_FUTURE_MISSION | PLANNED |
 | HOTFIX_02_TECHNICAL_STATUS / HOTFIX_02_RC_STATUS | PASS / QUALIFIED local |
-| HOTFIX_02_PUBLICATION_STATUS | NOT_PUBLISHED |
+| HOTFIX_02_PUBLICATION_STATUS | PUBLISHED |
+| HOTFIX_02_PRODUCTION_SMOKE_STATUS | PASS |
+| HOTFIX_02_PHYSICAL_VALIDATION / HOTFIX_02_OPERATOR_HOMOLOGATION | PASS / APPROVED |
+| HOTFIX_02_STATUS | COMPLETE |
+| G6_STATUS / G7_STATUS | COMPLETE / COMPLETE |
 | HOTFIX_01_TECHNICAL_STATUS | PASS |
 | HOTFIX_OFFICIAL_CI_STATUS | PASS no check obrigatório do PR #177 |
 | HOTFIX_01_PUBLICATION_STATUS | PUBLISHED |
@@ -86,20 +93,43 @@ Branch do Hotfix 02 `fix/dark-premium-visual-residuals`, baseada na `main` publi
 | LINT_STATUS / BUILD_STATUS | PASS |
 | VISUAL_EVIDENCE_STATUS | COMPLETE |
 | TECHNICAL_RC_STATUS / TECHNICAL_QUALIFICATION | QUALIFIED |
-| GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | READY_FOR_RELEASE |
-| PUBLICATION_AUTHORIZATION | PENDING_AUTHORIZATION para Hotfix 02 |
+| GLOBAL_DARK_PREMIUM_RC_STATUS / GLOBAL_RC_STATUS | RELEASED |
+| PUBLICATION_AUTHORIZATION | AUTHORIZED para `a8121f1a1b98c5ad0219250d7632e75c5c0aa7a0` |
 | RELEASE_STATUS | PUBLISHED |
 | POST_RELEASE_TECHNICAL_SMOKE | PASS |
-| MAIN_CI_STATUS | PASS no release anterior. O push do Hotfix 01 ficou fora dos filtros do workflow da main |
-| LOCAL_MAIN_STATUS | SYNCHRONIZED em `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e` |
+| POST_RELEASE_VALIDATION | PASS |
+| MAIN_CI_STATUS | Não disparado no merge do Hotfix 02 pelos filtros existentes |
+| LOCAL_MAIN_STATUS | SYNCHRONIZED em `aebed274b0a25ff53e52781e64893bd3b2566b1f` |
 | QA_CLEANUP_STATUS | COMPLETE |
-| NEXT_ACTION | AWAITING_PUBLICATION_AUTHORIZATION |
+| NEXT_MISSION / NEXT_MISSION_STATUS | ARUKA_GLOBAL_LIGHT_PREMIUM / PLANNED |
+| NEXT_ACTION | AWAITING_LIGHT_PREMIUM_KICKOFF |
 | DATABASE_CHANGE_STATUS / MIGRATION_CHANGE_STATUS / INFRASTRUCTURE_CHANGE_STATUS | NONE |
 | PRODUCTION_CHANGE_STATUS | FRONTEND_PUBLISHED |
 | DATABASE_MIGRATION_STATUS / PERMISSION_CHANGE_STATUS | NONE |
 | ADDITIONAL_RECURRING_COST | R$ 0,00 |
 
-O operador aprovou a revisão visual com observações e autorizou a publicação em 2 de dezembro de 2026. Aceitou o risco residual da validação standalone pendente e transferiu a homologação física para o uso habitual do PWA após a publicação. As evidências do candidato e dos ciclos anteriores permanecem disponíveis. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+No release original, o operador aprovou a revisão visual com observações e autorizou a publicação em 2 de dezembro de 2026. Naquele momento aceitou o risco residual da validação standalone pendente. As evidências do candidato e dos ciclos anteriores permanecem disponíveis. [Índice da revisão final](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+
+### Encerramento e homologação física
+
+Em 2 de dezembro de 2026, o operador confirmou a homologação do Hotfix 02 no PWA Android instalado em produção. A confirmação expressa é a evidência física, com 12 de 12 itens aprovados e nenhuma regressão funcional reportada.
+
+1. Atualização natural do PWA.
+2. Preservação da sessão autenticada.
+3. Aplicação ou preservação do Dark Premium.
+4. Mais com superfícies escuras e ícones dourados.
+5. Agenda acessível pela barra inferior.
+6. Treinos acessível pelo Mais.
+7. Botão Relatório do histórico dourado.
+8. Botões Ver detalhes e Ocultar detalhes com superfícies escuras.
+9. Abertura, expansão e fechamento do histórico financeiro.
+10. Alternância manual para o tema claro.
+11. Persistência do tema após reabertura.
+12. Ausência de regressões funcionais identificadas pelo operador.
+
+O teste específico da migração de preferência `light` legada entre builds e a segunda atualização foram realizados localmente em Chrome com fixture sintética. O CI obrigatório do PR #178 passou e o smoke técnico de produção passou. O objetivo principal do Hotfix 01 foi concluído e seus residuais foram tratados pelo Hotfix 02.
+
+O Dark Premium é a referência visual oficial e padrão da área profissional. A barra de rolagem do Mais e a delimitação das ações secundárias do histórico permanecem como observações estéticas opcionais, prioridade P3, sem bloqueio de release e sem necessidade de outro hotfix.
 
 ### Decisão de publicação e preflight
 
@@ -107,7 +137,7 @@ O HEAD da retomada era `880c2c8fc0fd06b7a398579959495c5bfda68ece`, com o mesmo c
 
 Na primeira execução do CI, o Gate 7 falhou em uma asserção que procurava o link JSX literal da Agenda na sidebar e exigia a posição anterior no Mais. O validador agora confere a configuração compartilhada, sua ligação com a sidebar e a barra de cinco entradas, a ausência de duplicação em Mais e a restrição por perfil. `qa:agenda` e os testes da navegação passaram localmente. O ajuste foi limitado ao validador e preserva o código da aplicação qualificado. [Primeira execução do CI](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46899681535)
 
-As observações da revisão são o aparente escurecimento ou transparência nos modais de bloqueio e detalhes de Logs e um pequeno texto azul no cabeçalho do Mais. A relação das duas primeiras com a animação é uma hipótese. A homologação vai conferir os modais abertos e estabilizados e o cabeçalho do Mais em uso real, cancelando a confirmação administrativa.
+Na revisão anterior, as observações eram o aparente escurecimento ou transparência nos modais de bloqueio e detalhes de Logs e um pequeno texto azul no cabeçalho do Mais. A relação das duas primeiras com a animação era uma hipótese.
 
 O deployment anterior estável para recuperação é `dpl_BxRUJCuGfyTLhAkYi6GM4rYD8LjR`, da main `8f2fe105ef2d1d21385c28d45c71f8dccf7460e2`. A Vercel o reportou como Ready com o domínio de produção associado. Em P0 ou P1, avaliar a recuperação por esse deployment com o operador conforme a causa e o impacto. [Deployment anterior](https://aruka-4bt5v7jh6-leandrosouzafitness.vercel.app)
 
@@ -133,7 +163,7 @@ O CI da `main` passou no commit publicado, incluindo regressão, evidências, ga
 
 A `main` local foi sincronizada por avanço rápido com `origin/main` no commit publicado. O preview descartável de QA foi encerrado após a aprovação do smoke. As evidências, os worktrees históricos, `References/` e os bancos locais foram preservados.
 
-A missão permanece `IN_PROGRESS` até o operador confirmar a homologação no PWA instalado. As observações visuais seguem para conferência durante o uso habitual.
+Na publicação original, a missão permanecia `IN_PROGRESS` enquanto se aguardava a homologação no PWA instalado.
 
 ### Hotfix 02 — padrão profissional e residuais financeiros
 
@@ -143,7 +173,11 @@ O provedor existente aplica uma migração local versionada ao entrar na área p
 
 G2, G3 e G4 passaram localmente. Lint, build e 14 testes direcionados de tema e finanças passaram. O Chrome autenticado usou fixtures sintéticas e verificou o Mais em 320 e 390 px, o histórico em 320, 390 e 1440 px, ambos os temas, detalhes expandidos e recolhidos e abertura do relatório. O build `index-CPJdylgU.js` do Hotfix 01 foi atualizado pelo botão do PWA para `index-iLHA9Drr.js`, com migração automática de `light` e sessão preservada. Uma escolha clara sobreviveu à reabertura, ao logout e novo login e a uma segunda atualização local simulada por uma revisão do Service Worker. O teste é em Chrome com mobile emulado. [Evidências sintéticas locais](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-02/index.html)
 
-G5 qualificou o candidato local. O fluxo oficial de PR, CI, merge e deploy depende de autorização específica. A homologação física do Hotfix 02 permanece pendente. Banco, migrations SQL e infraestrutura seguem sem alterações. Custo recorrente adicional de R$ 0,00.
+G5 qualificou o candidato local `a8121f1a1b98c5ad0219250d7632e75c5c0aa7a0`, cuja publicação foi autorizada pelo operador em 2 de dezembro de 2026. O PR #178 passou no check obrigatório `validation` e foi integrado como `aebed274b0a25ff53e52781e64893bd3b2566b1f`. A árvore do merge corresponde integralmente à do candidato autorizado. O deployment automático `dpl_FWfDMvN5RTtv23itTdP8S17od1VM` está `READY` em produção e associado ao domínio oficial. A `main` local e `origin/main` estão sincronizadas nesse merge. O workflow de push da `main` não foi disparado porque o diff ficou fora dos filtros existentes. [PR #178](https://github.com/leandrosouza2204-a11y/Aruka/pull/178) · [CI obrigatório](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/46985530322) · [Produção](https://www.aruka.com.br)
+
+O Preview `dpl_9LW9xJkLCt5PLxATdESrTLzFzWtK` e o smoke de produção passaram sem credenciais. O domínio oficial e o deployment imutável entregaram HTML, JavaScript `index-CJJu8ABo.js`, CSS `index-B1rUWTBW.css`, manifest e Service Worker iguais. Rotas públicas, redirecionamentos protegidos, quatro ícones, Workbox e precache foram conferidos. A navegação sem autenticação por uma rota profissional aciona a migração de tema antes do redirecionamento ao login. [Preview](https://aruka-m9j6xgcxp-leandrosouzafitness.vercel.app) · [Deployment](https://aruka-86npbawr6-leandrosouzafitness.vercel.app) · [Smoke local](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-02/production-smoke.json)
+
+A homologação física do Hotfix 02 foi aprovada pelo operador em 2 de dezembro de 2026, com 12/12 itens e nenhuma regressão funcional reportada. A migração do valor legado foi comprovada no teste local entre builds. Banco, migrations SQL e infraestrutura seguem sem alterações. Custo recorrente adicional de R$ 0,00.
 
 ### Hotfix 01 — consistência do tema
 
@@ -165,7 +199,7 @@ Durante um incidente em Actions e webhooks, o GitHub atrasou o check `validation
 
 O deployment automático `dpl_7WvNq2oRU8criQgAFBKrGkPGeVJd` está `READY` em produção. A origem Git informada pela Vercel para o domínio oficial é o merge `0edc2871cb102bdf9fdb6fdac26afbfab8d98e5e`. O smoke sem sessão confirmou Página inicial, Login, Termos e Política de Privacidade por HTTPS, e o redirecionamento de Dashboard, Financeiro e Logs para Login. O HTML, os assets `index-B1luZLGZ.js` e `index-zXpPqLY3.css`, o manifest e o Service Worker do domínio oficial são idênticos aos do deployment imutável. Quatro ícones e o Workbox responderam HTTP 200, o precache contém JS e CSS, e a navegação não registrou erros JavaScript não tratados nem falhas HTTP em assets críticos. [Domínio oficial](https://www.aruka.com.br) · [Deployment de produção](https://aruka-rjyhpf0zu-leandrosouzafitness.vercel.app) · [Resultado local do smoke](reports/post-release-hotfix/screenshots/global-dark-premium-hotfix-01/production-smoke.json)
 
-A missão permanece `IN_PROGRESS` enquanto o operador homologa o PWA Android já instalado. Abrir o aplicativo e aplicar a atualização disponível. Em **Mais**, selecionar **Ativar tema escuro** quando o tema claro estiver ativo. Conferir Dashboard, Treinos, Exercícios e os demais módulos. Fechar completamente e reabrir o PWA para confirmar a persistência do tema e da sessão.
+Após a publicação do Hotfix 01, a missão aguardava a homologação no PWA Android já instalado. Essa homologação identificou a necessidade do Hotfix 02.
 
 ### Entrega do Ciclo 01
 
@@ -261,7 +295,7 @@ O código da primeira rodada de qualificação está em `45868e20a8a996a0d523215
 
 A suíte auxiliar usou `QA_ENVIRONMENT=local_qa` e `QA_BASE_URL=http://127.0.0.1:18531`. A falha `valid package passes` reproduz `PRODUCTION_PACKAGE_MISSING_MIGRATION:20260716090000_baseline_aruka_v1.sql` isoladamente. O validador procura a baseline em `supabase/migrations/`. No checkpoint inicial, o arquivo já estava em `supabase/reference-baselines/`. O pacote precisa reconhecer o local da baseline de referência em uma correção própria. O timeout observado na execução auxiliar concorrente passou isoladamente e na execução em série.
 
-A impressão do relatório selecionado em Avaliações e do relatório geral de Financeiro foi ajustada para liberar a paginação, ocultar a navegação e aplicar fundos claros nos dois temas. A inspeção dos PDFs sintéticos cobriu quatro páginas de Avaliações e cinco de Financeiro em cada tema. No navegador, o PWA passou nas verificações de manifest, Service Worker, bundle do candidato no precache, reload, sessão reaberta em nova aba, logout e proteção de rota. A validação standalone física permanece pendente, com checklist no índice de revisão. [PDFs e checklist físico](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
+A impressão do relatório selecionado em Avaliações e do relatório geral de Financeiro foi ajustada para liberar a paginação, ocultar a navegação e aplicar fundos claros nos dois temas. A inspeção dos PDFs sintéticos cobriu quatro páginas de Avaliações e cinco de Financeiro em cada tema. No navegador, o PWA passou nas verificações de manifest, Service Worker, bundle do candidato no precache, reload, sessão reaberta em nova aba, logout e proteção de rota. Na revisão original, a validação standalone física estava pendente. [PDFs e checklist físico histórico](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
 ### D7 — refinamentos finais do Ciclo 05
 
@@ -283,7 +317,7 @@ O candidato de código é `f0ddfd43500ccaa2babeabfc9a9fb4e817a834f3`. O preview 
 
 As duas suítes integradas rodaram uma vez no candidato consolidado e passaram nos 1.314 testes, com zero falhas e zero ignorados. O total cresceu pelos quatro casos do validador. A suíte auxiliar usou `QA_ENVIRONMENT=local_qa` e `QA_BASE_URL=http://127.0.0.1:18531`. A regressão financeira incluiu associação contratual e parcelamento na suíte da aplicação, a fixture de cobrança na suíte auxiliar e abertura dos relatórios no smoke. A evidência anterior de contratação e renovação continua aplicável às regras preservadas. [Logs de qualificação](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html)
 
-Na rodada local, o preview em loopback e a API de autenticação responderam por leitura. A possibilidade de teste físico por USB foi registrada como opção de QA local. A decisão de publicação transferiu a homologação física para o PWA instalado no aparelho habitual e mantém o teste pendente até a confirmação do operador. [Checklist pós-publicação](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html#pwa-fisico)
+Na rodada local, o preview em loopback e a API de autenticação responderam por leitura. A possibilidade de teste físico por USB foi registrada como opção de QA local. A decisão original de publicação transferiu a homologação física para o PWA instalado no aparelho habitual. [Checklist histórico pós-publicação](reports/post-release-hotfix/screenshots/global-dark-premium-rc/index.html#pwa-fisico)
 
 ## Resumo histórico anterior à estratégia por ciclos
 
