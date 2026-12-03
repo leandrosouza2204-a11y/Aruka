@@ -1,4 +1,67 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C04
+
+C00_STATUS = COMPLETE
+C01_STATUS = COMPLETE
+C02_STATUS = COMPLETE
+C03_STATUS = COMPLETE
+C03_OPERATOR_VISUAL_APPROVAL = APPROVED
+C03_CHECKPOINT_STATUS = PASS
+C03_CHECKPOINT_COMMIT = 786c9f4
+C04_TECHNICAL_QUALIFICATION = PASS (proporcional, limitações abaixo)
+C04_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+PUBLICATION_STATUS = NOT_PUBLISHED
+NEXT_CYCLE = C05 (não autorizado)
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+LOCAL_SYNTHETIC_QA_WRITE_STATUS = NOT_RUN
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+PERMISSIONS_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+
+FUNC_NAV_001_STATUS = INVESTIGATION_PENDING
+FUNC_NAV_001_PRIORITY = P1
+FUNC_NAV_001_SOURCE = OPERATOR_REPORTED
+FUNC_NAV_001_ROOT_CAUSE = UNKNOWN
+FUNC_NAV_001_REGRESSION_ORIGIN = NOT_ESTABLISHED
+FUNC_NAV_001_TARGET_CYCLE = C05 / INITIAL_NAVIGATION_FIX
+FUNC_NAV_001_BLOCKS_C04 = NO
+FUNC_NAV_001_PUBLICATION_GATE = BLOCKED_UNTIL_RESOLVED
+
+FUNC-NAV-001: operador relata ausência de rolagem na sidebar desktop e acesso impedido a Planos e módulos inferiores. Não corrigir em C04; reproduzir, identificar causa e corrigir no primeiro gate de C05, antes de Avaliações e Contato. O contrato detalhado, as dimensões, temas, meios de entrada, regressão mobile e critérios de homologação/publicação estão no backlog existente do documento da missão. Navegação integral não está aprovada; rotas diretas são permitidas no QA. Nenhuma origem por ciclo ou commit foi estabelecida.
+
+O operador aprovou C03 e autorizou C04. Em 2026-12-03, HEAD 786c9f4, branch feat/global-light-premium e working tree limpa foram confirmados no worktree autorizado. A limitação de persistência de C03 permanece histórica: a isolação completa do backend local não foi comprovada por acesso ao Docker; sem escritas de negócio. FUNC-DASH-001 permanece no backlog sem investigação durante C04. Nenhum ciclo foi publicado por esta missão.
+
+C04-G1 = PASS proporcional: inventário e comparação Dark representativa; baseline histórica específica do assistente indisponível, sem reconstrução artificial.
+C04-G2_G4 = PASS proporcional: refinamentos e estados representativos verificados.
+C04-G5 = PASS proporcional: buscas, filtros, validações, edição e remoção em memória, seleção e cancelamento sem persistência; testes existentes de domínio e serviços complementam as amostras.
+C04-G6 = PASS proporcional: Exercícios em nove larguras; Treinos e modais principais em 320, 360, 390 e 430 nos dois temas, sem overflow horizontal do documento.
+C04-G7_G9 = PASS proporcional: foco, Tab, Escape e retorno amostrados; contraste calculado; Dark e rotas diretas de Dashboard, Alunos, Agenda, Treinos e Exercícios; navegação integral ressalvada por FUNC-NAV-001.
+C04-G10 = PASS proporcional: capturas e resultados em reports/global-light-premium/screenshots/c04; sem comparação pixel-perfect ou testes em dispositivo físico.
+TESTS_STATUS = PASS (108 testes direcionados; lint; build)
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (index.lock: Permission denied)
+CHECKPOINT_COMMIT = NONE
+WORKOUT_WIZARD_STATUS = PARTIAL (etapas 1–5 de 6; sucesso depende de persistência)
+PWA_PROMPT_INTERFERENCE_STATUS = PASS (visível antes, suprimido no assistente e reapresentado ao fechar)
+DARK_LIBRARY_LABEL_STATUS = FIXED_IN_CODE (comparação final pendente)
+MOBILE_DENSITY_STATUS = PASS proporcional
+ACCESSIBILITY_QA_STATUS = PASS dirigido (não é auditoria WCAG integral)
+EXERCISE_PICKER_STATUS = PASS proporcional (seleção em memória, fechamento e retorno de foco)
+DARK_REGRESSION_STATUS = PASS proporcional (sem baseline histórica específica do assistente)
+FUNCTIONAL_REGRESSION_STATUS = PASS proporcional
+CROSS_MODULE_REGRESSION_STATUS = PASS por rotas diretas; sidebar não aprovada por FUNC-NAV-001
+LOCAL_SYNTHETIC_QA_CLEANUP_STATUS = NOT_APPLICABLE
+DIFF_CHECK_STATUS = PASS
+PERSISTENCE_QA_STATUS = LIMITATION (sem backend comprovadamente isolado; sem gravação)
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+
+Retomada C04: compactação mobile de Exercícios e Treinos, filtros recolhíveis com contagem de filtros ativos, seletor com ação abaixo do conteúdo e observações gerais em largura integral. Corrigida regra preexistente que preenchia o rótulo Dark de Biblioteca. O aviso PWA, preexistente e elegível mesmo sobre diálogo, foi adiado enquanto um diálogo operacional `aria-modal` estiver presente; não altera preferência nem elegibilidade. No navegador foi observado aviso antes da abertura do assistente, sua ausência durante o modal e reaparição após fechar. O assistente alcançou as etapas 1 a 5 de 6 e a ação final sem executá-la; a etapa de sucesso depende de persistência não comprovadamente isolada. O formulário de Exercícios passou novamente na alternância de mídia e a página não apresentou overflow nas nove larguras; em 390 px parte substancial do primeiro card aparece sem scroll. Reexecutados 110 testes de Treinos e PWA, incluindo testes já contados anteriormente; lint e build finais passaram. Capturas adicionais no índice C04. Algumas tentativas recentes de navegador expiraram na autenticação local; não declarar os gates correspondentes aprovados.
+
+Qualificação final: `results-directed-final.json`, `results-functional-accessibility.json` e `results-workout-functional.json` registram os testes reais. As 16 provas de serviço de Exercícios usam mocks, sem upload externo. O PWA foi verificado com diálogo real e alertdialog simulado. A sexta etapa de sucesso do assistente, gravação real, upload remoto, envio, navegação da sidebar, teclado virtual e dispositivos físicos não foram testados. Não houve baseline histórica específica do assistente nem aprovação WCAG integral. Nem todos os estados de erro, menus e combinações de filtros foram exercitados em navegador; os testes de domínio aplicáveis foram reaproveitados. Preview local: http://127.0.0.1:5181/. C05 não foi autorizado.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — qualificação técnica C03
 
 C00_STATUS = COMPLETE
@@ -266,3 +329,24 @@ Refinamentos: cards Light de Alunos em duas colunas com cobrança em linha próp
 QA de retomada: `validate-global-light-c03-integrated.mjs` passou novamente para equivalência de dados e nove larguras da Agenda em ambos os temas; `validate-global-light-c03-students-widths.mjs` passou nas nove larguras de Alunos em ambos os temas; `validate-global-light-c03-refinement.mjs` confirmou badge proporcional, 5 campos e 3 ações, duas colunas, 320 sem overflow, modais dentro da tela, títulos não truncados, cancelamento legível e ações de Agenda sem sobreposição; `validate-global-light-c03-empty-loading.mjs` confirmou smoke de Dashboard, erro/recuperação da Agenda e capturas atualizadas de vazio e loading; `validate-global-light-c03-mobile-edit.mjs` confirmou edição mobile sem salvar, foco inicial e Escape de Alunos, detalhes e edição mobile da Agenda; `validate-global-light-c03-dark-mobile.mjs` abriu e fechou formulários mobile Dark; `validate-global-light-c03-picker.mjs` selecionou participante sintético e recorrência sem salvar. Os 110 testes unitários anteriores foram reaproveitados, sem contá-los novamente. Build final PASS e lint final PASS. Não houve homologação física.
 
 Limitações e próximo gate: execução em Dark foi proporcional, sem comparação pixel-perfect ou matriz completa de todos os modais; ordem completa de foco, teclado virtual, confirmação destrutiva e acessibilidade WCAG integral não foram auditados. Persistência por gravação/edição de registros sintéticos NOT_RUN porque o pedido também proíbe alterar o banco; nenhum dado foi gravado. Concluir cobertura de foco e estados Dark, decidir tratamento desse requisito conflitante sem violar a proibição de alteração do banco, revisar evidências e só então avaliar G12 e checkpoint. O índice e results.json foram atualizados; capturas baseline históricas preservadas. Preview 5181 permanece local, sujeito à vida do processo.
+
+## C04 — inventário e implementação inicial
+
+Rotas reais: `/treinos` usa TreinosList/Header/Filters/Cards, `TreinoModal` (editor e `workout-library-picker`), TreinoTemplatesModal (assistente/modelos), detalhes e confirmações; `/exercicios` usa ExerciseLibraryPage, cards, filtros e modal de cadastro com modos none/youtube/upload. Mídia de execução tem ExerciseVideoPlayer; não foi alterada. As folhas preexistentes `index.css` e `professional-premium.css` contêm estilos legados e seletores Dark; muitos componentes usam estilos inline. C04 limita as novas folhas ao atributo light e aos módulos/portais correspondentes.
+
+Baseline de páginas em `reports/global-light-premium/screenshots/c04/baseline-*`, editor e seletor capturados sem salvar dados. A primeira imagem de Treinos Light desktop capturada antes do carregamento foi substituída por outra após o carregamento. C04-G1 = PASS para páginas, editor e seletor; baseline do assistente e Dark mobile ainda pendentes.
+
+Implementação inicial em `src/theme/workoutsLightPremium.css`, `src/theme/exercisesLightPremium.css`, importadas em `src/main.jsx`: superfícies e hero claros, ações primárias douradas, secundárias neutras, estados de foco, modal/editor/seletor e campo de mídia. Categorias semânticas e mídia não foram alteradas. QA: 108 testes unitários de Treinos, Exercícios e tema passaram; smoke de navegador abriu editor, adicionou dia somente em memória e abriu seletor, sem salvar. A primeira versão do seletor tinha botões dourados excessivamente grandes; ajustados a neutros com texto dourado, ainda exigindo nova captura e revisão. QA de Exercícios está em andamento; a primeira execução expirou no login de browser e uma segunda tentativa está em curso.
+
+C04_WORKOUTS_STATUS = IN_PROGRESS
+C04_EXERCISES_STATUS = IN_PROGRESS
+WORKOUT_EDITOR_STATUS = IN_PROGRESS
+WORKOUT_WIZARD_STATUS = PENDING
+EXERCISE_PICKER_STATUS = IN_PROGRESS
+MEDIA_PRESENTATION_STATUS = PENDING
+MOBILE_RESPONSIVENESS_STATUS = PENDING
+ACCESSIBILITY_QA_STATUS = PENDING
+DARK_REGRESSION_STATUS = PENDING
+FUNCTIONAL_REGRESSION_STATUS = IN_PROGRESS
+PERSISTENCE_QA_STATUS = LIMITATION (Docker inacessível anteriormente, isolamento completo não comprovado; sem escrita local)
+LOCAL_SYNTHETIC_QA_WRITE_STATUS = NOT_RUN

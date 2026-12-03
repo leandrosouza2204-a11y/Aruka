@@ -1,0 +1,9 @@
+{
+  "emptySearch": true,
+  "clearSearch": true,
+  "filtersClear": true,
+  "initialFocus": true,
+  "requiredValidation": true,
+  "trap": true,
+  "escapeAndFocusReturn": true
+}

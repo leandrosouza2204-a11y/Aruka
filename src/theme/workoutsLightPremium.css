@@ -1,0 +1,45 @@
+﻿/* C04: opt-in Light Premium for workouts and their existing dialogs. */
+body[data-theme="light"] .treinos-page { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] .treinos-page .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text); min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] .treinos-page .page-hero::before { display:none; }
+body[data-theme="light"] .treinos-page .page-hero h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] .treinos-page .page-hero :is(p,.page-hero-meta) { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .treinos-page :is(.page-hero-eyebrow,.treinos-library-eyebrow) { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .treinos-page :is(.treinos-library-section,.treinos-list-card,.treinos-filter-card,.treino-library-card,.app-card,.app-empty-state) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; box-shadow:none!important; color:var(--lp-text); }
+body[data-theme="light"] .treinos-page :is(.treinos-modelos,.treino-library-meta-grid > div,.treino-library-icon) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; box-shadow:none!important; }
+body[data-theme="light"] .treinos-page .treino-library-card { padding:13px!important; gap:10px!important; }
+body[data-theme="light"] .treinos-page .treino-library-card.is-selected { border-color:var(--lp-accent)!important; }
+body[data-theme="light"] .treinos-page :is(.app-input,.app-select,input:not([type="checkbox"]):not([type="radio"]),select) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .treinos-page :is(.app-button-primary,.table-button-primary,.btn-primary) { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] .treinos-page :is(.app-button-secondary,.app-button-neutral,.table-button-secondary) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.treino-editor-modal,.treino-template-modal,.workout-library-picker,.treino-save-template-modal) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.treino-editor-modal,.treino-template-modal,.workout-library-picker,.treino-save-template-modal) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.treino-editor-modal,.treino-template-modal,.workout-library-picker,.treino-save-template-modal) :is(.treino-editor-day-card,.treino-template-card,.treino-template-choice,.workout-library-picker-card,.treino-template-summary) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; }
+body[data-theme="light"] :is(.treino-editor-submit,.treino-template-footer .app-button-primary,.workout-library-picker-card [data-testid="workout-library-picker-select"]) { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.treinos-page,.treino-editor-modal,.treino-template-modal,.workout-library-picker,.treino-save-template-modal) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] .treinos-page .loading-spinner { border-color:var(--lp-border); border-top-color:var(--lp-accent-text); }
+@media(max-width:640px) { body[data-theme="light"] :is(.treino-modal-overlay,.treino-template-overlay) :is(.treino-editor-modal,.treino-template-modal,.workout-library-picker) { width:100%!important; max-width:100%!important; } }
+body[data-theme="light"] .treinos-page :is(.treino-library-icon,.treino-library-meta-grid) svg { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .treinos-page .treino-library-badge svg { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .treinos-page .treinos-library-counter { background:var(--lp-hover)!important; border-color:var(--lp-border)!important; color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .workout-library-picker-card [data-testid="workout-library-picker-select"] { align-self:center; min-height:40px; background:var(--lp-surface)!important; border:1px solid var(--lp-border)!important; color:var(--lp-accent-text)!important; }
+body[data-theme="light"] #treinos-modelos-rapidos { padding:0!important; margin-bottom:14px!important; }
+body[data-theme="light"] #treinos-modelos-rapidos .treinos-modelos { background:transparent!important; border:0!important; padding:14px 18px!important; }
+body[data-theme="light"] .treinos-library-section { padding:18px!important; }
+body[data-theme="light"] .treinos-library-counter { align-self:start; flex:0 0 auto; white-space:nowrap; }
+body[data-theme="light"] .treinos-filter-card { padding:10px!important; margin-bottom:14px!important; }
+body[data-theme="light"] .workout-library-picker-card { display:flex!important; flex-direction:column; align-items:stretch; min-width:0; overflow-wrap:anywhere; }
+body[data-theme="light"] .workout-library-picker-card > div { min-width:0; flex:1; }
+body[data-theme="light"] .workout-library-picker-card [data-testid="workout-library-picker-select"] { align-self:flex-start; margin-top:10px; }
+body[data-theme="light"] .treino-editor-form-grid > label:has(textarea[placeholder="Orientações, restrições ou ajustes gerais"]) { grid-column:1 / -1; }
+body[data-theme="light"] .treino-template-step { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .treino-template-progress span.is-active { background:var(--lp-accent)!important; }
+body[data-theme="light"] .treino-template-modal :is(.treino-template-choice.is-selected,.treino-template-card.is-selected) { border-color:var(--lp-accent)!important; box-shadow:0 0 0 2px var(--lp-hover)!important; }
+.treinos-filtros > .responsive-filter-panel { display:contents; }
+@media(max-width:768px) {
+  .treinos-filtros > .responsive-filter-panel[data-expanded="true"] { display:grid; grid-column:1 / -1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .treinos-filtros > .responsive-filter-panel select { min-width:0; width:100%; }
+  body[data-theme="light"] .treinos-page .page-hero { padding:14px!important; margin-bottom:10px; }
+  body[data-theme="light"] .treinos-library-section { padding:12px!important; }
+  body[data-theme="light"] .treinos-filter-card { padding:8px!important; }
+}

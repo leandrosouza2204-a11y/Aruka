@@ -1,3 +1,5 @@
+import ResponsiveSecondaryFilters from "../../../components/ResponsiveSecondaryFilters";
+
 function TreinosFilters({
   busca,
   filtroAluno,
@@ -29,6 +31,10 @@ function TreinosFilters({
         style={styles.campo}
       />
 
+      <ResponsiveSecondaryFilters
+        activeCount={[filtroAluno, filtroObjetivo, filtroNivel, filtroStatus].filter((value) => value !== "todos").length}
+        testId="treinos-more-filters"
+      >
       <select
         className="app-select"
         aria-label="Filtrar por aluno"
@@ -100,6 +106,7 @@ function TreinosFilters({
       >
         Limpar
       </button>
+      </ResponsiveSecondaryFilters>
     </div>
   );
 }

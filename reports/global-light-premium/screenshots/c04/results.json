@@ -1,0 +1,13 @@
+{
+  "cycle": "C04",
+  "status": "AWAITING_OPERATOR_VISUAL_APPROVAL",
+  "tests": { "targeted_node_tests_previous": "PASS (108)", "treinos_pwa_tests_rerun": "PASS (110 executions; overlaps previous tests)", "lint": "PASS", "build": "PASS", "workout_editor_picker_smoke": "PASS after refinements, including focus return on close", "exercise_media_modes": "PASS (none, YouTube, upload; no save)", "exercise_page_horizontal_overflow": "PASS (1920, 1440, 1366, 1024, 768, 430, 390, 360, 320)", "wizard": "steps 1-5 of 6 and final action observed, no final save", "pwa_prompt": "PASS: visible before wizard, hidden while open, restored after close" },
+  "limitations": ["wizard success and real persistence not executed", "no remote upload or physical device", "not every error state, action menu and filter combination exercised in browser", "no full WCAG audit or pixel-perfect historical wizard baseline", "FUNC-NAV-001 remains pending and blocks publication"],
+  "persistence": "NOT_RUN: local backend isolation and notification path were not independently established",
+  "directed_final": "PASS: four mobile widths, both themes, workouts/editor/picker/wizard/exercise form; navigation smoke by direct routes; see results-directed-final.json",
+  "functional_accessibility": "PASS for sampled search, clearing, required validation, focus trap, Escape and return; in-memory prescription, edit, removal and cancellation; see results-functional-accessibility.json and results-workout-functional.json",
+  "exercise_service_tests": "PASS: 16 existing service and upload-contract tests; mocks, no external upload",
+  "contrast_sample": "Light #17202e on #c69b49 6.38:1; #85611f on white 5.63:1 and #f0eee9 4.86:1",
+  "known_issue": "FUNC-NAV-001 P1 INVESTIGATION_PENDING; C05 initial gate; blocks final publication",
+  "publication": "NOT_PUBLISHED"
+}

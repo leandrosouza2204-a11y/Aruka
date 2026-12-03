@@ -1,4 +1,11 @@
 # ARUKA — Global Light Premium
+## Estado vigente — C04
+
+C03 aprovado visualmente e concluído no checkpoint local `786c9f4`. O operador autorizou C04: Treinos, Exercícios, editor, assistente, seletor e mídia existente. A limitação de persistência de C03 é preservada no execution state. C05, publicação, PR e push não estão autorizados.
+
+Retomada de C04: refinamentos de densidade mobile, filtros, seletor e observações implementados; rótulo Dark preexistente corrigido pontualmente e aviso PWA adiado durante diálogos operacionais. C04 qualificado proporcionalmente e aguardando revisão visual, com limitações de persistência, cobertura e navegação no execution state e evidências C04. A correção de FUNC-NAV-001 precede Avaliações e Contato em C05 e bloqueia publicação final.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 
 ## Estado vigente — C03
 
@@ -16,6 +23,14 @@ Nesta fase somente C00 e C01 estão autorizados. A revisão visual do operador �
 A base semântica está em `src/theme/lightPremium.css`; a aplicação é opt-in no Dashboard. O provedor e a migração versionada continuam inalterados. A comparação amostral de estilos Dark com a baseline, os testes de alternância e persistência, as larguras e as limitações estão registrados no execution state. As capturas reais e o índice lado a lado estão em `reports/global-light-premium/screenshots/c00-c01/`. A revisão visual do operador continua pendente e C02 não foi iniciado.
 
 ## Backlog controlado — C02 (não executar em C00/C01)
+
+### FUNC-NAV-001 — Desktop sidebar scrolling unavailable
+
+P1 / INVESTIGATION_PENDING / OPERATOR_REPORTED. O operador relata que a sidebar desktop deixou de rolar, impedindo acesso a Planos e outros módulos inferiores. Causa UNKNOWN; origem da regressão NOT_ESTABLISHED. Não bloqueia C04; **bloqueia a publicação final**. Correção integrada, sem hotfix isolado, no gate inicial de C05, antes de Avaliações e Contato, quando C05 for autorizado. FUNC-DASH-001 permanece no backlog.
+
+Critério de entrada de C05: reproduzir em desktop baixo; inspecionar Sidebar.jsx, shell e ancestrais, overflow, altura, flex-shrink, min-height, fixed/sticky, bloqueios, tema, modais e scrollbar; identificar a causa antes de corrigir. Garantir rolagem independente do conteúdo e acesso a todos os módulos autorizados, preservando grupos, ordem, rotas, permissões, estados e identidade; manter cabeçalho e rodapé fixos se não prejudicarem a área útil.
+
+Homologação integrada e autorização de publicação exigem FUNC-NAV-001 RESOLVED após evidências antes/depois e QA em Dark/Light, sidebar expandida/recolhida, 1920×1080, 1440×900, 1366×768, 1280×720 e 1024×600 quando desktop, mouse/trackpad/teclado e Tab aos itens inferiores, sem regressão em mobile, barra inferior ou Mais. Até então não declarar a navegação integralmente aprovada.
 
 - Remover o azul legado do item ativo da barra inferior no Light Premium e uniformizar ícone, texto, borda e fundo com dourado.
 - Corrigir a inconsistência entre ícone azul e texto dourado da sidebar.

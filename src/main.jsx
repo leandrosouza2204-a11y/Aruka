@@ -11,6 +11,8 @@ import "./theme/lightPremium.css";
 import "./theme/navigationLightPremium.css";
 import "./theme/studentsLightPremium.css";
 import "./theme/scheduleLightPremium.css";
+import "./theme/workoutsLightPremium.css";
+import "./theme/exercisesLightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

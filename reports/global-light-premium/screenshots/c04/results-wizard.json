@@ -1,0 +1,14 @@
+{
+  "steps": [
+    "Etapa 1 de 6: Gênero",
+    "Etapa 2 de 6: Divisão",
+    "Etapa 3 de 6: Modelo",
+    "Etapa 4 de 6: Aluno",
+    "Etapa 5 de 6: Prévia"
+  ],
+  "finalSave": false,
+  "promptBefore": true,
+  "promptHiddenWhileOpen": true,
+  "promptRestored": true,
+  "simulatedAlertDialogChecked": true
+}

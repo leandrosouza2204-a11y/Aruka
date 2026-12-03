@@ -1,0 +1,7 @@
+{
+  "workoutSearchAndClear": true,
+  "wizardBackPreservesChoice": true,
+  "inMemoryPrescriptionAndEdit": true,
+  "inMemoryRemoval": true,
+  "cancelWithoutSave": true
+}
