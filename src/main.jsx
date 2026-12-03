@@ -9,6 +9,8 @@ import "./index.css";
 import "./professional-premium.css";
 import "./theme/lightPremium.css";
 import "./theme/navigationLightPremium.css";
+import "./theme/studentsLightPremium.css";
+import "./theme/scheduleLightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

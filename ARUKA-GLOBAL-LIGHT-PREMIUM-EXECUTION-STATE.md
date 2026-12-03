@@ -1,4 +1,63 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — qualificação técnica C03
+
+C00_STATUS = COMPLETE
+C01_STATUS = COMPLETE
+C02_STATUS = COMPLETE
+C02_CHECKPOINT_COMMIT = cea9758
+C03_TECHNICAL_QUALIFICATION = PASS
+C03_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (git add: Unable to create index.lock: Permission denied)
+CHECKPOINT_COMMIT = NONE
+MOBILE_DRAWER_STATUS = PASS (largura integral 320/360/390/430 em Light)
+AGENDA_DETAIL_MODAL_STATUS = PASS (Light 574 px em viewport 844 px; limite e scroll preservados)
+CHECK_IN_CONTRAST_STATUS = PASS para CSS habilitado: branco em #177044 = 6,11:1; os dados QA exibiram Check-in desabilitado sem telefone, sem habilitação artificial
+FOCUS_QA_STATUS = PASS para foco inicial, Escape e contenção representativa em edição de Alunos e detalhes da Agenda em Light/Dark; cobertura não constitui auditoria WCAG integral
+DARK_REGRESSION_STATUS = PASS proporcional: CSS novo restrito a Light; capturas e formulários representativos Dark comparados sem pixel-perfect
+PERSISTENCE_QA_STATUS = LIMITATION: testes existentes de domínio reaproveitados; gravação local não realizada porque isolamento completo e caminho de notificações não foram independentemente comprovados após acesso negado ao Docker
+LOCAL_SYNTHETIC_QA_WRITE_STATUS = NOT_RUN
+LOCAL_SYNTHETIC_QA_CLEANUP_STATUS = NOT_APPLICABLE (nenhum registro criado)
+RESPONSIVENESS_STATUS = PASS (nove larguras anteriores; drawer residual nas quatro larguras)
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+PUBLICATION_STATUS = NOT_PUBLISHED
+OPERATOR_VISUAL_APPROVAL_STATUS = PENDING
+NEXT_CYCLE = C04 (não autorizado)
+
+Os ajustes residuais foram limitados ao drawer de Alunos Light e à altura do modal de detalhes da Agenda Light. O QA de navegador `validate-global-light-c03-final-focus.mjs` e sua variante Dark passou em contenção de foco, Escape, edição e detalhes representativos; `validate-global-light-c03-final-mobile.mjs` verificou larguras do drawer e altura do modal. Resultado e capturas no índice C03. As 110 provas unitárias anteriores foram reaproveitadas. O serviço respondeu em 127.0.0.1:54321 e a conta sintética autenticou; isso não prova por si só isolamento completo do banco ou de notificações. Nenhuma gravação de dados de negócio foi tentada. Safe areas físicas e teclado virtual permanecem fora do teste emulado; não se afirma conformidade integral WCAG.
+
+## Histórico anterior (substituído pelo estado vigente acima)
+## Estado vigente — C03
+
+C00_STATUS = COMPLETE
+C01_STATUS = COMPLETE
+C02_STATUS = COMPLETE
+C02_TECHNICAL_QUALIFICATION = PASS
+C02_OPERATOR_VISUAL_APPROVAL = APPROVED
+C02_CHECKPOINT_STATUS = COMPLETE
+C02_CHECKPOINT_COMMIT = cea9758
+C02_PUBLICATION_STATUS = NOT_PUBLISHED
+C03_STATUS = IN_PROGRESS
+G0_STATUS = PASS
+G1_G12_STATUS = IN_PROGRESS (detalhes ao final)
+MISSION_STATUS = IN_PROGRESS
+PUBLICATION_STATUS = NOT_PUBLISHED
+PUBLICATION_AUTHORIZATION = PENDING_AUTHORIZATION
+NEXT_CYCLE = C04 (autorização pendente)
+DATABASE_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+
+Em 2026-12-03 o operador aprovou visualmente C02 e autorizou C03. HEAD confirmado em cea9758, descendente de 50b388d, worktree limpo e sem staged changes na retomada. As limitações anteriores de safe area física, perfil admin sintético e comparação Dark proporcional permanecem registradas. FUNC-DASH-001 segue P2 / INVESTIGATION_PENDING, causa e relação com o diff desconhecidas. C02 não foi publicado por esta missão.
+
+Escopo C03: Alunos primeiro, QA dirigido, depois Agenda profissional; preservar navegação híbrida, tema Dark e regras funcionais. Não iniciar C04 ou publicar.
+
+## Histórico anterior (estados abaixo são históricos)
 ## Estado vigente — C02
 
 C00_TECHNICAL_STATUS = QUALIFIED
@@ -157,3 +216,53 @@ NEXT_CYCLE_AUTHORIZATION = PENDING
 DATABASE_CHANGE_STATUS = NONE
 INFRASTRUCTURE_CHANGE_STATUS = NONE
 ADDITIONAL_RECURRING_COST = R$ 0,00
+
+## C03 — inventário e progresso
+
+G0: PASS para rotas e superfícies principais; QA local autenticado com conta sintética e API 127.0.0.1:54321. Baselines reais em `reports/global-light-premium/screenshots/c03/baseline-*`.
+
+| Rota | Componentes e dependências | Light na baseline | Dark | Alteração necessária / risco |
+| --- | --- | --- | --- | --- |
+| /alunos | AlunosList, AlunosHeader, AlunosFilters, AlunosTable, AlunoCardMobile, modais e detalhes; PageHero e AccessibleModal compartilhados | gradiente azul no hero, tabela e ações legadas | referência preservada por seletores dark existentes | superfícies, formulário, ações, foco; cuidado com inline styles e portais |
+| /agenda | AgendaPage, AgendaCalendar, AgendaEventCard, AgendaFormModal, AgendaDetailsModal; PageHero e estados compartilhados | hero azul, ação primária azul, grade clara legada | referência preservada por seletores dark existentes | superfícies, controles temporais, formulário e destaque de data; preservar cores semânticas e regras |
+
+G1/G2 IN_PROGRESS: adicionada folha `src/theme/studentsLightPremium.css` com seletores light restritos a Alunos e seus portais. Nenhum componente funcional ou provedor de tema foi modificado. Testes unitários de Alunos: 67/67 PASS. QA de navegador de Alunos em andamento; Agenda permanece pendente até esse gate.
+
+G2 QA dirigido inicial: PASS parcial para busca sintética, igualdade da contagem Light/Dark, abertura de perfil e cadastro, fechamento sem gravação e ausência de overflow do documento em 320 px; 67 testes unitários passaram. Capturas em `screenshots/c03/alunos-light-*`; a captura de 320 px ainda contém convite de instalação e deve ser refeita. Validação abrangente de filtros, erros, responsividade e evidências finais segue pendente. Agenda pode iniciar sem homologação intermediária.
+
+## C03 — continuação da implementação
+
+G0 = PASS. G1 = IN_PROGRESS. G2/G3 = IN_PROGRESS: superfícies principais de Alunos e Agenda implementadas; ainda falta auditar todos os estados, modais e interações exigidos. G4 = IN_PROGRESS. G5 = PARTIAL: o documento não apresentou overflow nas nove larguras de 1920 a 320 px em ambos os temas e ambos os módulos; inspeção detalhada de todos os formulários ainda pendente. G6 = PENDING. G7/G8 = PARTIAL. G9 = PARTIAL: seletores novos são restritos a Light e capturas Dark foram feitas; comparação dirigida completa e smoke da navegação/Dashboard ainda pendentes. G10 = PARTIAL. G11 = PARTIAL. G12 = PENDING.
+
+Arquivos de produto: `src/main.jsx`, `src/theme/studentsLightPremium.css` e `src/theme/scheduleLightPremium.css`. As folhas usam os tokens existentes, escopos explícitos e não alteram lógica, banco ou provedor; status e categorias de compromissos mantêm suas cores semânticas. Alunos: hero, filtros, tabela, cards, perfil e formulário receberam tratamento inicial. Agenda: hero, ações, toolbar, seleção de visualização, calendário, dia atual e modais receberam tratamento inicial.
+
+QA: 67 testes unitários de Alunos e 43 de Agenda/tema passaram (110 no total). Browser local: busca, perfil e abertura/cancelamento do cadastro; validação obrigatória e estado vazio em Alunos; formulário da Agenda sem persistência; alternância de visualizações, período e quantidade de eventos equivalentes; ausência de overflow nas nove larguras de ambos os módulos e temas. O candidato passou build; lint passou antes das últimas alterações somente em roteiros de QA e precisa ser confirmado sobre o estado final. Capturas reais e índice parcial em `reports/global-light-premium/screenshots/c03/`; `results.json` registra medidas. Processo de preview 5181 estava ativo e aponta para 127.0.0.1:54321; conta sintética existente, senha não incluída em evidências.
+
+Não foram criados nem editados alunos, contratos ou compromissos; banco de negócio e schema não foram modificados. Ainda pendentes: Agenda sem compromissos e erro controlado, verificação de modais mobile e contraste/foco, comparação Dark mais ampla, smoke Dashboard/navegação e conjunto integral de capturas. Não qualificar C03 nem criar checkpoint antes desses gates.
+
+C03_STATUS = IN_PROGRESS
+EXECUTION_STATUS = CONTINUE_REQUIRED
+STOP_REASON = SESSION_BOUNDARY
+CHECKPOINT_STATUS = PENDING
+CHECKPOINT_COMMIT = NONE
+OPERATOR_VISUAL_APPROVAL_STATUS = PENDING
+PUBLICATION_STATUS = NOT_PUBLISHED
+NEXT_ACTION = revisar estados e modais de ambos os temas, executar smoke de Dashboard e navegação, completar evidências, lint/build finais, então reavaliar qualificação e checkpoint.
+
+QA complementar: filtros de status e limpeza, falha local controlada de Alunos com recuperação após remoção da flag e reload, abertura de detalhes de compromisso e validação de campos obrigatórios da Agenda passaram sem gravações (`scripts/validate-global-light-c03-interactions.mjs`). Evidência `agenda-light-details.png`. Capturas mobile Light de Alunos 390/320 refeitas sem convite de instalação ou toast de validação.
+
+QA complementar posterior: smoke do Dashboard manteve os seis KPIs entre Dark e Light; falha controlada da API local da Agenda foi apresentada e o botão de repetição recuperou o calendário após liberação. O roteiro capturou loading em vez do estado vazio; o arquivo foi identificado como `agenda-light-loading.png` e o estado vazio continua pendente. O lint passou após as mudanças de produto; o último roteiro de QA foi acrescentado depois desse lint. Build final de produto passou.
+
+Último ajuste visual: spinners de carregamento em Alunos e Agenda agora usam tokens dourado/borda Light. A captura `agenda-light-loading.png` antecede esse ajuste e deve ser refeita antes da homologação; não é evidência do candidato final. Build do candidato final PASS. A recuperação de erro da Agenda e o smoke dos seis KPIs do Dashboard passaram; continuam pendentes a captura de Agenda vazia, revisão de modais mobile/contraste e comparação Dark, assim como lint final em execução no encerramento.
+
+LINT_STATUS = PASS no estado atual. BUILD_STATUS = PASS no candidato atual. EXECUTION_STATUS = CONTINUE_REQUIRED / SESSION_BOUNDARY; C03 não qualificado; checkpoint não iniciado. Primeiro gate pendente: concluir G4/G6 e G7–G9, com estados de formulário e erro nos dois temas, Dark comparativo e smoke de navegação; então completar G11 e avaliar G12.
+
+## C03 — refinamento visual e QA de retomada
+
+Status vigente: C03_STATUS = IN_PROGRESS; C03_TECHNICAL_QUALIFICATION = PENDING; EXECUTION_STATUS = CONTINUE_REQUIRED; STOP_REASON = SESSION_BOUNDARY; CHECKPOINT_STATUS = PENDING; OPERATOR_VISUAL_APPROVAL_STATUS = PENDING; PUBLICATION_STATUS = NOT_PUBLISHED.
+
+Refinamentos: cards Light de Alunos em duas colunas com cobrança em linha própria, filtros compactos, hero reduzido, badge proporcional, estado vazio neutro; Check-in habilitado em #177044 com branco, contraste calculado 6,11:1, e estado desabilitado distinto. Agenda Light com cabeçalho compacto e ações agrupadas, títulos com quebra, cancelamento atenuado com apenas título riscado, loading agrupado e dourado, vazio neutro e ação dourada. As regras adicionais são restritas ao Light. Não houve alteração da lógica funcional.
+
+QA de retomada: `validate-global-light-c03-integrated.mjs` passou novamente para equivalência de dados e nove larguras da Agenda em ambos os temas; `validate-global-light-c03-students-widths.mjs` passou nas nove larguras de Alunos em ambos os temas; `validate-global-light-c03-refinement.mjs` confirmou badge proporcional, 5 campos e 3 ações, duas colunas, 320 sem overflow, modais dentro da tela, títulos não truncados, cancelamento legível e ações de Agenda sem sobreposição; `validate-global-light-c03-empty-loading.mjs` confirmou smoke de Dashboard, erro/recuperação da Agenda e capturas atualizadas de vazio e loading; `validate-global-light-c03-mobile-edit.mjs` confirmou edição mobile sem salvar, foco inicial e Escape de Alunos, detalhes e edição mobile da Agenda; `validate-global-light-c03-dark-mobile.mjs` abriu e fechou formulários mobile Dark; `validate-global-light-c03-picker.mjs` selecionou participante sintético e recorrência sem salvar. Os 110 testes unitários anteriores foram reaproveitados, sem contá-los novamente. Build final PASS e lint final PASS. Não houve homologação física.
+
+Limitações e próximo gate: execução em Dark foi proporcional, sem comparação pixel-perfect ou matriz completa de todos os modais; ordem completa de foco, teclado virtual, confirmação destrutiva e acessibilidade WCAG integral não foram auditados. Persistência por gravação/edição de registros sintéticos NOT_RUN porque o pedido também proíbe alterar o banco; nenhum dado foi gravado. Concluir cobertura de foco e estados Dark, decidir tratamento desse requisito conflitante sem violar a proibição de alteração do banco, revisar evidências e só então avaliar G12 e checkpoint. O índice e results.json foram atualizados; capturas baseline históricas preservadas. Preview 5181 permanece local, sujeito à vida do processo.

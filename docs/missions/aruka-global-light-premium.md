@@ -1,5 +1,10 @@
-﻿# ARUKA — Global Light Premium
+# ARUKA — Global Light Premium
 
+## Estado vigente — C03
+
+C00, C01 e C02 concluídos localmente e aprovados visualmente; C02 no checkpoint `cea9758`. O operador autorizou C03: Alunos e Agenda profissional. Publicação, PR, push e C04 não estão autorizados. As limitações de C02 e o achado FUNC-DASH-001 permanecem no execution state.
+
+## Histórico da missão (estados abaixo são históricos)
 Missão incremental da área profissional. Dark Premium permanece padrão; Light Premium é escolhido manualmente. Baseline, decisões, gates e retomada estão no [execution state](../../ARUKA-GLOBAL-LIGHT-PREMIUM-EXECUTION-STATE.md).
 
 C00: fundação visual e arquitetura de temas. C01: Dashboard profissional. C02: navegação global. C03: alunos e agenda. C04: treinos e exercícios. C05: avaliações e contato. C06: financeiro. C07: gestão inteligente e planos. C08: administração e logs. C09: autenticação e segurança. C10: homologação integrada.
@@ -29,3 +34,11 @@ Os cenários adicionais de loading, erro, recuperação por recarga, tooltip nat
 Operador aprovou C00 e C01 no checkpoint local 50b388d e autorizou C02. A direção Light mantém sidebar e cabeçalho escuros com marca branca, conteúdo claro, barra inferior e Mais claros e seleção dourada. C03, publicação, push e PR não estão autorizados. FUNC-DASH-001 permanece P2 / INVESTIGATION_PENDING, sem causa ou relação com o diff visual estabelecidas.
 
 C02 implementa os estilos Light opt-in do shell híbrido em `src/theme/navigationLightPremium.css`, preservando a navegação e o Dark. As evidências e limitações constam no execution state e no índice `reports/global-light-premium/screenshots/c02/index.html`. A aprovação visual de C02 e a autorização para C03 permanecem pendentes.
+
+C03 está em implementação: as folhas de Alunos e Agenda foram adicionadas com escopo Light e QA parcial local; os gates e evidências pendentes estão no execution state. C04 e publicação permanecem não autorizados.
+
+Retomada C03: refinamentos de densidade, legibilidade e estados vazios foram aplicados ao Light. O QA e suas limitações estão no execution state e no índice C03. C03 permanece em andamento; C04 e publicação seguem não autorizados.
+
+## Qualificação técnica C03
+
+C03 foi qualificado tecnicamente para revisão visual do operador, com teste de gravação sintética não executado por não se comprovar integralmente o isolamento do backend. Detalhes, cobertura e limitações estão no estado vigente; publicação e C04 permanecem não autorizados.
