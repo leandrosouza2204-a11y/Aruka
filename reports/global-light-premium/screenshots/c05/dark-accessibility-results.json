@@ -1,0 +1,8 @@
+{
+  "pwaBefore": true,
+  "pwaHidden": true,
+  "initialFocus": true,
+  "trap": true,
+  "returnFocus": true,
+  "pwaRestored": true
+}

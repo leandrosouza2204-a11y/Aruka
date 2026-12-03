@@ -1,0 +1,42 @@
+{
+  "widths": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "left": 0,
+      "right": 320,
+      "bottom": 844
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "left": 0,
+      "right": 360,
+      "bottom": 844
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "left": 0,
+      "right": 390,
+      "bottom": 844
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "left": 0,
+      "right": 430,
+      "bottom": 844
+    }
+  ],
+  "noSave": true,
+  "rows": 2,
+  "modalFocus": true,
+  "focusTrap": true,
+  "escape": true,
+  "returnFocus": true
+}

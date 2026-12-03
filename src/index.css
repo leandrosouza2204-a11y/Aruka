@@ -6442,6 +6442,13 @@ body[data-theme="dark"] .app-sidebar .app-sidebar-link-active svg { color: var(-
 .app-sidebar .app-sidebar-link:focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
 .professional-sidebar-collapse { position: absolute; right: 12px; top: 16px; width: 38px; height: 38px; border: 1px solid var(--professional-border); border-radius: 8px; background: var(--professional-surface); color: var(--professional-text); cursor: pointer; display: grid; place-items: center; }
 .professional-sidebar-collapse:focus-visible { outline: 2px solid var(--professional-accent); outline-offset: 2px; }
+@media (min-width: 1101px) {
+  .app-sidebar-primary-nav { flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  .app-sidebar-header, .app-sidebar-footer { flex-shrink: 0; }
+}
+@media (min-width: 1101px) and (pointer: coarse) {
+  .app-sidebar-primary-nav { flex: 0 1 auto; min-height: auto; }
+}
 @media (max-width: 1024px) { .professional-sidebar-collapse { display: none; } }
 @media (min-width: 768px) and (max-width: 1024px) {
   .professional-nav-group { display: contents; }

@@ -1,0 +1,19 @@
+/* C05: professional contact settings in the opt-in Light theme. */
+body[data-theme="light"] .contact-settings-page { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] .contact-settings-page .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text)!important; min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] .contact-settings-page .page-hero::before { display:none; }
+body[data-theme="light"] .contact-settings-page .page-hero h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] .contact-settings-page .page-hero p { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .contact-settings-page .page-hero-eyebrow { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .contact-settings-page :is(.contact-channel-card,.contact-settings-state) { background:var(--lp-surface); border-color:var(--lp-border); box-shadow:none; }
+body[data-theme="light"] .contact-settings-page :is(.contact-channel-title strong,.contact-channel-toggle,.contact-field-label) { color:var(--lp-text); }
+body[data-theme="light"] .contact-settings-page :is(.contact-channel-title p,.contact-channel-card small) { color:var(--lp-text-secondary); }
+body[data-theme="light"] .contact-settings-page .contact-channel-card .contact-field-error { color:var(--lp-danger); }
+body[data-theme="light"] .contact-settings-page .contact-channel-title > svg { color:var(--lp-accent-text); }
+body[data-theme="light"] .contact-settings-page .contact-channel-card > input { background:var(--lp-surface); border-color:var(--lp-border); color:var(--lp-text); }
+body[data-theme="light"] .contact-settings-page .contact-channel-card > input[aria-invalid="true"] { border-color:var(--lp-danger); }
+body[data-theme="light"] .contact-settings-page .contact-channel-toggle input { accent-color:var(--lp-accent-text); }
+body[data-theme="light"] .contact-settings-page .contact-settings-save { background:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] .contact-settings-page :is(button,input):focus-visible, body[data-theme="light"] .contact-settings-page .contact-channel-toggle:focus-within { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] .contact-settings-page .contact-settings-feedback:empty { display:none; }
+@media(max-width:640px) { body[data-theme="light"] .contact-settings-page .page-hero { padding:14px; margin-bottom:10px; } body[data-theme="light"] .contact-settings-page .contact-channel-card { padding:14px; gap:9px; } }

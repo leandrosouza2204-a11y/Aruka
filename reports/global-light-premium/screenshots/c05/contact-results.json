@@ -1,0 +1,60 @@
+{
+  "widths": [
+    {
+      "width": 1920,
+      "client": 1920,
+      "scroll": 1920
+    },
+    {
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440
+    },
+    {
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366
+    },
+    {
+      "width": 1024,
+      "client": 1024,
+      "scroll": 1024
+    },
+    {
+      "width": 768,
+      "client": 768,
+      "scroll": 768
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    }
+  ],
+  "noSave": true,
+  "noExternalMessages": true,
+  "expanded": {
+    "sidebarRight": 260,
+    "contentLeft": 260
+  },
+  "collapsed": {
+    "sidebarRight": 72,
+    "contentLeft": 72
+  },
+  "invalidEmail": true
+}

@@ -13,6 +13,8 @@ import "./theme/studentsLightPremium.css";
 import "./theme/scheduleLightPremium.css";
 import "./theme/workoutsLightPremium.css";
 import "./theme/exercisesLightPremium.css";
+import "./theme/assessmentsLightPremium.css";
+import "./theme/contactLightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

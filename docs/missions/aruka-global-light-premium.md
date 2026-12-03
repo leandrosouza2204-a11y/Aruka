@@ -1,4 +1,15 @@
 # ARUKA — Global Light Premium
+## Estado vigente — C05
+
+C04 aprovado pelo operador e concluído no checkpoint `87e1115`. C05 autorizado: primeiro reproduzir, corrigir e qualificar FUNC-NAV-001; depois Avaliações e Contato com alunos. Publicação e C06 permanecem não autorizados. Persistência real e integrações externas permanecem fora do QA por isolamento não comprovado.
+
+FUNC-NAV-001 reproduzido e corrigido: a navegação sem overflow e sem altura flexível excedia a sidebar fixa. O QA local verificou rolagem, foco por Tab e acesso a Planos nos temas e layouts representativos; a origem histórica permanece não estabelecida. Gate específico de publicação resolvido, sem autorizar publicação. Detalhes e limites no execution state e evidências C05.
+
+C05 tecnicamente qualificado por testes dirigidos e aguardando revisão visual do operador. Avaliações e Contato receberam Light Premium; cálculos, configuração persistida e integrações não foram alterados. Limitações incluem persistência e upload não executados, dispositivos físicos não testados e gráficos preenchidos não demonstrados. C06 e publicação permanecem não autorizados.
+
+Refinamento visual final de Avaliações: ação Editar mobile neutralizada, formulário físico Light com seções mais legíveis, sombra secundária removida e cores semânticas preservadas. QA dirigido e capturas antes/depois no índice C05. FUNC-AVAL-001 foi registrado para investigação funcional; não foi alterada a consulta de planos. Checkpoint continua dependendo de ação do operador após a recusa de `index.lock`.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C04
 
 C03 aprovado visualmente e concluído no checkpoint local `786c9f4`. O operador autorizou C04: Treinos, Exercícios, editor, assistente, seletor e mídia existente. A limitação de persistência de C03 é preservada no execution state. C05, publicação, PR e push não estão autorizados.
@@ -24,9 +35,13 @@ A base semântica está em `src/theme/lightPremium.css`; a aplicação é opt-in
 
 ## Backlog controlado — C02 (não executar em C00/C01)
 
+### FUNC-AVAL-001 — Nome de plano no perfil de Avaliações
+
+DEFERRED_FUNCTIONAL_BACKLOG. O perfil exibe `alunoCadastro.plano`, que na fixture sintética contém um UUID. O mesmo campo é exibido diretamente no checkpoint `87e1115`; a origem é anterior ao diff C05, sem evidência de ser exclusiva da fixture. O carregamento de Avaliações busca alunos, avaliações e anamneses, sem a lista de planos; em Alunos o nome é resolvido por uma lista de planos carregada separadamente. A associação e o nome legível não estão disponíveis nesse componente. Investigar resolução a partir da relação correta em ciclo funcional futuro, sem inventar nome nem alterar consultas, persistência ou o identificador interno durante C05. Não bloqueia a revisão visual de C05; não foi classificado como resolvido.
+
 ### FUNC-NAV-001 — Desktop sidebar scrolling unavailable
 
-P1 / INVESTIGATION_PENDING / OPERATOR_REPORTED. O operador relata que a sidebar desktop deixou de rolar, impedindo acesso a Planos e outros módulos inferiores. Causa UNKNOWN; origem da regressão NOT_ESTABLISHED. Não bloqueia C04; **bloqueia a publicação final**. Correção integrada, sem hotfix isolado, no gate inicial de C05, antes de Avaliações e Contato, quando C05 for autorizado. FUNC-DASH-001 permanece no backlog.
+P1 / RESOLVED / OPERATOR_REPORTED. O operador relatou que a sidebar desktop deixou de rolar, impedindo acesso a Planos e outros módulos inferiores. A navegação sem área flexível rolável foi corrigida e testada no gate inicial de C05; origem histórica da regressão NOT_ESTABLISHED. O impedimento específico de publicação foi resolvido, sem autorizar a publicação. FUNC-DASH-001 permanece no backlog.
 
 Critério de entrada de C05: reproduzir em desktop baixo; inspecionar Sidebar.jsx, shell e ancestrais, overflow, altura, flex-shrink, min-height, fixed/sticky, bloqueios, tema, modais e scrollbar; identificar a causa antes de corrigir. Garantir rolagem independente do conteúdo e acesso a todos os módulos autorizados, preservando grupos, ordem, rotas, permissões, estados e identidade; manter cabeçalho e rodapé fixos se não prejudicarem a área útil.
 

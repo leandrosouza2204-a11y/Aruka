@@ -1,0 +1,42 @@
+{
+  "mobile": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "client": 320,
+      "editBg": "rgb(240, 238, 233)",
+      "editColor": "rgb(23, 32, 46)",
+      "dangerBg": "rgb(220, 38, 38)",
+      "badgeColor": "rgb(36, 103, 139)",
+      "badgeBg": "rgb(219, 234, 254)"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "editBg": "rgb(240, 238, 233)",
+      "editColor": "rgb(23, 32, 46)",
+      "dangerBg": "rgb(220, 38, 38)",
+      "badgeColor": "rgb(36, 103, 139)",
+      "badgeBg": "rgb(219, 234, 254)"
+    }
+  ],
+  "noSave": true,
+  "secondaryShadow": "none",
+  "mobileEditOpensAndCancels": true,
+  "section": {
+    "padding": "16px",
+    "background": "rgb(255, 255, 255)",
+    "border": "1px",
+    "radius": "8px"
+  },
+  "modal": {
+    "documentWidth": 390,
+    "client": 390,
+    "footerBottom": 836,
+    "viewport": 844,
+    "bodyScrollable": true,
+    "scrolled": 2781
+  },
+  "escapeReturn": true
+}

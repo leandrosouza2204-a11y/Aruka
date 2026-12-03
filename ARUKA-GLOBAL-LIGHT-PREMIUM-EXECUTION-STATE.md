@@ -1,4 +1,66 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C05
+
+C00_STATUS = COMPLETE
+C01_STATUS = COMPLETE
+C02_STATUS = COMPLETE
+C03_STATUS = COMPLETE
+C04_OPERATOR_VISUAL_APPROVAL = APPROVED
+C04_CHECKPOINT_STATUS = PASS
+C04_CHECKPOINT_COMMIT = 87e1115
+C04_STATUS = COMPLETE
+C05_TECHNICAL_QUALIFICATION = PASS (dirigida, limitações abaixo)
+C05_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+C05_OPERATOR_VISUAL_APPROVAL = PENDING
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+VIS_C05_001_STATUS = PASS (Editar mobile neutro; abertura e cancelamento verificados)
+VIS_C05_002_STATUS = PASS (formulário físico Light, espaçamento e superfície; scroll e rodapé verificados)
+VIS_C05_003_STATUS = PASS (sombra da ação secundária removida)
+VIS_C05_004_STATUS = PASS (badge informativo com token semântico; ação destrutiva preservada)
+FUNC_AVAL_001_STATUS = DEFERRED_FUNCTIONAL_BACKLOG
+FUNC_AVAL_001_ROOT_CAUSE = perfil exibe alunoCadastro.plano diretamente; Avaliações não carrega lista de planos para resolver o identificador
+C05_G0 = PASS (branch feat/global-light-premium, HEAD 87e1115, working tree limpa na retomada; preview iniciado em 127.0.0.1:5181)
+C05_G1 = PASS (reproduzido em 1280×720; nav com 734 px, overflow-y visible, scrollTop permaneceu zero)
+C05_G2 = PASS (nav flexível com min-height 0 e overflow-y auto no desktop)
+C05_G3 = PASS proporcional (Dark/Light, expandida/recolhida, 1920×1080, 1440×900, 1366×768, 1280×720 e 1280×600; Planos pela sidebar, roda emulada e Tab; mobile Mais abre/rola/fecha e quatro larguras sem overflow; 1024 usa navegação horizontal existente)
+C05_G4 = PASS inventário: avaliações e anamneses, busca/filtro, tabela/cards, formulários, detalhes, histórico e fotos; baseline Light/Dark capturada. Funcionalidades ausentes não foram criadas.
+C05_G5 = PASS dirigido: estilos Light, abas, formulário, validação obrigatória, perfil e histórico; valores das linhas equivalentes entre temas.
+C05_G6 = PASS dirigido: formulário dentro da viewport e sem overflow do documento em 320/360/390/430; foco inicial, contenção, Escape e retorno passaram.
+C05_G7 = PASS inventário: Contato configura WhatsApp e e-mail, sem disparo de mensagens, seleção de destinatários, modelos ou histórico; esses itens são NOT_APPLICABLE. Baseline Light/Dark capturada; correção histórica de margem consultada em docs/missions/aruka-post-release-hotfix.md.
+C05_G8_G9 = PASS dirigido: Light, validação de e-mail inválido em memória, dados equivalentes nos temas, 9 larguras e margens com sidebar expandida/recolhida.
+C05_G10_G12 = PASS dirigido: 21 testes de Avaliações, 4 de Contato, 2 de navegação, smoke dos oito módulos pela sidebar e foco/modal em ambos os temas; sem gravação ou envio.
+C05_G13_G14 = PASS dirigido: lint, build, diff check e evidências locais; limitações abaixo.
+C05_G15 = OPERATOR_ACTION_REQUIRED (checkpoint local)
+FUNC_NAV_001_REPRODUCTION_STATUS = REPRODUCED
+FUNC_NAV_001_ROOT_CAUSE = nav sem área flexível rolável dentro da sidebar fixa; overflow-y visible e min-height auto
+FUNC_NAV_001_AFFECTED_THEMES = Dark e Light
+FUNC_NAV_001_AFFECTED_VIEWPORTS = desktop com altura menor que navegação disponível
+FUNC_NAV_001_STATUS = RESOLVED
+FUNC_NAV_001_PUBLICATION_GATE = PASS (somente esta ocorrência; publicação não autorizada)
+FUNC_NAV_001_REGRESSION_ORIGIN = NOT_ESTABLISHED
+PERSISTENCE_QA_STATUS = LIMITATION (isolamento completo não comprovado)
+LOCAL_SYNTHETIC_QA_WRITE_STATUS = NOT_RUN
+EXTERNAL_MESSAGE_SEND_STATUS = NOT_RUN
+REMOTE_UPLOAD_STATUS = NOT_RUN
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+PERMISSIONS_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+PUBLICATION_STATUS = NOT_PUBLISHED
+NEXT_CYCLE = C06 (não autorizado)
+NEXT_CYCLE_AUTHORIZATION = PENDING
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (index.lock: Permission denied; staging não realizado)
+CHECKPOINT_COMMIT = NONE
+
+O operador aprovou visualmente C04 e autorizou C05. FUNC-NAV-001 corrigido e qualificado proporcionalmente; resultados em `reports/global-light-premium/screenshots/c05/`. O menu Mais rolou em 390×600 e abriu Planos. Trackpad e dispositivos físicos não foram testados; a roda foi emulada. A amostra sintética mostra quatro gráficos no estado vazio: a renderização de barras preenchidas não foi demonstrada; cálculos existentes reaproveitados e não alterados. Não foram exercitados todos os protocolos, erros ou combinações de viewport; o QA de acessibilidade não é auditoria WCAG integral. Não houve persistência real, upload remoto ou envio. Teclado virtual e safe areas físicas não foram testados. FUNC-DASH-001 permanece no backlog. Não repetir as tentativas de Docker e não publicar.
+
+Retomada visual: botão Editar mobile usa superfície secundária, formulário físico Light tem espaçamento e superfície neutra clara, e a sombra da ação secundária foi removida. Badges usam token informativo e Excluir permanece destrutivo. QA `polish-results.json`: 320/390 sem overflow, ação Editar abre e fecha sem salvar, scroll interno e rodapé acessíveis, Escape e retorno de foco; Dark amostrado. Contrastes calculados: Editar 14,12:1; badge 5,08:1; Excluir 4,83:1. FUNC-AVAL-001 foi observado em fixture e já existia em `87e1115`; somente o identificador é carregado no módulo e não há nome relacionado disponível. É necessário investigar relação/consulta em trabalho funcional futuro, registrado no backlog; nenhuma causa exclusiva da fixture foi comprovada. A renderização de gráficos preenchidos não foi demonstrada. Os resultados anteriores permanecem reaproveitados; não houve gravação, upload ou envio.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C04
 
 C00_STATUS = COMPLETE
