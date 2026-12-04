@@ -1,0 +1,255 @@
+{
+  "firstMenu": [
+    "Ativar",
+    "Excluir"
+  ],
+  "arrowFocus": true,
+  "escapeFocus": true,
+  "activeMenu": [
+    "Inativar",
+    "Excluir"
+  ],
+  "confirmation": true,
+  "edit": true,
+  "checkboxBefore": false,
+  "checkboxAfter": true,
+  "checkboxAccent": "rgb(133, 97, 31)",
+  "scenarios": {
+    "2": [
+      "R$ 60,00",
+      "R$ 150,00",
+      "-R$ 90,00",
+      "-R$ 120,00/h"
+    ],
+    "5": [
+      "R$ 150,00",
+      "R$ 150,00",
+      "R$ 0,00",
+      "R$ 0,00/h"
+    ],
+    "6": [
+      "R$ 180,00",
+      "R$ 150,00",
+      "R$ 30,00",
+      "R$ 40,00/h"
+    ]
+  },
+  "widths": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "cards": [
+        {
+          "x": 10,
+          "y": 824.4375,
+          "w": 300,
+          "valueWidth": 280,
+          "client": 280,
+          "right": 300,
+          "cardRight": 310
+        },
+        {
+          "x": 10,
+          "y": 902.4375,
+          "w": 300,
+          "valueWidth": 280,
+          "client": 280,
+          "right": 300,
+          "cardRight": 310
+        },
+        {
+          "x": 10,
+          "y": 980.4375,
+          "w": 300,
+          "valueWidth": 280,
+          "client": 280,
+          "right": 300,
+          "cardRight": 310
+        },
+        {
+          "x": 10,
+          "y": 1058.4375,
+          "w": 300,
+          "valueWidth": 280,
+          "client": 280,
+          "right": 300,
+          "cardRight": 310
+        }
+      ],
+      "long": {
+        "scroll": 280,
+        "client": 280
+      }
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "cards": [
+        {
+          "x": 10,
+          "y": 824.4375,
+          "w": 164,
+          "valueWidth": 138,
+          "client": 138,
+          "right": 161,
+          "cardRight": 174
+        },
+        {
+          "x": 186,
+          "y": 824.4375,
+          "w": 164,
+          "valueWidth": 138,
+          "client": 138,
+          "right": 337,
+          "cardRight": 350
+        },
+        {
+          "x": 10,
+          "y": 907.4375,
+          "w": 164,
+          "valueWidth": 138,
+          "client": 138,
+          "right": 161,
+          "cardRight": 174
+        },
+        {
+          "x": 186,
+          "y": 907.4375,
+          "w": 164,
+          "valueWidth": 138,
+          "client": 138,
+          "right": 337,
+          "cardRight": 350
+        }
+      ],
+      "long": {
+        "scroll": 138,
+        "client": 138
+      }
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "cards": [
+        {
+          "x": 12,
+          "y": 826.4375,
+          "w": 177,
+          "valueWidth": 151,
+          "client": 151,
+          "right": 176,
+          "cardRight": 189
+        },
+        {
+          "x": 201,
+          "y": 826.4375,
+          "w": 177,
+          "valueWidth": 151,
+          "client": 151,
+          "right": 365,
+          "cardRight": 378
+        },
+        {
+          "x": 12,
+          "y": 910.4375,
+          "w": 177,
+          "valueWidth": 151,
+          "client": 151,
+          "right": 176,
+          "cardRight": 189
+        },
+        {
+          "x": 201,
+          "y": 910.4375,
+          "w": 177,
+          "valueWidth": 151,
+          "client": 151,
+          "right": 365,
+          "cardRight": 378
+        }
+      ],
+      "long": {
+        "scroll": 151,
+        "client": 151
+      }
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "cards": [
+        {
+          "x": 12,
+          "y": 826.4375,
+          "w": 197,
+          "valueWidth": 171,
+          "client": 171,
+          "right": 196,
+          "cardRight": 209
+        },
+        {
+          "x": 221,
+          "y": 826.4375,
+          "w": 197,
+          "valueWidth": 171,
+          "client": 171,
+          "right": 405,
+          "cardRight": 418
+        },
+        {
+          "x": 12,
+          "y": 912.4375,
+          "w": 197,
+          "valueWidth": 171,
+          "client": 171,
+          "right": 196,
+          "cardRight": 209
+        },
+        {
+          "x": 221,
+          "y": 912.4375,
+          "w": 197,
+          "valueWidth": 171,
+          "client": 171,
+          "right": 405,
+          "cardRight": 418
+        }
+      ],
+      "long": {
+        "scroll": 171,
+        "client": 171
+      }
+    }
+  ],
+  "radios": [
+    {
+      "checked": true,
+      "accent": "rgb(133, 97, 31)"
+    },
+    {
+      "checked": false,
+      "accent": "rgb(133, 97, 31)"
+    },
+    {
+      "checked": false,
+      "accent": "rgb(133, 97, 31)"
+    },
+    {
+      "checked": false,
+      "accent": "rgb(133, 97, 31)"
+    },
+    {
+      "checked": false,
+      "accent": "rgb(133, 97, 31)"
+    }
+  ],
+  "dark": {
+    "theme": "dark",
+    "original": "grid",
+    "light": "none",
+    "profitability": true
+  }
+}

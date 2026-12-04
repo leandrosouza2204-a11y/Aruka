@@ -1,0 +1,266 @@
+{
+  "metrics": [
+    "Receita da sessão\nR$ 120,00",
+    "Repasse\nR$ 150,00",
+    "Receita após repasse\n-R$ 30,00",
+    "Valor por hora\n-R$ 30,00/h"
+  ],
+  "chart": "Comparação dos valores estimados por atendimento\nReceita da sessão\nR$ 120,00\nRepasse\nR$ 150,00\nReceita após repasse\n-R$ 30,00",
+  "metricWidths": [
+    {
+      "width": 1920,
+      "client": 1905,
+      "scroll": 1905,
+      "values": [
+        {
+          "scroll": 265,
+          "client": 265
+        },
+        {
+          "scroll": 265,
+          "client": 265
+        },
+        {
+          "scroll": 265,
+          "client": 265
+        },
+        {
+          "scroll": 265,
+          "client": 265
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "values": [
+        {
+          "scroll": 236,
+          "client": 236
+        },
+        {
+          "scroll": 236,
+          "client": 236
+        },
+        {
+          "scroll": 236,
+          "client": 236
+        },
+        {
+          "scroll": 236,
+          "client": 236
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "client": 1351,
+      "scroll": 1351,
+      "values": [
+        {
+          "scroll": 218,
+          "client": 218
+        },
+        {
+          "scroll": 218,
+          "client": 218
+        },
+        {
+          "scroll": 218,
+          "client": 218
+        },
+        {
+          "scroll": 218,
+          "client": 218
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "client": 1265,
+      "scroll": 1265,
+      "values": [
+        {
+          "scroll": 196,
+          "client": 196
+        },
+        {
+          "scroll": 196,
+          "client": 196
+        },
+        {
+          "scroll": 196,
+          "client": 196
+        },
+        {
+          "scroll": 196,
+          "client": 196
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "client": 1009,
+      "scroll": 1009,
+      "values": [
+        {
+          "scroll": 202,
+          "client": 202
+        },
+        {
+          "scroll": 202,
+          "client": 202
+        },
+        {
+          "scroll": 202,
+          "client": 202
+        },
+        {
+          "scroll": 202,
+          "client": 202
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "client": 753,
+      "scroll": 753,
+      "values": [
+        {
+          "scroll": 201,
+          "client": 201
+        },
+        {
+          "scroll": 201,
+          "client": 201
+        },
+        {
+          "scroll": 201,
+          "client": 201
+        },
+        {
+          "scroll": 201,
+          "client": 201
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "values": [
+        {
+          "scroll": 177,
+          "client": 177
+        },
+        {
+          "scroll": 177,
+          "client": 177
+        },
+        {
+          "scroll": 177,
+          "client": 177
+        },
+        {
+          "scroll": 177,
+          "client": 177
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "values": [
+        {
+          "scroll": 346,
+          "client": 346
+        },
+        {
+          "scroll": 346,
+          "client": 346
+        },
+        {
+          "scroll": 346,
+          "client": 346
+        },
+        {
+          "scroll": 346,
+          "client": 346
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "values": [
+        {
+          "scroll": 320,
+          "client": 320
+        },
+        {
+          "scroll": 320,
+          "client": 320
+        },
+        {
+          "scroll": 320,
+          "client": 320
+        },
+        {
+          "scroll": 320,
+          "client": 320
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "values": [
+        {
+          "scroll": 280,
+          "client": 280
+        },
+        {
+          "scroll": 280,
+          "client": 280
+        },
+        {
+          "scroll": 280,
+          "client": 280
+        },
+        {
+          "scroll": 280,
+          "client": 280
+        }
+      ]
+    }
+  ],
+  "locationFocus": true,
+  "locationModalBounds": {
+    "left": 0,
+    "right": 390,
+    "width": 390
+  },
+  "planFocus": true,
+  "planModalBounds": {
+    "left": 0,
+    "right": 390,
+    "width": 390
+  },
+  "validation": "Informe o nome do plano.",
+  "escape": true,
+  "editDefaults": [
+    "Ciclo 04 Plano QA 1796179510632",
+    "6",
+    "600",
+    "inativo",
+    "on",
+    "3",
+    "200",
+    "1",
+    "Plano sintético do Ciclo 04"
+  ]
+}

@@ -1,4 +1,64 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C07
+
+C06_STATUS = COMPLETE
+C06_TECHNICAL_QUALIFICATION = PASS
+C06_OPERATOR_VISUAL_APPROVAL = APPROVED
+C06_CHECKPOINT_STATUS = PASS
+C06_CHECKPOINT_COMMIT = 8b5370131da7d55e5178554f97d8609a1f60306b
+C07_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+C07_TECHNICAL_QUALIFICATION = PASS (QA dirigido, limitações abaixo)
+C07_OPERATOR_VISUAL_APPROVAL = PENDING
+C07_OPERATOR_APPROVAL_STATUS = PENDING (revisão estética favorável não é aprovação definitiva)
+C07_VISUAL_REFINEMENT_STATUS = REVIEWED_FAVORABLY
+PROFITABILITY_RENDER_CONSISTENCY_STATUS = PASS (sequência 6 → 2 → 5 → 6 em Light e Dark; indicadores, gráfico e memória)
+PROFITABILITY_ROOT_CAUSE = QA_DOM_MUTATION (medição substituiu nó de texto controlado pelo React; divergência reproduzida; script usa sonda separada e condição de estabilização)
+C08_STATUS = NOT_STARTED (aguarda checkpoint e aprovação explícita C07)
+NEXT_CYCLE_AUTHORIZATION_C07 = APPROVED
+C07_G0 = PASS (branch e checkpoint confirmados, árvore limpa antes do registro, aprovação explícita do operador)
+C07_G1 = PASS (baseline sintética Dark/Light desktop/mobile, seis áreas e 10 planos, incluindo plano de valor zero; dados e defaults em reports/global-light-premium/screenshots/c07/baseline-results.json)
+C07_G2_G3 = PASS (folha Light específica aplicada; nenhuma lógica ou consulta alterada)
+C07_G4 = PASS dirigido (dez larguras, indicadores preenchidos, modais a 390, foco, Tab, Escape, retorno e sidebar recolhida)
+C07_G5 = PASS dirigido (valores, seis áreas, dez planos, defaults, Dark e smoke de seis módulos)
+C07_G6 = PASS para evidências e verificações; checkpoint sujeito a permissão local
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+PLANS_MOBILE_ACTIONS_STATUS = PASS (menu Light, ativar/inativar conforme estado, edição e exclusão canceladas)
+PROFITABILITY_MOBILE_GRID_STATUS = PASS (320 uma coluna; 360/390/430 duas colunas, valores longos e resultados positivo, negativo e zero)
+FORM_SELECTION_CONTROLS_STATUS = PASS (checkbox e radio nativos; accent Light calculado 5,63:1 sobre branco)
+ACCESSIBILITY_DELTA_STATUS = PASS dirigido (setas, Escape, retorno de foco e controles nativos; não é auditoria integral)
+INTELLIGENT_MANAGEMENT_VISUAL_STATUS = PASS
+INTELLIGENT_MANAGEMENT_EQUIVALENCE_STATUS = PASS (escopo sintético registrado)
+PLANS_VISUAL_STATUS = PASS
+PLANS_FUNCTIONAL_EQUIVALENCE_STATUS = PASS (dez planos, defaults e validação dirigida)
+MONETARY_VALUE_INTEGRITY_STATUS = PASS (valores e indicadores observados)
+CHART_STATUS = PASS (gráfico existente com resultado positivo e negativo)
+RESPONSIVENESS_STATUS = PASS (dirigido)
+ACCESSIBILITY_QA_STATUS = PASS (dirigido; não é auditoria WCAG integral)
+DARK_REGRESSION_STATUS = PASS (dirigido)
+CROSS_MODULE_REGRESSION_STATUS = PASS
+BUSINESS_LOGIC_CHANGE_STATUS = NONE
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (tentativa de index.lock registrada no relatório final)
+CHECKPOINT_COMMIT = NONE
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+PUBLICATION_STATUS = NOT_PUBLISHED
+ADDITIONAL_RECURRING_COST = R$ 0,00
+
+O operador aprovou visualmente C06 e autorizou C07. Para avaliação integrada C10, registrar sem bloquear: distribuição 4+1 dos indicadores financeiros em 1280 px e experiência de rolagem horizontal da tabela em resoluções intermediárias. As limitações de QA e persistência do C06 permanecem válidas; não reabrir o ciclo.
+
+C07: `src/theme/managementPlansLightPremium.css`, importada em `src/main.jsx`, limita a apresentação aos módulos e diálogos Light. Baseline e candidato coincidiram para dados e controles registrados nas seis áreas, dez planos e defaults. Formulários foram abertos e cancelados sem gravação, com validação obrigatória, foco inicial, Escape, retorno e contenção de Tab no formulário de planos. Comparador e gráfico de rentabilidade com valores positivos e negativos foram exercitados; métricas foram medidas nas dez larguras. Smoke via sidebar passou em Dashboard, Alunos, Agenda, Financeiro, Gestão e Planos. Build, lint e diff check passaram. Evidências em `reports/global-light-premium/screenshots/c07/index.html`.
+
+Limitações: dispositivo físico, teclado virtual, safe area física e trackpad não testados; verificações de acessibilidade, Dark, estados e valores são dirigidas, não auditoria integral. Isolamento completo do backend não comprovado; nenhuma gravação de negócio foi executada. Os testes anteriores de C06 foram reaproveitados sem repetição. Aguardar aprovação visual C07 antes de C08.
+
+Refinamento final C07: cards mobile Light usam o menu acessível existente para ações secundárias, preservando os handlers e confirmação; Dark mantém os controles anteriores. Indicadores de rentabilidade usam duas colunas quando há espaço e uma em 320 px. Checkbox e radios mantêm controles nativos com cor Light delimitada aos módulos. Comparados cenários sintéticos positivos, negativos e zero; medidos valores e overflow em 320/360/390/430, incluindo texto monetário longo simulado. Testados menu por setas e Escape, foco restaurado, edição e exclusão canceladas, seleção de checkbox e radio, e smoke Dark. Nenhuma gravação foi feita. Evidências anteriores reaproveitadas e capturas novas no índice C07. A direção visual foi aprovada para refinamento; aprovação definitiva permanece pendente.
+
+Consistência final C07: a captura negativa anterior exibia receita de 6 alunos com gráfico de 2 porque o próprio teste substituía e restaurava `textContent` de um nó controlado pelo React para medir texto longo, rompendo a atualização visual desse nó. A divergência foi reproduzida com essa manipulação; sem ela, indicadores, gráfico e memória corresponderam aos valores esperados nas quatro transições em Light e Dark. O teste usa agora sonda separada e condição explícita de correspondência antes da captura, atualizada em `refined-profitability-negative.png`. Não houve mudança de cálculo ou componente de produto. Resultados em `consistency-results.json`. C07 permanece aguardando checkpoint local e aprovação explícita; C08 não iniciado.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C06
 
 C00_STATUS = COMPLETE

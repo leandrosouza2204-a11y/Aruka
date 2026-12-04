@@ -1,0 +1,294 @@
+{
+  "light": [
+    {
+      "input": "6",
+      "metrics": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00",
+        "R$ 40,00/h"
+      ],
+      "chart": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 180,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "R$ 30,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "R$ 40,00/h"
+        }
+      ]
+    },
+    {
+      "input": "2",
+      "metrics": [
+        "R$ 60,00",
+        "R$ 150,00",
+        "-R$ 90,00",
+        "-R$ 120,00/h"
+      ],
+      "chart": [
+        "R$ 60,00",
+        "R$ 150,00",
+        "-R$ 90,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 60,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "-R$ 90,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "-R$ 120,00/h"
+        }
+      ]
+    },
+    {
+      "input": "5",
+      "metrics": [
+        "R$ 150,00",
+        "R$ 150,00",
+        "R$ 0,00",
+        "R$ 0,00/h"
+      ],
+      "chart": [
+        "R$ 150,00",
+        "R$ 150,00",
+        "R$ 0,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "R$ 0,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "R$ 0,00/h"
+        }
+      ]
+    },
+    {
+      "input": "6",
+      "metrics": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00",
+        "R$ 40,00/h"
+      ],
+      "chart": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 180,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "R$ 30,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "R$ 40,00/h"
+        }
+      ]
+    }
+  ],
+  "mutationReproduction": {
+    "input": "2",
+    "metrics": [
+      "R$ 180,00",
+      "R$ 150,00",
+      "-R$ 90,00",
+      "-R$ 120,00/h"
+    ],
+    "chart": [
+      "R$ 60,00",
+      "R$ 150,00",
+      "-R$ 90,00"
+    ],
+    "breakdown": [
+      {
+        "label": "Receita da sessão",
+        "value": "R$ 60,00"
+      },
+      {
+        "label": "Repasse de QA - Local Repasse Fixo",
+        "value": "R$ 150,00"
+      },
+      {
+        "label": "Receita após repasse",
+        "value": "-R$ 90,00"
+      },
+      {
+        "label": "Valor líquido por hora",
+        "value": "-R$ 120,00/h"
+      }
+    ]
+  },
+  "dark": [
+    {
+      "input": "6",
+      "metrics": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00",
+        "R$ 40,00/h"
+      ],
+      "chart": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 180,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "R$ 30,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "R$ 40,00/h"
+        }
+      ]
+    },
+    {
+      "input": "2",
+      "metrics": [
+        "R$ 60,00",
+        "R$ 150,00",
+        "-R$ 90,00",
+        "-R$ 120,00/h"
+      ],
+      "chart": [
+        "R$ 60,00",
+        "R$ 150,00",
+        "-R$ 90,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 60,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "-R$ 90,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "-R$ 120,00/h"
+        }
+      ]
+    },
+    {
+      "input": "5",
+      "metrics": [
+        "R$ 150,00",
+        "R$ 150,00",
+        "R$ 0,00",
+        "R$ 0,00/h"
+      ],
+      "chart": [
+        "R$ 150,00",
+        "R$ 150,00",
+        "R$ 0,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "R$ 0,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "R$ 0,00/h"
+        }
+      ]
+    },
+    {
+      "input": "6",
+      "metrics": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00",
+        "R$ 40,00/h"
+      ],
+      "chart": [
+        "R$ 180,00",
+        "R$ 150,00",
+        "R$ 30,00"
+      ],
+      "breakdown": [
+        {
+          "label": "Receita da sessão",
+          "value": "R$ 180,00"
+        },
+        {
+          "label": "Repasse de QA - Local Repasse Fixo",
+          "value": "R$ 150,00"
+        },
+        {
+          "label": "Receita após repasse",
+          "value": "R$ 30,00"
+        },
+        {
+          "label": "Valor líquido por hora",
+          "value": "R$ 40,00/h"
+        }
+      ]
+    }
+  ]
+}
