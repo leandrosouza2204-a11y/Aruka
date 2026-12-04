@@ -1,4 +1,10 @@
 # ARUKA — Global Light Premium
+## Estado vigente — C09
+
+C08 aprovado pelo operador e concluído no checkpoint `30d40338ef849022cdeed29e2fa6129199fae992`. C09 autorizado para autenticação e segurança com escopo visual; sessão admin real, permissões e filtros administrativos reais permanecem pendentes para C10.
+
+C09 aplica estilos Light às superfícies existentes de autenticação e senha sem alterar lógica ou guards. A qualificação dirigida e as limitações — sem gravação de senha, e-mail real, token de convite, reabertura PWA ou expiração real — estão no execution state e em `reports/global-light-premium/screenshots/c09/`. Aguarda aprovação visual do operador.
+
 ## Estado vigente — C06
 
 C05 aprovado pelo operador e concluído no checkpoint `1f9b82e`. C06 autorizado para a identidade Light do Financeiro, sem mudanças de cálculos, consultas ou persistência. FUNC-NAV-001 permanece resolvido; FUNC-DASH-001 e FUNC-AVAL-001 permanecem no backlog. C07 e publicação não estão autorizados.
@@ -91,3 +97,6 @@ Fechamento: operador aprovou visualmente C07 e autorizou C08; checkpoint confirm
 O operador aprovou C06 e confirmou o checkpoint `8b5370131da7d55e5178554f97d8609a1f60306b`. C07 aplica estilos Light restritos aos dois módulos; os dados e as regras permanecem inalterados. Evidências, testes dirigidos e limitações em `reports/global-light-premium/screenshots/c07/` e no estado de execução. A distribuição financeira 4+1 em 1280 px e a rolagem horizontal em larguras intermediárias seguem como observações não bloqueantes para C10.
 Refinamento final: menu de ações nos cards Light de planos, grade responsiva de rentabilidade e seleção nativa com cor Light; resultados e evidências dirigidos permanecem no índice C07. A aprovação visual definitiva continua pendente.
 Consistência da rentabilidade: a divergência na imagem negativa foi reproduzida como efeito da mutação de um nó React pelo roteiro de medição, e não observada no fluxo normal testado em Light e Dark. O roteiro e a evidência foram corrigidos. C08 aguarda checkpoint C07 e aprovação explícita do operador.
+
+
+C09 ? refinamento final: links legais Light acess?veis, tradu??o de credenciais inv?lidas restrita ? apresenta??o e QA dirigido da navega??o, sidebar, mobile e Dark. A aus?ncia transit?ria da Agenda foi observada antes do carregamento do perfil sint?tico e cessou ap?s esse carregamento. Evid?ncias: `reports/global-light-premium/screenshots/c09/index.html`. Qualifica??o PASS_WITH_LIMITATIONS; checkpoint local e aprova??o visual do operador pendentes. Limita??es de C08/C09 preservadas para C10.

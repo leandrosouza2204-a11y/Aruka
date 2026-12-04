@@ -1,4 +1,71 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C09
+
+C08_STATUS = COMPLETE
+C08_VISUAL_APPROVAL = APPROVED
+C08_TECHNICAL_QUALIFICATION = PASS_WITH_LIMITATIONS
+C08_CHECKPOINT_COMMIT = 30d40338ef849022cdeed29e2fa6129199fae992
+C08_TABLE_CONTAINMENT_STATUS = PASS (QA dirigido em Light, fixture sintética)
+ADMIN_REAL_SESSION_QA_STATUS = NOT_VALIDATED
+PERMISSIONS_EQUIVALENCE_STATUS = PARTIAL
+ADMIN_REAL_LOG_FILTER_QA_STATUS = NOT_VALIDATED
+C09_EXECUTION_AUTHORIZATION = AUTHORIZED
+C09_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+C09_TECHNICAL_QUALIFICATION = PENDING_DELTA_QA (qualificação anterior preservada)
+C09_OPERATOR_VISUAL_APPROVAL = PENDING
+C09_G0 = PASS (checkpoint C08 e aprovação explícita confirmados; árvore limpa antes deste registro)
+C09_G1 = PASS dirigido (login, cadastro e recuperação existentes; alteração de senha autenticada; estados de convite e recuperação dependem de guards existentes; baseline local em screenshots/c09)
+C09_G2 = PASS (folha Light específica e classes de escopo visual; sem alteração de guards ou lógica)
+C09_G3 = PASS dirigido (sete larguras, labels/autocomplete, visibilidade de senha, ordem Tab e contraste calculado)
+C09_G4 = PASS dirigido (login válido/inválido local, uma requisição, reload, logout e redirecionamento de rota protegida)
+C09_G5 = PASS dirigido (Dark representativo, 33 testes existentes e smoke de seis módulos)
+C09_G6 = PASS para evidências; checkpoint sujeito à permissão local
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+LEGAL_LINKS_STATUS = PASS (Light, contraste 5,63:1, sublinhado e foco)
+AUTH_ERROR_LOCALIZATION_STATUS = PASS (c?digo invalid_credentials; demais erros preservados)
+GLOBAL_NAVIGATION_EQUIVALENCE_STATUS = PASS (mesmo perfil sint?tico ativo; Dashboard e altera??o de senha)
+AGENDA_VISIBILITY_ROOT_CAUSE = PROFILE_LOADING_CAPTURE_TIMING (ausente antes e presente ap?s carregamento ass?ncrono; n?o ? altera??o de permiss?es)
+EXPANDED_SIDEBAR_STATUS = PASS (1366/1440; em 1024 navega??o superior)
+COLLAPSED_SIDEBAR_STATUS = PASS (1366/1440; em 1024 controle oculto, n?o aplic?vel)
+MOBILE_FORM_ACCESSIBILITY_STATUS = PASS dirigido (320/390, rolagem; sem dispositivo f?sico)
+AUTH_VISUAL_STATUS = PASS (login, cadastro, recuperação e formulários de senha existentes)
+SECURITY_STATES_VISUAL_STATUS = PARTIAL (link de recuperação inválido exercitado; pendente/bloqueado não reproduzidos)
+LOGIN_QA_STATUS = PASS (válido/inválido em conta sintética local)
+SESSION_PERSISTENCE_STATUS = PASS (reload autenticado no navegador)
+DUPLICATE_LOGIN_REGRESSION_STATUS = PASS (uma requisição password-grant observada)
+PASSWORD_RECOVERY_QA_STATUS = PARTIAL (interface e link inválido; sem envio de e-mail ou token real)
+PASSWORD_CHANGE_QA_STATUS = PARTIAL (campos, rótulos e visibilidade; nenhuma senha alterada)
+PWA_SESSION_QA_STATUS = NOT_VALIDATED (reabertura real não testada)
+AUTHORIZATION_REGRESSION_STATUS = PASS dirigido (rota protegida sem sessão e testes de guarda)
+ACCESSIBILITY_STATUS = PASS dirigido (não é auditoria WCAG integral)
+RESPONSIVENESS_STATUS = PASS dirigido (320/360/390/430/768/1024/1440 em login e alteração de senha)
+DARK_REGRESSION_STATUS = PASS dirigido (login, erro e alteração de senha)
+CROSS_MODULE_STATUS = PASS (Dashboard, Alunos, Agenda, Financeiro, Gestão e Planos)
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+AUTHENTICATION_LOGIC_CHANGE_STATUS = NONE
+SECURITY_POLICY_CHANGE_STATUS = NONE
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (git add C09 anterior falhou ao criar index.lock: Permission denied; sem nova tentativa nesta retomada)
+CHECKPOINT_COMMIT = NONE
+MISSION_STATUS = IN_PROGRESS
+DISK_FREE_SPACE_STATUS = PASS (3,88 GB no início; 3,86 GB após verificações)
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+PERMISSIONS_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+PUBLICATION_STATUS = NOT_PUBLISHED
+
+Operador aprovou C08 e autorizou C09. Limitações de sessão admin, filtros reais e permissões permanecem para C10; fixtures interceptadas e consulta com service role não substituem autenticação real.
+
+Refinamento final: links legais Light usam destaque acess?vel e sublinhado; erro invalid_credentials ? traduzido somente na apresenta??o. A mesma conta sint?tica apresentou Agenda ausente imediatamente ap?s a montagem e presente ap?s o carregamento ass?ncrono em Dashboard e altera??o de senha. N?o houve altera??o de autoriza??o. QA dirigido cobriu sidebar, mobile e Dark; `refinement-results.json` registra medidas. Sete testes afetados passaram; os 33 testes anteriores foram reaproveitados sem recontagem.
+
+C09 aplica `src/theme/authenticationLightPremium.css`, importada em `src/main.jsx`, aos componentes existentes Light; páginas de recuperação, convite e acesso pendente receberam apenas classes de escopo visual. Nenhum guard, política ou serviço de autenticação foi modificado. QA local com conta sintética confirmou login válido e inválido, uma requisição de senha, reload autenticado, logout, redirecionamento sem sessão e link de recuperação inválido. Formulários de primeiro acesso e redefinição foram abertos com sessão local existente, sem token específico e sem salvar; nenhum e-mail foi enviado. Login e alteração de senha foram medidos em sete larguras; labels, autocomplete, controle de visibilidade, sequência Tab e erro Dark foram verificados. Contrastes calculados Light: ação 6,38:1, destaque 5,63:1 e erro 6,51:1. Passaram 33 testes existentes e smoke de seis módulos. A baseline da senha foi reconstruída com a folha C09 temporariamente desabilitada no navegador, após a captura inicial ter ocorrido durante transição da sidebar. Evidências em `reports/global-light-premium/screenshots/c09/`.
+
+Limitações C09: nenhuma alteração de senha, e-mail de recuperação ou token real de convite foi executado; reabertura real da PWA, expiração real de token, estados pendente/bloqueado, teclado virtual, safe area física e dispositivos físicos não foram validados. A mensagem do backend local para credenciais inválidas é exibida em inglês, comportamento preexistente não alterado. Aguardar aprovação visual C09; não iniciar C10.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C08
 
 C07_STATUS = COMPLETE

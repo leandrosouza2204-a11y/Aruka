@@ -1,0 +1,31 @@
+/* C09: opt-in Light presentation for existing authentication surfaces. */
+body[data-theme="light"] :is(.professional-auth-page,.auth-security-page) { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) { background:var(--lp-surface)!important; border:1px solid var(--lp-border)!important; box-shadow:none!important; color:var(--lp-text); }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) :is(label > span,.professional-auth-brand p,.app-muted) { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) :is(input:not([aria-invalid="true"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; min-width:0; }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) button[type="submit"] { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; min-height:44px; }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) button[type="button"] { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) :is(button,input,a):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) .legal-footer a { color:var(--lp-accent-text)!important; text-decoration:underline!important; text-underline-offset:2px; }
+body[data-theme="light"] .professional-auth-card .professional-auth-error { color:var(--lp-danger)!important; }
+body[data-theme="light"] .professional-auth-card .professional-auth-success { color:var(--lp-success)!important; }
+body[data-theme="light"] .professional-auth-card button:disabled { opacity:.6; }
+body[data-theme="light"] .professional-account-page { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] .professional-account-page .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text)!important; min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] .professional-account-page .page-hero::before { display:none; }
+body[data-theme="light"] .professional-account-page .page-hero h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] .professional-account-page .page-hero p { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .professional-account-page .page-hero-eyebrow { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .professional-account-page .professional-password-panel { background:var(--lp-surface)!important; border:1px solid var(--lp-border)!important; box-shadow:none!important; }
+body[data-theme="light"] .professional-password-form input:not([aria-invalid="true"]) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .professional-password-form .professional-password-requirements { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; }
+body[data-theme="light"] .professional-password-form .password-visibility { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .professional-password-form .app-button-primary { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .professional-password-form :is(input,button):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] .auth-security-card h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] .auth-security-card .auth-security-eyebrow { color:var(--lp-accent-text)!important; }
+@media(max-width:640px) {
+  body[data-theme="light"] :is(.professional-auth-page,.auth-security-page) { padding:16px!important; }
+  body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) { padding:20px!important; max-width:100%; }
+  body[data-theme="light"] .professional-account-page .page-hero { padding:14px; margin-bottom:10px; }
+}

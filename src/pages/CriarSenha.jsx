@@ -4,12 +4,12 @@ import FooterLegal from "../components/FooterLegal";
 
 function CriarSenha() {
   return (
-    <div style={pagina}>
-      <main style={card}>
+    <div className="auth-security-page" style={pagina}>
+      <main className="auth-security-card" style={card}>
         <BrandLogo variant="full" size="md" />
 
         <div style={topo}>
-          <span style={etiqueta}>Primeiro acesso</span>
+          <span className="auth-security-eyebrow" style={etiqueta}>Primeiro acesso</span>
           <h1 style={titulo}>Crie sua senha de acesso</h1>
           <p style={descricao}>
             Use esta tela quando acessar pelo convite enviado por e-mail. Como o

@@ -1,0 +1,21 @@
+{
+  "cycle": "C09",
+  "status": "AWAITING_OPERATOR_VISUAL_APPROVAL",
+  "technicalQualification": "PASS_WITH_LIMITATIONS: directed visual and local authentication coverage",
+  "implementation": "Light-only scoped styles and presentation-only translation of structured invalid_credentials; no guards, permissions, tokens or backend changes.",
+  "localAuth": "PASS directed: valid and invalid login, one password-grant request, authenticated reload, logout, unauthenticated protected-route redirect and invalid recovery-link state; synthetic local account.",
+  "passwordFlows": "PARTIAL: recovery mode, reset/invite forms with existing local session, labels, autocomplete and visibility control inspected. No email, recovery token, invitation or password update executed.",
+  "responsive": "PASS directed: login and authenticated password-change document overflow checked at 320, 360, 390, 430, 768, 1024 and 1440 px; no physical device or nonzero safe-area test.",
+  "accessibility": "PASS directed: password field labels/autocomplete, password visibility, login Tab order and role=alert; calculated Light contrasts action 6.38:1, accent 5.63:1, error 6.51:1. Not a full WCAG audit.",
+  "dark": "PASS directed: login, login error and password-change captures; no Dark CSS changed.",
+  "crossModule": "PASS directed: Dashboard, Alunos, Agenda, Financeiro, Gestão Inteligente and Planos; see cross-module-results.json.",
+  "checkpoint": "OPERATOR_ACTION_REQUIRED: git add failed to create worktree index.lock (Permission denied); no C09 checkpoint commit created.",
+  "tests": "7 affected tests passed; 33 earlier tests reused without recounting. Lint, build and diff check passed.",
+  "limitations": [
+    "No actual PWA reopen, expired-token flow, physical Android/iOS, virtual keyboard or nonzero safe area tested.",
+    "No password write, recovery email or real invite token tested; access pending/suspended/blocked was not reproduced in this cycle.",
+    "C08 real administrator session, permissions matrix and real log filters remain pending for C10."
+  ],
+  "publication": "NOT_PUBLISHED",
+  "refinement": "PASS directed: accessible Light legal links, localized invalid credentials, same-profile navigation after asynchronous loading, 1024 top navigation and expanded/collapsed sidebar at 1366/1440, mobile and Dark. See refinement-results.json."
+}

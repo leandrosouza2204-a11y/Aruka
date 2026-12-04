@@ -18,6 +18,7 @@ import "./theme/contactLightPremium.css";
 import "./theme/financeLightPremium.css";
 import "./theme/managementPlansLightPremium.css";
 import "./theme/administrationLightPremium.css";
+import "./theme/authenticationLightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

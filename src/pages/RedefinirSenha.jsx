@@ -4,12 +4,12 @@ import RedefinirSenhaForm from "../components/RedefinirSenhaForm";
 
 function RedefinirSenha() {
   return (
-    <div style={pagina}>
-      <main style={card}>
+    <div className="auth-security-page" style={pagina}>
+      <main className="auth-security-card" style={card}>
         <BrandLogo variant="full" size="md" />
 
         <div style={topo}>
-          <span style={etiqueta}>Recuperação de senha</span>
+          <span className="auth-security-eyebrow" style={etiqueta}>Recuperação de senha</span>
           <h1 style={titulo}>Redefina sua senha</h1>
           <p style={descricao}>Informe uma nova senha para voltar a acessar sua conta.</p>
         </div>

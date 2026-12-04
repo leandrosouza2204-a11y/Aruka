@@ -1,0 +1,14 @@
+{
+  "theme": "dark",
+  "keyboardOrder": [
+    {
+      "type": "password",
+      "label": null
+    },
+    {
+      "type": "button",
+      "label": "Mostrar senha"
+    }
+  ],
+  "errorRole": "alert"
+}

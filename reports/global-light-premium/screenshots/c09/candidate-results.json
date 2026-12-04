@@ -1,0 +1,116 @@
+{
+  "widths": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "left": 16,
+      "right": 304
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "left": 16,
+      "right": 344
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "left": 16,
+      "right": 414
+    },
+    {
+      "width": 768,
+      "client": 768,
+      "scroll": 768,
+      "left": 14,
+      "right": 444
+    },
+    {
+      "width": 1024,
+      "client": 1024,
+      "scroll": 1024,
+      "left": 14,
+      "right": 444
+    },
+    {
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "left": 505,
+      "right": 935
+    }
+  ],
+  "invalidLogin": true,
+  "validLogin": true,
+  "loginRequests": 1,
+  "authReload": true,
+  "passwordLabels": [
+    {
+      "type": "password",
+      "autocomplete": "current-password",
+      "labels": 1
+    },
+    {
+      "type": "password",
+      "autocomplete": "new-password",
+      "labels": 1
+    },
+    {
+      "type": "password",
+      "autocomplete": "new-password",
+      "labels": 1
+    }
+  ],
+  "visibility": true,
+  "passwordWidths": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "width": 768,
+      "client": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1024,
+      "client": 1024,
+      "scroll": 1024
+    },
+    {
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440
+    }
+  ],
+  "passwordGuardViews": "existing local session; no recovery/invite token or password update",
+  "logout": true,
+  "protectedRedirect": true,
+  "invalidRecovery": true
+}
