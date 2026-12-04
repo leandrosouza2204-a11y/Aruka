@@ -134,7 +134,7 @@ function AdminUsuarioModal({ usuario, onClose, onSave, salvando, erroExterno }) 
       <div className="admin-form-section" style={secao}>
         <h3 style={secaoTitulo}>Assinatura</h3>
         <p style={secaoTexto}>
-          Registre a situacao comercial depois da confirmacao externa. O Aruka nao
+          Registre a situação comercial depois da confirmação externa. O Aruka não
           processa pagamento automaticamente neste fluxo.
         </p>
         <div className="admin-modal-grid" style={grid}>
@@ -194,7 +194,7 @@ function AdminUsuarioModal({ usuario, onClose, onSave, salvando, erroExterno }) 
               checked={Boolean(form.cancelAtPeriodEnd)}
               onChange={(e) => atualizar("cancelAtPeriodEnd", e.target.checked)}
             />
-            <span>Cancelar ao fim do periodo atual</span>
+            <span>Cancelar ao fim do período atual</span>
           </label>
         </div>
       </div>

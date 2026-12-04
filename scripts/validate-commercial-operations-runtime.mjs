@@ -70,7 +70,7 @@ function assertStaticRuntimeContract() {
     status: "ativo",
   });
 
-  if (!adminPage.includes("Operacao comercial")) {
+  if (!adminPage.includes("Operação comercial")) {
     throw new Error("ADMIN_COMMERCIAL_ROUTE_COPY_MISSING");
   }
   if (!adminService.includes("admin_listar_usuarios")) {

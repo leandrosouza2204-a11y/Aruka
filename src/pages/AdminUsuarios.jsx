@@ -371,7 +371,7 @@ function AdminUsuarios() {
               >
                 {COMMERCIAL_FILTERS.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.label}
+                    {acentuarTextoComercial(item.label)}
                   </option>
                 ))}
               </select>
@@ -389,11 +389,11 @@ function AdminUsuarios() {
                   <th style={th}>Profissional</th>
                   <th style={th}>Estado comercial</th>
                   <th style={th}>Assinatura</th>
-                  <th style={th}>Atencao</th>
+                  <th style={th}>Atenção</th>
                   <th style={th}>Criado em</th>
-                  <th style={th}>Inicio</th>
+                  <th style={th}>Início</th>
                   <th style={th}>Vencimento</th>
-                  <th style={th}>Acoes</th>
+                  <th style={th}>Ações</th>
                 </tr>
               </thead>
 
@@ -522,7 +522,7 @@ function UsuarioLinha({
       </td>
       <td style={td}>
         <span className={classeBadgeComercial(estado.commercialStatus)}>
-          {estado.commercialLabel}
+          {acentuarTextoComercial(estado.commercialLabel)}
         </span>
         <span style={email}>{estado.accessLabel}</span>
       </td>
@@ -532,7 +532,7 @@ function UsuarioLinha({
       </td>
       <td style={td}>
         <span className={classeBadgeAtencao(estado.attentionTone)}>
-          {estado.attentionLabel}
+          {acentuarTextoComercial(estado.attentionLabel)}
         </span>
       </td>
       <td style={td}>{formatarData(usuario.createdAt?.split("T")[0])}</td>
@@ -597,14 +597,14 @@ function UsuarioLinha({
             <TableActionItem onClick={() => onLifecycle(usuario, "mark_paid", "Registrar pagamento confirmado?", "Registra pagamento confirmado externamente e libera novo ciclo mensal.", "Registrar pagamento", "Pagamento externo registrado.")} disabled={salvando} variant="success">
               Registrar pagamento confirmado externamente
             </TableActionItem>
-            <TableActionItem onClick={() => onLifecycle(usuario, "extend_grace", "Estender tolerancia?", "Estende o periodo de tolerancia por 7 dias corridos.", "Estender tolerancia", "Periodo de tolerancia estendido.")} disabled={salvando}>
-              Estender periodo de tolerancia
+            <TableActionItem onClick={() => onLifecycle(usuario, "extend_grace", "Estender tolerância?", "Estende o período de tolerância por 7 dias corridos.", "Estender tolerância", "Período de tolerância estendido.")} disabled={salvando}>
+              Estender período de tolerância
             </TableActionItem>
             <TableActionItem onClick={() => onLifecycle(usuario, "suspend_subscription", "Suspender acesso profissional?", "Suspende o acesso do profissional sem alterar acesso dos alunos.", "Suspender acesso", "Assinatura suspensa.")} disabled={salvando} variant="danger">
               Suspender acesso profissional
             </TableActionItem>
-            <TableActionItem onClick={() => onLifecycle(usuario, "schedule_cancellation", "Cancelar ao fim do periodo?", "Agenda o cancelamento para o fim do periodo atual sem apagar dados.", "Agendar cancelamento", "Cancelamento ao fim do periodo agendado.")} disabled={salvando}>
-              Cancelar ao fim do periodo
+            <TableActionItem onClick={() => onLifecycle(usuario, "schedule_cancellation", "Cancelar ao fim do período?", "Agenda o cancelamento para o fim do período atual sem apagar dados.", "Agendar cancelamento", "Cancelamento ao fim do período agendado.")} disabled={salvando}>
+              Cancelar ao fim do período
             </TableActionItem>
             <TableActionItem onClick={() => onLifecycle(usuario, "cancel_now", "Cancelar agora?", "Cancela a assinatura imediatamente sem apagar dados ou suspender alunos automaticamente.", "Cancelar agora", "Assinatura cancelada agora.")} disabled={salvando} variant="danger">
               Cancelar agora
@@ -645,7 +645,7 @@ function UsuarioCard({
           <strong className="card-value card-title">{usuario.nome || "Sem nome"}</strong>
         </div>
         <span className={classeBadgeComercial(estado.commercialStatus)}>
-          {estado.commercialLabel}
+          {acentuarTextoComercial(estado.commercialLabel)}
         </span>
       </div>
 
@@ -662,7 +662,7 @@ function UsuarioCard({
       <div className="card-row">
         <span className="card-label">Atenção</span>
         <span className={classeBadgeAtencao(estado.attentionTone)}>
-          {estado.attentionLabel}
+          {acentuarTextoComercial(estado.attentionLabel)}
         </span>
       </div>
       <div className="card-row">
@@ -737,14 +737,14 @@ function UsuarioCard({
           <TableActionItem onClick={() => onLifecycle(usuario, "mark_paid", "Registrar pagamento confirmado?", "Registra pagamento confirmado externamente e libera novo ciclo mensal.", "Registrar pagamento", "Pagamento externo registrado.")} disabled={salvando} variant="success">
             Registrar pagamento confirmado externamente
           </TableActionItem>
-          <TableActionItem onClick={() => onLifecycle(usuario, "extend_grace", "Estender tolerancia?", "Estende o periodo de tolerancia por 7 dias corridos.", "Estender tolerancia", "Periodo de tolerancia estendido.")} disabled={salvando}>
-            Estender periodo de tolerancia
+          <TableActionItem onClick={() => onLifecycle(usuario, "extend_grace", "Estender tolerância?", "Estende o período de tolerância por 7 dias corridos.", "Estender tolerância", "Período de tolerância estendido.")} disabled={salvando}>
+            Estender período de tolerância
           </TableActionItem>
           <TableActionItem onClick={() => onLifecycle(usuario, "suspend_subscription", "Suspender acesso profissional?", "Suspende o acesso do profissional sem alterar acesso dos alunos.", "Suspender acesso", "Assinatura suspensa.")} disabled={salvando} variant="danger">
             Suspender acesso profissional
           </TableActionItem>
-          <TableActionItem onClick={() => onLifecycle(usuario, "schedule_cancellation", "Cancelar ao fim do periodo?", "Agenda o cancelamento para o fim do periodo atual sem apagar dados.", "Agendar cancelamento", "Cancelamento ao fim do periodo agendado.")} disabled={salvando}>
-            Cancelar ao fim do periodo
+          <TableActionItem onClick={() => onLifecycle(usuario, "schedule_cancellation", "Cancelar ao fim do período?", "Agenda o cancelamento para o fim do período atual sem apagar dados.", "Agendar cancelamento", "Cancelamento ao fim do período agendado.")} disabled={salvando}>
+            Cancelar ao fim do período
           </TableActionItem>
           <TableActionItem onClick={() => onLifecycle(usuario, "cancel_now", "Cancelar agora?", "Cancela a assinatura imediatamente sem apagar dados ou suspender alunos automaticamente.", "Cancelar agora", "Assinatura cancelada agora.")} disabled={salvando} variant="danger">
             Cancelar agora
@@ -877,6 +877,18 @@ function InfoTransferencia({ label, valor }) {
       <strong style={valorTransferencia}>{valor || "-"}</strong>
     </div>
   );
+}
+
+function acentuarTextoComercial(texto) {
+  return String(texto || "")
+    .replaceAll("Proximos", "Próximos")
+    .replaceAll("liberacao", "liberação")
+    .replaceAll("Renovacao proxima", "Renovação próxima")
+    .replaceAll("Periodo", "Período")
+    .replaceAll("periodo", "período")
+    .replaceAll("tolerancia", "tolerância")
+    .replaceAll("revisao", "revisão")
+    .replaceAll("acao", "ação");
 }
 
 function CardResumo({ titulo, valor, tone }) {

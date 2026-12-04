@@ -1,0 +1,30 @@
+{
+  "restricted:/admin/usuarios": "redirected to dashboard",
+  "restricted:/admin/logs": "redirected to dashboard",
+  "userFilter": true,
+  "collapsedActions": [
+    {
+      "left": 1198.796875,
+      "right": 1300,
+      "containerLeft": 111,
+      "containerRight": 1313
+    },
+    {
+      "left": 1198.796875,
+      "right": 1300,
+      "containerLeft": 111,
+      "containerRight": 1313
+    }
+  ],
+  "userModalFocus": true,
+  "logModalFocus": true,
+  "logFocusReturn": true,
+  "modalBounds": {
+    "left": 0,
+    "right": 390,
+    "width": 390
+  },
+  "logEmpty": true,
+  "logError": true,
+  "logRecovery": true
+}

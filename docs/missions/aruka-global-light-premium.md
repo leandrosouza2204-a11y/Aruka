@@ -81,6 +81,13 @@ Retomada C03: refinamentos de densidade, legibilidade e estados vazios foram apl
 C03 foi qualificado tecnicamente para revisão visual do operador, com teste de gravação sintética não executado por não se comprovar integralmente o isolamento do backend. Detalhes, cobertura e limitações estão no estado vigente; publicação e C04 permanecem não autorizados.
 # C07 — Gestão Inteligente e Planos
 
+## C08 — Administração e Logs
+
+C07 foi aprovado pelo operador e fechado no checkpoint `706fcd57ebacaabf8ee2a5fad38fb59d9c6fec0e`. C08 aplica Light restrito às superfícies administrativas; evidências sintéticas, verificações e limitações constam em `reports/global-light-premium/screenshots/c08/` e no estado de execução. A conta profissional foi bloqueada nas rotas admin; acesso real de administrador não foi testado porque a credencial sintética não estava disponível. C08 aguarda revisão visual do operador.
+Refinamento C08: tabela desktop, indicadores e filtros mobile e diálogos administrativos ajustados. O teste legado passou após correção de uma expectativa textual obsoleta. A homologação de sessão administrativa real e permissões permanece pendente para C10; a fixture visual interceptada não a substitui.
+
+Fechamento: operador aprovou visualmente C07 e autorizou C08; checkpoint confirmado `706fcd57ebacaabf8ee2a5fad38fb59d9c6fec0e`. O diagnóstico QA_DOM_MUTATION e as limitações permanecem registrados no estado e nas evidências.
+
 O operador aprovou C06 e confirmou o checkpoint `8b5370131da7d55e5178554f97d8609a1f60306b`. C07 aplica estilos Light restritos aos dois módulos; os dados e as regras permanecem inalterados. Evidências, testes dirigidos e limitações em `reports/global-light-premium/screenshots/c07/` e no estado de execução. A distribuição financeira 4+1 em 1280 px e a rolagem horizontal em larguras intermediárias seguem como observações não bloqueantes para C10.
 Refinamento final: menu de ações nos cards Light de planos, grade responsiva de rentabilidade e seleção nativa com cor Light; resultados e evidências dirigidos permanecem no índice C07. A aprovação visual definitiva continua pendente.
 Consistência da rentabilidade: a divergência na imagem negativa foi reproduzida como efeito da mutação de um nó React pelo roteiro de medição, e não observada no fluxo normal testado em Light e Dark. O roteiro e a evidência foram corrigidos. C08 aguarda checkpoint C07 e aprovação explícita do operador.

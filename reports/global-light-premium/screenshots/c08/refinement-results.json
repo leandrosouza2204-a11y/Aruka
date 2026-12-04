@@ -1,0 +1,974 @@
+{
+  "fixture": "browser-intercepted synthetic admin; real admin session not validated",
+  "admin": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "cards": [
+        {
+          "x": 10,
+          "y": 273.46875,
+          "height": 72.296875,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 163,
+          "y": 273.46875,
+          "height": 72.296875,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 10,
+          "y": 351.765625,
+          "height": 72.296875,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 163,
+          "y": 351.765625,
+          "height": 72.296875,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 10,
+          "y": 430.0625,
+          "height": 91.296875,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 163,
+          "y": 430.0625,
+          "height": 91.296875,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 10,
+          "y": 527.359375,
+          "height": 91.296875,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 163,
+          "y": 527.359375,
+          "height": 91.296875,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 10,
+          "y": 624.65625,
+          "height": 72.296875,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 163,
+          "y": 624.65625,
+          "height": 72.296875,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 10,
+          "y": 702.953125,
+          "height": 72.296875,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "cards": [
+        {
+          "x": 10,
+          "y": 269.8125,
+          "height": 72.296875,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 183,
+          "y": 269.8125,
+          "height": 72.296875,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 10,
+          "y": 348.109375,
+          "height": 72.296875,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 183,
+          "y": 348.109375,
+          "height": 72.296875,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 10,
+          "y": 426.40625,
+          "height": 91.296875,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 183,
+          "y": 426.40625,
+          "height": 91.296875,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 10,
+          "y": 523.703125,
+          "height": 91.296875,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 183,
+          "y": 523.703125,
+          "height": 91.296875,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 10,
+          "y": 621,
+          "height": 72.296875,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 183,
+          "y": 621,
+          "height": 72.296875,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 10,
+          "y": 699.296875,
+          "height": 72.296875,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "cards": [
+        {
+          "x": 12,
+          "y": 271.9375,
+          "height": 72.296875,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 198,
+          "y": 271.9375,
+          "height": 72.296875,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 12,
+          "y": 350.234375,
+          "height": 72.296875,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 198,
+          "y": 350.234375,
+          "height": 72.296875,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 12,
+          "y": 428.53125,
+          "height": 91.296875,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 198,
+          "y": 428.53125,
+          "height": 91.296875,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 525.828125,
+          "height": 72.296875,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 198,
+          "y": 525.828125,
+          "height": 72.296875,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 604.125,
+          "height": 72.296875,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 198,
+          "y": 604.125,
+          "height": 72.296875,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 682.421875,
+          "height": 72.296875,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "cards": [
+        {
+          "x": 12,
+          "y": 271.765625,
+          "height": 72.296875,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 218,
+          "y": 271.765625,
+          "height": 72.296875,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 12,
+          "y": 350.0625,
+          "height": 72.296875,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 218,
+          "y": 350.0625,
+          "height": 72.296875,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 12,
+          "y": 428.359375,
+          "height": 72.296875,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 218,
+          "y": 428.359375,
+          "height": 72.296875,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 506.65625,
+          "height": 72.296875,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 218,
+          "y": 506.65625,
+          "height": 72.296875,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 584.953125,
+          "height": 72.296875,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 218,
+          "y": 584.953125,
+          "height": 72.296875,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 663.25,
+          "height": 72.296875,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "client": 753,
+      "scroll": 753,
+      "cards": [
+        {
+          "x": 12,
+          "y": 346.984375,
+          "height": 72.296875,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 379.5,
+          "y": 346.984375,
+          "height": 72.296875,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 12,
+          "y": 425.28125,
+          "height": 72.296875,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 379.5,
+          "y": 425.28125,
+          "height": 72.296875,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 12,
+          "y": 503.578125,
+          "height": 72.296875,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 379.5,
+          "y": 503.578125,
+          "height": 72.296875,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 581.875,
+          "height": 72.296875,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 379.5,
+          "y": 581.875,
+          "height": 72.296875,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 660.171875,
+          "height": 72.296875,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 379.5,
+          "y": 660.171875,
+          "height": 72.296875,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 12,
+          "y": 738.46875,
+          "height": 72.296875,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366,
+      "cards": [
+        {
+          "x": 284,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 436.28125,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 588.5625,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 740.84375,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 893.140625,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 1045.421875,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 1197.703125,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 284,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 436.28125,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 588.5625,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 740.84375,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "cards": [
+        {
+          "x": 284,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Total",
+          "value": "2"
+        },
+        {
+          "x": 446.84375,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Aguardando",
+          "value": "1"
+        },
+        {
+          "x": 609.703125,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Ativos",
+          "value": "0"
+        },
+        {
+          "x": 772.5625,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Beta/Teste",
+          "value": "1"
+        },
+        {
+          "x": 935.421875,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Próximos do vencimento",
+          "value": "0"
+        },
+        {
+          "x": 1098.28125,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Em tolerância",
+          "value": "0"
+        },
+        {
+          "x": 1261.140625,
+          "y": 178.09375,
+          "height": 116,
+          "label": "Suspensos",
+          "value": "0"
+        },
+        {
+          "x": 284,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Cancelamento agendado",
+          "value": "0"
+        },
+        {
+          "x": 446.84375,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Vencidos",
+          "value": "0"
+        },
+        {
+          "x": 609.703125,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Cancelados",
+          "value": "0"
+        },
+        {
+          "x": 772.5625,
+          "y": 302.09375,
+          "height": 116,
+          "label": "Bloqueados",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "headers": [
+    {
+      "text": "Profissional",
+      "width": 204,
+      "scroll": 204,
+      "client": 204,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 300,
+      "right": 504
+    },
+    {
+      "text": "Estado comercial",
+      "width": 168,
+      "scroll": 168,
+      "client": 168,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 504,
+      "right": 672
+    },
+    {
+      "text": "Assinatura",
+      "width": 168,
+      "scroll": 168,
+      "client": 168,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 672,
+      "right": 840
+    },
+    {
+      "text": "Atenção",
+      "width": 192,
+      "scroll": 192,
+      "client": 192,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 840,
+      "right": 1032
+    },
+    {
+      "text": "Criado em",
+      "width": 120,
+      "scroll": 120,
+      "client": 120,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 1032,
+      "right": 1152
+    },
+    {
+      "text": "Início",
+      "width": 108,
+      "scroll": 108,
+      "client": 108,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 1152,
+      "right": 1260
+    },
+    {
+      "text": "Vencimento",
+      "width": 120,
+      "scroll": 120,
+      "client": 120,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 1260,
+      "right": 1380
+    },
+    {
+      "text": "Ações",
+      "width": 120,
+      "scroll": 120,
+      "client": 120,
+      "whiteSpace": "normal",
+      "bounds": {
+        "left": 299,
+        "right": 1401
+      },
+      "left": 1380,
+      "right": 1500
+    }
+  ],
+  "userMobile": {
+    "left": 0,
+    "right": 390,
+    "width": 390,
+    "sections": [
+      "12px",
+      "12px"
+    ]
+  },
+  "logs": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "dates": [
+        {
+          "left": 25,
+          "right": 295,
+          "top": 539.390625,
+          "width": 270
+        },
+        {
+          "left": 25,
+          "right": 295,
+          "top": 617.390625,
+          "width": 270
+        }
+      ],
+      "buttons": [
+        {
+          "left": 25,
+          "right": 155,
+          "top": 668.390625,
+          "height": 44
+        },
+        {
+          "left": 165,
+          "right": 295,
+          "top": 668.390625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "dates": [
+        {
+          "left": 25,
+          "right": 174,
+          "top": 533.8125,
+          "width": 149
+        },
+        {
+          "left": 186,
+          "right": 335,
+          "top": 533.8125,
+          "width": 149
+        }
+      ],
+      "buttons": [
+        {
+          "left": 25,
+          "right": 175,
+          "top": 584.8125,
+          "height": 44
+        },
+        {
+          "left": 185,
+          "right": 335,
+          "top": 584.8125,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "dates": [
+        {
+          "left": 27,
+          "right": 189,
+          "top": 535.796875,
+          "width": 162
+        },
+        {
+          "left": 201,
+          "right": 363,
+          "top": 535.796875,
+          "width": 162
+        }
+      ],
+      "buttons": [
+        {
+          "left": 27,
+          "right": 190,
+          "top": 586.796875,
+          "height": 44
+        },
+        {
+          "left": 200,
+          "right": 363,
+          "top": 586.796875,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "dates": [
+        {
+          "left": 27,
+          "right": 209,
+          "top": 535.765625,
+          "width": 182
+        },
+        {
+          "left": 221,
+          "right": 403,
+          "top": 535.765625,
+          "width": 182
+        }
+      ],
+      "buttons": [
+        {
+          "left": 27,
+          "right": 210,
+          "top": 586.765625,
+          "height": 44
+        },
+        {
+          "left": 220,
+          "right": 403,
+          "top": 586.765625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "client": 753,
+      "scroll": 753,
+      "dates": [
+        {
+          "left": 33,
+          "right": 370.5,
+          "top": 619.0625,
+          "width": 337.5
+        },
+        {
+          "left": 382.5,
+          "right": 720,
+          "top": 619.0625,
+          "width": 337.5
+        }
+      ],
+      "buttons": [
+        {
+          "left": 33,
+          "right": 371.5,
+          "top": 670.0625,
+          "height": 44
+        },
+        {
+          "left": 381.5,
+          "right": 720,
+          "top": 670.0625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366,
+      "dates": [
+        {
+          "left": 299,
+          "right": 649.59375,
+          "top": 294.09375,
+          "width": 350.59375
+        },
+        {
+          "left": 661.59375,
+          "right": 1012.1875,
+          "top": 294.09375,
+          "width": 350.59375
+        }
+      ],
+      "buttons": [
+        {
+          "left": 1028.1875,
+          "right": 1172.578125,
+          "top": 296.09375,
+          "height": 41
+        },
+        {
+          "left": 1182.578125,
+          "right": 1326.984375,
+          "top": 296.09375,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440,
+      "dates": [
+        {
+          "left": 299,
+          "right": 675.484375,
+          "top": 294.09375,
+          "width": 376.484375
+        },
+        {
+          "left": 687.484375,
+          "right": 1063.984375,
+          "top": 294.09375,
+          "width": 376.5
+        }
+      ],
+      "buttons": [
+        {
+          "left": 1079.984375,
+          "right": 1235.484375,
+          "top": 296.09375,
+          "height": 41
+        },
+        {
+          "left": 1245.484375,
+          "right": 1400.984375,
+          "top": 296.09375,
+          "height": 41
+        }
+      ]
+    }
+  ],
+  "longModal": {
+    "left": 12.39508056640625,
+    "right": 377.60491943359375,
+    "height": 750.3765258789062,
+    "viewport": 844,
+    "doc": 390,
+    "client": 390,
+    "bodyScroll": 680,
+    "bodyClient": 680,
+    "json": 2,
+    "pre": [
+      {
+        "scroll": 42,
+        "client": 42
+      },
+      {
+        "scroll": 826,
+        "client": 260
+      }
+    ]
+  },
+  "focusReturn": true,
+  "dark": {
+    "theme": "dark",
+    "modal": true
+  },
+  "shortModal": {
+    "height": 529.62548828125,
+    "viewport": 844,
+    "left": 13.499130249023438,
+    "right": 376.50083923339844,
+    "width": 390
+  }
+}

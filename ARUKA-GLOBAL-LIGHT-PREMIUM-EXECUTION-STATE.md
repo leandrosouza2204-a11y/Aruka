@@ -1,4 +1,71 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C08
+
+C07_STATUS = COMPLETE
+C07_TECHNICAL_QUALIFICATION = PASS
+C07_OPERATOR_VISUAL_APPROVAL = APPROVED
+C07_OPERATOR_APPROVAL_STATUS = APPROVED
+C07_VISUAL_REFINEMENT_STATUS = APPROVED
+C07_CHECKPOINT_STATUS = COMPLETE
+C07_CHECKPOINT_COMMIT = 706fcd57ebacaabf8ee2a5fad38fb59d9c6fec0e
+PROFITABILITY_RENDER_CONSISTENCY_STATUS = PASS
+PROFITABILITY_ROOT_CAUSE = QA_DOM_MUTATION
+NEXT_CYCLE = C08
+NEXT_CYCLE_AUTHORIZATION_C08 = APPROVED
+C08_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+C08_TECHNICAL_QUALIFICATION = PASS_WITH_LIMITATIONS
+C08_OPERATOR_VISUAL_APPROVAL = PENDING
+DISK_FREE_SPACE_STATUS = PASS (4,45 GB disponíveis em C: no início da retomada)
+ADMIN_TABLE_OVERFLOW_STATUS = PASS (overflow interno Light em 1280/1440; documento sem overflow)
+ADMIN_TABLE_ACTION_ACCESS_STATUS = PASS (Editar e menu dentro do container; menu aberto e fechado)
+SIDEBAR_EXPANDED_QA_STATUS = PASS (1280/1440, fixture sintética)
+SIDEBAR_COLLAPSED_QA_STATUS = PASS (1280/1440, fixture sintética)
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+ADMIN_DESKTOP_REFINEMENT_STATUS = PASS
+ADMIN_MOBILE_COMPACTION_STATUS = PASS
+LOGS_MOBILE_FILTER_STATUS = PASS
+LOG_DETAILS_MODAL_STATUS = PASS (curto, JSON extenso, foco e Escape; fixture sintética)
+EDIT_USER_MODAL_STATUS = PASS (desktop e mobile; cancelado)
+LEGACY_TEST_STATUS = PASS (expectativa textual atualizada; consulta local por service role não valida login admin)
+ADMIN_REAL_SESSION_QA_STATUS = NOT_VALIDATED
+PERMISSIONS_EQUIVALENCE_STATUS = PARTIAL
+MISSION_STATUS = IN_PROGRESS
+C08_G0 = PASS (operador aprovou C07 e autorizou C08; checkpoint previamente confirmado)
+C08_G1 = PASS dirigido (Administração e Logs: baseline Light/Dark desktop/mobile com 2 usuários e 1 evento sintéticos interceptados no navegador; conta admin real de QA sem credencial disponível; sem alteração de permissões)
+C08_G2 = PASS (folha Light específica aplicada a Administração e Logs; Dark preservado)
+C08_G3 = PASS dirigido (larguras, sidebar recolhida, ações e modal mobile)
+C08_G4 = PASS dirigido (dados sintéticos, filtros e modais, vazio/erro/recuperação simulados, redirecionamento real de perfil não admin)
+C08_G5 = PASS (12 testes de domínio, lint, build, diff check e smoke de navegação)
+C08_G6 = PASS para evidências; checkpoint sujeito a permissão local
+ADMINISTRATION_VISUAL_STATUS = PASS
+LOGS_VISUAL_STATUS = PASS
+PERMISSION_EQUIVALENCE_STATUS = PARTIAL (perfil não admin bloqueado; sessão admin real não autenticada)
+DATA_EQUIVALENCE_STATUS = PASS (fixture sintética interceptada no navegador; não valida dados reais)
+RESPONSIVENESS_STATUS = PASS dirigido
+ACCESSIBILITY_STATUS = PASS dirigido (foco, Escape e retorno em modal de logs; não é auditoria integral)
+DARK_REGRESSION_STATUS = PASS dirigido
+BUSINESS_LOGIC_CHANGE_STATUS = NONE
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (git add C08 anterior falhou ao criar index.lock: Permission denied; sem nova tentativa nesta retomada)
+CHECKPOINT_COMMIT = NONE
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+PERMISSIONS_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+PUBLICATION_STATUS = NOT_PUBLISHED
+
+O operador aprovou definitivamente C07 e autorizou C08. O histórico do diagnóstico, evidências e limitações permanecem abaixo; não repetir testes ou checkpoint C07.
+
+C08: `src/theme/administrationLightPremium.css`, importada em `src/main.jsx`, trata apenas Administração, Logs e seus diálogos Light. As capturas e comparações usam 2 contas e 1 evento inteiramente sintéticos interceptados no navegador, com RPCs administrativas de escrita bloqueadas no QA; não alteram permissões nem demonstram uma sessão administrativa real. Conta profissional real de QA foi redirecionada das duas rotas. A credencial disponível não autenticou o perfil administrativo sintético; matriz real de admin e filtros de logs no backend não foram exercitados. Dez larguras, filtros de usuários, modal de edição cancelado, detalhes de logs, foco/Escape/retorno, sidebar recolhida, lista vazia/erro/recuperação simulados e smoke de navegação passaram. Doze testes de domínio passaram. Um roteiro legado `validate-commercial-operations-runtime.mjs` interrompeu no contrato estático `ADMIN_COMMERCIAL_ROUTE_COPY_MISSING`, por esperar grafia sem acento, sem chegar ao runtime. Limitações: sem dispositivo físico, safe area real, matriz completa de permissões ou auditoria integral de acessibilidade. Evidências e resultados em `reports/global-light-premium/screenshots/c08/`. Não houve escrita administrativa, alteração de schema, permissões ou infraestrutura. Aguardar revisão visual; não iniciar C09.
+
+Refinamento final C08: tabela com colunas proporcionais e cabeçalhos legíveis, textos visíveis acentuados na apresentação sem mudar enums, indicadores mobile em duas colunas, filtros mobile compactos, modal de detalhes com altura proporcional e rolagem interna, seções do formulário com padding. QA dirigido passou em 320/360/390/430/768/1366/1440, com 11 contadores equivalentes, modal curto e JSON extenso, foco/Escape e Dark representativo. Roteiro legado passou após atualização exclusiva da expectativa textual; a consulta local por service role não demonstra autenticação administrativa. Os 12 testes anteriores foram reaproveitados. Sessão admin real e equivalência integral de permissões permanecem pendências para C10. Nenhuma gravação administrativa foi executada.
+
+Retomada da contenção: a tentativa anterior interrompida por disco cheio deixou vazia a folha C08; ela foi restaurada a partir do conteúdo previamente registrado e recebeu apenas `overflow-x:auto` na tabela administrativa Light desktop. QA dirigido de 1280/1440 com sidebar aberta/recolhida confirmou scroll interno, ausência de overflow do documento e limites acessíveis dos botões Editar e menu; o menu abriu e fechou. Smoke Dark representativo passou. QA usou perfil de navegador existente e fixture sintética; não comprova sessão admin real. Evidências e medições no índice C08; aprovação visual e checkpoint continuam pendentes.
+
+## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C07
 
 C06_STATUS = COMPLETE
@@ -13,7 +80,9 @@ C07_OPERATOR_APPROVAL_STATUS = PENDING (revisão estética favorável não é ap
 C07_VISUAL_REFINEMENT_STATUS = REVIEWED_FAVORABLY
 PROFITABILITY_RENDER_CONSISTENCY_STATUS = PASS (sequência 6 → 2 → 5 → 6 em Light e Dark; indicadores, gráfico e memória)
 PROFITABILITY_ROOT_CAUSE = QA_DOM_MUTATION (medição substituiu nó de texto controlado pelo React; divergência reproduzida; script usa sonda separada e condição de estabilização)
-C08_STATUS = NOT_STARTED (aguarda checkpoint e aprovação explícita C07)
+C08_STATUS = NOT_STARTED (aguarda aprovação explícita C07)
+C07_CHECKPOINT_STATUS = COMPLETE
+C07_CHECKPOINT_COMMIT = 706fcd57ebacaabf8ee2a5fad38fb59d9c6fec0e
 NEXT_CYCLE_AUTHORIZATION_C07 = APPROVED
 C07_G0 = PASS (branch e checkpoint confirmados, árvore limpa antes do registro, aprovação explícita do operador)
 C07_G1 = PASS (baseline sintética Dark/Light desktop/mobile, seis áreas e 10 planos, incluindo plano de valor zero; dados e defaults em reports/global-light-premium/screenshots/c07/baseline-results.json)
@@ -40,8 +109,8 @@ BUSINESS_LOGIC_CHANGE_STATUS = NONE
 LINT_STATUS = PASS
 BUILD_STATUS = PASS
 DIFF_CHECK_STATUS = PASS
-CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (tentativa de index.lock registrada no relatório final)
-CHECKPOINT_COMMIT = NONE
+CHECKPOINT_STATUS = COMPLETE (checkpoint C07 confirmado; aprovação visual pendente)
+CHECKPOINT_COMMIT = 706fcd57ebacaabf8ee2a5fad38fb59d9c6fec0e
 SCHEMA_CHANGE_STATUS = NONE
 PRODUCTION_DATA_CHANGE_STATUS = NONE
 INFRASTRUCTURE_CHANGE_STATUS = NONE
@@ -57,6 +126,8 @@ Limitações: dispositivo físico, teclado virtual, safe area física e trackpad
 Refinamento final C07: cards mobile Light usam o menu acessível existente para ações secundárias, preservando os handlers e confirmação; Dark mantém os controles anteriores. Indicadores de rentabilidade usam duas colunas quando há espaço e uma em 320 px. Checkbox e radios mantêm controles nativos com cor Light delimitada aos módulos. Comparados cenários sintéticos positivos, negativos e zero; medidos valores e overflow em 320/360/390/430, incluindo texto monetário longo simulado. Testados menu por setas e Escape, foco restaurado, edição e exclusão canceladas, seleção de checkbox e radio, e smoke Dark. Nenhuma gravação foi feita. Evidências anteriores reaproveitadas e capturas novas no índice C07. A direção visual foi aprovada para refinamento; aprovação definitiva permanece pendente.
 
 Consistência final C07: a captura negativa anterior exibia receita de 6 alunos com gráfico de 2 porque o próprio teste substituía e restaurava `textContent` de um nó controlado pelo React para medir texto longo, rompendo a atualização visual desse nó. A divergência foi reproduzida com essa manipulação; sem ela, indicadores, gráfico e memória corresponderam aos valores esperados nas quatro transições em Light e Dark. O teste usa agora sonda separada e condição explícita de correspondência antes da captura, atualizada em `refined-profitability-negative.png`. Não houve mudança de cálculo ou componente de produto. Resultados em `consistency-results.json`. C07 permanece aguardando checkpoint local e aprovação explícita; C08 não iniciado.
+
+Preflight posterior: checkpoint C07 `706fcd57ebacaabf8ee2a5fad38fb59d9c6fec0e` confirmado na branch esperada, com os arquivos e evidências do candidato; árvore limpa antes deste registro. Aprovação visual explícita continua pendente, portanto C07 não está formalmente concluído e C08 não foi iniciado.
 
 ## Histórico anterior (substituído pelo estado vigente acima)
 ## Estado vigente — C06
