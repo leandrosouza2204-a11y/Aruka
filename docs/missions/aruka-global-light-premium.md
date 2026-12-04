@@ -1,4 +1,9 @@
 # ARUKA — Global Light Premium
+## Estado vigente — C10
+
+C09 aprovado visualmente, qualificado com limitações e concluído no checkpoint `fad827c2ed010afdbc204a808445b1e4c1bb31de`. C10 autorizado e em andamento para homologação integrada; publicação, push, merge e deploy não estão autorizados. A matriz de evidências e as limitações estão em `reports/global-light-premium/c10/qualification.md`; o estado detalhado e os gates estão no execution state.
+
+## Histórico anterior — C09
 ## Estado vigente — C09
 
 C08 aprovado pelo operador e concluído no checkpoint `30d40338ef849022cdeed29e2fa6129199fae992`. C09 autorizado para autenticação e segurança com escopo visual; sessão admin real, permissões e filtros administrativos reais permanecem pendentes para C10.
@@ -99,4 +104,6 @@ Refinamento final: menu de ações nos cards Light de planos, grade responsiva d
 Consistência da rentabilidade: a divergência na imagem negativa foi reproduzida como efeito da mutação de um nó React pelo roteiro de medição, e não observada no fluxo normal testado em Light e Dark. O roteiro e a evidência foram corrigidos. C08 aguarda checkpoint C07 e aprovação explícita do operador.
 
 
-C09 ? refinamento final: links legais Light acess?veis, tradu??o de credenciais inv?lidas restrita ? apresenta??o e QA dirigido da navega??o, sidebar, mobile e Dark. A aus?ncia transit?ria da Agenda foi observada antes do carregamento do perfil sint?tico e cessou ap?s esse carregamento. Evid?ncias: `reports/global-light-premium/screenshots/c09/index.html`. Qualifica??o PASS_WITH_LIMITATIONS; checkpoint local e aprova??o visual do operador pendentes. Limita??es de C08/C09 preservadas para C10.
+C09 — refinamento final: links legais Light acessíveis, tradução de credenciais inválidas restrita à apresentação e QA dirigido da navegação, sidebar, mobile e Dark. A ausência transitória da Agenda foi observada antes do carregamento do perfil sintético e cessou após esse carregamento. Evidências: `reports/global-light-premium/screenshots/c09/index.html`. Qualificação PASS_WITH_LIMITATIONS; checkpoint e aprovação visual do operador inicialmente pendentes. Limitações de C08/C09 preservadas para C10.
+
+C09 foi aprovado visualmente pelo operador e seu checkpoint é `fad827c2ed010afdbc204a808445b1e4c1bb31de`. C10 foi autorizado para homologação integrada; publicação permanece reservada a autorização posterior.

@@ -1,0 +1,6 @@
+{
+  "manifest": "/manifest.webmanifest",
+  "registration": false,
+  "controller": false,
+  "authenticatedWorker": "NOT_VALIDATED: registration is mounted in the authenticated professional shell; build targets remote backend"
+}
