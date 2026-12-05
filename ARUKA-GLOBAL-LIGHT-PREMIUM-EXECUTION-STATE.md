@@ -1,4 +1,109 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — autorização de release C10.7.4
+
+MISSION_STATUS = IN_PROGRESS
+C10_STATUS = IN_PROGRESS
+CURRENT_GATE = C10.7.4
+NEXT_GATE = C10.8.0 (após checkpoint documental)
+RELEASE_AUTHORIZATION_STATUS = AUTHORIZED
+RELEASE_DECISION = GO
+OPERATOR_RISK_ACCEPTANCE_STATUS = ACCEPTED (limitações residuais registradas; aceite não é evidência de funcionamento)
+RELEASE_CANDIDATE_STATUS = QUALIFIED_WITH_LIMITATIONS
+LP_6_STATUS = COMPLETE
+LANDING_PAGE_STATUS = COMPLETE
+C10_7_STATUS = AUTHORIZED_AWAITING_DOCUMENTATION_CHECKPOINT
+PRODUCT_CANDIDATE_HASH = 64c2fa6e491d936ec6c473f97383437524e1c840
+AUTHORIZED_RELEASE_HEAD_HASH = PENDING_DOCUMENTATION_CHECKPOINT
+REMOTE_PREFLIGHT_STATUS = PASS_OPERATOR_VERIFIED (main 3ca0cbd; branch candidata inexistente e PR aberto inexistente no momento informado pelo operador; consultar novamente antes do push)
+PRODUCTION_BASELINE_STATUS = CONFIRMED_BY_OPERATOR_EVIDENCE (main/produção 3ca0cbd, PR #179)
+DEPLOYMENT_INTEGRATION_STATUS = CONFIRMED_BY_OPERATOR_EVIDENCE (Vercel aruka; operador relata deploy por push na main)
+PREVIOUS_PRODUCTION_DEPLOYMENT = aruka-9ef4g81os-leandrosouzafitness.vercel.app (transcrição informada pelo operador; confirmar grafia quando possível)
+ROLLBACK_READINESS_STATUS = STRATEGY_IDENTIFIED_NOT_REHEARSED (histórico READY e opção Instant Rollback observados pelo operador; disponibilidade efetiva não garantida)
+PUBLICATION_STATUS = AUTHORIZED_NOT_YET_EXECUTED
+DOCUMENTATION_CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (restrição anterior de index.lock; sem nova tentativa sabidamente inviável nas mesmas condições)
+PUBLICATION_PR_NUMBER = NONE
+PUBLICATION_PR_URL = NONE
+CI_RUN_ID = NONE
+CI_STATUS = NOT_RUN_FOR_RELEASE
+MERGE_COMMIT_HASH = NONE
+PRODUCTION_DEPLOYMENT_ID = NONE
+PRODUCTION_DEPLOYMENT_COMMIT_HASH = NONE
+PRODUCTION_DEPLOYMENT_STATUS = NOT_STARTED
+PRODUCTION_DOMAIN = https://www.aruka.com.br
+PUBLIC_SMOKE_STATUS = NOT_STARTED
+OPERATOR_QUALIFICATION_STATUS = NOT_STARTED
+ADMIN_REAL_SESSION_QA_STATUS = NOT_VALIDATED
+PWA_SESSION_QA_STATUS = NOT_VALIDATED
+THEME_PERSISTENCE_STATUS = NOT_VALIDATED (PWA real)
+FINANCIAL_QA_STATUS = PASS_WITH_LIMITATIONS (domínio e visual; persistência real não exercitada)
+RELEASE_BLOCKERS = checkpoint documental e acesso ao remoto necessários antes do push; CI aprovado exigido antes de merge
+POST_RELEASE_BACKLOG = FUNC-DASH-001 e FUNC-AVAL-001; FUNC-NAV-001 RESOLVED
+SCHEMA_CHANGES = NONE
+PRODUCTION_DATA_CHANGES = NONE
+DATABASE_MIGRATIONS = NONE
+SECURITY_POLICY_CHANGES = NONE
+INFRASTRUCTURE_CHANGES = NONE
+ADDITIONAL_RECURRING_COST = BRL 0.00
+EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED
+NEXT_ACTION = operador concluir o checkpoint dos três documentos e informar o hash; retomar em C10.8.0 sem repetir QA.
+
+O operador autorizou expressamente push, PR, merge condicionado ao CI aprovado, deploy pelo fluxo existente e homologação pós-release, aceitando os riscos residuais. Não autorizou alterações de schema, dados reais, credenciais, permissões, infraestrutura ou rollback efetivo. A verificação de main, PR e deployment nesta seção é evidência fornecida pelo operador, não consulta independente nesta sessão. O candidato de produto permanece imutável; o checkpoint documental será identificado separadamente. Não houve push, PR, merge ou deploy nesta etapa.
+
+## Histórico anterior — preparação de release
+## Estado vigente — C10.7: preparação de release
+
+LP_6_STATUS = COMPLETE
+LANDING_PAGE_STATUS = COMPLETE
+LANDING_PAGE_VISUAL_APPROVAL = APPROVED
+CHECKPOINT_STATUS = COMPLETE
+CHECKPOINT_HASH = 64c2fa6e491d936ec6c473f97383437524e1c840
+RELEASE_CANDIDATE_STATUS = QUALIFIED_WITH_LIMITATIONS
+RELEASE_CANDIDATE_HASH = 64c2fa6e491d936ec6c473f97383437524e1c840
+PREVIOUS_C10_CHECKPOINT = bf0b54342469edab90d844ffc5b0808251ba9bbd
+C10.7.0 = PASS (HEAD, branch, árvore inicialmente limpa, escopo e ancestralidade confirmados)
+C10.7.1 = PASS_WITH_LIMITATIONS (QA, lint, build e evidências reutilizados sem repetição)
+C10.7.2 = PARTIAL (main local 3ca0cbd ancestral, onze commits atrás do candidato; remoto e PR não validados por restrição de rede)
+C10.7.3 = NOT_VALIDATED (hospedagem, deployment atual, integração automática e rollback indisponíveis para consulta)
+C10.7.4 = PENDING (informações mínimas de preflight e aceite/autorização explícitos do operador)
+C10.8 = NOT_STARTED
+C10.9 = NOT_STARTED
+CURRENT_GATE = C10.7.2 / C10.7.3
+NEXT_PENDING_GATE = C10.7.4
+REMOTE_MAIN_STATUS = NOT_VALIDATED
+REMOTE_DIVERGENCE_STATUS = NOT_VALIDATED (somente referência local conhecida)
+CI_READINESS_STATUS = PARTIAL (workflow local para PR em main inclui npm ci, lint e build; execução e proteções remotas não verificadas)
+DEPLOYMENT_INTEGRATION_STATUS = NOT_VALIDATED
+CURRENT_PRODUCTION_DEPLOYMENT = NOT_VALIDATED
+ROLLBACK_READINESS_STATUS = NOT_VALIDATED
+OPERATOR_RISK_ACCEPTANCE_STATUS = PENDING (aprovação visual não substitui aceite dos riscos funcionais)
+PUBLICATION_AUTHORIZATION_STATUS = NOT_AUTHORIZED
+PUBLICATION_STATUS = NOT_PUBLISHED
+PULL_REQUEST_STATUS = NOT_VALIDATED (consulta remota indisponível)
+PULL_REQUEST_URL = NONE_CONFIRMED
+CI_STATUS = NOT_RUN_FOR_RELEASE
+MERGE_COMMIT = NONE
+PRODUCTION_DEPLOYMENT_STATUS = NOT_STARTED
+PRODUCTION_DEPLOYMENT_ID = NONE
+PUBLIC_SMOKE_STATUS = NOT_STARTED
+OPERATOR_POST_RELEASE_QA_STATUS = PENDING
+RELEASE_BLOCKERS = preflight remoto e rollback não confirmados; riscos funcionais ainda sujeitos a aceite
+REMAINING_LIMITATIONS = sessão admin, filtros reais, PWA, sessão/tema, fluxos de senha/token, persistência financeira E2E, dispositivos físicos e WCAG integral não validados; seis capturas históricas e indicadores sintéticos aceitos visualmente
+DOCUMENTATION_STATUS = UPDATED_UNCOMMITTED (somente documentação após o checkpoint; não altera conteúdo de produto)
+CLEANUP_STATUS = NOT_STARTED
+MAIN_SYNC_STATUS = NOT_STARTED
+SCHEMA_CHANGE_STATUS = NONE
+PRODUCTION_DATA_CHANGE_STATUS = NONE
+PERMISSIONS_CHANGE_STATUS = NONE
+INFRASTRUCTURE_CHANGE_STATUS = NONE
+ADDITIONAL_RECURRING_COST = R$ 0,00
+C10_STATUS = IN_PROGRESS
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED
+NEXT_ACTION = operador fornecer leituras remotas mínimas e confirmar deployment e rollback; depois decidir aceite de riscos e autorização de publicação.
+
+Preflight: `git ls-remote` e `gh pr list` falharam por restrição de conectividade; consulta alternativa pela web também não acessou GitHub ou domínio público. O CLI Vercel está instalado, mas a consulta foi impedida por rede e acesso ao cache. `vercel.json` e registros históricos não comprovam integração atual, versão publicada ou possibilidade de rollback. Nenhuma operação externa de escrita foi executada. Os gates históricos abaixo preservam seus estados anteriores.
+
+## Histórico anterior — C10.7-LP
 ## Estado vigente — C10.7-LP
 
 LANDING_PAGE_STATUS = VISUALLY_APPROVED_AWAITING_CHECKPOINT

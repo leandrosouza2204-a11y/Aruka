@@ -1,6 +1,24 @@
 # C10 — homologação integrada
 
-Atualização C10.7-LP: o operador autorizou a reformulação da landing pública e transferiu a homologação autenticada manual para após eventual release autorizado por não possuir credenciais sintéticas locais. Isso não representa aprovação funcional, aceite irrestrito de risco ou autorização de publicação. A alteração de produto da landing torna `bf0b543` histórico; o novo candidato só poderá ser definido em checkpoint após aprovação visual. Evidências e manifesto: `landing-page/`.
+## Estado vigente — autorização de release
+
+O operador autorizou explicitamente a publicação e aceitou os riscos residuais, incluindo push, PR, merge condicionado ao CI aprovado, deploy existente e homologação pós-release. Candidato de produto: `64c2fa6e491d936ec6c473f97383437524e1c840`; o hash do checkpoint documental de autorização será registrado separadamente. As proibições de schema, dados reais, credenciais, permissões, infraestrutura e rollback efetivo permanecem.
+
+O operador informou leitura remota com main em `3ca0cbdcece445ff31eb9ecf58d2fde062a9d395`, nenhuma branch candidata remota e nenhum PR aberto; essa leitura deve ser repetida imediatamente antes do push. Evidências visuais informadas pelo operador mostram projeto Vercel `aruka`, domínio `www.aruka.com.br`, produção READY em `3ca0cbd` e histórico de deployments READY com opção Instant Rollback. O deployment informado é `aruka-9ef4g81os-leandrosouzafitness.vercel.app`, com grafia sujeita a confirmação. A estratégia de rollback está identificada, não ensaiada nem garantida; o operador aceitou essa limitação. Não executar rollback sem autorização específica.
+
+Checkpoint documental: OPERATOR_ACTION_REQUIRED devido à restrição anterior de criação de `index.lock`; não repetir staging nas mesmas condições. Após o hash, verificar ancestralidade do candidato, árvore limpa e diff exclusivamente documental; consultar o remoto, então prosseguir ao push e PR autorizados. Merge permanece condicionado a checks obrigatórios aprovados e PR mergeável. Ainda não há PR, CI de release, merge, deployment novo, smoke público ou homologação autenticada.
+
+## Estado vigente — candidato e preflight
+
+O operador criou o checkpoint LP.6 `64c2fa6e491d936ec6c473f97383437524e1c840`, confirmado como HEAD da branch `feat/global-light-premium`, com árvore inicialmente limpa e descendente de `bf0b54342469edab90d844ffc5b0808251ba9bbd`. O diff do checkpoint contém landing, dez WebP, evidências, QA e documentação esperados. O candidato está QUALIFIED_WITH_LIMITATIONS; a aprovação visual não é aceite dos riscos funcionais nem autorização de publicação. Testes e evidências anteriores foram reutilizados.
+
+Main local e referência local `origin/main` estão em `3ca0cbdcece445ff31eb9ecf58d2fde062a9d395`, ancestral do candidato, onze commits atrás. Consulta direta ao remoto e PR pelo GitHub falhou por restrição de conectividade; web alternativa também não acessou GitHub ou produção. O workflow local para PR à main inclui `npm ci`, lint e build, mas execução e proteções remotas não foram validadas. Vercel CLI está instalado, mas sua consulta de conta foi impedida por rede/cache. O projeto ativo, commit em produção, gatilho automático, deployment anterior e rollback permanecem NOT_VALIDATED. Não houve push, PR, merge ou deploy.
+
+As limitações permanecem: administração real e filtros de Logs, PWA instalada e persistência de sessão/tema, recuperação e alteração de senha, convite e expiração de token, persistência financeira E2E, dispositivos físicos e acessibilidade integral não validados. Seis imagens históricas e indicadores sintéticos não equilibrados foram aceitos visualmente. O checklist pós-release abaixo continua pendente e gravações, alterações de senha ou convites exigem autorização específica.
+
+## Histórico anterior — C10 e LP.5
+
+Atualização C10.7-LP: o operador autorizou a reformulação da landing pública e transferiu a homologação autenticada manual para após eventual release autorizado por não possuir credenciais sintéticas locais. Isso não representa aprovação funcional, aceite irrestrito de risco ou autorização de publicação. A alteração de produto da landing tornou `bf0b543` histórico; o candidato foi posteriormente definido no checkpoint indicado acima. Evidências e manifesto: `landing-page/`.
 
 Refinamento LP.5: sem redesenho da estrutura aprovada como base. Foram excluídas as barras externas das capturas do Dashboard, corrigido o procedimento de captura integral para aguardar imagens lazy e acrescentado seletor com evidências reais de seis módulos. Dados sintéticos existentes não foram alterados porque o isolamento completo para escrita não foi comprovado; a distribuição dos indicadores permanece limitação. A aprovação visual, então pendente, foi posteriormente concedida conforme o registro abaixo.
 

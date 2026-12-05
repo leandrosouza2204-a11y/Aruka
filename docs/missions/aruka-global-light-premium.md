@@ -1,4 +1,14 @@
 # ARUKA — Global Light Premium
+## Estado vigente — release autorizado
+
+O operador autorizou a publicação, aceitou os riscos residuais e autorizou push, PR, merge condicionado a CI aprovado, deploy pelo fluxo existente e homologação pós-release. O candidato de produto é `64c2fa6e491d936ec6c473f97383437524e1c840`. O preflight informado pelo operador identificou main e produção em `3ca0cbd`, sem branch ou PR candidato remoto naquele momento, projeto Vercel `aruka` e estratégia de rollback identificada, mas não ensaiada. O checkpoint documental desta autorização permanece pendente de execução manual por restrição anterior de `index.lock`; nenhum push, PR, merge ou deploy foi realizado nesta etapa. Schema, dados reais, permissões, infraestrutura e custo adicional permanecem inalterados.
+
+## Histórico anterior — preparação de release
+## Estado vigente — preparação de release
+
+Checkpoint LP.6 e candidato qualificado com limitações: `64c2fa6e491d936ec6c473f97383437524e1c840`. A landing foi aprovada visualmente. Preflight remoto, deployment ativo e rollback permanecem não validados por restrições de acesso; aceite dos riscos funcionais e autorização explícita de publicação continuam pendentes. A missão permanece em andamento e não houve publicação.
+
+## Histórico anterior — C10
 ## Estado vigente — C10
 
 C10.7-LP foi autorizado para a landing pública, com capturas reais do produto e dados sintéticos locais. O operador aprovou visualmente o refinamento e aceitou as limitações de dados, capturas reutilizadas, acessibilidade e dispositivos físicos. O checkpoint LP.6 ainda depende de ação manual; não há hash definitivo da landing. A homologação autenticada do operador foi transferida para depois de eventual publicação autorizada por ausência de credenciais sintéticas; não constitui aprovação funcional nem aceite irrestrito de riscos. Evidências e manifesto em `reports/global-light-premium/c10/landing-page/`. Publicação segue não autorizada.
