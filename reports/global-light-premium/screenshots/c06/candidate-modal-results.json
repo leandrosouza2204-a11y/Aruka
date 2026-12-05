@@ -1,0 +1,75 @@
+{
+  "widths": [
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "left": 0,
+      "right": 320,
+      "footerBottom": 829,
+      "viewport": 844
+    },
+    {
+      "width": 360,
+      "client": 360,
+      "scroll": 360,
+      "left": 0,
+      "right": 360,
+      "footerBottom": 829,
+      "viewport": 844
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "left": 0,
+      "right": 390,
+      "footerBottom": 829,
+      "viewport": 844
+    },
+    {
+      "width": 430,
+      "client": 430,
+      "scroll": 430,
+      "left": 0,
+      "right": 430,
+      "footerBottom": 829,
+      "viewport": 844
+    }
+  ],
+  "noSave": true,
+  "historyOpenClose": true,
+  "defaults": [
+    {
+      "type": "date",
+      "value": "2026-12-03"
+    },
+    {
+      "type": "number",
+      "value": "250.00"
+    },
+    {
+      "type": "select-one",
+      "value": "Pix"
+    },
+    {
+      "type": "select-one",
+      "value": "pagamento_avulso"
+    },
+    {
+      "type": "text",
+      "value": "1"
+    },
+    {
+      "type": "date",
+      "value": ""
+    },
+    {
+      "type": "textarea",
+      "value": ""
+    }
+  ],
+  "initialFocus": true,
+  "focusTrap": true,
+  "escapeReturn": true
+}

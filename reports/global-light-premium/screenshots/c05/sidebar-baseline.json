@@ -1,0 +1,19 @@
+{
+  "height": 720,
+  "sidebar": 720,
+  "nav": {
+    "client": 734,
+    "scroll": 734,
+    "overflowY": "visible",
+    "minHeight": "auto",
+    "flex": "0 1 auto",
+    "top": 64,
+    "bottom": 798,
+    "scrollBefore": 0,
+    "scrollAfter": 0
+  },
+  "planos": {
+    "top": 646.5,
+    "bottom": 689.5
+  }
+}

@@ -9,6 +9,7 @@ import { supabase, supabaseConfigurado } from "../services/supabase";
 import { claimPendingStudentInvite } from "../services/studentInviteLinkingService";
 import { resolverDestinoPosLogin } from "./loginRouting";
 import { passwordRecoveryRedirectTo } from "./passwordRecoveryRedirect";
+import { loginErrorMessage } from "./loginErrorMessage";
 
 function Login() {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ function Login() {
     setCarregando(false);
 
     if (error) {
-      setErro(error.message);
+      setErro(loginErrorMessage(error));
       return;
     }
 

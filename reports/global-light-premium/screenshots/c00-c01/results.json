@@ -1,0 +1,109 @@
+{
+  "initial": {
+    "theme": "dark",
+    "bg": "rgb(11, 18, 32)",
+    "surface": "rgb(21, 30, 44)",
+    "text": "rgb(241, 245, 249)",
+    "action": "rgb(17, 24, 39)",
+    "values": [
+      "38",
+      "R$ 3.063,23",
+      "1",
+      "4",
+      "R$ 126.546,78",
+      "2"
+    ],
+    "url": "http://127.0.0.1:5181/dashboard"
+  },
+  "light": {
+    "theme": "light",
+    "bg": "rgb(245, 244, 240)",
+    "surface": "rgb(255, 255, 255)",
+    "text": "rgb(23, 32, 46)",
+    "action": "rgb(240, 238, 233)",
+    "values": [
+      "38",
+      "R$ 3.063,23",
+      "1",
+      "4",
+      "R$ 126.546,78",
+      "2"
+    ],
+    "url": "http://127.0.0.1:5181/dashboard"
+  },
+  "widths": [
+    {
+      "width": 1920,
+      "client": 1905,
+      "scroll": 1905,
+      "body": 1905
+    },
+    {
+      "width": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "body": 1425
+    },
+    {
+      "width": 1366,
+      "client": 1351,
+      "scroll": 1351,
+      "body": 1351
+    },
+    {
+      "width": 1024,
+      "client": 1009,
+      "scroll": 1009,
+      "body": 1009
+    },
+    {
+      "width": 768,
+      "client": 753,
+      "scroll": 753,
+      "body": 753
+    },
+    {
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "body": 390
+    },
+    {
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "body": 320
+    }
+  ],
+  "fixtureConfirmed": true,
+  "reloadLight": true,
+  "roundTrip": true,
+  "logoutLoginLight": true,
+  "reopenedTabLight": true,
+  "baselineDarkEqual": true,
+  "complementary": {
+    "interactionEquivalence": true,
+    "chartTooltip": "native title",
+    "queueExpanded": true,
+    "periodChanged": true,
+    "weeklyNavigation": true,
+    "checkinModal": true,
+    "states": {
+      "light": {
+        "error": true,
+        "retryRecovered": false,
+        "reloadRecovery": true,
+        "loading": true
+      },
+      "dark": {
+        "error": true,
+        "retryRecovered": false,
+        "reloadRecovery": true,
+        "loading": true
+      }
+    },
+    "skeleton": "NOT_APPLICABLE: current Dashboard does not render DashboardTodayAgenda",
+    "browserRestartLight": true,
+    "darkAfterRestartAndReload": true
+  }
+}

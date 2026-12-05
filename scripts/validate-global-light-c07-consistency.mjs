@@ -1,0 +1,45 @@
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+
+const base='http://127.0.0.1:5181';
+if (process.env.VITE_SUPABASE_URL !== 'http://127.0.0.1:54321' || process.env.QA_USER_EMAIL !== 'qa.local@aruka.test' || !process.env.QA_USER_PASSWORD) throw Error('LOCAL_SYNTHETIC_QA_REQUIRED');
+const output='reports/global-light-premium/screenshots/c07'; mkdirSync(output,{recursive:true});
+const port=20000+Math.floor(Math.random()*20000); const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-sandbox','--disable-extensions','--disable-background-networking','--disable-gpu','--disable-gpu-sandbox','--disable-software-rasterizer','--no-first-run',`--user-data-dir=C:/Projetos/ConsultoriaFitness/.dashboard-qa/chrome-c07-consistency-${process.pid}`,`--remote-debugging-port=${port}`,'about:blank'],{stdio:'ignore',windowsHide:true});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ws;
+try {
+  for(let i=0;i<80;i++){try{if((await fetch(`http://127.0.0.1:${port}/json/version`)).ok)break;}catch{} await sleep(250);}
+  const target=await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`,{method:'PUT'})).json();
+  ws=new WebSocket(target.webSocketDebuggerUrl); await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject});
+  let id=0; const pending=new Map(); ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}});
+  ws.addEventListener('close', e=>{ for(const p of pending.values()) p.reject(Error('CDP closed: '+e.code+' '+e.reason)); });
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
+  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value};
+  const wait=async(expr,ms=20000)=>{const end=Date.now()+ms;while(Date.now()<end){if(await ev(`Boolean(${expr})`))return;await sleep(250)}throw Error(`Timeout: ${expr}`)};
+  const viewport=async(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<768});
+  const snap=async(name,selector)=>{await ev('window.scrollTo(0,0)');await sleep(250);let opts={format:'png',fromSurface:true};if(selector){const box=await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})()`);if(!box)throw Error(`missing ${selector}`);opts.clip=box;}const p=await send('Page.captureScreenshot',opts);writeFileSync(join(output,name),Buffer.from(p.data,'base64'))};
+  const styles=()=>ev(`(()=>{const c=s=>getComputedStyle(document.querySelector(s));return {theme:document.body.dataset.theme,bg:c('.dashboard-analytics').backgroundColor,surface:c('.analytics-kpi').backgroundColor,text:c('.analytics-kpi strong').color,action:c('.analytics-header select').backgroundColor,values:[...document.querySelectorAll('.analytics-kpi strong')].map(e=>e.textContent.trim()),url:location.href}})()`);
+  const toggle=async()=>{await ev(`document.querySelector('.app-sidebar-toggle').click()`);await wait(`document.querySelector('.app-sidebar-menu-item')`);await ev(`[...document.querySelectorAll('.app-sidebar-menu-item')].find(x=>/Modo (claro|escuro)/.test(x.textContent)).click()`);await sleep(1800)};
+  await send('Page.enable');await send('Runtime.enable');await viewport(1440,900);await send('Page.navigate',{url:base+'/login'});await wait(`document.querySelector('input[type=email]') && document.querySelector('input[type=password]')`,60000);await sleep(1500);
+  await ev(`(()=>{const set=(el,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};set(document.querySelector('input[type=email]'),${JSON.stringify(process.env.QA_USER_EMAIL)});set(document.querySelector('input[type=password]'),${JSON.stringify(process.env.QA_USER_PASSWORD)});document.querySelector('button[type=submit]').click()})()`);
+  await wait(`location.pathname==='/dashboard' && document.querySelector('.analytics-kpi')`,60000);await wait(`![...document.querySelectorAll('.analytics-kpi strong')].some(e=>e.textContent.trim()==='…')`,30000);await sleep(2000);
+  await ev(`([...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Agora nao') || {click(){}}).click()`);await sleep(2000);
+  await wait(`document.body.innerText.includes('Dashboard QA')`,30000);
+  const account=await ev(`document.body.innerText.includes('Dashboard QA')`);if(!account)throw Error('FIXTURE_DATASET_NOT_CONFIRMED');
+
+
+ const results={};const norm=s=>s.replace(/\s/g,'');
+ const expected={2:['R$60,00','R$150,00','-R$90,00','-R$120,00/h'],5:['R$150,00','R$150,00','R$0,00','R$0,00/h'],6:['R$180,00','R$150,00','R$30,00','R$40,00/h']};
+ const change=async n=>ev(`(()=>{const i=document.querySelector('.smart-management-profitability-form input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'${n}');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+ const read=()=>ev(`(()=>({input:document.querySelector('.smart-management-profitability-form input').value,metrics:[...document.querySelectorAll('.smart-management-profitability-metric strong')].map(e=>e.innerText),chart:[...document.querySelectorAll('.smart-management-estimate-chart li strong')].map(e=>e.innerText),breakdown:[...document.querySelectorAll('.smart-management-breakdown li')].map(e=>({label:e.querySelector('strong')?.innerText,value:e.querySelector('b')?.innerText}))}))()`);
+ const stable=async n=>{await wait(`(()=>{const e=${JSON.stringify(expected[n])},norm=s=>s.replace(/\\s/g,'');const m=[...document.querySelectorAll('.smart-management-profitability-metric strong')].map(x=>norm(x.innerText));const c=[...document.querySelectorAll('.smart-management-estimate-chart li strong')].map(x=>norm(x.innerText));const b=[...document.querySelectorAll('.smart-management-breakdown li b')].map(x=>norm(x.innerText));return document.querySelector('.smart-management-profitability-form input').value==='${n}'&&e.every((x,i)=>m[i]===x&&b[i]===x)&&e.slice(0,3).every((x,i)=>c[i]===x)})()`,20000);await ev(`new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))`);const data=await read();assert.deepEqual(data.metrics.map(norm),expected[n]);assert.deepEqual(data.chart.map(norm),expected[n].slice(0,3));assert.deepEqual(data.breakdown.map(x=>norm(x.value)),expected[n]);return data};
+ for(const theme of ['light','dark']){
+  await viewport(1440,900);if(await ev('document.body.dataset.theme')!==theme)await toggle();await send('Page.navigate',{url:base+'/gestao-inteligente'});await wait(`document.querySelector('#smart-management-tab-profitability')`,60000);await ev(`document.querySelector('#smart-management-tab-profitability').click()`);await wait(`document.querySelectorAll('.smart-management-profitability-form select')[1]?.options.length>1`,60000);
+  await ev(`(()=>{const [s,l]=document.querySelectorAll('.smart-management-profitability-form select');s.value=[...s.options].find(o=>o.textContent.includes('Serviço por Aluno')).value;s.dispatchEvent(new Event('change',{bubbles:true}));l.value=[...l.options].find(o=>o.textContent.includes('Repasse Fixo')).value;l.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  results[theme]=[];for(const n of [6,2,5,6]){await change(n);results[theme].push(await stable(n));if(theme==='light'&&n===2){await viewport(390,844);await ev(`([...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Agora nao')||{click(){}}).click()`);await ev(`document.querySelector('.smart-management-profitability-metrics').scrollIntoView({block:'center'})`);await stable(n);const p=await send('Page.captureScreenshot',{format:'png',fromSurface:true});writeFileSync(join(output,'refined-profitability-negative.png'),Buffer.from(p.data,'base64'));await viewport(1440,900)}}
+  if(theme==='light') {await change(6);await stable(6);await ev(`(()=>{const v=document.querySelector('.smart-management-profitability-metric strong'),old=v.textContent;v.textContent='-R$ 126.296,78';v.textContent=old})()`);await change(2);await wait(`document.querySelector('.smart-management-estimate-chart li strong')?.innerText.includes('60,00')`);const mutated=await read();results.mutationReproduction=mutated;assert.equal(norm(mutated.metrics[0]),expected[6][0]);assert.equal(norm(mutated.chart[0]),expected[2][0]);}
+ }
+ writeFileSync(join(output,'consistency-results.json'),JSON.stringify(results,null,2));console.log('C07_CONSISTENCY_PASS');
+}finally{if(ws)ws.close();chrome.kill()}

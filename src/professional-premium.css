@@ -129,12 +129,12 @@ body[data-theme="dark"] .avaliacoes-page .avaliacoes-tabs button {
 }
 
 body[data-theme="dark"] .treinos-page .treinos-library-counter { align-self: start; }
-body[data-theme="dark"] .treinos-page .treinos-library-eyebrow,
 body[data-theme="dark"] .avaliacoes-page .avaliacoes-tabs button[aria-pressed="true"] {
   background: var(--professional-accent) !important;
   border-color: var(--professional-accent) !important;
   color: var(--professional-bg) !important;
 }
+body[data-theme="dark"] .treinos-page .treinos-library-eyebrow { background: transparent !important; color: var(--professional-accent) !important; }
 
 body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) { background: var(--professional-bg) !important; color: var(--professional-text); }
 body[data-theme="dark"] :is(.agenda-page, .smart-management-page, .professional-account-page) :is(.app-card, .mobile-list-card, .smart-management-state, .smart-management-empty-state, .smart-management-service-card, .admin-logs-panel) { background: var(--professional-surface) !important; border-color: var(--professional-border) !important; color: var(--professional-text) !important; }

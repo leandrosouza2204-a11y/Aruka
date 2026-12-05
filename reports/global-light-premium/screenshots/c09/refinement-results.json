@@ -1,0 +1,283 @@
+{
+  "links": [
+    {
+      "text": "Política de Privacidade",
+      "path": "/politica-privacidade",
+      "color": "rgb(133, 97, 31)",
+      "decoration": "underline"
+    },
+    {
+      "text": "Termos de Uso",
+      "path": "/termos-de-uso",
+      "color": "rgb(133, 97, 31)",
+      "decoration": "underline"
+    }
+  ],
+  "tabOrder": [
+    {
+      "text": "Política de Privacidade",
+      "href": "/politica-privacidade",
+      "focusVisible": true,
+      "outline": "solid"
+    },
+    {
+      "text": "Termos de Uso",
+      "href": "/termos-de-uso",
+      "focusVisible": true,
+      "outline": "solid"
+    }
+  ],
+  "invalid": {
+    "message": "E-mail ou senha incorretos.",
+    "structured": {
+      "status": 400,
+      "code": "invalid_credentials"
+    }
+  },
+  "profile": {
+    "role": "user",
+    "tipoAcesso": "assinante",
+    "status": "ativo"
+  },
+  "dashboardNav": {
+    "desktop": true,
+    "mobile": [
+      "Início",
+      "Agenda",
+      "Alunos",
+      "Financeiro",
+      "Mais"
+    ]
+  },
+  "initialNav": {
+    "desktop": false,
+    "mobile": [
+      "Início",
+      "Alunos",
+      "Financeiro",
+      "Mais"
+    ]
+  },
+  "passwordNav": {
+    "desktop": true,
+    "mobile": [
+      "Início",
+      "Agenda",
+      "Alunos",
+      "Financeiro",
+      "Mais"
+    ]
+  },
+  "sidebars": [
+    {
+      "width": 1024,
+      "collapsed": false,
+      "available": false,
+      "doc": 1024,
+      "client": 1024,
+      "sidebarRight": 1024,
+      "sidebarBottom": 135.5625,
+      "pageLeft": 0,
+      "pageTop": 135.5625,
+      "headingLeft": 39,
+      "inputs": [
+        {
+          "left": 33,
+          "right": 663
+        },
+        {
+          "left": 33,
+          "right": 663
+        },
+        {
+          "left": 33,
+          "right": 663
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "collapsed": true,
+      "status": "NOT_APPLICABLE_COLLAPSE_CONTROL_HIDDEN"
+    },
+    {
+      "width": 1366,
+      "collapsed": false,
+      "available": true,
+      "doc": 1366,
+      "client": 1366,
+      "sidebarRight": 260,
+      "sidebarBottom": 900,
+      "pageLeft": 260,
+      "pageTop": 0,
+      "headingLeft": 309,
+      "inputs": [
+        {
+          "left": 303,
+          "right": 933
+        },
+        {
+          "left": 303,
+          "right": 933
+        },
+        {
+          "left": 303,
+          "right": 933
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "collapsed": true,
+      "available": true,
+      "doc": 1366,
+      "client": 1366,
+      "sidebarRight": 72,
+      "sidebarBottom": 900,
+      "pageLeft": 72,
+      "pageTop": 0,
+      "headingLeft": 121,
+      "inputs": [
+        {
+          "left": 115,
+          "right": 745
+        },
+        {
+          "left": 115,
+          "right": 745
+        },
+        {
+          "left": 115,
+          "right": 745
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "collapsed": false,
+      "available": true,
+      "doc": 1440,
+      "client": 1440,
+      "sidebarRight": 260,
+      "sidebarBottom": 900,
+      "pageLeft": 260,
+      "pageTop": 0,
+      "headingLeft": 309,
+      "inputs": [
+        {
+          "left": 303,
+          "right": 933
+        },
+        {
+          "left": 303,
+          "right": 933
+        },
+        {
+          "left": 303,
+          "right": 933
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "collapsed": true,
+      "available": true,
+      "doc": 1440,
+      "client": 1440,
+      "sidebarRight": 72,
+      "sidebarBottom": 900,
+      "pageLeft": 72,
+      "pageTop": 0,
+      "headingLeft": 121,
+      "inputs": [
+        {
+          "left": 115,
+          "right": 745
+        },
+        {
+          "left": 115,
+          "right": 745
+        },
+        {
+          "left": 115,
+          "right": 745
+        }
+      ]
+    }
+  ],
+  "mobile": [
+    {
+      "width": 320,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 320,
+      "path": "/alterar-senha",
+      "client": 320,
+      "scroll": 320,
+      "inputs": 3,
+      "links": 0
+    },
+    {
+      "width": 320,
+      "path": "/criar-senha",
+      "client": 320,
+      "scroll": 320,
+      "inputs": 2,
+      "links": 2
+    },
+    {
+      "width": 320,
+      "path": "/redefinir-senha",
+      "client": 320,
+      "scroll": 320,
+      "inputs": 2,
+      "links": 2
+    },
+    {
+      "width": 390,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 390,
+      "path": "/alterar-senha",
+      "client": 390,
+      "scroll": 390,
+      "inputs": 3,
+      "links": 0
+    },
+    {
+      "width": 390,
+      "path": "/criar-senha",
+      "client": 390,
+      "scroll": 390,
+      "inputs": 2,
+      "links": 2
+    },
+    {
+      "width": 390,
+      "path": "/redefinir-senha",
+      "client": 390,
+      "scroll": 390,
+      "inputs": 2,
+      "links": 2
+    }
+  ],
+  "darkError": {
+    "theme": "dark",
+    "message": "E-mail ou senha incorretos.",
+    "link": "rgb(147, 197, 253)"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "dashboard->/agenda": "PASS",
+  "dashboard->/alunos": "PASS",
+  "alunos->/treinos": "PASS",
+  "alunos->/avaliacoes": "PASS",
+  "alunos->/financeiro": "PASS",
+  "financeiro->gestao": "PASS",
+  "browserBack": "PASS"
+}

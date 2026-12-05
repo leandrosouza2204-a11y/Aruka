@@ -1,0 +1,24 @@
+{
+  "routes": {
+    "/dashboard": "PASS",
+    "/alunos": "PASS",
+    "/agenda": "PASS",
+    "/treinos": "PASS",
+    "/exercicios": "PASS",
+    "/avaliacoes": "PASS",
+    "/contato-alunos": "PASS",
+    "/planos": "PASS"
+  },
+  "noSave": true,
+  "assessmentThemeRows": [
+    {
+      "theme": "dark",
+      "rows": 2
+    },
+    {
+      "theme": "light",
+      "rows": 2
+    }
+  ],
+  "requiredValidation": true
+}

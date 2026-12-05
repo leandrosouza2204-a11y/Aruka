@@ -365,7 +365,7 @@ function PlanoCard({ plano, onEditar, onAlternarStatus, onExcluir }) {
         </div>
       </dl>
 
-      <div className="card-actions">
+      <div className="card-actions plano-card-original-actions">
         <button
           type="button"
           onClick={() => onEditar(plano)}
@@ -387,6 +387,19 @@ function PlanoCard({ plano, onEditar, onAlternarStatus, onExcluir }) {
         >
           Excluir
         </button>
+      </div>
+      <div className="card-actions plano-card-light-actions">
+        <button type="button" onClick={() => onEditar(plano)} className="table-button table-button-primary">
+          Editar
+        </button>
+        <TableActions label={`Mais ações do plano ${plano.nome}`} testIdPrefix="plano-mobile">
+          <TableActionItem onClick={() => onAlternarStatus(plano)}>
+            {plano.ativo ? "Inativar" : "Ativar"}
+          </TableActionItem>
+          <TableActionItem onClick={() => onExcluir(plano.id)} variant="danger">
+            Excluir
+          </TableActionItem>
+        </TableActions>
       </div>
     </article>
   );

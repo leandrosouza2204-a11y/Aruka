@@ -1,0 +1,827 @@
+{
+  "dark": {
+    "kpis": [
+      {
+        "label": "Receita Prevista",
+        "value": "R$ 129.736,08"
+      },
+      {
+        "label": "Receita Recebida",
+        "value": "R$ 18.644,97"
+      },
+      {
+        "label": "Receita Pendente",
+        "value": "R$ 126.296,78"
+      },
+      {
+        "label": "Alunos Ativos",
+        "value": "35"
+      },
+      {
+        "label": "Alunos Vencidos",
+        "value": "3"
+      }
+    ],
+    "filters": [
+      "",
+      "todos",
+      "todos"
+    ],
+    "scope": "Em acompanhamento (38)",
+    "rows": [
+      [
+        "R$ 0,00",
+        "1/1",
+        "R$ 0,00",
+        "R$ 0,00",
+        "25/10/2026",
+        "Contrato vencido há 39 dias",
+        "Aguardando\nrenovação",
+        "Pago\n-"
+      ],
+      [
+        "R$ 199,90",
+        "1/1",
+        "R$ 199,90",
+        "R$ 199,90",
+        "13/11/2026",
+        "Contrato vencido há 20 dias",
+        "Aguardando\nrenovação",
+        "Pago\n15/10/2026"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 350,00",
+        "26/11/2026",
+        "Contrato vencido há 7 dias",
+        "Aguardando\nrenovação",
+        "Pendente"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 0,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 12.345,67",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pago\n-"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 250,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pago\n-"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 300,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 0,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 123.456,78",
+        "1/1",
+        "R$ 123.456,78",
+        "R$ 0,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 100,00",
+        "Quitado 3/3",
+        "R$ 33,33",
+        "R$ 100,00",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 3/3\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 100,00",
+        "Quitado 3/3",
+        "R$ 33,33",
+        "R$ 100,00",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 3/3\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 150,00",
+        "Parcela\n30/11/2026",
+        "Parcela vencida há 3 dias",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 150,00",
+        "Parcela\n30/11/2026",
+        "Parcela vencida há 3 dias",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 30/11/2026"
+      ],
+      [
+        "R$ 100,00",
+        "Quitado 3/3",
+        "R$ 33,33",
+        "R$ 100,00",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 3/3\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 0,00",
+        "Parcela\n01/12/2026",
+        "Parcela vencida há 2 dias",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 01/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 600,00",
+        "Próxima 2/6",
+        "R$ 100,00",
+        "R$ 100,00",
+        "Parcela\n19/10/2026",
+        "Parcela vencida há 45 dias",
+        "Ativo",
+        "Parcela paga 1/6\nPago em 22/09/2026\nPróxima 2/6 em 19/10/2026"
+      ],
+      [
+        "R$ 659,40",
+        "Quitado 6/6",
+        "R$ 109,90",
+        "R$ 659,40",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 6/6\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 0,00",
+        "Parcela\n02/03/2027",
+        "Em dia",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 02/03/2027"
+      ]
+    ]
+  },
+  "light": {
+    "kpis": [
+      {
+        "label": "Receita Prevista",
+        "value": "R$ 129.736,08"
+      },
+      {
+        "label": "Receita Recebida",
+        "value": "R$ 18.644,97"
+      },
+      {
+        "label": "Receita Pendente",
+        "value": "R$ 126.296,78"
+      },
+      {
+        "label": "Alunos Ativos",
+        "value": "35"
+      },
+      {
+        "label": "Alunos Vencidos",
+        "value": "3"
+      }
+    ],
+    "filters": [
+      "",
+      "todos",
+      "todos"
+    ],
+    "scope": "Em acompanhamento (38)",
+    "rows": [
+      [
+        "R$ 0,00",
+        "1/1",
+        "R$ 0,00",
+        "R$ 0,00",
+        "25/10/2026",
+        "Contrato vencido há 39 dias",
+        "Aguardando\nrenovação",
+        "Pago\n-"
+      ],
+      [
+        "R$ 199,90",
+        "1/1",
+        "R$ 199,90",
+        "R$ 199,90",
+        "13/11/2026",
+        "Contrato vencido há 20 dias",
+        "Aguardando\nrenovação",
+        "Pago\n15/10/2026"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 350,00",
+        "26/11/2026",
+        "Contrato vencido há 7 dias",
+        "Aguardando\nrenovação",
+        "Pendente"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 0,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 12.345,67",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pago\n-"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 250,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pago\n-"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 300,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 250,00",
+        "1/1",
+        "R$ 250,00",
+        "R$ 0,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 123.456,78",
+        "1/1",
+        "R$ 123.456,78",
+        "R$ 0,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pendente"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 150,00",
+        "1/1",
+        "R$ 150,00",
+        "R$ 420,00",
+        "02/01/2027",
+        "Em dia",
+        "Ativo",
+        "Pago\n01/12/2026"
+      ],
+      [
+        "R$ 100,00",
+        "Quitado 3/3",
+        "R$ 33,33",
+        "R$ 100,00",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 3/3\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 100,00",
+        "Quitado 3/3",
+        "R$ 33,33",
+        "R$ 100,00",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 3/3\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 150,00",
+        "Parcela\n30/11/2026",
+        "Parcela vencida há 3 dias",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 150,00",
+        "Parcela\n30/11/2026",
+        "Parcela vencida há 3 dias",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 30/11/2026"
+      ],
+      [
+        "R$ 100,00",
+        "Quitado 3/3",
+        "R$ 33,33",
+        "R$ 100,00",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 3/3\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 0,00",
+        "Parcela\n01/12/2026",
+        "Parcela vencida há 2 dias",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 01/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n01/01/2027",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 01/12/2026\nPróxima 2/3 em 01/01/2027"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 2/3",
+        "R$ 40,00",
+        "R$ 40,00",
+        "Parcela\n30/12/2026",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 1/3\nPago em 30/11/2026\nPróxima 2/3 em 30/12/2026"
+      ],
+      [
+        "R$ 600,00",
+        "Próxima 2/6",
+        "R$ 100,00",
+        "R$ 100,00",
+        "Parcela\n19/10/2026",
+        "Parcela vencida há 45 dias",
+        "Ativo",
+        "Parcela paga 1/6\nPago em 22/09/2026\nPróxima 2/6 em 19/10/2026"
+      ],
+      [
+        "R$ 659,40",
+        "Quitado 6/6",
+        "R$ 109,90",
+        "R$ 659,40",
+        "Sem parcelas pendentes",
+        "Em dia",
+        "Ativo",
+        "Parcela paga 6/6\nPago em 30/11/2026"
+      ],
+      [
+        "R$ 120,00",
+        "Próxima 1/3",
+        "R$ 40,00",
+        "R$ 0,00",
+        "Parcela\n02/03/2027",
+        "Em dia",
+        "Ativo",
+        "Próxima parcela 1/3\nVence em 02/03/2027"
+      ]
+    ]
+  },
+  "reportOpened": true
+}

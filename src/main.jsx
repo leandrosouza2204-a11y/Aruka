@@ -7,6 +7,18 @@ import { ToastProvider } from "./components/ToastProvider.jsx";
 import { ThemeProvider } from "./theme/ThemeContext.jsx";
 import "./index.css";
 import "./professional-premium.css";
+import "./theme/lightPremium.css";
+import "./theme/navigationLightPremium.css";
+import "./theme/studentsLightPremium.css";
+import "./theme/scheduleLightPremium.css";
+import "./theme/workoutsLightPremium.css";
+import "./theme/exercisesLightPremium.css";
+import "./theme/assessmentsLightPremium.css";
+import "./theme/contactLightPremium.css";
+import "./theme/financeLightPremium.css";
+import "./theme/managementPlansLightPremium.css";
+import "./theme/administrationLightPremium.css";
+import "./theme/authenticationLightPremium.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

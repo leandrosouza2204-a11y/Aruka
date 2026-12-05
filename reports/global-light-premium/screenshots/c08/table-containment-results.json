@@ -1,0 +1,173 @@
+{
+  "fixture": "browser-intercepted synthetic admin; no real admin session",
+  "widths": [
+    {
+      "width": 1280,
+      "collapsed": false,
+      "doc": 1280,
+      "client": 1280,
+      "container": {
+        "left": 299,
+        "right": 1241,
+        "scroll": 1200,
+        "client": 940,
+        "scrollLeft": 260,
+        "overflowX": "auto"
+      },
+      "actions": [
+        [
+          {
+            "left": 1132,
+            "right": 1187,
+            "width": 55
+          },
+          {
+            "left": 1195,
+            "right": 1229,
+            "width": 34
+          }
+        ],
+        [
+          {
+            "left": 1132,
+            "right": 1187,
+            "width": 55
+          },
+          {
+            "left": 1195,
+            "right": 1229,
+            "width": 34
+          }
+        ]
+      ]
+    },
+    {
+      "width": 1280,
+      "collapsed": true,
+      "doc": 1280,
+      "client": 1280,
+      "container": {
+        "left": 111,
+        "right": 1241,
+        "scroll": 1200,
+        "client": 1128,
+        "scrollLeft": 72,
+        "overflowX": "auto"
+      },
+      "actions": [
+        [
+          {
+            "left": 1132,
+            "right": 1187,
+            "width": 55
+          },
+          {
+            "left": 1195,
+            "right": 1229,
+            "width": 34
+          }
+        ],
+        [
+          {
+            "left": 1132,
+            "right": 1187,
+            "width": 55
+          },
+          {
+            "left": 1195,
+            "right": 1229,
+            "width": 34
+          }
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "collapsed": false,
+      "doc": 1440,
+      "client": 1440,
+      "container": {
+        "left": 299,
+        "right": 1401,
+        "scroll": 1200,
+        "client": 1100,
+        "scrollLeft": 100,
+        "overflowX": "auto"
+      },
+      "actions": [
+        [
+          {
+            "left": 1292,
+            "right": 1347,
+            "width": 55
+          },
+          {
+            "left": 1355,
+            "right": 1389,
+            "width": 34
+          }
+        ],
+        [
+          {
+            "left": 1292,
+            "right": 1347,
+            "width": 55
+          },
+          {
+            "left": 1355,
+            "right": 1389,
+            "width": 34
+          }
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "collapsed": true,
+      "doc": 1440,
+      "client": 1440,
+      "container": {
+        "left": 111,
+        "right": 1313,
+        "scroll": 1200,
+        "client": 1200,
+        "scrollLeft": 0,
+        "overflowX": "auto"
+      },
+      "actions": [
+        [
+          {
+            "left": 1204,
+            "right": 1259,
+            "width": 55
+          },
+          {
+            "left": 1267,
+            "right": 1301,
+            "width": 34
+          }
+        ],
+        [
+          {
+            "left": 1204,
+            "right": 1259,
+            "width": 55
+          },
+          {
+            "left": 1267,
+            "right": 1301,
+            "width": 34
+          }
+        ]
+      ]
+    }
+  ],
+  "menuOpenedAndClosed": true,
+  "dark": {
+    "theme": "dark",
+    "cardCount": 11,
+    "table": true,
+    "doc": 1440,
+    "client": 1440
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cycle": "C08",
+  "tableContainment": "PASS directed: overflow-x auto restricted to the Light administrative table; at 1280 and 1440 with sidebar expanded/collapsed the document did not overflow and both action buttons fit the rightmost scroll area; contextual menu opened and closed. Dark representative smoke passed. The C08 stylesheet was restored from its previously recorded contents after the prior disk-full failure left it empty.",
+  "finalRefinement": "PASS directed: seven widths, desktop table headings and widths, eleven matching counters, compact mobile filters, short and long log details, focus and Escape, edit modal at desktop/mobile, representative Dark. Browser-intercepted synthetic fixture; see refinement-results.json.",
+  "status": "AWAITING_OPERATOR_VISUAL_APPROVAL",
+  "technicalQualification": "PASS for directed visual scope with limitations below",
+  "fixture": "Administrative pages were tested using synthetic browser-intercepted profile and RPC responses; no backend permissions were changed. This is not evidence of real admin authorization.",
+  "access": "PASS for real non-admin synthetic account redirected from both administrative routes; LIMITATION real admin account exists but available QA credentials did not authenticate it.",
+  "equivalence": "PASS for recorded synthetic text and data between baseline and candidate in Light and Dark: 2 users, 11 counters and 1 audit event.",
+  "interactions": "PASS directed: user search and clear, edit/cancel, log details, focus, Escape and return, synthetic empty/error/recovery, collapsed sidebar and table actions; no administrative operations confirmed.",
+  "responsiveness": "PASS directed document overflow in 10 requested widths for both pages; 390px details dialog bounds and collapsed sidebar table actions.",
+  "dark": "PASS representative screenshots and synthetic data comparison; no Dark rules changed.",
+  "checkpoint": "OPERATOR_ACTION_REQUIRED: git add failed to create worktree index.lock (Permission denied); no checkpoint commit created.",
+  "domainTests": "12 existing commercial account state tests reused. Legacy validate-commercial-operations-runtime passed after correcting its stale textual expectation; its local service-role profile lookup is not a real admin sign-in or permission audit.",
+  "limitations": ["No real admin session, full authorization matrix, or real admin data/operations tested.", "Fixtures intercept only the QA browser; backend RLS and production permission equivalence were not validated.", "No physical device, keyboard, trackpad, nonzero safe area or complete accessibility audit.", "Logs pagination was not identified; not applicable. Real backend log filters and persistence were not exercised."],
+  "publication": "NOT_PUBLISHED"
+}

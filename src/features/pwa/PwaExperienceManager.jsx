@@ -37,7 +37,18 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   const [installClosed, setInstallClosed] = useState(false);
   const [installGuidanceOpen, setInstallGuidanceOpen] = useState(false);
   const [updateDismissed, setUpdateDismissed] = useState(false);
+  const [operationalDialogOpen, setOperationalDialogOpen] = useState(false);
   const installActionRef = useRef(null);
+
+  useEffect(() => {
+    const syncDialogs = () => setOperationalDialogOpen(Boolean(
+      document.querySelector(':is([role="dialog"], [role="alertdialog"])[aria-modal="true"]:not(.pwa-guidance-panel)')
+    ));
+    syncDialogs();
+    const observer = new MutationObserver(syncDialogs);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["role", "aria-modal"] });
+    return () => observer.disconnect();
+  }, []);
 
   const {
     needRefresh: [needRefresh],
@@ -119,6 +130,7 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   const installVisible =
     !installClosed &&
     !installedThisSession &&
+    !operationalDialogOpen &&
     shouldShowInstallPrompt({
       role,
       isAuthenticatedHomeReady: readyForInstallCheck,

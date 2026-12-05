@@ -1,0 +1,334 @@
+{
+  "alunos": {
+    "darkCount": "6 de 39 alunos exibidos",
+    "lightCount": "6 de 39 alunos exibidos",
+    "validation": true,
+    "empty": true
+  },
+  "agenda": {
+    "light": {
+      "period": "30 de nov. – 06 de dez. de 2026",
+      "events": 4
+    },
+    "dark": {
+      "period": "30 de nov. – 06 de dez. de 2026",
+      "events": 4
+    }
+  },
+  "widths": [
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 1920,
+      "client": 1920,
+      "scroll": 1920
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 1024,
+      "client": 1009,
+      "scroll": 1009
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 768,
+      "client": 753,
+      "scroll": 753
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "module": "agenda",
+      "theme": "light",
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 1920,
+      "client": 1920,
+      "scroll": 1920
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 1024,
+      "client": 1009,
+      "scroll": 1009
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 768,
+      "client": 753,
+      "scroll": 753
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "module": "agenda",
+      "theme": "dark",
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 1920,
+      "client": 1920,
+      "scroll": 1920
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 1024,
+      "client": 1024,
+      "scroll": 1024
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 768,
+      "client": 753,
+      "scroll": 753
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "module": "alunos",
+      "theme": "dark",
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 1920,
+      "client": 1920,
+      "scroll": 1920
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 1440,
+      "client": 1440,
+      "scroll": 1440
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 1366,
+      "client": 1366,
+      "scroll": 1366
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 1024,
+      "client": 1009,
+      "scroll": 1009
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 768,
+      "client": 753,
+      "scroll": 753
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 430,
+      "client": 430,
+      "scroll": 430
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 360,
+      "client": 360,
+      "scroll": 360
+    },
+    {
+      "module": "alunos",
+      "theme": "light",
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    }
+  ],
+  "refinement": {
+    "badge": {
+      "width": 65.609375,
+      "parent": 975.34375
+    },
+    "card": {
+      "columns": "164px 164px",
+      "rows": 5,
+      "actions": 3
+    },
+    "overflow320": true,
+    "studentModal": {
+      "width": 289.375,
+      "viewport": 320,
+      "close": true
+    },
+    "agendaModal": {
+      "width": 382.20001220703125,
+      "viewport": 390
+    },
+    "event": {
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "cancelDecoration": "none",
+      "timeDecoration": "none"
+    },
+    "agendaActionsNonoverlap": true,
+    "enabledCheckinContrastWhite": 6.11,
+    "studentEditMobileAndEscape": true,
+    "agendaDetailsAndEditMobile": true,
+    "agendaEmptyAndLoading": true,
+    "dashboardSmoke": true,
+    "controlledAgendaErrorRecovery": true,
+    "persistenceMutation": "NOT_RUN: pedido pro?be altera??o de banco",
+    "darkMobileForms": true,
+    "participantPickerAndRecurrenceNoSave": true,
+    "syntheticDatabaseWritePersistence": "NOT_RUN: database modification prohibited"
+  },
+  "finalQualification": {
+    "studentModalFullWidth": [
+      320,
+      360,
+      390,
+      430
+    ],
+    "agendaDetailsLightHeight": 574,
+    "viewportHeight": 844,
+    "focusTrapStudentAndAgenda": [
+      "light",
+      "dark"
+    ],
+    "escapeStudent": true,
+    "checkin": {
+      "syntheticState": "disabled (no phone)",
+      "enabledStyleContrast": 6.11
+    },
+    "darkCoverage": "representative, no pixel-perfect comparison",
+    "localSyntheticWrite": "NOT_RUN: Docker access denied; full isolation and notification path not independently verified",
+    "localSyntheticCleanup": "NOT_APPLICABLE: no QA records created",
+    "schema": "NONE",
+    "production": "NONE"
+  }
+}

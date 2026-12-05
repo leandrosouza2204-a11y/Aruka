@@ -1,0 +1,42 @@
+/* C07: presentation scoped to Light and the two existing modules. */
+body[data-theme="light"] :is(.smart-management-page,.planos-page) { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text)!important; min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) .page-hero::before { display:none; }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) .page-hero h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) .page-hero :is(p,.page-hero-meta) { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) .page-hero-eyebrow { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .smart-management-page :is(.smart-management-state,.smart-management-empty-state,.smart-management-location-card,.smart-management-profitability-metric,.smart-management-simulator-inputs,.smart-management-simulator-toolbar,.smart-management-scenario-card,.smart-management-comparison-row,.smart-management-location-comparator-controls,.smart-management-commercial-summary,.smart-management-estimate-chart) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; box-shadow:none; }
+body[data-theme="light"] .smart-management-page :is(.smart-management-area-tabs,.smart-management-comparison-summary) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; }
+body[data-theme="light"] .smart-management-page .smart-management-area-tabs button { color:var(--lp-text-secondary); }
+body[data-theme="light"] .smart-management-page .smart-management-area-tabs button.is-active { background:var(--lp-surface)!important; color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .smart-management-page .smart-management-status-tabs { border-color:var(--lp-border); }
+body[data-theme="light"] .smart-management-page .smart-management-status-tabs button.is-active { border-color:var(--lp-accent-text); color:var(--lp-accent-text); }
+body[data-theme="light"] .smart-management-page .smart-management-location-copy strong { color:var(--lp-accent-text); }
+body[data-theme="light"] .smart-management-page :is(.smart-management-profitability-metrics,.smart-management-comparison-list) { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+body[data-theme="light"] .smart-management-page :is(.smart-management-profitability-metric strong,.smart-management-comparison-row strong) { font-size:clamp(16px,1.5vw,20px); overflow-wrap:normal; white-space:nowrap; }
+body[data-theme="light"] .smart-management-page .smart-management-profitability-metric.is-negative strong { color:var(--lp-danger); }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) :is(.btn-primary,.app-button-primary,.table-button-primary), body[data-theme="light"] :is(.smart-management-form-modal,.smart-management-commercial-modal,.plano-form-modal) :is(.btn-primary,.app-button-primary) { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] :is(.smart-management-page,.planos-page) :is(.btn-secondary,.app-button-secondary,.table-button-secondary), body[data-theme="light"] :is(.smart-management-form-modal,.smart-management-commercial-modal,.plano-form-modal) :is(.btn-secondary,.app-button-secondary) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .planos-page :is(.planos-filter-card,.planos-table,.mobile-list-card,.app-empty-state) { background:var(--lp-surface)!important; border:1px solid var(--lp-border)!important; box-shadow:none!important; }
+body[data-theme="light"] .planos-page .app-table th { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .planos-page .app-table td { background:var(--lp-surface); border-color:var(--lp-border)!important; color:var(--lp-text); }
+body[data-theme="light"] :is(.smart-management-page,.planos-page,.smart-management-form-modal,.smart-management-commercial-modal,.plano-form-modal) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.smart-management-form-modal,.smart-management-commercial-modal,.plano-form-modal) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.smart-management-page,.planos-page,.smart-management-form-modal,.smart-management-commercial-modal,.plano-form-modal) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] .smart-management-form-modal .smart-management-rule-options label.is-selected { background:var(--lp-hover); border-color:var(--lp-accent-text); color:var(--lp-text); }
+body[data-theme="light"] .planos-page .card-money { white-space:nowrap; overflow-wrap:normal; }
+body .planos-page .plano-card-light-actions { display:none!important; }
+body[data-theme="light"] .planos-page .plano-card-original-actions { display:none!important; }
+body[data-theme="light"] .planos-page .plano-card-light-actions { display:flex!important; flex-wrap:nowrap; }
+body[data-theme="light"] .plano-card-light-actions > .table-button { flex:1 1 auto; min-width:0; min-height:44px; }
+body[data-theme="light"] .plano-card-light-actions .table-actions-menu { flex:0 0 44px; }
+body[data-theme="light"] .plano-card-light-actions .table-actions-trigger { width:44px; min-width:44px; min-height:44px; }
+body[data-theme="light"] [data-testid="plano-mobile-actions-menu"] .table-menu-item { min-height:44px; }
+body[data-theme="light"] [data-testid="plano-mobile-actions-menu"] .table-menu-item-danger { color:var(--lp-danger); }
+body[data-theme="light"] :is(.plano-form-modal,.smart-management-form-modal,.smart-management-commercial-modal,.smart-management-page) input:is([type="checkbox"],[type="radio"]) { accent-color:var(--lp-accent-text); }
+@media(min-width:360px) and (max-width:640px) {
+  body[data-theme="light"] .smart-management-profitability .smart-management-profitability-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body[data-theme="light"] .smart-management-profitability .smart-management-profitability-metric { padding:12px; }
+  body[data-theme="light"] .smart-management-profitability .smart-management-profitability-metric strong { font-size:clamp(15px,4vw,18px); }
+}
+@media(max-width:640px) { body[data-theme="light"] :is(.smart-management-page,.planos-page) .page-hero { padding:14px; margin-bottom:10px; } }

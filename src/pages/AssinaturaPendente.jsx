@@ -43,8 +43,8 @@ function AssinaturaPendente() {
   }
 
   return (
-    <div style={pagina}>
-      <main style={card}>
+    <div className="auth-security-page" style={pagina}>
+      <main className="auth-security-card" style={card}>
         <div style={marca}>
           <div className="brand-pending-full">
             <BrandLogo variant="full" size="md" />

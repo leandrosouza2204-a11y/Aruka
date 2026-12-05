@@ -1,0 +1,31 @@
+{
+  "client": 320,
+  "scroll": 320,
+  "values": [
+    {
+      "client": 120,
+      "scroll": 120,
+      "text": "R$ 129.736,08"
+    },
+    {
+      "client": 120,
+      "scroll": 120,
+      "text": "R$ 18.644,97"
+    },
+    {
+      "client": 120,
+      "scroll": 120,
+      "text": "R$ 126.296,78"
+    },
+    {
+      "client": 120,
+      "scroll": 120,
+      "text": "35"
+    },
+    {
+      "client": 120,
+      "scroll": 120,
+      "text": "3"
+    }
+  ]
+}

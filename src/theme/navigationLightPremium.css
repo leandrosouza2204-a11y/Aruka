@@ -1,0 +1,52 @@
+﻿/* C02: opt-in navigation styles for the hybrid professional Light shell. */
+body[data-theme="light"] .app-sidebar .app-sidebar-link-active {
+  background: rgba(232,184,90,.13) !important;
+  border-color: rgba(232,184,90,.38) !important;
+  color: #e8b85a !important;
+}
+body[data-theme="light"] .app-sidebar .app-sidebar-link-active svg {
+  color: #e8b85a !important;
+  filter: none !important;
+}
+body[data-theme="light"] .app-sidebar :is(.app-sidebar-link,.professional-sidebar-collapse,.app-sidebar-toggle):focus-visible {
+  outline: 2px solid #e8b85a;
+  outline-offset: 2px;
+}
+@media (max-width:767px) {
+  body[data-theme="light"] .mobile-bottom-nav {
+    background: var(--lp-surface);
+    border-color: var(--lp-border);
+  }
+  body[data-theme="light"] .mobile-bottom-nav-item { color: var(--lp-text-secondary); }
+  body[data-theme="light"] .mobile-bottom-nav-item:is(:hover,:active) {
+    background: var(--lp-hover);
+    border-color: var(--lp-border);
+    color: var(--lp-accent-text);
+  }
+  body[data-theme="light"] .mobile-bottom-nav-item.is-active {
+    background: #f5ecd9;
+    border-color: #d8bf8f;
+    box-shadow: none;
+    color: var(--lp-accent-text);
+  }
+  body[data-theme="light"] .mobile-bottom-nav-item.is-active svg { color: inherit; }
+  body[data-theme="light"] .mobile-more-panel {
+    --more-panel: var(--lp-surface);
+    --more-group: var(--lp-background);
+    --more-control: var(--lp-surface-secondary);
+    --more-border: var(--lp-border);
+    --more-text: var(--lp-text);
+    --more-muted: var(--lp-text-secondary);
+    --more-accent: var(--lp-accent-text);
+    --more-active: #f5ecd9;
+    scrollbar-color: var(--lp-scrollbar) var(--lp-surface);
+    scrollbar-width: thin;
+  }
+  body[data-theme="light"] .mobile-more-group .mobile-more-item svg { color: var(--lp-accent-text); }
+  body[data-theme="light"] .mobile-more-item:is(:hover,:active),
+  body[data-theme="light"] :is(.mobile-more-theme,.mobile-more-close):is(:hover,:active) { background: var(--lp-hover); }
+  body[data-theme="light"] :is(.mobile-bottom-nav-item,.mobile-more-item,.mobile-more-close,.mobile-more-theme):focus-visible {
+    outline: 2px solid var(--lp-focus);
+    outline-offset: 2px;
+  }
+}

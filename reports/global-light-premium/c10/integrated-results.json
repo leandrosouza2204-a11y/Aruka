@@ -1,0 +1,165 @@
+{
+  "routes": {
+    "light /dashboard": "PASS",
+    "light /agenda": "PASS",
+    "light /alunos": "PASS",
+    "light /treinos": "PASS",
+    "light /exercicios": "PASS",
+    "light /avaliacoes": "PASS",
+    "light /financeiro": "PASS",
+    "light /gestao-inteligente": "PASS",
+    "light /planos": "PASS",
+    "light /alterar-senha": "PASS",
+    "dark /dashboard": "PASS",
+    "dark /agenda": "PASS",
+    "dark /alunos": "PASS",
+    "dark /treinos": "PASS",
+    "dark /exercicios": "PASS",
+    "dark /avaliacoes": "PASS",
+    "dark /financeiro": "PASS",
+    "dark /gestao-inteligente": "PASS",
+    "dark /planos": "PASS",
+    "dark /alterar-senha": "PASS"
+  },
+  "widths": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "client": 320,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "client": 360,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 430,
+      "scroll": 430,
+      "client": 430,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "client": 753,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 1024,
+      "scroll": 1009,
+      "client": 1009,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 1366,
+      "scroll": 1351,
+      "client": 1351,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1425,
+      "client": 1425,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    },
+    {
+      "width": 1920,
+      "scroll": 1905,
+      "client": 1905,
+      "nav": [
+        "Início",
+        "Agenda",
+        "Alunos",
+        "Financeiro",
+        "Mais"
+      ]
+    }
+  ],
+  "navigation": {
+    "mobile": [
+      {
+        "text": "Início",
+        "current": null
+      },
+      {
+        "text": "Agenda",
+        "current": null
+      },
+      {
+        "text": "Alunos",
+        "current": null
+      },
+      {
+        "text": "Financeiro",
+        "current": null
+      },
+      {
+        "text": "Mais",
+        "current": "page"
+      }
+    ],
+    "reload": "PASS"
+  },
+  "pwa": {
+    "manifest": false,
+    "serviceWorkerSupported": true,
+    "registration": false,
+    "theme": "light"
+  }
+}

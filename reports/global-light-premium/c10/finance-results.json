@@ -1,0 +1,221 @@
+{
+  "indicatorsEquivalent": true,
+  "checks": [
+    {
+      "theme": "light",
+      "width": 1280,
+      "sidebarCollapsed": false,
+      "client": 1265,
+      "scroll": 1265,
+      "cards": [
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 335.78125,
+          "valueFits": true
+        }
+      ],
+      "table": {
+        "client": 955,
+        "scroll": 1220,
+        "scrollLeft": 265,
+        "before": 0,
+        "overflow": "auto"
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "sidebarCollapsed": false,
+      "client": 1351,
+      "scroll": 1351,
+      "cards": [
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        }
+      ],
+      "table": {
+        "client": 1041,
+        "scroll": 1220,
+        "scrollLeft": 179,
+        "before": 179,
+        "overflow": "auto"
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "sidebarCollapsed": false,
+      "client": 1425,
+      "scroll": 1425,
+      "cards": [
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        },
+        {
+          "top": 179.09375,
+          "valueFits": true
+        }
+      ],
+      "table": {
+        "client": 1115,
+        "scroll": 1220,
+        "scrollLeft": 105,
+        "before": 105,
+        "overflow": "auto"
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "sidebarCollapsed": false,
+      "client": 1265,
+      "scroll": 1265,
+      "cards": [
+        {
+          "top": 125.09375,
+          "valueFits": true
+        },
+        {
+          "top": 125.09375,
+          "valueFits": true
+        },
+        {
+          "top": 125.09375,
+          "valueFits": true
+        },
+        {
+          "top": 250.8125,
+          "valueFits": true
+        },
+        {
+          "top": 250.8125,
+          "valueFits": true
+        }
+      ],
+      "table": {
+        "client": 955,
+        "scroll": 1100,
+        "scrollLeft": 145,
+        "before": 0,
+        "overflow": "auto"
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "sidebarCollapsed": false,
+      "client": 1351,
+      "scroll": 1351,
+      "cards": [
+        {
+          "top": 127.171875,
+          "valueFits": true
+        },
+        {
+          "top": 127.171875,
+          "valueFits": true
+        },
+        {
+          "top": 127.171875,
+          "valueFits": true
+        },
+        {
+          "top": 127.171875,
+          "valueFits": true
+        },
+        {
+          "top": 127.171875,
+          "valueFits": true
+        }
+      ],
+      "table": {
+        "client": 1041,
+        "scroll": 1100,
+        "scrollLeft": 59,
+        "before": 59,
+        "overflow": "auto"
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "sidebarCollapsed": false,
+      "client": 1425,
+      "scroll": 1425,
+      "cards": [
+        {
+          "top": 128.6875,
+          "valueFits": true
+        },
+        {
+          "top": 128.6875,
+          "valueFits": true
+        },
+        {
+          "top": 128.6875,
+          "valueFits": true
+        },
+        {
+          "top": 128.6875,
+          "valueFits": true
+        },
+        {
+          "top": 128.6875,
+          "valueFits": true
+        }
+      ],
+      "table": {
+        "client": 1115,
+        "scroll": 1115,
+        "scrollLeft": 0,
+        "before": 0,
+        "overflow": "auto"
+      }
+    }
+  ]
+}

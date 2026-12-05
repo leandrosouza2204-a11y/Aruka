@@ -1,0 +1,85 @@
+{
+  "gestao": {
+    "dark": {
+      "text": "GESTÃO INTELIGENTE\nLocais de atendimento\n\nOrganize os locais e as regras de repasse.\n\nLocais & Repasses\nServiços & Precificação\nRentabilidade\nSimulador\nComparador\nApresentação\nAdicionar local\nAtivos\nArquivados\nQA - Local Repasse Fixo\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 150,00 por atendimento\nEditar\nArquivar\nExcluir\nQA - Local Repasse Percentual\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\n15% de repasse\nEditar\nArquivar\nExcluir\nQA - Local Repasse por Aluno\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 12,00 por aluno\nEditar\nArquivar\nExcluir\nQA - Local Repasse por Faixa\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\n3 faixas configuradas\nEditar\nArquivar\nExcluir\nQA - Local Sem Repasse\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nSem repasse\nEditar\nArquivar\nExcluir",
+      "controls": []
+    },
+    "light": {
+      "text": "GESTÃO INTELIGENTE\nLocais de atendimento\n\nOrganize os locais e as regras de repasse.\n\nLocais & Repasses\nServiços & Precificação\nRentabilidade\nSimulador\nComparador\nApresentação\nAdicionar local\nAtivos\nArquivados\nQA - Local Repasse Fixo\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 150,00 por atendimento\nEditar\nArquivar\nExcluir\nQA - Local Repasse Percentual\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\n15% de repasse\nEditar\nArquivar\nExcluir\nQA - Local Repasse por Aluno\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 12,00 por aluno\nEditar\nArquivar\nExcluir\nQA - Local Repasse por Faixa\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\n3 faixas configuradas\nEditar\nArquivar\nExcluir\nQA - Local Sem Repasse\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nSem repasse\nEditar\nArquivar\nExcluir",
+      "controls": []
+    },
+    "areas": {
+      "services": "Cadastrar serviço\nAtivos\nArquivados\nQA - Pacote Fixo\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 360,00 por pacote\nAvaliação física · 3 sessões · 60 min · 1 a 4 alunos\nEditar\nArquivar\nExcluir\nQA - Pacote Mensal\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 520,00/mês\nConsultoria online · 4 sessões/mês · 1 a 8 alunos\nEditar\nArquivar\nExcluir\nQA - Serviço por Aluno\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 30,00 por aluno/sessão\nPersonal presencial · 45 min · 2 a 6 alunos\nEditar\nArquivar\nExcluir\nQA - Serviço por Sessão\nAtivo\n\nLOCAL_QA_SMART_MANAGEMENT\n\nR$ 100,00 por sessão\nPersonal presencial · 60 min · 1 a 6 alunos\nEditar\nArquivar\nExcluir",
+      "profitability": "Rentabilidade\n\nEstimativa por atendimento com base nos cadastros ativos.\n\nServiço\nSelecione\nQA - Pacote Fixo - R$ 360,00 por pacote\nQA - Pacote Mensal - R$ 520,00/mês\nQA - Serviço por Aluno - R$ 30,00 por aluno/sessão\nQA - Serviço por Sessão - R$ 100,00 por sessão\nLocal\nSelecione\nQA - Local Repasse Fixo - R$ 150,00 por atendimento\nQA - Local Repasse Percentual - 15% de repasse\nQA - Local Repasse por Aluno - R$ 12,00 por aluno\nQA - Local Repasse por Faixa - 3 faixas configuradas\nQA - Local Sem Repasse - Sem repasse\nQuantidade de alunos considerada\n\nSelecione um serviço, um local e a quantidade de alunos para ver a estimativa.",
+      "simulator": "Simulador Inteligente\n\nCompare cenários temporários usando os serviços, locais e repasses cadastrados.\n\nMétrica de destaque\nValor por hora\nReceita após repasse\nValor por aluno\nLimpar simulação\nAdicionar cenário\nComparação\n\n0 cenário(s) válido(s) neste comparativo.\n\nCenário 1\nIndisponível\nCenário 2\nIndisponível\nCenário 1\nServiço\nSelecione\nQA - Pacote Fixo - R$ 360,00 por pacote\nQA - Pacote Mensal - R$ 520,00/mês\nQA - Serviço por Aluno - R$ 30,00 por aluno/sessão\nQA - Serviço por Sessão - R$ 100,00 por sessão\nLocal\nSelecione\nQA - Local Repasse Fixo - R$ 150,00 por atendimento\nQA - Local Repasse Percentual - 15% de repasse\nQA - Local Repasse por Aluno - R$ 12,00 por aluno\nQA - Local Repasse por Faixa - 3 faixas configuradas\nQA - Local Sem Repasse - Sem repasse\nQuantidade de alunos\nCenário inválido\nSelecione um serviço ativo.\nDuplicar cenário\nRemover cenário\nCenário 2\nServiço\nSelecione\nQA - Pacote Fixo - R$ 360,00 por pacote\nQA - Pacote Mensal - R$ 520,00/mês\nQA - Serviço por Aluno - R$ 30,00 por aluno/sessão\nQA - Serviço por Sessão - R$ 100,00 por sessão\nLocal\nSelecione\nQA - Local Repasse Fixo - R$ 150,00 por atendimento\nQA - Local Repasse Percentual - 15% de repasse\nQA - Local Repasse por Aluno - R$ 12,00 por aluno\nQA - Local Repasse por Faixa - 3 faixas configuradas\nQA - Local Sem Repasse - Sem repasse\nQuantidade de alunos\nCenário inválido\nSelecione um serviço ativo.\nDuplicar cenário\nRemover cenário",
+      "comparator": "Comparador de Locais\n\nFixe o mesmo atendimento e varie somente o local e a regra de repasse.\n\nServiço\nQA - Pacote Fixo - R$ 360,00 por pacote\nQA - Pacote Mensal - R$ 520,00/mês\nQA - Serviço por Aluno - R$ 30,00 por aluno/sessão\nQA - Serviço por Sessão - R$ 100,00 por sessão\nQuantidade de alunos\nDuração\nLocais\n\nSelecione de 2 a 4 locais ativos.\n\nQA - Local Repasse Fixo\nR$ 150,00 por atendimento\nQA - Local Repasse Percentual\n15% de repasse\nQA - Local Repasse por Aluno\nR$ 12,00 por aluno\nQA - Local Repasse por Faixa\n3 faixas configuradas\nQA - Local Sem Repasse\nSem repasse\nComparação normalizada\n\nMesmo serviço, mesma quantidade de alunos e mesma duração. Apenas o local muda.\n\nQA - Local Repasse Fixo\n-R$ 30,00/h\nQA - Local Repasse Percentual\nR$ 102,00/h\nQA - Local Repasse por Aluno\nR$ 108,00/h\nMaior valor por hora\nQA - Local Repasse por Faixa\nR$ 100,00/h\nQA - Local Repasse Fixo\n\nR$ 150,00 por atendimento\n\nReceita bruta\nR$ 120,00\nRepasse\nR$ 150,00\nReceita após repasse\n-R$ 30,00\nValor por hora\n-R$ 30,00/h\nValor por aluno\n-R$ 30,00\nDuração\n60 min\n\nReceita após repasse negativa.\n\nComo o resultado foi calculado\nReceita da sessão\nR$ 360,00 / 3 sessões\nR$ 120,00\nRepasse de QA - Local Repasse Fixo\nValor fixo por atendimento\nR$ 150,00\nReceita após repasse\nR$ 120,00 - R$ 150,00\n-R$ 30,00\nValor líquido por hora\n-R$ 30,00 ÷ 1h\n-R$ 30,00/h\nQA - Local Repasse Percentual\n\n15% de repasse\n\nReceita bruta\nR$ 120,00\nRepasse\nR$ 18,00\nReceita após repasse\nR$ 102,00\nValor por hora\nR$ 102,00/h\nValor por aluno\nR$ 102,00\nDuração\n60 min\nComo o resultado foi calculado\nReceita da sessão\nR$ 360,00 / 3 sessões\nR$ 120,00\nRepasse de QA - Local Repasse Percentual\n15% de R$ 120,00\nR$ 18,00\nReceita após repasse\nR$ 120,00 - R$ 18,00\nR$ 102,00\nValor líquido por hora\nR$ 102,00 ÷ 1h\nR$ 102,00/h\nQA - Local Repasse por Aluno\nMaior receita após repasse\nMenor repasse\n\nR$ 12,00 por aluno\n\nReceita bruta\nR$ 120,00\nRepasse\nR$ 12,00\nReceita após repasse\nR$ 108,00\nValor por hora\nR$ 108,00/h\nValor por aluno\nR$ 108,00\nDuração\n60 min\nComo o resultado foi calculado\nReceita da sessão\nR$ 360,00 / 3 sessões\nR$ 120,00\nRepasse de QA - Local Repasse por Aluno\n1 aluno(s) × R$ 12,00\nR$ 12,00\nReceita após repasse\nR$ 120,00 - R$ 12,00\nR$ 108,00\nValor líquido por hora\nR$ 108,00 ÷ 1h\nR$ 108,00/h\nQA - Local Repasse por Faixa\n\n3 faixas configuradas\n\nReceita bruta\nR$ 120,00\nRepasse\nR$ 20,00\nReceita após repasse\nR$ 100,00\nValor por hora\nR$ 100,00/h\nValor por aluno\nR$ 100,00\nDuração\n60 min\nComo o resultado foi calculado\nReceita da sessão\nR$ 360,00 / 3 sessões\nR$ 120,00\nRepasse de QA - Local Repasse por Faixa\nFaixa de 1 a 2 alunos\nR$ 20,00\nReceita após repasse\nR$ 120,00 - R$ 20,00\nR$ 100,00\nValor líquido por hora\nR$ 100,00 ÷ 1h\nR$ 100,00/h",
+      "commercial": "Apresentação Comercial\n\nMonte uma mensagem curta com seus serviços e preços para copiar e enviar no aplicativo que preferir.\n\nMontar apresentação\n4 serviços ativos disponíveis\nArquivados ficam fora da mensagem por padrão."
+    }
+  },
+  "planos": {
+    "dark": {
+      "text": "PLANOS\nPlanos personalizados\n\nCadastre e gerencie planos, valores e parcelamentos da sua consultoria.\n\n10 de 10 planos exibidos\n+ Novo plano\nTodos os status\nAtivos\nInativos\nLimpar\nPLANO\tDESCRIÇÃO\tDURAÇÃO\tVALOR\tPARCELAMENTO\tSTATUS\tAÇÕES\nCiclo 04 Plano QA 1796179510632\tPlano sintético do Ciclo 04\t6 meses\tR$ 600,00\t3x de R$ 200,00 (1 mês)\tInativo\t\nEditar\n\nHotfix QA A Vista\t-\t1 mês\tR$ 150,00\tNão permitido\tAtivo\t\nEditar\n\nHotfix QA Intermediario\t-\t3 meses\tR$ 120,00\t3x de R$ 40,00 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Residual V2\t-\t3 meses\tR$ 100,00\t3x de R$ 33,33 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Residual\t-\t3 meses\tR$ 100,00\t3x de R$ 33,33 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Centavos\t-\t3 meses\tR$ 100,00\t3x de R$ 33,33 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Semestral\t-\t6 meses\tR$ 659,40\t6x de R$ 109,90 (1 mês)\tAtivo\t\nEditar\n\nQA Local Mensal\tCanonical local QA fixture\t1 mês\tR$ 199,90\tNão permitido\tAtivo\t\nEditar\n\nQA Local Semestral Parcelado\tCanonical local QA fixture\t6 meses\tR$ 600,00\t6x de R$ 100,00 (1 mês)\tAtivo\t\nEditar\n\nQA Local Parceria\tCanonical local QA fixture\t2 meses\tR$ 0,00\tNão permitido\tAtivo\t\nEditar",
+      "controls": [
+        {
+          "value": "",
+          "options": []
+        },
+        {
+          "value": "todos",
+          "options": [
+            "Todos os status",
+            "Ativos",
+            "Inativos"
+          ]
+        }
+      ]
+    },
+    "light": {
+      "text": "PLANOS\nPlanos personalizados\n\nCadastre e gerencie planos, valores e parcelamentos da sua consultoria.\n\n10 de 10 planos exibidos\n+ Novo plano\nTodos os status\nAtivos\nInativos\nLimpar\nPLANO\tDESCRIÇÃO\tDURAÇÃO\tVALOR\tPARCELAMENTO\tSTATUS\tAÇÕES\nCiclo 04 Plano QA 1796179510632\tPlano sintético do Ciclo 04\t6 meses\tR$ 600,00\t3x de R$ 200,00 (1 mês)\tInativo\t\nEditar\n\nHotfix QA A Vista\t-\t1 mês\tR$ 150,00\tNão permitido\tAtivo\t\nEditar\n\nHotfix QA Intermediario\t-\t3 meses\tR$ 120,00\t3x de R$ 40,00 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Residual V2\t-\t3 meses\tR$ 100,00\t3x de R$ 33,33 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Residual\t-\t3 meses\tR$ 100,00\t3x de R$ 33,33 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Centavos\t-\t3 meses\tR$ 100,00\t3x de R$ 33,33 (1 mês)\tAtivo\t\nEditar\n\nHotfix QA Semestral\t-\t6 meses\tR$ 659,40\t6x de R$ 109,90 (1 mês)\tAtivo\t\nEditar\n\nQA Local Mensal\tCanonical local QA fixture\t1 mês\tR$ 199,90\tNão permitido\tAtivo\t\nEditar\n\nQA Local Semestral Parcelado\tCanonical local QA fixture\t6 meses\tR$ 600,00\t6x de R$ 100,00 (1 mês)\tAtivo\t\nEditar\n\nQA Local Parceria\tCanonical local QA fixture\t2 meses\tR$ 0,00\tNão permitido\tAtivo\t\nEditar",
+      "controls": [
+        {
+          "value": "",
+          "options": []
+        },
+        {
+          "value": "todos",
+          "options": [
+            "Todos os status",
+            "Ativos",
+            "Inativos"
+          ]
+        }
+      ]
+    },
+    "defaults": [
+      {
+        "value": "",
+        "checked": false,
+        "type": "text"
+      },
+      {
+        "value": "1",
+        "checked": false,
+        "type": "number"
+      },
+      {
+        "value": "",
+        "checked": false,
+        "type": "number"
+      },
+      {
+        "value": "ativo",
+        "type": "select-one"
+      },
+      {
+        "value": "on",
+        "checked": false,
+        "type": "checkbox"
+      },
+      {
+        "value": "",
+        "type": "textarea"
+      }
+    ]
+  }
+}

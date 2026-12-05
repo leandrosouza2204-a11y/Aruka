@@ -1,0 +1,33 @@
+/* C05: Light Premium applied only to assessment and anamnesis surfaces. */
+body[data-theme="light"] .avaliacoes-page { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] .avaliacoes-page .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text)!important; min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] .avaliacoes-page .page-hero::before { display:none; }
+body[data-theme="light"] .avaliacoes-page .page-hero h1 { color:var(--lp-text)!important; }
+body[data-theme="light"] .avaliacoes-page .page-hero :is(p,.page-hero-meta) { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .avaliacoes-page .page-hero-eyebrow { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .avaliacoes-page :is(.app-card,.avaliacoes-list-card,.avaliacoes-details-card,.app-table-scroll,.mobile-list-card,.avaliacoes-empty-state) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; box-shadow:none!important; color:var(--lp-text); }
+body[data-theme="light"] .avaliacoes-page :is(.app-input,.app-select,input,select) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .avaliacoes-page :is(.app-table,.avaliacoes-history-table) th { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .avaliacoes-page :is(.app-table,.avaliacoes-history-table) td { background:var(--lp-surface); border-color:var(--lp-border)!important; color:var(--lp-text); }
+body[data-theme="light"] .avaliacoes-page .app-table tbody tr:hover td { background:var(--lp-hover); }
+body[data-theme="light"] .avaliacoes-page .avaliacoes-tabs button { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] .avaliacoes-page .avaliacoes-tabs button[aria-pressed="true"] { background:var(--lp-action)!important; border-color:var(--lp-action)!important; }
+body[data-theme="light"] :is(.avaliacoes-page,.assessment-form-dialog) :is(.app-button-primary,.avaliacoes-action-primary) { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] :is(.avaliacoes-page,.assessment-form-dialog) :is(.app-button-secondary,.app-button-neutral,.table-button-secondary,.avaliacoes-action-secondary) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .avaliacoes-page .page-hero .app-button-secondary { box-shadow:none!important; }
+body[data-theme="light"] .avaliacoes-page .avaliacao-mobile-card .table-button-primary { background:var(--lp-surface-secondary)!important; border:1px solid var(--lp-border)!important; color:var(--lp-text)!important; box-shadow:none; }
+body[data-theme="light"] .avaliacoes-page .avaliacao-mobile-card .table-button-primary:enabled:hover { background:var(--lp-hover)!important; }
+body[data-theme="light"] .avaliacoes-page .status-badge-info { color:var(--lp-information)!important; }
+body[data-theme="light"] .assessment-form-dialog { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .assessment-form-dialog :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .assessment-form-dialog .assessment-form-section { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; }
+body[data-theme="light"] .avaliacao-form-modal .assessment-form-section { background:var(--lp-surface)!important; border:1px solid var(--lp-border)!important; border-radius:8px; padding:16px!important; }
+body[data-theme="light"] .avaliacao-form-modal .assessment-form-grid { gap:14px!important; }
+body[data-theme="light"] .avaliacao-form-modal .avaliacao-field-help { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] :is(.avaliacoes-page,.assessment-form-dialog) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] .avaliacoes-page .loading-spinner { border-color:var(--lp-border); border-top-color:var(--lp-accent-text); }
+body[data-theme="light"] .avaliacoes-page .assessment-chart-card { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; box-shadow:none!important; }
+body[data-theme="light"] .avaliacoes-page .assessment-chart-rail { background:var(--lp-surface-secondary)!important; }
+body[data-theme="light"] .avaliacoes-page .assessment-chart-bar { background:var(--lp-accent)!important; }
+body[data-theme="light"] .avaliacoes-page :is(.assessment-chart-value,.assessment-chart-label) { color:var(--lp-text-secondary)!important; }
+@media(max-width:640px) { body[data-theme="light"] .avaliacoes-page .page-hero { padding:14px; margin-bottom:10px; } body[data-theme="light"] .avaliacao-form-modal .assessment-form-section { padding:12px!important; } }

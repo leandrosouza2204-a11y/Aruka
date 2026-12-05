@@ -1,0 +1,406 @@
+{
+  "dark": {
+    "libraryLabel": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(232, 184, 90)"
+    },
+    "pickerSelectionReturned": true
+  },
+  "light": {
+    "filters": true,
+    "requiredValidation": true,
+    "pickerSelectionReturned": true
+  },
+  "modules": {
+    "/dashboard": "PASS",
+    "/alunos": "PASS",
+    "/agenda": "PASS",
+    "/treinos": "PASS",
+    "/exercicios": "PASS"
+  },
+  "widths": {
+    "dark-workouts": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 2125.015625,
+        "bottom": 2196.578125
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 2077.171875,
+        "bottom": 2148.734375
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 2039.984375,
+        "bottom": 2111.546875
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 1972.984375,
+        "bottom": 2044.546875
+      }
+    ],
+    "dark-wizard": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 844,
+        "bottom": 844
+      }
+    ],
+    "dark-editor": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 844,
+        "bottom": 844
+      }
+    ],
+    "dark-picker": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 844,
+        "bottom": 844
+      }
+    ],
+    "dark-exercise-form": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 12,
+        "right": 308,
+        "height": 748,
+        "bottom": 836
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 12,
+        "right": 348,
+        "height": 748,
+        "bottom": 836
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 12,
+        "right": 378,
+        "height": 748,
+        "bottom": 836
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 12,
+        "right": 418,
+        "height": 748,
+        "bottom": 836
+      }
+    ],
+    "light-workouts": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 2172.390625,
+        "bottom": 2243.953125
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 2108.546875,
+        "bottom": 2180.109375
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 2089.546875,
+        "bottom": 2161.109375
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 2004.078125,
+        "bottom": 2075.640625
+      }
+    ],
+    "light-wizard": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 844,
+        "bottom": 844
+      }
+    ],
+    "light-editor": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 844,
+        "bottom": 844
+      }
+    ],
+    "light-picker": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 0,
+        "right": 320,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 0,
+        "right": 360,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 0,
+        "right": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 0,
+        "right": 430,
+        "height": 844,
+        "bottom": 844
+      }
+    ],
+    "light-exercise-form": [
+      {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320,
+        "left": 12,
+        "right": 308,
+        "height": 748,
+        "bottom": 836
+      },
+      {
+        "viewport": 360,
+        "client": 360,
+        "scroll": 360,
+        "left": 12,
+        "right": 348,
+        "height": 748,
+        "bottom": 836
+      },
+      {
+        "viewport": 390,
+        "client": 390,
+        "scroll": 390,
+        "left": 12,
+        "right": 378,
+        "height": 748,
+        "bottom": 836
+      },
+      {
+        "viewport": 430,
+        "client": 430,
+        "scroll": 430,
+        "left": 12,
+        "right": 418,
+        "height": 748,
+        "bottom": 836
+      }
+    ]
+  },
+  "limitations": [
+    "No persistence, notifications, upload or physical device testing. Sidebar scrolling not approved; FUNC-NAV-001 pending."
+  ]
+}

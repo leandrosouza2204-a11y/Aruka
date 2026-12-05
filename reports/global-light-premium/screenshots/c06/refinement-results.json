@@ -1,0 +1,2362 @@
+{
+  "desktop": [
+    {
+      "width": 1920,
+      "documentClient": 1905,
+      "documentScroll": 1905,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 200,
+          "scroll": 200,
+          "right": 500.59375,
+          "cardRight": 517.59375,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 200,
+          "scroll": 200,
+          "right": 750.1875,
+          "cardRight": 767.1875,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 200,
+          "scroll": 200,
+          "right": 999.796875,
+          "cardRight": 1016.796875,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 200,
+          "scroll": 200,
+          "right": 1249.390625,
+          "cardRight": 1266.390625,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 200,
+          "scroll": 200,
+          "right": 1499,
+          "cardRight": 1516,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 1230,
+        "scroll": 1230,
+        "left": 284,
+        "right": 1516,
+        "scrollLeft": 0,
+        "actions": [
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          },
+          {
+            "left": 1330.40625,
+            "right": 1508
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "documentClient": 1425,
+      "documentScroll": 1425,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 177,
+          "scroll": 177,
+          "right": 477.59375,
+          "cardRight": 494.59375,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 177,
+          "scroll": 177,
+          "right": 704.1875,
+          "cardRight": 721.1875,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 177,
+          "scroll": 177,
+          "right": 930.796875,
+          "cardRight": 947.796875,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 177,
+          "scroll": 177,
+          "right": 1157.390625,
+          "cardRight": 1174.390625,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 177,
+          "scroll": 177,
+          "right": 1384,
+          "cardRight": 1401,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 1115,
+        "scroll": 1220,
+        "left": 284,
+        "right": 1401,
+        "scrollLeft": 105,
+        "actions": [
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          },
+          {
+            "left": 1217,
+            "right": 1393
+          }
+        ]
+      }
+    },
+    {
+      "width": 1366,
+      "documentClient": 1351,
+      "documentScroll": 1351,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 162,
+          "scroll": 162,
+          "right": 462.796875,
+          "cardRight": 479.796875,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 162,
+          "scroll": 162,
+          "right": 674.59375,
+          "cardRight": 691.59375,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 162,
+          "scroll": 162,
+          "right": 886.390625,
+          "cardRight": 903.390625,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 162,
+          "scroll": 162,
+          "right": 1098.1875,
+          "cardRight": 1115.1875,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 162,
+          "scroll": 162,
+          "right": 1310,
+          "cardRight": 1327,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 1041,
+        "scroll": 1220,
+        "left": 284,
+        "right": 1327,
+        "scrollLeft": 179,
+        "actions": [
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          },
+          {
+            "left": 1143,
+            "right": 1319
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "documentClient": 1265,
+      "documentScroll": 1265,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 193,
+          "scroll": 193,
+          "right": 494.25,
+          "cardRight": 511.25,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 193,
+          "scroll": 193,
+          "right": 737.5,
+          "cardRight": 754.5,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 193,
+          "scroll": 193,
+          "right": 980.75,
+          "cardRight": 997.75,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 193,
+          "scroll": 193,
+          "right": 1224,
+          "cardRight": 1241,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 193,
+          "scroll": 193,
+          "right": 494.25,
+          "cardRight": 511.25,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 955,
+        "scroll": 1220,
+        "left": 284,
+        "right": 1241,
+        "scrollLeft": 265,
+        "actions": [
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          },
+          {
+            "left": 1057,
+            "right": 1233
+          }
+        ]
+      }
+    },
+    {
+      "width": 1024,
+      "documentClient": 1009,
+      "documentScroll": 1009,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 199,
+          "scroll": 199,
+          "right": 230.25,
+          "cardRight": 247.25,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 199,
+          "scroll": 199,
+          "right": 479.5,
+          "cardRight": 496.5,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 199,
+          "scroll": 199,
+          "right": 728.75,
+          "cardRight": 745.75,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 199,
+          "scroll": 199,
+          "right": 978,
+          "cardRight": 995,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 199,
+          "scroll": 199,
+          "right": 230.25,
+          "cardRight": 247.25,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 979,
+        "scroll": 1220,
+        "left": 14,
+        "right": 995,
+        "scrollLeft": 241,
+        "actions": [
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          },
+          {
+            "left": 808,
+            "right": 990
+          }
+        ]
+      }
+    }
+  ],
+  "mobile": [
+    {
+      "width": 768,
+      "documentClient": 753,
+      "documentScroll": 753,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 198,
+          "scroll": 198,
+          "right": 227.328125,
+          "cardRight": 244.328125,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 198,
+          "scroll": 198,
+          "right": 475.65625,
+          "cardRight": 492.65625,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 198,
+          "scroll": 198,
+          "right": 723.984375,
+          "cardRight": 740.984375,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 198,
+          "scroll": 198,
+          "right": 227.328125,
+          "cardRight": 244.328125,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 198,
+          "scroll": 198,
+          "right": 475.65625,
+          "cardRight": 492.65625,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 0,
+        "scroll": 0,
+        "left": 0,
+        "right": 0,
+        "scrollLeft": 0,
+        "actions": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 430,
+      "documentClient": 430,
+      "documentScroll": 430,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 380,
+          "scroll": 380,
+          "right": 405,
+          "cardRight": 418,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 173,
+          "scroll": 173,
+          "right": 198,
+          "cardRight": 211,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 173,
+          "scroll": 173,
+          "right": 405,
+          "cardRight": 418,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 173,
+          "scroll": 173,
+          "right": 198,
+          "cardRight": 211,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 173,
+          "scroll": 173,
+          "right": 405,
+          "cardRight": 418,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 0,
+        "scroll": 0,
+        "left": 0,
+        "right": 0,
+        "scrollLeft": 0,
+        "actions": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "documentClient": 390,
+      "documentScroll": 390,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 340,
+          "scroll": 340,
+          "right": 365,
+          "cardRight": 378,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 153,
+          "scroll": 153,
+          "right": 178,
+          "cardRight": 191,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 153,
+          "scroll": 153,
+          "right": 365,
+          "cardRight": 378,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 153,
+          "scroll": 153,
+          "right": 178,
+          "cardRight": 191,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 153,
+          "scroll": 153,
+          "right": 365,
+          "cardRight": 378,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 0,
+        "scroll": 0,
+        "left": 0,
+        "right": 0,
+        "scrollLeft": 0,
+        "actions": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 360,
+      "documentClient": 360,
+      "documentScroll": 360,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 314,
+          "scroll": 314,
+          "right": 337,
+          "cardRight": 350,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 140,
+          "scroll": 140,
+          "right": 163,
+          "cardRight": 176,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 140,
+          "scroll": 140,
+          "right": 337,
+          "cardRight": 350,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 140,
+          "scroll": 140,
+          "right": 163,
+          "cardRight": 176,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 140,
+          "scroll": 140,
+          "right": 337,
+          "cardRight": 350,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 0,
+        "scroll": 0,
+        "left": 0,
+        "right": 0,
+        "scrollLeft": 0,
+        "actions": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "documentClient": 320,
+      "documentScroll": 320,
+      "cards": [
+        {
+          "text": "R$ 129.736,08",
+          "client": 274,
+          "scroll": 274,
+          "right": 297,
+          "cardRight": 310,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 18.644,97",
+          "client": 120,
+          "scroll": 120,
+          "right": 143,
+          "cardRight": 156,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "R$ 126.296,78",
+          "client": 120,
+          "scroll": 120,
+          "right": 297,
+          "cardRight": 310,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "35",
+          "client": 120,
+          "scroll": 120,
+          "right": 143,
+          "cardRight": 156,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        },
+        {
+          "text": "3",
+          "client": 120,
+          "scroll": 120,
+          "right": 297,
+          "cardRight": 310,
+          "fragments": 1,
+          "whiteSpace": "nowrap"
+        }
+      ],
+      "table": {
+        "client": 0,
+        "scroll": 0,
+        "left": 0,
+        "right": 0,
+        "scrollLeft": 0,
+        "actions": [
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          },
+          {
+            "left": 0,
+            "right": 0
+          }
+        ]
+      }
+    }
+  ],
+  "noSave": true,
+  "matchesBaseline": true,
+  "rowComparison": "multiset; tie ordering differs",
+  "collapsed": {
+    "width": 1440,
+    "documentClient": 1425,
+    "documentScroll": 1425,
+    "cards": [
+      {
+        "text": "R$ 129.736,08",
+        "client": 200,
+        "scroll": 200,
+        "right": 312.59375,
+        "cardRight": 329.59375,
+        "fragments": 1,
+        "whiteSpace": "nowrap"
+      },
+      {
+        "text": "R$ 18.644,97",
+        "client": 200,
+        "scroll": 200,
+        "right": 562.1875,
+        "cardRight": 579.1875,
+        "fragments": 1,
+        "whiteSpace": "nowrap"
+      },
+      {
+        "text": "R$ 126.296,78",
+        "client": 200,
+        "scroll": 200,
+        "right": 811.796875,
+        "cardRight": 828.796875,
+        "fragments": 1,
+        "whiteSpace": "nowrap"
+      },
+      {
+        "text": "35",
+        "client": 200,
+        "scroll": 200,
+        "right": 1061.390625,
+        "cardRight": 1078.390625,
+        "fragments": 1,
+        "whiteSpace": "nowrap"
+      },
+      {
+        "text": "3",
+        "client": 200,
+        "scroll": 200,
+        "right": 1311,
+        "cardRight": 1328,
+        "fragments": 1,
+        "whiteSpace": "nowrap"
+      }
+    ],
+    "table": {
+      "client": 1230,
+      "scroll": 1230,
+      "left": 96,
+      "right": 1328,
+      "scrollLeft": 0,
+      "actions": [
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        },
+        {
+          "left": 1142.40625,
+          "right": 1320
+        }
+      ]
+    }
+  },
+  "modal390": {
+    "left": 0,
+    "right": 390,
+    "footerBottom": 829
+  },
+  "modal320": {
+    "left": 0,
+    "right": 320,
+    "footerBottom": 829
+  }
+}

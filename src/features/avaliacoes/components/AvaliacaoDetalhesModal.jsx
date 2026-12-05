@@ -637,20 +637,20 @@ function GraficoEvolucao({ titulo, historico, obterValor, unidade, styles }) {
   const maior = Math.max(...pontos.map((item) => item.valor), 0);
 
   return (
-    <div style={styles.graficoCard}>
+    <div className="assessment-chart-card" style={styles.graficoCard}>
       <h4 style={styles.painelTitulo}>{titulo}</h4>
       <div style={styles.grafico}>
         {pontos.map((item) => {
           const altura = maior ? Math.max((item.valor / maior) * 100, 8) : 0;
           return (
             <div key={`${titulo}-${item.data}`} style={styles.barraItem}>
-              <span style={styles.barraValor}>
+              <span className="assessment-chart-value" style={styles.barraValor}>
                 {item.valor.toFixed(1)} {unidade}
               </span>
-              <div style={styles.barraTrilho}>
-                <div style={{ ...styles.barra, height: `${altura}%` }} />
+              <div className="assessment-chart-rail" style={styles.barraTrilho}>
+                <div className="assessment-chart-bar" style={{ ...styles.barra, height: `${altura}%` }} />
               </div>
-              <span style={styles.barraLabel}>{formatarDataCurta(item.data)}</span>
+              <span className="assessment-chart-label" style={styles.barraLabel}>{formatarDataCurta(item.data)}</span>
             </div>
           );
         })}

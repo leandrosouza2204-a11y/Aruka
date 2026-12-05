@@ -1,0 +1,11 @@
+{
+  "status": "AWAITING_OPERATOR_VISUAL_APPROVAL",
+  "sidebar": "Reproduced: overflow-y visible and no scroll; repaired with flex, min-height and vertical overflow. Dark/Light desktop matrix, Planos, emulated wheel and Tab passed; physical trackpad not tested.",
+  "assessment": "Light styles applied; browser checked tabs, modal, focus, Escape, 320/360/390/430 horizontal bounds; required validation, history and matching row values in both themes passed. 21 targeted tests passed. Four chart cards show empty state; populated charts not demonstrated.",
+  "contact": "Actual module configures WhatsApp and email. Light styles applied; synthetic invalid email validation, expanded/collapsed layout and nine widths passed without saving. Four tests passed.",
+  "crossModule": "Sidebar navigation smoke passed for Dashboard, Alunos, Agenda, Treinos, Exercícios, Avaliações, Contato and Planos.",
+  "visualPolish": "PASS: secondary Edit action, light assessment form sections, secondary shadow and semantic colors; see polish-results.json. Contrasts 14.12:1 edit, 5.08:1 informational badge, 4.83:1 destructive action.",
+  "FUNC_AVAL_001": "DEFERRED_FUNCTIONAL_BACKLOG: assessment profile displays alunoCadastro.plano directly; plan names are not loaded in this module. Present in 87e1115; not established as fixture-specific.",
+  "limitations": ["No real persistence or external sending", "No remote upload", "Populated chart rendering not demonstrated", "No physical mobile, virtual keyboard, safe area or physical trackpad", "Accessibility is sampled, not a full WCAG audit", "Not every assessment protocol, error state or breakpoint combination exercised in browser"],
+  "publication": "NOT_PUBLISHED"
+}

@@ -1,0 +1,42 @@
+﻿/* C03: Light Premium for the existing students surfaces only. */
+body[data-theme="light"] .alunos-page { background:var(--lp-background)!important; color:var(--lp-text); }
+body[data-theme="light"] .alunos-page .page-hero { background:var(--lp-surface)!important; border:1px solid var(--lp-border); box-shadow:none!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .alunos-page .page-hero::before { display:none; }
+body[data-theme="light"] .alunos-page .page-hero :is(h1) { color:var(--lp-text)!important; }
+body[data-theme="light"] .alunos-page .page-hero :is(p,.page-hero-meta) { color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .alunos-page .page-hero-eyebrow { color:var(--lp-accent-text)!important; }
+body[data-theme="light"] .alunos-page :is(.app-card,.mobile-list-card,.app-table-scroll,.desktop-inline-detail-panel,.aluno-details-section) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; box-shadow:none!important; color:var(--lp-text); }
+body[data-theme="light"] .alunos-page :is(.app-input,.app-select) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] .alunos-page :is(.app-table th) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text-secondary)!important; }
+body[data-theme="light"] .alunos-page :is(.app-table td) { background:var(--lp-surface); border-color:var(--lp-border)!important; color:var(--lp-text); }
+body[data-theme="light"] .alunos-page .app-table tbody tr:hover td { background:var(--lp-hover); }
+body[data-theme="light"] .alunos-page :is(.app-button-primary,.table-button-primary),
+body[data-theme="light"] .aluno-form-modal :is(.app-button-primary,.aluno-form-submit) { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; box-shadow:none!important; }
+body[data-theme="light"] .alunos-page :is(.app-button-neutral,.app-button-secondary,.table-button-secondary),
+body[data-theme="light"] .aluno-form-modal :is(.aluno-form-close,.aluno-form-cancel) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.aluno-form-modal,.aluno-details-sheet) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.aluno-form-modal,.aluno-details-sheet) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.alunos-page,.aluno-form-modal,.aluno-details-sheet) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] :is(.aluno-form-modal,.aluno-details-sheet) [aria-invalid="true"] { border-color:var(--lp-danger)!important; }
+body[data-theme="light"] .alunos-page .loading-spinner { border-color:var(--lp-border); border-top-color:var(--lp-accent-text); }
+/* Compact operational density, limited to Light Premium. */
+body[data-theme="light"] .alunos-page .page-hero { min-height:0; padding:20px 24px; margin-bottom:16px; }
+body[data-theme="light"] .alunos-page .page-hero-content { gap:4px; }
+body[data-theme="light"] .aluno-details-heading > [class*="status"] { justify-self:start; width:fit-content; max-width:100%; }
+body[data-theme="light"] .alunos-page .table-button-success:not(:disabled) { background:var(--lp-success)!important; border-color:var(--lp-success)!important; color:#fff!important; }
+body[data-theme="light"] .alunos-page .table-button-success:disabled { opacity:.56; cursor:not-allowed; }
+body[data-theme="light"] .alunos-page :is(.app-empty-state,.empty-state) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text); }
+@media (max-width:768px) {
+  body[data-theme="light"] .alunos-page .page-hero { padding:16px; }
+  body[data-theme="light"] .aluno-card-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
+  body[data-theme="light"] .aluno-card-facts .card-row { border:0; gap:3px; min-width:0; padding:2px 0!important; overflow-wrap:anywhere; }
+  body[data-theme="light"] .aluno-card-facts .aluno-card-billing { border-top:1px solid var(--lp-border); grid-column:1 / -1; padding-top:8px!important; }
+  body[data-theme="light"] .alunos-filtros { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+  body[data-theme="light"] .alunos-filtros > input { grid-column:1 / -1; }
+  body[data-theme="light"] .alunos-filtros > button { grid-column:1 / -1; justify-self:start; width:auto!important; min-width:80px; }
+}
+@media (max-width:299px) { body[data-theme="light"] .alunos-filtros { grid-template-columns:minmax(0,1fr)!important; } }
+body[data-theme="light"] .alunos-page .app-empty-state .btn-primary { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
+@media (max-width:640px) {
+  body[data-theme="light"] .aluno-form-overlay .aluno-form-modal { flex:1 1 100%; width:100%!important; max-width:100%!important; }
+}

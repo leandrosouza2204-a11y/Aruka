@@ -1,0 +1,17 @@
+{
+  "cycle": "C07",
+  "consistencyCheck": "PASS directed Light/Dark: sequence 6 → 2 → 5 → 6 matched input, four indicators, three chart values and four breakdown values. The previous negative screenshot was corrupted by the QA script replacing a React-managed text node while measuring a long value; this mismatch was reproduced deliberately. The measurement now uses a separate probe and the screenshot waits for matching rendered values and animation frames. See consistency-results.json.",
+  "finalRefinement": "Directed QA: Light plan mobile menu for active/inactive statuses, arrow navigation, Escape and focus return, edit/cancel, delete confirmation/cancel; profitability at 320/360/390/430 with negative, zero and positive results and long synthetic value bounds; native checkbox/radio selection and scoped accent; representative Dark smoke. See refinement-results.json. The previous qualification remains historical evidence.",
+  "status": "AWAITING_OPERATOR_VISUAL_APPROVAL",
+  "baseline": "Synthetic local account: six management areas and ten plans, including zero-value plan; desktop/mobile Light and Dark captures in baseline-results.json and baseline images.",
+  "equivalence": "PASS directed: baseline and candidate text and controls matched in Light/Dark for default pages; all six management areas and plan creation defaults matched. Comparator calculated results retained. No business logic or queries changed.",
+  "chart": "PASS directed: populated profitability chart and four indicators, including a negative result; captured data and calculated metrics retained. No chart library or data changed.",
+  "responsive": "PASS directed: document overflow at ten requested widths in both modules; populated profitability metric bounds at ten widths; plan actions within the internally scrollable table with sidebar collapsed; both form dialogs bounded at 390 px.",
+  "accessibility": "PASS directed: initial focus in both forms, plan validation, Escape, focus return and 16 Tab presses within plan dialog. Not a complete WCAG audit.",
+  "crossModule": "PASS directed: Dashboard, Alunos, Agenda, Financeiro, Gestão Inteligente and Planos via sidebar.",
+  "checks": "PASS lint, build and git diff --check.",
+  "checkpoint": "OPERATOR_ACTION_REQUIRED: git add failed to create the worktree index.lock with Permission denied; no checkpoint commit created.",
+  "reused": "C06 historical qualification reused; no C06 retest. Existing accessible modal behavior used without modification.",
+  "limitations": ["No physical device, virtual keyboard, nonzero physical safe area, or trackpad tested.", "No real or synthetic business writes: complete backend isolation was not established.", "Only representative states and recorded synthetic values were tested; not a financial or complete accessibility audit.", "Dark and responsive coverage is directed and does not include every form, filter and possible data size."],
+  "publication": "NOT_PUBLISHED"
+}

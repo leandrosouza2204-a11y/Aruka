@@ -1,0 +1,27 @@
+/* Semantic palette only. Components opt in as their light cycles are approved. */
+body[data-theme="light"] {
+  --lp-background: #f5f4f0;
+  --lp-surface: #fff;
+  --lp-surface-secondary: #f0eee9;
+  --lp-surface-elevated: #fff;
+  --lp-border: #e1ded6;
+  --lp-text: #17202e;
+  --lp-text-secondary: #596473;
+  --lp-text-muted: #626b78;
+  --lp-accent: #c69b49;
+  --lp-accent-text: #85611f;
+  --lp-action: #c69b49;
+  --lp-action-secondary: #f0eee9;
+  --lp-hover: #f5ebd7;
+  --lp-active: #e8d7b5;
+  --lp-focus: #85611f;
+  --lp-disabled: #e1ded6;
+  --lp-success: #177044;
+  --lp-warning: #855c12;
+  --lp-danger: #a52929;
+  --lp-information: #24678b;
+  --lp-overlay: rgba(23,32,46,.58);
+  --lp-chart: #b38330;
+  --lp-chart-secondary: #24678b;
+  --lp-scrollbar: #b8b2a5;
+}
