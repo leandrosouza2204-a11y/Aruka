@@ -1,7 +1,9 @@
 # ARUKA — Global Light Premium
 ## Estado vigente — C10
 
-C09 aprovado visualmente, qualificado com limitações e concluído no checkpoint `fad827c2ed010afdbc204a808445b1e4c1bb31de`. C10 autorizado e em andamento para homologação integrada; publicação, push, merge e deploy não estão autorizados. A matriz de evidências e as limitações estão em `reports/global-light-premium/c10/qualification.md`; o estado detalhado e os gates estão no execution state.
+C10.7-LP foi autorizado para a landing pública, com capturas reais do produto e dados sintéticos locais. O operador aprovou visualmente o refinamento e aceitou as limitações de dados, capturas reutilizadas, acessibilidade e dispositivos físicos. O checkpoint LP.6 ainda depende de ação manual; não há hash definitivo da landing. A homologação autenticada do operador foi transferida para depois de eventual publicação autorizada por ausência de credenciais sintéticas; não constitui aprovação funcional nem aceite irrestrito de riscos. Evidências e manifesto em `reports/global-light-premium/c10/landing-page/`. Publicação segue não autorizada.
+
+C09 aprovado visualmente, qualificado com limitações e concluído no checkpoint `fad827c2ed010afdbc204a808445b1e4c1bb31de`. C10 tecnicamente qualificado com limitações no checkpoint `bf0b54342469edab90d844ffc5b0808251ba9bbd`; aguarda homologação manual e aceite explícito dos riscos não validados. Publicação, push, merge e deploy não estão autorizados. A matriz, checklist e plano estão em `reports/global-light-premium/c10/qualification.md`; o estado detalhado e os gates estão no execution state.
 
 ## Histórico anterior — C09
 ## Estado vigente — C09

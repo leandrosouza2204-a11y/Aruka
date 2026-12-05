@@ -1,651 +1,72 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  ClipboardList,
-  Dumbbell,
-  FileText,
-  HeartPulse,
-  Menu,
-  MessageCircle,
-  ShieldCheck,
-  Smartphone,
-  UserRoundCheck,
-  WalletCards,
-  X,
-} from "lucide-react";
+import { CalendarDays, Check, ChevronDown, ClipboardList, Dumbbell, LayoutDashboard, Menu, ShieldCheck, UsersRound, WalletCards, X } from "lucide-react";
 import { commercialPlans } from "../data/commercialPlans";
-import BrandLogo from "../components/BrandLogo";
-import "./LandingPage.css";
+import "./LandingPremium.css";
 
-const navItems = [
-  { label: "Benefícios", href: "#beneficios" },
-  { label: "Funcionalidades", href: "#funcionalidades" },
-  { label: "Sobre", href: "/sobre" },
-  { label: "Como funciona", href: "#como-funciona" },
-  { label: "Planos", href: "#planos" },
+const nav = [
+  ["Benefícios", "#beneficios"], ["Funcionalidades", "#funcionalidades"],
+  ["Como funciona", "#como-funciona"], ["Planos", "#planos"], ["Sobre", "/sobre"],
 ];
-
-const valueStrip = [
-  "Alunos em ordem",
-  "Treinos centralizados",
-  "Financeiro visível",
-  "Acompanhamento claro",
+const features = [
+  { icon: UsersRound, title: "Alunos", text: "Cadastros, planos e informações de acompanhamento reunidos no contexto de cada aluno." },
+  { icon: Dumbbell, title: "Treinos e exercícios", text: "Organize fichas e exercícios, acompanhe status e mantenha os treinos vinculados aos alunos." },
+  { icon: CalendarDays, title: "Agenda profissional", text: "Visualize compromissos e organize seus atendimentos em uma agenda integrada à rotina." },
+  { icon: ClipboardList, title: "Avaliações", text: "Registre avaliações e consulte o histórico para apoiar o acompanhamento profissional." },
+  { icon: WalletCards, title: "Financeiro", text: "Acompanhe contratos, parcelas e vencimentos com clareza sobre sua operação." },
+  { icon: LayoutDashboard, title: "Gestão inteligente", text: "Reúna indicadores e informações para olhar a consultoria com mais contexto." },
 ];
-
-const solutionBenefits = [
-  {
-    icon: <ClipboardList size={20} />,
-    title: "Informações centralizadas",
-    text: "Dados importantes deixam de ficar espalhados entre planilhas, PDFs e históricos soltos.",
-  },
-  {
-    icon: <ShieldCheck size={20} />,
-    title: "Rotina mais organizada",
-    text: "Alunos, treinos, avaliações, contratos e vencimentos passam a ter um ponto de consulta.",
-  },
-  {
-    icon: <HeartPulse size={20} />,
-    title: "Mais clareza no acompanhamento",
-    text: "Sinais factuais ajudam a enxergar quem precisa de atenção na rotina da consultoria.",
-  },
-];
-
-const productModules = [
-  {
-    icon: <UserRoundCheck size={20} />,
-    title: "Gestão de alunos",
-    text: "Cadastro, status, contrato, acesso do aluno, treino e acompanhamento conectados ao mesmo registro.",
-    preview: "students",
-  },
-  {
-    icon: <Dumbbell size={20} />,
-    title: "Treinos",
-    text: "Organize fichas, exercícios, status e entrega dos treinos sem perder o vínculo com cada aluno.",
-    preview: "workouts",
-  },
-  {
-    icon: <FileText size={20} />,
-    title: "Avaliações",
-    text: "Registre avaliações e mantenha o histórico do aluno disponível para consulta na evolução do atendimento.",
-    preview: "assessments",
-  },
-  {
-    icon: <WalletCards size={20} />,
-    title: "Financeiro",
-    text: "Acompanhe contratos, parcelas, vencimentos e pendências dentro da operação da consultoria.",
-    preview: "finance",
-  },
-  {
-    icon: <HeartPulse size={20} />,
-    title: "Acompanhamento",
-    text: "Use alertas e sinais existentes para priorizar alunos sem treino ativo, acesso pendente ou atenção financeira.",
-    preview: "tracking",
-  },
-];
-
-const benefits = [
-  {
-    icon: <ClipboardList size={22} />,
-    title: "Mais organização",
-    text: "Uma rotina única para consultar dados importantes antes de decidir o próximo contato.",
-  },
-  {
-    icon: <ShieldCheck size={22} />,
-    title: "Mais controle",
-    text: "Visão clara de alunos, treinos, avaliações, financeiro e acesso sem perder contexto.",
-  },
-  {
-    icon: <MessageCircle size={22} />,
-    title: "WhatsApp no lugar certo",
-    text: "O WhatsApp continua fazendo parte do atendimento; o Aruka organiza o que não deveria depender apenas das conversas.",
-  },
-  {
-    icon: <Smartphone size={22} />,
-    title: "Use também no celular",
-    text: "A experiência se adapta ao navegador do celular e pode ser instalada em dispositivos compatíveis.",
-  },
-];
-
-const steps = [
-  {
-    title: "Organize seus alunos",
-    text: "Cadastre alunos, planos, contratos, acesso e informações importantes.",
-  },
-  {
-    title: "Monte e entregue treinos",
-    text: "Crie fichas, acompanhe status e mantenha o aluno com um caminho claro.",
-  },
-  {
-    title: "Acompanhe a evolução",
-    text: "Use histórico, avaliações e sinais do produto para priorizar sua rotina.",
-  },
-  {
-    title: "Gerencie a consultoria",
-    text: "Tenha financeiro, vencimentos e próximas ações no mesmo ambiente.",
-  },
-];
-
 const faqs = [
-  {
-    question: "Para quem é o Aruka?",
-    answer: "Para personal trainers e consultores fitness que querem organizar alunos, treinos, avaliações, financeiro e acompanhamento em uma plataforma própria.",
-  },
-  {
-    question: "Meu aluno também acessa o Aruka?",
-    answer: "Sim. Quando o acesso está disponível, o aluno entra na área do aluno para visualizar o treino ativo, executar sessões e consultar histórico.",
-  },
-  {
-    question: "Consigo montar e enviar treinos pelo Aruka?",
-    answer: "Sim. O Aruka permite cadastrar fichas, organizar exercícios, acompanhar status e manter os treinos vinculados aos alunos.",
-  },
-  {
-    question: "Posso acompanhar avaliações e evolução dos alunos?",
-    answer: "Sim. O produto mantém registros e históricos de avaliações para apoiar o acompanhamento do profissional.",
-  },
-  {
-    question: "O Aruka funciona no celular?",
-    answer: "Sim. O Aruka pode ser usado pelo navegador do celular e instalado como aplicativo em dispositivos compatíveis.",
-  },
-  {
-    question: "O que está incluído no meu plano?",
-    answer: "Os planos atuais incluem acesso completo ao Aruka. A diferença entre eles é o período contratado.",
-  },
+  ["Para quem é o Aruka?", "Para personal trainers e consultores fitness que querem organizar alunos, treinos, avaliações, financeiro e acompanhamento em uma plataforma."],
+  ["Meu aluno também acessa o Aruka?", "Quando o acesso está disponível, o aluno pode visualizar o treino ativo, executar sessões e consultar o histórico."],
+  ["Consigo montar e entregar treinos?", "Sim. Você pode cadastrar fichas, organizar exercícios, acompanhar status e vincular treinos aos alunos."],
+  ["Posso acompanhar avaliações e evolução dos alunos?", "Sim. O produto mantém registros e históricos de avaliações para apoiar o acompanhamento profissional."],
+  ["O Aruka funciona no celular?", "Sim. O Aruka pode ser usado no navegador do celular e instalado em dispositivos compatíveis."],
+  ["O que está incluído no meu plano?", "Os planos atuais incluem acesso completo ao Aruka. A diferença entre eles é o período contratado."],
+];
+const durations = { mensal: "30 dias", trimestral: "3 meses", semestral: "6 meses", anual: "12 meses" };
+const modulePreviews = [
+  { id: "workouts", label: "Treinos", title: "Prescrição com contexto", text: "Organize fichas, dias de treino e exercícios para cada aluno.", width: 1425, height: 900 },
+  { id: "students", label: "Alunos", title: "Acompanhamento em um só lugar", text: "Consulte a carteira, os planos e a situação de cada aluno.", width: 1425, height: 900 },
+  { id: "schedule", label: "Agenda", title: "Seus atendimentos à vista", text: "Visualize compromissos e organize a semana da consultoria.", width: 1425, height: 900 },
+  { id: "finance", label: "Financeiro", title: "Mais clareza financeira", text: "Acompanhe indicadores, parcelas e vencimentos da operação.", width: 1165, height: 650 },
+  { id: "assessments", label: "Avaliações", title: "Evolução documentada", text: "Acesse registros de avaliação e o histórico dos alunos.", width: 1425, height: 900 },
+  { id: "management", label: "Gestão", title: "Visão do negócio", text: "Organize locais de atendimento e informações para sua gestão.", width: 1425, height: 900 },
 ];
 
-const planDescriptions = {
-  mensal: "Acesso por 30 dias.",
-  trimestral: "Acesso por 3 meses.",
-  semestral: "Acesso por 6 meses.",
-  anual: "Acesso por 12 meses.",
-};
-
-const miniFrameTitle = {
-  students: "Alunos",
-  workouts: "Treinos",
-  assessments: "Avaliações",
-  finance: "Financeiro",
-  tracking: "Acompanhamento",
-};
+function Screenshot({ theme, mobile = false, priority = false, className = "" }) {
+  return <img className={className} src={`/landing-product/dashboard-${theme}-${mobile ? "mobile" : "desktop"}.webp`} width={mobile ? 390 : 1425} height={mobile ? 844 : 900} alt={`Dashboard profissional do Aruka em tema ${theme === "dark" ? "escuro" : "claro"}${mobile ? ", na tela de um celular" : ""}`} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />;
+}
 
 function LandingPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("dark");
+  const [module, setModule] = useState(modulePreviews[0]);
   const menuId = useId();
-
-  function closeMobileMenu() {
-    setMobileMenuOpen(false);
-  }
-
   return (
-    <main className="landing-page">
-      <LandingHeader
-        menuId={menuId}
-        mobileMenuOpen={mobileMenuOpen}
-        onCloseMenu={closeMobileMenu}
-        onToggleMenu={() => setMobileMenuOpen((open) => !open)}
-      />
-      <Hero />
-      <ValueStrip />
-      <ProblemSolution />
-      <ProductShowcase />
-      <StudentExperience />
-      <Benefits />
-      <BrandStory />
-      <HowItWorks />
-      <Pricing />
-      <FAQ />
-      <FinalCTA />
-      <LandingFooter />
-    </main>
-  );
-}
-
-function LandingHeader({ menuId, mobileMenuOpen, onCloseMenu, onToggleMenu }) {
-  return (
-    <header className="landing-header">
-      <div className="landing-header-inner">
-        <LandingBrand tone="dark" />
-
-        <nav className="landing-nav landing-nav-desktop" aria-label="Navegação pública">
-          {navItems.map((item) => (
-            <HeaderNavLink item={item} key={item.href} />
-          ))}
-        </nav>
-
-        <div className="landing-header-actions">
-          <Link className="landing-login-link" to="/login">Entrar</Link>
-          <Link className="landing-button landing-button-primary landing-header-cta" to="/login">
-            Começar agora
-          </Link>
-          <button
-            aria-controls={menuId}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-            className="landing-menu-button"
-            onClick={onToggleMenu}
-            type="button"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+    <div className="landing-premium">
+      <header className="lp-header">
+        <div className="lp-shell lp-header-inner">
+          <Link className="lp-logo" to="/" aria-label="Aruka, página inicial"><img src="/brand/aruka-logo-white.png" alt="Aruka" width="190" height="65" /></Link>
+          <nav className="lp-nav" aria-label="Navegação pública">{nav.map(([label, href]) => href.startsWith("/") ? <Link key={href} to={href}>{label}</Link> : <a key={href} href={href}>{label}</a>)}</nav>
+          <div className="lp-header-actions"><Link className="lp-login" to="/login">Entrar</Link><Link className="lp-button lp-button-gold lp-header-cta" to="/login">Começar agora</Link><button className="lp-menu-toggle" type="button" aria-controls={menuId} aria-expanded={menuOpen} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div>
         </div>
-      </div>
-
-      <nav
-        aria-label="Menu público mobile"
-        className={`landing-mobile-menu${mobileMenuOpen ? " landing-mobile-menu-open" : ""}`}
-        hidden={!mobileMenuOpen}
-        id={menuId}
-      >
-        {navItems.map((item) => (
-          <HeaderNavLink item={item} key={item.href} onClick={onCloseMenu} />
-        ))}
-        <Link to="/login" onClick={onCloseMenu}>Entrar</Link>
-        <Link className="landing-button landing-button-primary" to="/login" onClick={onCloseMenu}>
-          Começar agora
-        </Link>
-      </nav>
-    </header>
-  );
-}
-
-function HeaderNavLink({ item, onClick }) {
-  if (item.href.startsWith("/")) {
-    return <Link to={item.href} onClick={onClick}>{item.label}</Link>;
-  }
-
-  return <a href={item.href} onClick={onClick}>{item.label}</a>;
-}
-
-function LandingBrand({ tone = "dark" }) {
-  return (
-    <Link className={`landing-brand landing-brand-${tone}`} to="/" aria-label="Aruka">
-      <BrandLogo variant="icon" size="legal" />
-      <span>ARUKA</span>
-    </Link>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="landing-hero">
-      <div className="landing-hero-symbol" aria-hidden="true">
-        <BrandLogo variant="icon" size="lg" />
-      </div>
-      <div className="landing-hero-copy">
-        <span className="landing-eyebrow">Sistema para consultoria fitness online</span>
-        <h1>Sua consultoria fitness, organizada para crescer.</h1>
-        <p>
-          Alunos, treinos, avaliações, financeiro e acompanhamento em uma única plataforma
-          para uma operação mais profissional.
-        </p>
-        <div className="landing-hero-actions">
-          <Link className="landing-button landing-button-primary" to="/login">
-            Começar agora
-            <ArrowRight size={18} />
-          </Link>
-          <a className="landing-button landing-button-secondary" href="#funcionalidades">
-            Ver como funciona
-          </a>
-        </div>
-      </div>
-
-      <div className="landing-hero-product" aria-label="Prévia visual do dashboard Aruka">
-        <ProductFrame />
-      </div>
-    </section>
-  );
-}
-
-function ValueStrip() {
-  return (
-    <section className="landing-value-strip" aria-label="Resumo de valor">
-      {valueStrip.map((item) => (
-        <span key={item}>
-          <CheckCircle2 size={16} />
-          {item}
-        </span>
-      ))}
-    </section>
-  );
-}
-
-function ProblemSolution() {
-  return (
-    <section className="landing-section landing-problem">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">Operação mais leve</span>
-        <h2>Menos tempo organizando. Mais tempo acompanhando seus alunos.</h2>
-        <p>
-          O Aruka centraliza dados que antes ficavam espalhados entre planilhas,
-          PDFs, históricos e conversas. O WhatsApp continua fazendo parte do atendimento;
-          o sistema organiza o que precisa virar rotina.
-        </p>
-      </div>
-      <div className="landing-solution-grid">
-        {solutionBenefits.map((benefit, index) => (
-          <article className="landing-solution-card" key={benefit.title}>
-            <span className="landing-card-number">{String(index + 1).padStart(2, "0")}</span>
-            <span className="landing-card-icon">{benefit.icon}</span>
-            <h3>{benefit.title}</h3>
-            <p>{benefit.text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ProductShowcase() {
-  return (
-    <section className="landing-section landing-showcase" id="funcionalidades">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">Funcionalidades</span>
-        <h2>O dia a dia da consultoria em um só lugar.</h2>
-        <p>
-          Alunos, treinos, avaliações, financeiro e acompanhamento conectados
-          para facilitar sua rotina de atendimento.
-        </p>
-      </div>
-      <div className="landing-showcase-grid">
-        {productModules.map((module) => (
-          <article className="landing-showcase-item" key={module.title}>
-            <div className="landing-showcase-copy">
-              <span className="landing-card-icon">{module.icon}</span>
-              <h3>{module.title}</h3>
-              <p>{module.text}</p>
-            </div>
-            <ProductMiniFrame variant={module.preview} />
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function BrandStory() {
-  return (
-    <section className="landing-section landing-brand-story">
-      <div className="landing-brand-symbol" aria-hidden="true">
-        <BrandLogo variant="icon" size="lg" />
-      </div>
-      <div className="landing-brand-story-copy">
-        <span className="landing-eyebrow">Por trás do nome</span>
-        <h2>Aruka. Uma marca inspirada em jornada, movimento e transformação.</h2>
-        <p>
-          A Aruka nasceu inspirada na riqueza cultural e linguística dos povos
-          originários do Brasil, especialmente na sonoridade das línguas da família
-          tupi-guarani.
-        </p>
-        <p>
-          O nome é uma criação original e representa os conceitos que orientam
-          nossa marca: acompanhar jornadas, simplificar caminhos e impulsionar a
-          evolução por meio da tecnologia.
-        </p>
-        <Link className="landing-story-link" to="/sobre">
-          Conheça nossa história
-          <ArrowRight size={17} />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function StudentExperience() {
-  return (
-    <section className="landing-section landing-student">
-      <div className="landing-student-copy">
-        <span className="landing-eyebrow">Área do aluno</span>
-        <h2>Seu aluno acessa o treino com mais clareza.</h2>
-        <p>
-          A área do aluno permite visualizar o treino ativo, executar sessões,
-          consultar histórico e usar o Aruka pelo celular quando o acesso estiver disponível.
-        </p>
-        <div className="landing-student-tags">
-          <span>Treino ativo</span>
-          <span>Execução da sessão</span>
-          <span>Histórico</span>
-          <span>Acesso pelo celular</span>
-        </div>
-      </div>
-      <div className="landing-phone-frame" aria-label="Prévia mobile da área do aluno">
-        <div className="landing-phone-top" />
-        <div className="landing-phone-card landing-phone-card-strong">
-          <span>Treino ativo</span>
-          <strong>Força superior</strong>
-          <p>5 exercícios cadastrados</p>
-        </div>
-        <div className="landing-phone-list">
-          <span>Supino reto</span>
-          <span>Remada baixa</span>
-          <span>Desenvolvimento</span>
-        </div>
-        <button className="landing-phone-action" type="button">Iniciar treino</button>
-      </div>
-    </section>
-  );
-}
-
-function Benefits() {
-  return (
-    <section className="landing-section" id="beneficios">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">Benefícios</span>
-        <h2>Uma operação mais clara sem deixar sua consultoria pesada.</h2>
-        <p>
-          O Aruka reúne o que sustenta a rotina da consultoria para que cada
-          decisão tenha mais contexto e menos retrabalho.
-        </p>
-      </div>
-      <div className="landing-benefits-grid">
-        {benefits.map((benefit, index) => (
-          <article className="landing-card landing-benefit-card" key={benefit.title}>
-            <span className="landing-card-number">{String(index + 1).padStart(2, "0")}</span>
-            <span className="landing-card-icon">{benefit.icon}</span>
-            <h3>{benefit.title}</h3>
-            <p>{benefit.text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function HowItWorks() {
-  return (
-    <section className="landing-section landing-steps" id="como-funciona">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">Como funciona</span>
-        <h2>Da primeira organização ao acompanhamento contínuo.</h2>
-        <p>
-          Um fluxo simples para estruturar a base de alunos, entregar treinos e
-          acompanhar a evolução da consultoria no dia a dia.
-        </p>
-      </div>
-      <div className="landing-steps-grid">
-        {steps.map((step, index) => (
-          <article className="landing-step" key={step.title}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Pricing() {
-  return (
-    <section className="landing-section" id="planos">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">Planos</span>
-        <h2>Escolha o período ideal para sua consultoria.</h2>
-        <p>
-          Tenha acesso completo ao Aruka durante todo o período contratado, com
-          as funcionalidades disponíveis na plataforma.
-        </p>
-      </div>
-      <div className="landing-access-card">
-        <div className="landing-access-copy">
-          <span>Plano simples</span>
-          <h3>Um plano simples. Acesso completo ao Aruka.</h3>
-          <p>
-            Escolha como prefere começar e mantenha sua operação organizada pelo
-            período contratado.
-          </p>
-        </div>
-        <div className="landing-plan-list" aria-label="Períodos de acesso disponíveis">
-          {commercialPlans.map((plan, index) => (
-            <div className="landing-plan-option" key={plan.id}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{plan.nome}</strong>
-              <p>{planDescriptions[plan.id] || "Período de acesso ao Aruka."}</p>
-            </div>
-          ))}
-        </div>
-        <Link className="landing-button landing-button-primary" to="/login">
-          Começar agora
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function FAQ() {
-  return (
-    <section className="landing-section landing-faq">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">Dúvidas comuns</span>
-        <h2>Direto ao ponto.</h2>
-        <p>
-          Respostas rápidas sobre acesso, uso no celular, treinos, avaliações e planos.
-        </p>
-      </div>
-      <div className="landing-faq-list">
-        {faqs.map((faq) => (
-          <details key={faq.question}>
-            <summary>
-              {faq.question}
-              <ChevronDown size={18} />
-            </summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function FinalCTA() {
-  return (
-    <section className="landing-final-cta">
-      <div className="landing-final-symbol" aria-hidden="true">
-        <BrandLogo variant="icon" size="lg" />
-      </div>
-      <div className="landing-final-inner">
-        <span className="landing-eyebrow">Próximo passo</span>
-        <h2>Sua consultoria merece uma operação mais profissional.</h2>
-        <p>Comece a organizar alunos, treinos, financeiro e acompanhamento em um só lugar.</p>
-        <Link className="landing-button landing-button-primary" to="/login">
-          Começar agora
-          <ArrowRight size={18} />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function LandingFooter() {
-  return (
-    <footer className="landing-footer">
-      <div className="landing-footer-inner">
-        <div className="landing-footer-brand">
-          <LandingBrand tone="light" />
-          <p>Sistema para consultoria fitness online com gestão, treino, acompanhamento e financeiro.</p>
-        </div>
-        <nav aria-label="Links públicos">
-          <a href="#beneficios">Benefícios</a>
-          <a href="#funcionalidades">Funcionalidades</a>
-          <Link to="/sobre">Sobre</Link>
-          <a href="#planos">Planos</a>
-          <Link to="/politica-privacidade">Privacidade</Link>
-          <Link to="/termos-de-uso">Termos</Link>
-        </nav>
-        <p className="landing-copyright">Aruka. Tecnologia para quem transforma vidas.</p>
-      </div>
-    </footer>
-  );
-}
-
-function ProductFrame() {
-  return (
-    <div className="landing-product-frame">
-      <img
-        alt="Dashboard do Aruka com indicadores de alunos, financeiro, check-ins, treinos e avaliações"
-        className="landing-product-screenshot"
-        decoding="async"
-        fetchPriority="high"
-        height="1097"
-        src="/aruka-dashboard.png"
-        width="1336"
-      />
+        <nav id={menuId} className="lp-mobile-nav" aria-label="Menu público mobile" hidden={!menuOpen}>{nav.map(([label, href]) => href.startsWith("/") ? <Link key={href} to={href} onClick={() => setMenuOpen(false)}>{label}</Link> : <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<Link to="/login" onClick={() => setMenuOpen(false)}>Começar agora</Link></nav>
+      </header>
+      <main>
+        <section className="lp-hero"><div className="lp-shell lp-hero-grid"><div className="lp-hero-copy"><span className="lp-kicker"><span /> Plataforma para consultorias fitness</span><h1>Sua consultoria <em>em outro nível.</em></h1><p>Organize seus alunos, planeje treinos, acompanhe resultados e gerencie seu negócio em uma única plataforma.</p><div className="lp-hero-actions"><Link className="lp-button lp-button-gold" to="/login">Começar agora</Link><a className="lp-button lp-button-outline" href="#funcionalidades">Conhecer o Aruka</a></div><div className="lp-hero-note"><ShieldCheck size={17} /> Feito para a rotina de quem acompanha pessoas.</div></div><div className="lp-hero-visual"><div className="lp-screen lp-hero-screen"><div className="lp-screen-bar"><span /><span /><span /><small>Visão geral da consultoria</small></div><Screenshot theme="dark" priority /></div><div className="lp-screen-caption"><span>UMA VISÃO COMPLETA</span><span>Aruka para profissionais</span></div></div></div></section>
+        <section className="lp-proof"><div className="lp-shell lp-proof-inner"><span>MENOS FRAGMENTAÇÃO.<br /><strong>MAIS CONTEXTO.</strong></span><p>Seu trabalho acontece em muitos lugares. Sua operação pode acontecer em um só.</p><div className="lp-proof-tags"><span><Check size={16} /> Alunos</span><span><Check size={16} /> Treinos</span><span><Check size={16} /> Gestão</span></div></div></section>
+        <section className="lp-section lp-benefits" id="beneficios"><div className="lp-shell lp-benefit-grid"><div><span className="lp-eyebrow">PENSADO PARA O SEU DIA A DIA</span><h2>Uma consultoria organizada abre espaço para o que importa.</h2></div><div><p className="lp-lead">Do primeiro cadastro ao acompanhamento contínuo, encontre as informações que ajudam você a cuidar melhor da sua operação.</p><div className="lp-benefit-points"><div><strong>Mais clareza</strong><span>Informações reunidas para apoiar suas decisões.</span></div><div><strong>Mais continuidade</strong><span>Alunos, treinos e atendimentos conectados à rotina.</span></div></div></div></div></section>
+        <section className="lp-section lp-features" id="funcionalidades"><div className="lp-shell"><div className="lp-section-head"><div><span className="lp-eyebrow">TUDO NO SEU LUGAR</span><h2>Seu trabalho tem muitas frentes.<br />O Aruka reúne as principais.</h2></div><p>Recursos para acompanhar alunos e cuidar da consultoria, sem perder o contexto entre uma tarefa e outra.</p></div><div className="lp-features-grid">{features.map(({icon: Icon,title,text})=><article className="lp-feature" key={title}><Icon size={22} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}</div><div className="lp-module-showcase"><div className="lp-module-heading"><div><span className="lp-eyebrow">O PRODUTO NA PRÁTICA</span><h2>Conheça o Aruka por dentro.</h2></div><p>Explore algumas das ferramentas que fazem parte da sua rotina.</p></div><div className="lp-module-tabs" role="group" aria-label="Escolher módulo para visualizar">{modulePreviews.map(item=><button key={item.id} type="button" aria-pressed={module.id===item.id} onClick={()=>setModule(item)}>{item.label}</button>)}</div><div className="lp-module-content"><div className="lp-module-copy"><span className="lp-eyebrow">{module.label.toUpperCase()}</span><h3>{module.title}</h3><p>{module.text}</p><small>Imagem real do produto com dados demonstrativos.</small></div><div className="lp-screen lp-module-screen"><img src={`/landing-product/${module.id}-light.webp`} width={module.width} height={module.height} alt={`Tela real de ${module.label} do Aruka com dados demonstrativos`} loading="lazy" decoding="async" /></div></div></div></div></section>
+        <section className="lp-section lp-themes" id="como-funciona"><div className="lp-shell lp-theme-layout"><div className="lp-theme-copy"><span className="lp-eyebrow">UMA EXPERIÊNCIA, DO SEU JEITO</span><h2>Clareza em qualquer tema.</h2><p>Escolha entre Light Premium e Dark Premium. A mesma visão da sua operação, com a experiência que combina com seu momento.</p><div className="lp-theme-switch" role="group" aria-label="Comparar temas do produto"><button type="button" data-theme-choice="dark" aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>Dark Premium</button><button type="button" data-theme-choice="light" aria-pressed={theme === "light"} onClick={() => setTheme("light")}>Light Premium</button></div><span className="lp-small-note">Prévia real do produto com dados demonstrativos.</span></div><div className="lp-screen lp-compare-screen"><div className="lp-screen-bar"><span /><span /><span /><small>{theme === "dark" ? "DARK PREMIUM" : "LIGHT PREMIUM"}</small></div><Screenshot theme={theme} /></div></div></section>
+        <section className="lp-section lp-mobile-section"><div className="lp-shell lp-mobile-layout"><div className="lp-mobile-copy"><span className="lp-eyebrow">ACOMPANHE DE ONDE ESTIVER</span><h2>Sua rotina também cabe no celular.</h2><p>Consulte o painel e navegue entre agenda, alunos e financeiro em uma experiência adaptada ao seu dispositivo.</p><div className="lp-mobile-details"><span><Check size={17} /> Navegação pensada para telas menores</span><span><Check size={17} /> Acesso pelo navegador em dispositivos compatíveis</span></div></div><div className="lp-phones"><div className="lp-phone lp-phone-back"><Screenshot theme="light" mobile /></div><div className="lp-phone lp-phone-front"><Screenshot theme="dark" mobile /></div></div></div></section>
+        <section className="lp-section lp-story"><div className="lp-shell lp-story-inner"><span className="lp-eyebrow">SOBRE O ARUKA</span><div><h2>Tecnologia para quem acompanha jornadas.</h2><p>Inspirado em movimento e transformação, o Aruka existe para simplificar caminhos e apoiar uma consultoria mais organizada.</p><Link className="lp-text-link" to="/sobre">Conheça nossa história</Link></div></div></section>
+        <section className="lp-section lp-pricing" id="planos"><div className="lp-shell"><div className="lp-section-head"><div><span className="lp-eyebrow">PLANOS</span><h2>Um acesso completo.<br />O período é sua escolha.</h2></div><p>Escolha como prefere começar e tenha acesso ao Aruka durante o período contratado.</p></div><div className="lp-plan-grid">{commercialPlans.map(plan=><article className="lp-plan" key={plan.id}><span>ACESSO {plan.nome.toUpperCase()}</span><h3>{plan.nome}</h3><p>{durations[plan.id] || plan.descricao}</p><div><Check size={16} /> Acesso completo ao Aruka</div></article>)}</div><Link className="lp-button lp-button-gold" to="/login">Começar agora</Link></div></section>
+        <section className="lp-section lp-faq"><div className="lp-shell lp-faq-layout"><div><span className="lp-eyebrow">DÚVIDAS COMUNS</span><h2>Direto ao ponto.</h2><p>O essencial para conhecer a plataforma.</p></div><div className="lp-faq-list">{faqs.map(([question,answer])=><details key={question}><summary>{question}<ChevronDown size={19} /></summary><p>{answer}</p></details>)}</div></div></section>
+        <section className="lp-final"><div className="lp-shell lp-final-inner"><div><span className="lp-eyebrow">PRÓXIMO PASSO</span><h2>Seu trabalho merece uma plataforma à altura.</h2><p>Organize a operação e acompanhe cada etapa da sua consultoria.</p></div><Link className="lp-button lp-button-gold" to="/login">Começar agora</Link></div></section>
+      </main>
+      <footer className="lp-footer"><div className="lp-shell lp-footer-main"><div><Link className="lp-logo" to="/" aria-label="Aruka, página inicial"><img src="/brand/aruka-logo-white.png" alt="Aruka" width="190" height="65" /></Link><p>Tecnologia para quem transforma vidas.</p></div><nav aria-label="Links públicos"><a href="#beneficios">Benefícios</a><a href="#funcionalidades">Funcionalidades</a><a href="#planos">Planos</a><Link to="/sobre">Sobre</Link><Link to="/politica-privacidade">Privacidade</Link><Link to="/termos-de-uso">Termos</Link></nav></div><div className="lp-shell lp-footer-bottom">Aruka · Gestão para consultorias fitness</div></footer>
     </div>
   );
 }
-
-function ProductMiniFrame({ variant }) {
-  const rows = {
-    students: [
-      { title: "Marina Costa", tag: "Ativo" },
-      { title: "Rafael Lima", tag: "Convite" },
-      { title: "Camila Rocha", tag: "Revisar" },
-    ],
-    workouts: [
-      { title: "Ficha superior", tag: "Ativo" },
-      { title: "Treino entregue", tag: "Aluno" },
-      { title: "Revisão em aberto", tag: "Status" },
-    ],
-    assessments: [
-      { title: "Avaliação registrada", tag: "Hoje" },
-      { title: "Histórico corporal", tag: "Aluno" },
-      { title: "Observações salvas", tag: "Ficha" },
-    ],
-    finance: [
-      { title: "Parcela próxima", tag: "Vence" },
-      { title: "Pagamento confirmado", tag: "Pago" },
-      { title: "Renovação planejada", tag: "Plano" },
-    ],
-    tracking: [
-      { title: "Sem treino ativo", tag: "Alerta" },
-      { title: "Acesso pendente", tag: "Aluno" },
-      { title: "Sessão concluída", tag: "Histórico" },
-    ],
-  };
-
-  return (
-    <div className={`landing-mini-frame landing-mini-${variant}`}>
-      <div className="landing-mini-header">
-        <span />
-        <strong>{miniFrameTitle[variant]}</strong>
-      </div>
-      <div className="landing-mini-list">
-        {rows[variant].map((row) => (
-          <ProductRow key={row.title} title={row.title} tag={row.tag} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProductRow({ title, tag }) {
-  return (
-    <div className="landing-product-row">
-      <span>{title}</span>
-      {tag && <i>{tag}</i>}
-    </div>
-  );
-}
-
 export default LandingPage;

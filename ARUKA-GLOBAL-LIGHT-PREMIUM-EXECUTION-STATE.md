@@ -1,4 +1,64 @@
 # ARUKA Global Light Premium — execution state
+## Estado vigente — C10.7-LP
+
+LANDING_PAGE_STATUS = VISUALLY_APPROVED_AWAITING_CHECKPOINT
+LANDING_PAGE_VISUAL_APPROVAL = APPROVED
+CURRENT_GATE = LP.6
+LP.0 = PASS (inventário; baseline desktop/mobile completo e hero em reports/global-light-premium/c10/landing-page)
+LP.1 = PASS (hero Dark, seções claras, comparação de temas, mobile, planos e FAQ; sem preços inventados)
+LP.2 = PASS (quatro capturas reais do Dashboard Light/Dark desktop/mobile; dados sintéticos locais; inspeção visual e manifesto registrados)
+LP.3 = PASS (LandingPage.jsx e LandingPremium.css; nenhuma alteração de produto autenticado)
+LP.4 = PASS_WITH_LIMITATIONS (dez larguras, menu, seletor, FAQ por teclado, âncora, login/cadastro, rotas legais e Sobre; sem dispositivo físico ou auditoria integral)
+LP.5 = APPROVED
+LP.6 = OPERATOR_ACTION_REQUIRED (checkpoint local pendente por restrição anterior de index.lock)
+VISUAL_IDENTITY_STATUS = APPROVED_BY_OPERATOR
+CONTENT_ACCURACY_STATUS = PASS_WITH_LIMITATIONS (funcionalidades existentes e planos sem preços inventados; área do aluno condicionada à disponibilidade)
+REAL_PRODUCT_SCREENSHOTS_STATUS = PASS (quatro capturas do Dashboard e seis evidências de módulos locais sintéticos)
+PRODUCT_SCREENSHOT_AUTHENTICITY_STATUS = PASS
+SCREENSHOT_PRIVACY_QA_STATUS = PASS (inspeção visual dos dez assets; fixture local sintética)
+ASSET_OPTIMIZATION_QA_STATUS = PASS (dez WebP, 578558 bytes; dimensões e carregamento definidos)
+LEGACY_PRODUCT_SCREENSHOTS_STATUS = NONE (na landing candidata)
+AI_GENERATED_PRODUCT_IMAGES_STATUS = NONE
+FAKE_PRODUCT_INTERFACES_STATUS = NONE
+DESKTOP_QA_STATUS = PASS dirigido
+MOBILE_QA_STATUS = PASS dirigido em emulação
+ACCESSIBILITY_QA_STATUS = PASS_WITH_LIMITATIONS (teclado, semântica e contrastes amostrados; não auditoria integral)
+PUBLIC_NAVIGATION_QA_STATUS = PASS dirigido
+AUTH_ROUTE_REGRESSION_STATUS = PASS dirigido (login e modo cadastro sem submissão)
+SHARED_COMPONENT_REGRESSION_STATUS = PASS dirigido (Sobre e login; estilos novos restritos à landing)
+LINT_STATUS = PASS
+BUILD_STATUS = PASS
+DIFF_CHECK_STATUS = PASS
+PRE_RELEASE_AUTHENTICATED_OPERATOR_QA = NOT_VALIDATED (operador sem credenciais sintéticas locais)
+POST_RELEASE_OPERATOR_QA = PENDING (transferência não é aprovação funcional, aceite de risco ou autorização de publicação)
+OPERATOR_VISUAL_APPROVAL_STATUS = APPROVED
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (sem nova tentativa de staging nas mesmas condições)
+CHECKPOINT_HASH = NONE
+RELEASE_CANDIDATE_STATUS = PENDING_CHECKPOINT
+RELEASE_CANDIDATE_HASH = NONE
+RELEASE_BLOCKERS = NONE_CONFIRMED (escopo amostrado; ausência de falha observada não elimina risco)
+REMOTE_MAIN_STATUS = NOT_VALIDATED (tentativa de leitura falhou por indisponibilidade de rede; referência local origin/main em 3ca0cbd)
+CI_READINESS_STATUS = PARTIAL (workflow local para PR e alterações em scripts; execução remota não verificada)
+DEPLOYMENT_INTEGRATION_STATUS = NOT_VALIDATED (Vercel historicamente documentado; integração e gatilho atuais não confirmados)
+ROLLBACK_READINESS_STATUS = PARTIAL (plano proposto; deployment anterior, acesso e procedimento operacional não confirmados)
+PUBLICATION_READINESS_STATUS = AWAITING_CHECKPOINT_AND_EXPLICIT_RELEASE_AUTHORIZATION
+PUBLICATION_STATUS = NOT_PUBLISHED
+ADDITIONAL_RECURRING_COST = R$ 0,00
+NEXT_ACTION = operador executar staging explícito e checkpoint LP.6 e informar hash; confirmar HEAD antes de qualificar o candidato.
+
+LANDING_PAGE_REFINEMENT_STATUS = COMPLETE
+SCREENSHOT_SCROLLBAR_STATUS = PASS (borda de scrollbar excluída do enquadramento desktop sem alterar a rolagem do produto)
+DEMONSTRATION_DATA_STATUS = PARTIAL_ACCEPTED (fixture sintética existente; indicadores não equilibrados aceitos como limitação visual)
+MOBILE_IMAGE_LOADING_STATUS = PASS (rolagem e decodificação aguardadas; evidências completas desktop/mobile inspecionadas com smartphones preenchidos)
+MODULE_SHOWCASE_STATUS = PASS (Treinos, Alunos, Agenda, Financeiro, Avaliações e Gestão, com capturas reais prévias e seletor acessível)
+PRODUCT_SCREENSHOT_AUTHENTICITY_STATUS = PASS (capturas reais; evidências históricas dos módulos não comprovam equivalência pixel a pixel com o HEAD)
+SCREENSHOT_PRIVACY_QA_STATUS = PASS (inspeção visual de dez assets; dados e rótulos sintéticos)
+RESPONSIVE_QA_STATUS = PASS dirigido (320, 390, 768, 1024 e 1440; dez larguras anteriores preservadas)
+
+O operador aprovou visualmente a versão refinada e aceitou como não bloqueantes os indicadores sintéticos existentes, sua composição não equilibrada, a reutilização das seis capturas, a ausência de auditoria integral de acessibilidade e a ausência de dispositivos físicos. Essa aprovação não constitui aprovação funcional irrestrita ou autorização de publicação. O dashboard Light/Dark foi recapturado com recorte da barra externa; seis evidências sintéticas prévias foram convertidas em WebP para seletor de módulos. A imagem de Financeiro é da versão refinada C06 e foi recortada antes das linhas individuais. As evidências completas aguardam a decodificação das imagens. QA nas cinco larguras, teclado e console, lint, build e diff check passaram; testes anteriores não foram repetidos. Sem escritas em dados ou alterações em módulos autenticados. A equivalência pixel a pixel das seis capturas históricas com o candidato não foi demonstrada.
+
+Arquivos de produto: src/pages/LandingPage.jsx, src/pages/LandingPremium.css e dez imagens em public/landing-product/. Evidências, medidas e manifesto de origem em reports/global-light-premium/c10/landing-page/. A primeira tentativa de automação de Enter no FAQ falhou por síntese incompleta da tecla; o teste foi corrigido e passou. A captura autenticada inicial expirou no login e passou após esperar a interface estabilizar. Limitações C10 preservadas.
+
 ## Estado vigente — C10
 
 C09_VISUAL_APPROVAL = APPROVED
@@ -14,8 +74,8 @@ C10.2 = PASS_WITH_LIMITATIONS (dez rotas em ambos os temas; evidências e estado
 C10.3 = PASS_WITH_LIMITATIONS (autenticação dirigida anterior; sessão administrativa real, permissões completas e tokens reais não validados)
 C10.4 = PASS_WITH_LIMITATIONS (nove larguras no Dashboard e evidências anteriores; instalação e reabertura da PWA não validadas)
 C10.5 = PASS_WITH_LIMITATIONS (jornadas dirigidas e 34 testes; persistência e fluxos contratuais E2E não validados)
-C10.6 = AWAITING_CHECKPOINT (código de produto testado em fad827c2ed010afdbc204a808445b1e4c1bb31de; documentos e QA C10 ainda sem commit)
-C10.7 = PENDING
+C10.6 = PASS_WITH_LIMITATIONS (checkpoint confirmado; diff desde o código testado contém somente documentação, evidências e roteiros de QA)
+C10.7 = AWAITING_OPERATOR_ACCEPTANCE (checklist dirigido e aceitação das limitações pendentes)
 C10.8 = RESERVED
 C10.9 = RESERVED
 PUBLICATION_STATUS = NOT_PUBLISHED
@@ -38,18 +98,27 @@ DIFF_CHECK_STATUS = PASS
 RELEASE_BLOCKERS = NONE_CONFIRMED (avaliação limitada ao escopo executado)
 OPERATOR_VALIDATION_REQUIRED = administração real, PWA real e fluxos de senha não exercitados
 NON_BLOCKING_LIMITATIONS = dispositivos físicos, teclado virtual, safe areas e cobertura amostral
-RELEASE_CANDIDATE_STATUS = PENDING_CHECKPOINT
-RELEASE_CANDIDATE_COMMIT = NONE (produto testado em fad827c2ed010afdbc204a808445b1e4c1bb31de; checkpoint C10 pendente)
-CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (não repetir staging após index.lock negado sem mudança de condição)
-CHECKPOINT_COMMIT = NONE (C10)
+POST_RELEASE_BACKLOG = FUNC-DASH-001, FUNC-AVAL-001 e avaliação de gráficos preenchidos
+ADMIN_REAL_SESSION_QA_STATUS = NOT_VALIDATED
+PWA_SESSION_QA_STATUS = NOT_VALIDATED
+PUBLICATION_READINESS_STATUS = AWAITING_OPERATOR_ACCEPTANCE_AND_EXPLICIT_PUBLICATION_AUTHORIZATION
+ROLLBACK_READINESS_STATUS = PARTIAL (plano proposto; acesso, integração atual e deployment anterior não confirmados)
+NEXT_REQUIRED_OPERATOR_ACTION = executar checklist possível e registrar resultados e aceite explícito dos riscos não validados
+PRODUCT_CODE_COMMIT = fad827c2ed010afdbc204a808445b1e4c1bb31de
+RELEASE_CANDIDATE_STATUS = QUALIFIED_WITH_LIMITATIONS_AWAITING_OPERATOR_ACCEPTANCE
+RELEASE_CANDIDATE_COMMIT = bf0b54342469edab90d844ffc5b0808251ba9bbd
+CHECKPOINT_STATUS = COMPLETE
+CHECKPOINT_COMMIT = bf0b54342469edab90d844ffc5b0808251ba9bbd
 SCHEMA_CHANGE_STATUS = NONE
 PRODUCTION_DATA_CHANGE_STATUS = NONE
 PERMISSIONS_CHANGE_STATUS = NONE
 INFRASTRUCTURE_CHANGE_STATUS = NONE
 ADDITIONAL_RECURRING_COST = R$ 0,00
-NEXT_PENDING_GATE = C10.6 (checkpoint manual; registrar hash e revisar impacto antes da aprovação do operador)
+NEXT_PENDING_GATE = C10.7 (operador executar verificações disponíveis e aceitar explicitamente riscos não verificados antes de qualquer release)
 
-Testes novos C10: 34 execuções de utilitários financeiros, contratos, Dashboard, URLs contextuais e PWA passaram. Dez rotas abriram em ambos os temas; jornadas Dashboard → Agenda/Alunos, Alunos → Treinos/Avaliações/Financeiro, Financeiro → Gestão e retorno passaram. Financeiro em 1280 px apresentou 4+1 em Light sem corte, com scroll interno; resultados e limitações no relatório C10. O teste inicial de PWA exigiu registro indevidamente na tela de login e falhou; o registro ocorre na área profissional, e o build aponta para backend remoto, que não foi autenticado. As evidências anteriores permanecem válidas e não foram recontadas. Não qualificar o commit final nem publicar antes de registrar o checkpoint e cumprir os gates reservados.
+Testes novos C10: 34 execuções de utilitários financeiros, contratos, Dashboard, URLs contextuais e PWA passaram. Dez rotas abriram em ambos os temas; jornadas Dashboard → Agenda/Alunos, Alunos → Treinos/Avaliações/Financeiro, Financeiro → Gestão e retorno passaram. Financeiro em 1280 px apresentou 4+1 em Light sem corte, com scroll interno; resultados e limitações no relatório C10. O teste inicial de PWA exigiu registro indevidamente na tela de login e falhou; o registro ocorre na área profissional, e o build aponta para backend remoto, que não foi autenticado. As evidências anteriores permanecem válidas e não foram recontadas. O checkpoint C10 foi confirmado em bf0b54342469edab90d844ffc5b0808251ba9bbd; publicação continua reservada, sujeita à avaliação das lacunas e autorização explícita.
+
+Prévia de desenvolvimento em http://127.0.0.1:5181 usa Supabase local 127.0.0.1:54321; conta admin sintética autenticável não disponível. Build de produção local aponta para backend remoto e não deve receber credenciais reais para este QA. Aplicação publicada não constitui evidência do candidato. Vercel é documentado como hospedagem anterior, mas integração atual, deploy automático, versões e rollback no painel não foram confirmados. Main local e referência origin/main local estão em 3ca0cbdcece445ff31eb9ecf58d2fde062a9d395; consulta remota direta falhou por indisponibilidade de rede. Riscos e checklist em reports/global-light-premium/c10/qualification.md.
 
 O operador aprovou visualmente C09 e autorizou a homologação integrada C10, sem autorizar publicação. O histórico abaixo preserva os estados registrados durante os ciclos anteriores.
 
