@@ -1,0 +1,50 @@
+{
+  "fixture": "synthetic admin intercepted in browser; no administrative actions executed",
+  "after": {
+    "client": 420,
+    "scroll": 420,
+    "max": "676.281px",
+    "top": 270.28125,
+    "bottom": 692.28125,
+    "count": 11,
+    "first": "Beta",
+    "last": "Transferir acesso"
+  },
+  "simulatedPreviousLimit": {
+    "client": 358,
+    "scroll": 420,
+    "max": "360px",
+    "top": 332.28125,
+    "bottom": 692.28125,
+    "count": 11,
+    "first": "Beta",
+    "last": "Transferir acesso"
+  },
+  "lastFocused": true,
+  "firstFocused": true,
+  "focusReturned": true,
+  "shortViewport": {
+    "client": 187,
+    "scroll": 420,
+    "max": "189.281px",
+    "top": 16,
+    "bottom": 205.28125,
+    "count": 11,
+    "first": "Beta",
+    "last": "Transferir acesso"
+  },
+  "resizeCloses": "PASS",
+  "darkMenu": {
+    "theme": "dark",
+    "background": "rgb(24, 34, 53)",
+    "scrollbar": "rgb(101, 117, 141) rgba(0, 0, 0, 0)"
+  },
+  "mobileMenu": {
+    "left": 16,
+    "right": 256,
+    "top": 8,
+    "bottom": 430,
+    "doc": 390,
+    "width": 390
+  }
+}

@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogOut, KeyRound, Menu, Moon, FileText, Sun, Smartphone, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { LogOut, KeyRound, CircleUserRound, ShieldCheck, Moon, FileText, Sun, Smartphone, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
@@ -19,6 +19,7 @@ function Sidebar() {
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   const menuRef = useRef(null);
+  const accountTriggerRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
@@ -80,12 +81,22 @@ function Sidebar() {
       }
     }
 
+    function fecharComEscape(event) {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setMenuAberto(false);
+        accountTriggerRef.current?.focus();
+      }
+    }
+
     if (menuAberto) {
       document.addEventListener("mousedown", fecharAoClicarFora);
+      document.addEventListener("keydown", fecharComEscape);
     }
 
     return () => {
       document.removeEventListener("mousedown", fecharAoClicarFora);
+      document.removeEventListener("keydown", fecharComEscape);
     };
   }, [menuAberto]);
 
@@ -121,19 +132,21 @@ function Sidebar() {
   return (
     <div className="app-sidebar" style={styles.sidebar}>
       <div className="app-sidebar-header" style={styles.header}>
-        <button className="professional-sidebar-collapse" type="button" onClick={() => setRecolhida(value => !value)} aria-label={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-expanded={!recolhida}>
+        <button className="professional-sidebar-collapse" type="button" onClick={() => setRecolhida(value => !value)} title={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-label={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-expanded={!recolhida}>
           {recolhida ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
         </button>
         <div ref={menuRef} style={styles.menuArea}>
           <button
+            ref={accountTriggerRef}
             type="button"
             className="app-sidebar-toggle"
             onClick={() => setMenuAberto((aberto) => !aberto)}
             style={styles.toggle}
             aria-label="Abrir menu da conta"
+            title="Menu da conta"
             aria-expanded={menuAberto}
           >
-            <Menu size={18} />
+            <CircleUserRound size={20} aria-hidden="true" />
           </button>
 
           {menuAberto && (
@@ -142,7 +155,7 @@ function Sidebar() {
               style={styles.accountMenu}
               role="menu"
             >
-              <div style={styles.userBox}>
+              <div className="app-sidebar-user-box" style={styles.userBox}>
                 <span style={styles.userLabel}>Usuário logado</span>
                 {nomeUsuario && <strong style={styles.userName}>{nomeUsuario}</strong>}
                 <span style={styles.userEmail}>{emailUsuario || "E-mail indisponível"}</span>
@@ -215,7 +228,7 @@ function Sidebar() {
 
         <div className="app-sidebar-brand" style={styles.brand}>
           <div style={styles.brandCopy}>
-            <BrandLogo variant="full" size="sidebar" tone="white" />
+            <BrandLogo variant="full" size="sidebar" tone={isDark ? "white" : "primary"} />
           </div>
         </div>
       </div>
@@ -233,12 +246,12 @@ function Sidebar() {
 
       <div className="app-sidebar-footer" style={styles.footer}>
         <div style={styles.footerLinks}>
-          <Link to="/politica-privacidade" style={styles.footerLink}>
-            Privacidade
+          <Link to="/politica-privacidade" style={styles.footerLink} title="Política de Privacidade" aria-label="Política de Privacidade">
+            <ShieldCheck className="sidebar-footer-icon" size={18} aria-hidden="true" /><span>Privacidade</span>
           </Link>
           <span style={styles.footerSeparator}>•</span>
-          <Link to="/termos-de-uso" style={styles.footerLink}>
-            Termos
+          <Link to="/termos-de-uso" style={styles.footerLink} title="Termos de Uso" aria-label="Termos de Uso">
+            <FileText className="sidebar-footer-icon" size={18} aria-hidden="true" /><span>Termos</span>
           </Link>
         </div>
         <span style={styles.footerVersion}>Versão 1.7</span>

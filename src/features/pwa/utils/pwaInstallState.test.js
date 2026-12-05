@@ -162,8 +162,8 @@ test("copy de banner iOS orienta instalacao manual", () => {
 
   assert.equal(copy.title, "Instale o Aruka no seu iPhone");
   assert.equal(copy.actionLabel, "Como instalar");
-  assert.equal(copy.laterLabel, "Agora nao");
-  assert.match(copy.description, /Tela de Inicio/);
+  assert.equal(copy.laterLabel, "Agora não");
+  assert.match(copy.description, /Tela de Início/);
 });
 
 test("orientacao iOS Safari e navegador alternativo usam fluxo manual seguro", () => {

@@ -1,0 +1,675 @@
+{
+  "fixture": "local synthetic account",
+  "desktop": [
+    {
+      "theme": "light",
+      "collapsed": false,
+      "w": 1280,
+      "h": 600,
+      "doc": 1265,
+      "width": 1265,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": false,
+      "w": 1366,
+      "h": 768,
+      "doc": 1351,
+      "width": 1351,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": false,
+      "w": 1440,
+      "h": 900,
+      "doc": 1425,
+      "width": 1425,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": false,
+      "w": 1920,
+      "h": 1080,
+      "doc": 1905,
+      "width": 1905,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "w": 1280,
+      "h": 600,
+      "doc": 1265,
+      "width": 1265,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "w": 1366,
+      "h": 768,
+      "doc": 1351,
+      "width": 1351,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "w": 1440,
+      "h": 900,
+      "doc": 1425,
+      "width": 1425,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "w": 1920,
+      "h": 1080,
+      "doc": 1905,
+      "width": 1905,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-primary.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "w": 1280,
+      "h": 600,
+      "doc": 1265,
+      "width": 1265,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "w": 1366,
+      "h": 768,
+      "doc": 1351,
+      "width": 1351,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "w": 1440,
+      "h": 900,
+      "doc": 1425,
+      "width": 1425,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "w": 1920,
+      "h": 1080,
+      "doc": 1905,
+      "width": 1905,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "w": 1280,
+      "h": 600,
+      "doc": 1265,
+      "width": 1265,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "w": 1366,
+      "h": 768,
+      "doc": 1351,
+      "width": 1351,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "w": 1440,
+      "h": 900,
+      "doc": 1425,
+      "width": 1425,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "w": 1920,
+      "h": 1080,
+      "doc": 1905,
+      "width": 1905,
+      "last": true,
+      "footer": "grid",
+      "links": [
+        {
+          "label": "Política de Privacidade",
+          "visible": true
+        },
+        {
+          "label": "Termos de Uso",
+          "visible": true
+        }
+      ],
+      "logo": "/brand/aruka-logo-sidebar.png"
+    }
+  ],
+  "mobile": [
+    {
+      "theme": "light",
+      "w": 320,
+      "doc": 320,
+      "width": 320,
+      "count": 5,
+      "logo": "/brand/aruka-logo-primary.png",
+      "header": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "w": 390,
+      "doc": 390,
+      "width": 390,
+      "count": 5,
+      "logo": "/brand/aruka-logo-primary.png",
+      "header": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "w": 430,
+      "doc": 430,
+      "width": 430,
+      "count": 5,
+      "logo": "/brand/aruka-logo-primary.png",
+      "header": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "dark",
+      "w": 320,
+      "doc": 320,
+      "width": 320,
+      "count": 5,
+      "logo": "/brand/aruka-logo-sidebar.png",
+      "header": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "w": 390,
+      "doc": 390,
+      "width": 390,
+      "count": 5,
+      "logo": "/brand/aruka-logo-sidebar.png",
+      "header": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "w": 430,
+      "doc": 430,
+      "width": 430,
+      "count": 5,
+      "logo": "/brand/aruka-logo-sidebar.png",
+      "header": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "limitations": [
+    "physical installation and devices not tested"
+  ],
+  "pwa": {
+    "text": "Instale o Aruka no seu celular\n\nTenha acesso mais rápido aos seus alunos e treinos, direto pela tela inicial.\n\nInstalar aplicativo\nAgora não\nNão mostrar novamente",
+    "top": 457.96875,
+    "bottom": 760,
+    "width": 300,
+    "scroll": 300,
+    "client": 300
+  },
+  "pwaDismiss": "PASS",
+  "residual": {
+    "account": [
+      {
+        "theme": "light",
+        "collapsed": false,
+        "bg": "rgb(255, 255, 255)",
+        "items": [
+          "Modo escuro",
+          "Alterar senha",
+          "Política de Privacidade",
+          "Termos de Uso",
+          "Sair"
+        ],
+        "expanded": "true",
+        "escapeFocus": true
+      },
+      {
+        "theme": "light",
+        "collapsed": true,
+        "bg": "rgb(255, 255, 255)",
+        "items": [
+          "Modo escuro",
+          "Alterar senha",
+          "Política de Privacidade",
+          "Termos de Uso",
+          "Sair"
+        ],
+        "expanded": "true",
+        "escapeFocus": true
+      },
+      {
+        "theme": "dark",
+        "collapsed": false,
+        "bg": "rgb(17, 24, 39)",
+        "items": [
+          "Modo claro",
+          "Alterar senha",
+          "Política de Privacidade",
+          "Termos de Uso",
+          "Sair"
+        ],
+        "expanded": "true",
+        "escapeFocus": true
+      },
+      {
+        "theme": "dark",
+        "collapsed": true,
+        "bg": "rgb(17, 24, 39)",
+        "items": [
+          "Modo claro",
+          "Alterar senha",
+          "Política de Privacidade",
+          "Termos de Uso",
+          "Sair"
+        ],
+        "expanded": "true",
+        "escapeFocus": true
+      }
+    ],
+    "pwa": [
+      {
+        "theme": "light",
+        "width": 320,
+        "buttons": [
+          {
+            "x": 27,
+            "right": 293,
+            "top": 593,
+            "width": 266,
+            "height": 44
+          },
+          {
+            "x": 27,
+            "right": 293,
+            "top": 645,
+            "width": 266,
+            "height": 44
+          }
+        ],
+        "actions": {
+          "x": 27,
+          "right": 293
+        },
+        "close": {
+          "x": 261,
+          "y": 462.96875,
+          "width": 44,
+          "height": 44
+        },
+        "overflow": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "buttons": [
+          {
+            "x": 27,
+            "right": 191,
+            "top": 645,
+            "width": 164,
+            "height": 44
+          },
+          {
+            "x": 199,
+            "right": 363,
+            "top": 645,
+            "width": 164,
+            "height": 44
+          }
+        ],
+        "actions": {
+          "x": 27,
+          "right": 363
+        },
+        "close": {
+          "x": 331,
+          "y": 533.8125,
+          "width": 44,
+          "height": 44
+        },
+        "overflow": 0
+      },
+      {
+        "theme": "light",
+        "width": 430,
+        "buttons": [
+          {
+            "x": 27,
+            "right": 211,
+            "top": 645,
+            "width": 184,
+            "height": 44
+          },
+          {
+            "x": 219,
+            "right": 403,
+            "top": 645,
+            "width": 184,
+            "height": 44
+          }
+        ],
+        "actions": {
+          "x": 27,
+          "right": 403
+        },
+        "close": {
+          "x": 371,
+          "y": 557.5625,
+          "width": 44,
+          "height": 44
+        },
+        "overflow": 0
+      },
+      {
+        "theme": "dark",
+        "width": 320,
+        "buttons": [
+          {
+            "x": 27,
+            "right": 293,
+            "top": 593,
+            "width": 266,
+            "height": 44
+          },
+          {
+            "x": 27,
+            "right": 293,
+            "top": 645,
+            "width": 266,
+            "height": 44
+          }
+        ],
+        "actions": {
+          "x": 27,
+          "right": 293
+        },
+        "close": {
+          "x": 261,
+          "y": 462.96875,
+          "width": 44,
+          "height": 44
+        },
+        "overflow": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "buttons": [
+          {
+            "x": 27,
+            "right": 191,
+            "top": 645,
+            "width": 164,
+            "height": 44
+          },
+          {
+            "x": 199,
+            "right": 363,
+            "top": 645,
+            "width": 164,
+            "height": 44
+          }
+        ],
+        "actions": {
+          "x": 27,
+          "right": 363
+        },
+        "close": {
+          "x": 331,
+          "y": 533.8125,
+          "width": 44,
+          "height": 44
+        },
+        "overflow": 0
+      },
+      {
+        "theme": "dark",
+        "width": 430,
+        "buttons": [
+          {
+            "x": 27,
+            "right": 211,
+            "top": 645,
+            "width": 184,
+            "height": 44
+          },
+          {
+            "x": 219,
+            "right": 403,
+            "top": 645,
+            "width": 184,
+            "height": 44
+          }
+        ],
+        "actions": {
+          "x": 27,
+          "right": 403
+        },
+        "close": {
+          "x": 371,
+          "y": 557.5625,
+          "width": 44,
+          "height": 44
+        },
+        "overflow": 0
+      }
+    ],
+    "fixture": "local synthetic account",
+    "themeReload": "PASS",
+    "callback": "PASS_SIMULATED",
+    "hidePreference": "PASS"
+  },
+  "landingAssetsUpdated": [
+    "dashboard-light-desktop.webp",
+    "dashboard-light-mobile.webp",
+    "dashboard-dark-desktop.webp",
+    "dashboard-dark-mobile.webp",
+    "students-light.webp",
+    "schedule-light.webp",
+    "workouts-light.webp",
+    "assessments-light.webp",
+    "management-light.webp"
+  ],
+  "landingAssetsUnchanged": [
+    "finance-light.webp (enquadramento não inclui sidebar ou cabeçalho)"
+  ]
+}

@@ -34,7 +34,7 @@ function BrandLogo({
   const imagem =
     variant === "icon"
       ? "/brand/aruka-symbol-gradient.png"
-      : size === "sidebar"
+      : size === "sidebar" && tone === "white"
         ? "/brand/aruka-logo-sidebar.png"
       : tone === "white"
         ? "/brand/aruka-logo-white.png"

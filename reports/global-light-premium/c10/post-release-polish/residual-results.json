@@ -1,0 +1,252 @@
+{
+  "account": [
+    {
+      "theme": "light",
+      "collapsed": false,
+      "bg": "rgb(255, 255, 255)",
+      "items": [
+        "Modo escuro",
+        "Alterar senha",
+        "Política de Privacidade",
+        "Termos de Uso",
+        "Sair"
+      ],
+      "expanded": "true",
+      "escapeFocus": true
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "bg": "rgb(255, 255, 255)",
+      "items": [
+        "Modo escuro",
+        "Alterar senha",
+        "Política de Privacidade",
+        "Termos de Uso",
+        "Sair"
+      ],
+      "expanded": "true",
+      "escapeFocus": true
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "bg": "rgb(17, 24, 39)",
+      "items": [
+        "Modo claro",
+        "Alterar senha",
+        "Política de Privacidade",
+        "Termos de Uso",
+        "Sair"
+      ],
+      "expanded": "true",
+      "escapeFocus": true
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "bg": "rgb(17, 24, 39)",
+      "items": [
+        "Modo claro",
+        "Alterar senha",
+        "Política de Privacidade",
+        "Termos de Uso",
+        "Sair"
+      ],
+      "expanded": "true",
+      "escapeFocus": true
+    }
+  ],
+  "pwa": [
+    {
+      "theme": "light",
+      "width": 320,
+      "buttons": [
+        {
+          "x": 27,
+          "right": 293,
+          "top": 593,
+          "width": 266,
+          "height": 44
+        },
+        {
+          "x": 27,
+          "right": 293,
+          "top": 645,
+          "width": 266,
+          "height": 44
+        }
+      ],
+      "actions": {
+        "x": 27,
+        "right": 293
+      },
+      "close": {
+        "x": 261,
+        "y": 462.96875,
+        "width": 44,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "buttons": [
+        {
+          "x": 27,
+          "right": 191,
+          "top": 645,
+          "width": 164,
+          "height": 44
+        },
+        {
+          "x": 199,
+          "right": 363,
+          "top": 645,
+          "width": 164,
+          "height": 44
+        }
+      ],
+      "actions": {
+        "x": 27,
+        "right": 363
+      },
+      "close": {
+        "x": 331,
+        "y": 533.8125,
+        "width": 44,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "buttons": [
+        {
+          "x": 27,
+          "right": 211,
+          "top": 645,
+          "width": 184,
+          "height": 44
+        },
+        {
+          "x": 219,
+          "right": 403,
+          "top": 645,
+          "width": 184,
+          "height": 44
+        }
+      ],
+      "actions": {
+        "x": 27,
+        "right": 403
+      },
+      "close": {
+        "x": 371,
+        "y": 557.5625,
+        "width": 44,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "buttons": [
+        {
+          "x": 27,
+          "right": 293,
+          "top": 593,
+          "width": 266,
+          "height": 44
+        },
+        {
+          "x": 27,
+          "right": 293,
+          "top": 645,
+          "width": 266,
+          "height": 44
+        }
+      ],
+      "actions": {
+        "x": 27,
+        "right": 293
+      },
+      "close": {
+        "x": 261,
+        "y": 462.96875,
+        "width": 44,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "buttons": [
+        {
+          "x": 27,
+          "right": 191,
+          "top": 645,
+          "width": 164,
+          "height": 44
+        },
+        {
+          "x": 199,
+          "right": 363,
+          "top": 645,
+          "width": 164,
+          "height": 44
+        }
+      ],
+      "actions": {
+        "x": 27,
+        "right": 363
+      },
+      "close": {
+        "x": 331,
+        "y": 533.8125,
+        "width": 44,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "buttons": [
+        {
+          "x": 27,
+          "right": 211,
+          "top": 645,
+          "width": 184,
+          "height": 44
+        },
+        {
+          "x": 219,
+          "right": 403,
+          "top": 645,
+          "width": 184,
+          "height": 44
+        }
+      ],
+      "actions": {
+        "x": 27,
+        "right": 403
+      },
+      "close": {
+        "x": 371,
+        "y": 557.5625,
+        "width": 44,
+        "height": 44
+      },
+      "overflow": 0
+    }
+  ],
+  "fixture": "local synthetic account",
+  "themeReload": "PASS",
+  "callback": "PASS_SIMULATED",
+  "hidePreference": "PASS"
+}
