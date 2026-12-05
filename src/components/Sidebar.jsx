@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogOut, KeyRound, CircleUserRound, ShieldCheck, Moon, FileText, Sun, Smartphone, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { LogOut, KeyRound, CircleUserRound, ShieldCheck, Moon, FileText, Sun, Smartphone, ChevronsLeft, ChevronsRight } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
@@ -132,8 +132,8 @@ function Sidebar() {
   return (
     <div className="app-sidebar" style={styles.sidebar}>
       <div className="app-sidebar-header" style={styles.header}>
-        <button className="professional-sidebar-collapse" type="button" onClick={() => setRecolhida(value => !value)} title={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-label={recolhida ? "Expandir navegação" : "Recolher navegação"} aria-expanded={!recolhida}>
-          {recolhida ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+        <button className="professional-sidebar-collapse" type="button" onClick={() => setRecolhida(value => !value)} title={recolhida ? "Expandir menu" : "Recolher menu"} aria-label={recolhida ? "Expandir menu" : "Recolher menu"} aria-expanded={!recolhida}>
+          {recolhida ? <ChevronsRight size={20} aria-hidden="true" /> : <ChevronsLeft size={20} aria-hidden="true" />}
         </button>
         <div ref={menuRef} style={styles.menuArea}>
           <button

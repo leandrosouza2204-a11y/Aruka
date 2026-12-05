@@ -1,0 +1,96 @@
+{
+  "protectedRoutes": [
+    {
+      "requested": "/dashboard",
+      "redirect": "/login"
+    },
+    {
+      "requested": "/agenda",
+      "redirect": "/login"
+    },
+    {
+      "requested": "/alunos",
+      "redirect": "/login"
+    }
+  ],
+  "publicRoutes": [
+    {
+      "path": "/login",
+      "body": 129
+    },
+    {
+      "path": "/sobre",
+      "body": 2320
+    },
+    {
+      "path": "/politica-privacidade",
+      "body": 2189
+    },
+    {
+      "path": "/termos-de-uso",
+      "body": 2072
+    }
+  ],
+  "assets": [
+    {
+      "file": "dashboard-light-desktop.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "dashboard-light-mobile.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "dashboard-dark-desktop.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "dashboard-dark-mobile.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "students-light.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "schedule-light.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "workouts-light.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "assessments-light.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "management-light.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    },
+    {
+      "file": "finance-light.webp",
+      "status": 200,
+      "type": "image/webp",
+      "matchesCandidate": true
+    }
+  ]
+}

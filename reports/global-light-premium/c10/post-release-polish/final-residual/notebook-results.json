@@ -1,0 +1,25 @@
+{
+  "result": [
+    {
+      "w": 1366,
+      "h": 768,
+      "client": 1199,
+      "scroll": 1200,
+      "topVisible": false,
+      "actions": true,
+      "doc": 1351,
+      "width": 1351
+    },
+    {
+      "w": 1280,
+      "h": 600,
+      "client": 1113,
+      "scroll": 1200,
+      "topVisible": true,
+      "actions": true,
+      "doc": 1265,
+      "width": 1265
+    }
+  ],
+  "keyboardScroll": 22
+}

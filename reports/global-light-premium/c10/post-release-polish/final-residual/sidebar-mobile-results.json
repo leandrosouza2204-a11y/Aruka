@@ -1,0 +1,61 @@
+{
+  "sidebar": [
+    {
+      "theme": "light",
+      "collapsed": false,
+      "label": "Recolher menu",
+      "title": "Recolher menu",
+      "expanded": "true",
+      "svg": "lucide lucide-chevrons-left"
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "label": "Expandir menu",
+      "title": "Expandir menu",
+      "expanded": "false",
+      "svg": "lucide lucide-chevrons-right"
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "label": "Recolher menu",
+      "title": "Recolher menu",
+      "expanded": "true",
+      "svg": "lucide lucide-chevrons-left"
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "label": "Expandir menu",
+      "title": "Expandir menu",
+      "expanded": "false",
+      "svg": "lucide lucide-chevrons-right"
+    }
+  ],
+  "mobile": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "nav": 5,
+      "requirements": 5,
+      "display": "flex"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "nav": 5,
+      "requirements": 5,
+      "display": "flex"
+    },
+    {
+      "width": 430,
+      "scroll": 430,
+      "nav": 5,
+      "requirements": 5,
+      "display": "flex"
+    }
+  ],
+  "fixture": "local synthetic account",
+  "emptySubmit": "Informe sua senha atual."
+}

@@ -1,4 +1,5 @@
 import TableActions, { TableActionItem } from "../../../components/TableActions";
+import TableScrollFrame from "../../../components/TableScrollFrame";
 import LoadingState from "../../../components/LoadingState";
 import { formatarData, formatarMoeda } from "../../../data/alunosUtils";
 import { classeStatusAluno } from "../../../data/statusHelpers";
@@ -21,7 +22,7 @@ function FinanceiroTable({
   visaoAcompanhamento,
 }) {
   return (
-    <div className="app-table-scroll desktop-table financeiro-table" role="region" aria-label="Tabela de pagamentos" aria-describedby="financeiro-table-scroll-hint" tabIndex={0}>
+    <TableScrollFrame className="app-table-scroll desktop-table financeiro-table" label="Tabela de pagamentos" aria-describedby="financeiro-table-scroll-hint">
       <table className="app-table financeiro-desktop-table" style={styles.tabela}>
         <colgroup>
           <col className="financeiro-col-aluno" />
@@ -148,7 +149,7 @@ function FinanceiroTable({
           )}
         </tbody>
       </table>
-    </div>
+    </TableScrollFrame>
   );
 }
 

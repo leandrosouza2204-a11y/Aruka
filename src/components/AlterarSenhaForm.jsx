@@ -127,7 +127,9 @@ function AlterarSenhaForm() {
 
   return (
     <form className="professional-password-form" onSubmit={alterarSenha} style={form} aria-busy={carregando}>
+      <h2 className="security-form-title">Alterar senha</h2>
       <CampoSenha
+        className="security-current"
         id="current-password"
         autoComplete="current-password"
         label="Senha atual"
@@ -140,6 +142,7 @@ function AlterarSenhaForm() {
       />
 
       <CampoSenha
+        className="security-new"
         id="new-password"
         label="Nova senha"
         value={novaSenha}
@@ -150,16 +153,14 @@ function AlterarSenhaForm() {
         describedBy={campoInvalido === "new-password" ? "password-requirements password-submit-error" : "password-requirements"}
       />
 
+      <section className="security-requirements-card" aria-labelledby="security-requirements-title">
+      <h2 id="security-requirements-title">Requisitos de senha</h2>
       <ul id="password-requirements" className="professional-password-requirements" style={requisitosBox}>
         {requisitos.map((item) => (
           <li key={item.texto} style={requisitoItem}>
-            <span
-              aria-hidden="true"
-              style={{
-                ...requisitoMarcador,
-                background: item.ok ? "#16a34a" : "#d1d5db",
-              }}
-            />
+            <span aria-hidden="true" className={item.ok ? "security-requirement-ok" : "security-requirement-wait"}>
+              {item.ok ? "✓" : "○"}
+            </span>
             <span className={item.ok ? "password-requirement-met" : "password-requirement-pending"} style={{ color: item.ok ? "#166534" : "#6b7280" }}>
               <span className="sr-only">{item.ok ? "Atendido. " : "Pendente. "}</span>
               {item.texto}
@@ -167,8 +168,15 @@ function AlterarSenhaForm() {
           </li>
         ))}
       </ul>
+      </section>
+
+      <section className="security-advice-card" aria-labelledby="security-advice-title">
+        <h2 id="security-advice-title">Proteja sua conta</h2>
+        <ul><li>Utilize uma senha exclusiva para o Aruka.</li><li>Evite compartilhar suas credenciais.</li><li>Considere utilizar um gerenciador de senhas.</li></ul>
+      </section>
 
       <CampoSenha
+        className="security-confirm"
         id="confirm-password"
         label="Confirmar nova senha"
         value={confirmacao}
@@ -192,9 +200,9 @@ function AlterarSenhaForm() {
   );
 }
 
-function CampoSenha({ id, label, value, onChange, mostrar, onToggle, erro = false, describedBy, autoComplete = "new-password" }) {
+function CampoSenha({ id, label, value, onChange, mostrar, onToggle, erro = false, describedBy, autoComplete = "new-password", className = "" }) {
   return (
-    <div style={campoGrupo}>
+    <div className={className} style={campoGrupo}>
       <label htmlFor={id} style={labelCampo}>{label}</label>
       <div className="professional-auth-password" style={senhaLinha}>
         <input
@@ -287,13 +295,6 @@ const requisitoItem = {
   display: "flex",
   gap: "8px",
   fontSize: "13px",
-};
-
-const requisitoMarcador = {
-  borderRadius: "999px",
-  display: "inline-block",
-  height: "9px",
-  width: "9px",
 };
 
 export default AlterarSenhaForm;
