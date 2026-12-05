@@ -1,5 +1,29 @@
 # ARUKA Global Light Premium — execution state
 
+## ESTADO VIGENTE - P7.R.9 checkpoint comercial (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED (checkpoint Git manual; indice protegido pelo sandbox)
+CURRENT_GATE = P7.R.9.4
+NEXT_GATE = CHECKPOINT_COMMIT_THEN_PUSH_PR_MERGE_DEPLOY_AND_PUBLIC_SMOKE
+OPERATOR_RELEASE_DECISION = PROCEED_CONDITIONALLY
+OPERATOR_AUTHENTICATED_LOCAL_QA = NOT_PERFORMED
+OPERATOR_AUTHENTICATED_QA = DEFERRED_TO_POST_RELEASE
+OPERATOR_FINAL_VISUAL_APPROVAL = DEFERRED_TO_POST_RELEASE
+PUBLICATION_AUTHORIZATION = CONDITIONAL_ON_REQUIRED_GATES
+CHECKPOINT_INITIAL = 945027bd88a9b8988557095e8b3a13adcaed6aa9
+BASELINE = 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0
+P7.R.9.0 = PASS (branch e main remota confirmadas; nenhum PR existente)
+P7.R.9.1 = PASS_AFTER_REMEDIATION (dez assets comerciais substituidos; sem loading ou identificadores QA nas capturas entregues)
+P7.R.9.2 = PASS (fixture sintetica isolada, interceptacao de leitura local e bloqueio de escritas; evidencias em commercial-gate)
+P7.R.9.3 = PASS (admin Dark, PWA e smoke direcionado da landing; lint e build aprovados; validacao limitada ao ambiente local)
+COMMERCIAL_DEMO_DATA_STATUS = PASS
+ADMIN_TABLE_READABILITY = PASS_DIRECTED
+PWA_PROMPT_INTERACTION = PASS_DIRECTED
+DIRECTED_REGRESSION_QA = PASS_LOCAL
+PHYSICAL_DEVICE_VALIDATION = NOT_VALIDATED
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (indice .git somente leitura; tentativa conhecida nao repetida)
+PUBLISH_STATUS = NOT_PUBLISHED; PUSH_PR_MERGE_DEPLOY = NOT_STARTED
+
 ## ESTADO VIGENTE — P7.R.8 aguardando aprovação visual (2026-12-05)
 MISSION_STATUS = IN_PROGRESS
 CURRENT_GATE = P7.R.8
