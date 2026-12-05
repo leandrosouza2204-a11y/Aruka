@@ -16,3 +16,5 @@ As dez imagens abaixo são referenciadas por `src/pages/LandingPage.jsx`; todas 
 | finance-light.webp | Seletor Financeiro | Light / recorte 1165x650 | Substituído; valores calculados pela aplicação |
 
 TECHNICAL_QA_FIXTURE permanece intacta. COMMERCIAL_DEMO_FIXTURE é definida em `demo-fixture.mjs` e servida somente ao navegador por `demo-capture.mjs`; respostas de escrita são bloqueadas. Os dados incluem 24 alunos fictícios, planos, contratos, pagamentos, treinos, avaliações e compromissos. Instalação PWA física e validação manual autenticada pelo operador seguem pendentes após release.
+
+Em P7.R.9, duas datas de pagamento da fixture comercial foram corrigidas e somente os quatro dashboards e o Financeiro foram recapturados. O histórico, a explicação dos escopos e a classificação dos arquivos locais estão em [financial-review.md](financial-review.md); a recaptura está registrada em `financial-recapture-results.json`.
