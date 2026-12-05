@@ -1,4 +1,190 @@
 # ARUKA Global Light Premium — execution state
+
+## ESTADO VIGENTE — P6.7 refinamento residual concluído (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = AWAITING_OPERATOR_FINAL_VISUAL_APPROVAL
+CURRENT_GATE = P6.7
+NEXT_GATE = P7 (somente após aprovação visual, checkpoint e autorização específica)
+ACCOUNT_MENU_THEME_STATUS = PASS_DIRECTED (Light expandido/recolhido/mobile e Dark representativo; Escape e retorno de foco; ações verificadas)
+PWA_BUTTON_LAYOUT_STATUS = PASS_DIRECTED (320 empilhado, 390/430 lado a lado nos dois temas, ocupação da largura e sem overflow)
+PWA_CLOSE_CONTROL_STATUS = PASS_DIRECTED (44x44 em ambos os temas)
+PWA_CHECKBOX_STATUS = PASS_DIRECTED (marcação e persistência simuladas)
+PWA_CALLBACK_SIMULATION_STATUS = PASS_SIMULATED (evento controlado; instalação real não executada)
+THEME_RELOAD_PERSISTENCE_STATUS = PASS_LIGHT_LOCAL
+LANDING_ASSET_CONSISTENCY_STATUS = UPDATED_WITH_SYNTHETIC_CAPTURES
+LANDING_ASSETS_UPDATED = dashboard-light-desktop.webp, dashboard-light-mobile.webp, dashboard-dark-desktop.webp, dashboard-dark-mobile.webp, students-light.webp, schedule-light.webp, workouts-light.webp, assessments-light.webp, management-light.webp
+LANDING_ASSETS_REMAINING = NONE_KNOWN; finance-light.webp preservado porque seu enquadramento não mostra sidebar/cabeçalho.
+DIRECTED_QA_STATUS = PASS_WITH_LIMITATIONS (browser Chromium, conta sintética; smoke landing desktop/mobile, 6 módulos, temas e imagens; testes PWA 11/11; evidências P5 reaproveitadas)
+LINT_STATUS = PASS; BUILD_STATUS = PASS; DIFF_CHECK_STATUS = PASS
+DISK_FREE_PRE_BUILD = 2041511936 bytes; DISK_FREE_POST_BUILD = 2277675008 bytes
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (restrição anterior de index.lock; sem nova tentativa nas mesmas condições)
+CHECKPOINT_HASH = NONE; RELEASE_CANDIDATE_STATUS = PREPARED_UNCOMMITTED; RELEASE_CANDIDATE_HASH = NONE
+SCHEMA_CHANGES = NONE; PRODUCTION_DATA_CHANGES = NONE; INFRASTRUCTURE_CHANGES = NONE; ADDITIONAL_RECURRING_COST = BRL 0.00
+AGENDA_ROADMAP_STATUS = RECORDED; NOTIFICATIONS_ROADMAP_STATUS = RECORDED
+PUBLICATION_STATUS = NOT_PUBLISHED_FOR_REFINEMENT; PUBLICATION_AUTHORIZATION = NOT_GRANTED
+PREVIEW_URL = http://127.0.0.1:5181/dashboard
+EVIDENCE_PATH = reports/global-light-premium/c10/post-release-polish/index.html
+
+Os resultados abaixo são históricos e não substituem este estado vigente. Capturas de landing são da aplicação local com fixture sintética, sem gravações de negócio; captura descartada quando mostrava carregamento foi substituída. Sem instalação real ou teste físico de dispositivos; auditoria integral de acessibilidade e matriz de permissões não executadas. Candidato ainda sem hash; checkpoint depende de staging explícito pelo operador.
+
+
+## P6.7 — refinamento dirigido vigente (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = IN_PROGRESS
+CURRENT_GATE = P6.7
+NEXT_GATE = P6.7_FINAL_VISUAL_APPROVAL
+PREFLIGHT = PASS: branch fix/global-premium-post-release-polish, HEAD 4e1bd902; alterações anteriores preservadas; 2041511936 bytes livres; ambiente local 5181/54321 disponível.
+ACCOUNT_MENU_THEME_STATUS = IMPLEMENTED_QA_IN_PROGRESS
+PWA_BUTTON_LAYOUT_STATUS = IMPLEMENTED_QA_IN_PROGRESS
+LANDING_ASSET_CONSISTENCY_STATUS = CAPTURING_SYNTHETIC_CANDIDATES
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (restrição conhecida do índice, sem repetição da tentativa)
+PUBLICATION_AUTHORIZATION = NOT_GRANTED
+
+
+## P6 — consolidação final, retomada 2026-12-05
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = AWAITING_OPERATOR_FINAL_VISUAL_APPROVAL
+CURRENT_GATE = P6.7
+NEXT_GATE = P7 (somente após aprovação visual e autorização específica)
+P6.0 = PASS (worktree e branch confirmadas, HEAD 4e1bd902; 2.112.561.152 bytes livres; portas 5181 e 54321 respondem)
+DECISION_LIGHT_SIDEBAR = LIGHT
+DECISION_DARK_SIDEBAR = PRESERVE_DARK
+DECISION_HEADER = COMPOSITION_A_WITH_ACCOUNT_ICON
+DECISION_ACTION_MENUS = APPROVED
+DECISION_SCROLLBARS = APPROVED
+DECISION_MOBILE_HEADER = THEME_ADAPTIVE
+DECISION_PWA_INSTALL_PROMPT = REFINE
+DECISION_PUBLICATION = NOT_AUTHORIZED
+
+A aprovação da direção não é aprovação visual do resultado final. P7 e P8 permanecem reservados. Preservar roadmap e documentação pendentes. Checkpoint sujeito à restrição de index.lock já registrada.
+
+
+
+P6.1 = IMPLEMENTED: sidebar Light pelo tema efetivo, logo oficial primary, item ativo sem sombra azul; Dark preservado em escopo.
+P6.2 = IMPLEMENTED: ícone de conta, controle direcional independente e links legais com ícones nomeados no estado recolhido.
+P6.3 = IMPLEMENTED: cabeçalho mobile Light usa as mesmas regras temáticas; convite PWA profissional recebeu estilos Light e responsividade; correção de acentuação sem alterar critérios/callbacks.
+P6.4 = PRODUCT_CLEAR: variante experimental permanece somente em relatórios históricos, sem importação no bundle; não há seletor independente no produto.
+P6.5 = IN_PROGRESS: teste inicial 12/13 falhou por expectativa de texto iOS sem acento; expectativa corrigida e reexecução 13/13 PASS. Lint/build e QA no navegador em andamento. Landing ainda não atualizada; avaliar captura segura.
+
+
+### Resultado final P6.5–P6.7
+P6.5 = PASS_WITH_LIMITATIONS: 13/13 testes PWA/navegação; falha inicial de expectativa textual iOS corrigida. QA Chromium real com fixture sintética: 16 combinações desktop de tema/estado/tamanho, 320/390/430 em ambos os temas, rodapé e último módulo, cinco destinos, menu de conta, capturas e convite PWA simulado e dispensado. Build e lint PASS; diff --check PASS. Evidências de menu, roda e teclado de P5 reutilizadas. O callback de instalação, instalação real, dispositivos físicos, recarga de preferência nesta rodada e auditoria integral de acessibilidade não foram testados.
+P6.6 = OPERATOR_ACTION_REQUIRED: restrição conhecida de escrita no índice Git permanece; nenhuma tentativa repetida. CHECKPOINT_HASH = NONE; RELEASE_CANDIDATE_HASH = NONE; candidato preparado sem commit.
+P6.7 = AWAITING_OPERATOR_FINAL_VISUAL_APPROVAL
+LANDING_ASSET_CONSISTENCY = HISTORICAL_LIGHT_IMAGES_NOT_UPDATED: diversas imagens de módulos ainda mostram a sidebar anterior; não se comprovou atualização integral segura nesta rodada. Dark preservado.
+PWA_INSTALLATION_REAL = NOT_TESTED; PHYSICAL_DEVICE_QA = NOT_TESTED
+TEMPORARY_COMPARISON = NO_PRODUCT_FLAGS; preview anterior preservado exclusivamente em relatórios históricos; preview final = http://127.0.0.1:5181/dashboard
+EVIDENCE_INDEX = reports/global-light-premium/c10/post-release-polish/index.html
+DISK_FREE = 2033000448 bytes; SCHEMA_CHANGES = NONE; PRODUCTION_DATA_CHANGES = NONE; INFRASTRUCTURE_CHANGES = NONE; ADDITIONAL_RECURRING_COST = BRL 0.00
+PUBLICATION_AUTHORIZATION = NOT_GRANTED; PUBLICATION_STATUS = REFINEMENT_NOT_PUBLISHED
+
+Arquivos de produto: BrandLogo, Sidebar, TableActions, PwaExperienceManager, pwaInstallState e teste, index.css e navigationLightPremium.css. Roadmap preservado; relatórios e estado modificados. As capturas são da conta sintética local. Próximo passo: checkpoint explícito pelo operador e aprovação visual final; não iniciar P7 automaticamente.
+
+## C10.9 — refinamento pós-release, retomada P0 (2026-12-05)
+
+MISSION_STATUS = IN_PROGRESS
+CURRENT_GATE = P6
+NEXT_GATE = P7 (após aprovação visual e autorização específica de publicação)
+AGENDA_ROADMAP_STATUS = RECORDED
+NOTIFICATIONS_ROADMAP_STATUS = RECORDED
+EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+OPERATOR_CHECKLIST_REPORTED = 23/23 PASS
+OPERATOR_QUALIFICATION_STATUS = PASS_WITH_VISUAL_REMARKS
+INDEPENDENT_FUNCTIONAL_VERIFICATION = NOT_PERFORMED
+CRITICAL_OPERATIONAL_DEFECTS_REPORTED = NONE
+PUBLICATION_STATUS = PRIOR_RELEASE_PUBLISHED; POST_RELEASE_POLISH_NOT_PUBLISHED
+PUBLISHED_MAIN = 4e1bd90289d6aa14ebb6494c6c291d01ffede1ec
+REFINEMENT_BRANCH = fix/global-premium-post-release-polish
+REFINEMENT_WORKTREE = .dashboard-qa/global-premium-post-release-polish
+VIS-POST-001 = PENDING: scrollbar de menus de ações destacada
+VIS-POST-002 = PENDING: scrollbar da sidebar destacada
+VIS-POST-003 = DESIGN_DECISION_UNDER_REVIEW: sidebar escura aprovada anteriormente; variante clara requer comparação e aprovação
+VIS-POST-004 = PENDING: controle de recolhimento visualmente pesado
+FUNC-NAV-001 = RESOLVED; REGRESSION_NOT_YET_TESTED
+FUNC-DASH-001 = BACKLOG; FUNC-AVAL-001 = BACKLOG; gráficos preenchidos de Avaliações = NOT_VALIDATED
+NOT_VALIDATED = alteração efetiva e recuperação de senha; convites; expiração real de token; persistência financeira E2E; matriz integral de permissões; auditoria integral de acessibilidade.
+SCHEMA_CHANGES = NONE; PRODUCTION_DATA_CHANGES = NONE; INFRASTRUCTURE_CHANGES = NONE; ADDITIONAL_RECURRING_COST = BRL 0.00
+
+Preflight: origin/main consultada em 4e1bd902, após fetch controlado. Branch e worktree criadas nessa base; worktrees históricas preservadas. Estado pós-release modificado e resultado do smoke não rastreado foram copiados da worktree original sem removê-los. A referência local main anterior permanece em 3ca0cbd; origin/main está atualizada. O controle direcional recolhe a navegação; o controle de menu abre a conta, com tema, senha, instalação e saída. TableActions usa portal, mede espaço disponível e limita a altura a 360 px; há risco de scroll evitável. Nenhuma mudança visual ou QA foi realizada nesta retomada. Espaço em disco não obtido via PSDrive; verificar por outro método. Completar inventário e P0, implementar P1–P4, executar P5 e parar em P6 para aprovação visual. Não publicar sem autorização específica.
+
+
+P0 concluído: 1.363.468.288 bytes livres; backend local 54321 disponível; preview 5181 iniciado a partir desta worktree. P1 em implementação: removido limite fixo, posicionamento usa altura do conteúdo e espaço disponível; QA e evidências pendentes.
+
+
+### Progresso P1–P5 — 2026-12-05
+P0 = PASS: branch e HEAD confirmados; 1.363.468.288 bytes livres antes do build; backend sintético e preview local disponíveis.
+P1 = IMPLEMENTED, QA IN PROGRESS: TableActions usa a altura real e o espaço disponível; menu sintético de 11 itens mediu 420 px de conteúdo, sem scroll no candidato, contra 358 px de área útil com teto anterior simulado. Em 1280x400, scroll preservado e último item acessível por End; Escape e retorno de foco passaram. Menu curto de dois itens sem scroll. Scrollbar específica em ambos os temas.
+P2 = IMPLEMENTED, QA PASS DIRIGIDO: scrollbar da navegação refinada; matriz de alturas e temas, acesso ao último módulo, roda emulada e teclado passaram. Sem teste físico touch/trackpad.
+P3 = PREVIEW LOCAL: variante clara isolada em reports, não importada no produto; capturas expandidas/recolhidas da mesma rota e fixture geradas. Escura aprovada permanece padrão.
+P4 = IMPLEMENTED: composição compacta A, mantendo menu da conta e controle direcional; controle transparente, tooltip e foco. Composição B não construída; sua adequação de espaço não foi demonstrada.
+P5 = IN_PROGRESS: teste de navegação 2/2, build e lint anteriores PASS; QA adicional Dark/mobile e lint final em curso. Capturas e resultados em reports/global-light-premium/c10/post-release-polish/. A captura do limite anterior é simulação do teto em DOM atual, não baseline histórica integral. Limitação existente: rodapé e links legais são ocultados quando sidebar está recolhida; preservado comportamento anterior, não validado como disponibilidade nesse estado.
+
+
+### P5 concluído / P6 — revisão visual do operador
+P0_STATUS = PASS
+P1_STATUS = PASS (QA dirigido)
+P2_STATUS = PASS (QA dirigido)
+P3_STATUS = COMPARISON_READY; decisão pendente
+P4_STATUS = PROPOSED_A (compacta); decisão pendente
+P5_STATUS = PASS_WITH_LIMITATIONS
+P6_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL
+VIS_POST_001_STATUS = IMPLEMENTED; VIS_POST_002_STATUS = IMPLEMENTED
+VIS_POST_003_STATUS = AWAITING_DESIGN_DECISION; VIS_POST_004_STATUS = AWAITING_VISUAL_APPROVAL
+FUNC_NAV_001_REGRESSION_STATUS = PASS_DIRECTED
+LIGHT_QA_STATUS = PASS_DIRECTED; DARK_QA_STATUS = PASS_DIRECTED; MOBILE_QA_STATUS = PASS_DIRECTED
+LINT_STATUS = PASS; BUILD_STATUS = PASS; DIFF_CHECK_STATUS = PASS
+DISK_FREE_SPACE_STATUS = 1.917.677.568 bytes após build
+PUBLICATION_STATUS = PRIOR_RELEASE_PUBLISHED; REFINEMENT_NOT_PUBLISHED
+PREVIEW_URL = http://127.0.0.1:5181/reports/global-light-premium/c10/post-release-polish/preview.html
+EVIDENCE_PATH = reports/global-light-premium/c10/post-release-polish/index.html
+
+QA novo: matriz 1280x600, 1366x768, 1440x900 e 1920x1080 nos dois temas e estados; 1024 verificado; mobile 320/390/430 com cinco destinos e sem overflow; mouse/teclado simulados; menu curto e longo, 1280x400 com scroll, resize, Escape e foco; menu Dark e mobile 390; dois testes de navegação existentes; lint e build. Após verificar que rodapé era ocultado no estado recolhido, ele foi disponibilizado nesse estado e a matriz foi repetida. A composição A usa textos de rodapé pequenos na sidebar recolhida, sujeitos à avaliação visual. CSS de preview fica fora do produto. Antes do checkpoint definitivo remover mecanismo temporário. PWA física, touch e trackpad físico não testados; permissões integrais e operações listadas como NOT_VALIDATED permanecem assim. Controle de conta e troca de tema exercitados; não foram executados logout, instalação ou alteração de senha. Captura anterior de menu simula teto de 360 px no mesmo DOM; não é baseline integral. A captura histórica da scrollbar usa viewport distinta. Sem push, PR, merge ou deploy deste refinamento.
+
+## Estado vigente — C10.8.2: PR e CI
+
+MISSION_STATUS = IN_PROGRESS
+C10_7_STATUS = COMPLETE
+C10_8_STATUS = COMPLETE (merge, deployment READY, associação ao domínio e smoke público)
+C10_9_STATUS = AWAITING_OPERATOR_VALIDATION
+CURRENT_GATE = C10.9.0
+NEXT_GATE = C10.9.1 (após resultados do operador; acompanhar também CI da main)
+RELEASE_AUTHORIZATION_STATUS = AUTHORIZED
+PRODUCT_CANDIDATE_HASH = 64c2fa6e491d936ec6c473f97383437524e1c840
+AUTHORIZED_RELEASE_HEAD_HASH = 260b26615907314e7306908818e20b90e578bc49
+DOCUMENTATION_CHECKPOINT_STATUS = COMPLETE
+REMOTE_MAIN_HASH_PREFLIGHT = 3ca0cbdcece445ff31eb9ecf58d2fde062a9d395
+PUSH_STATUS = COMPLETE (branch feat/global-light-premium, sem force push)
+PUBLICATION_PR_NUMBER = 180
+PUBLICATION_PR_URL = https://github.com/leandrosouza2204-a11y/Aruka/pull/180
+PR_HEAD_HASH = 8a67f8f37fec892c44673d63c5e39b229de6acdf
+CI_RUN_ID = 47462560265
+CI_STATUS = PASS (run 47462560265; run anterior falhou por whitespace corrigido em 8a67f8f, sem mudança funcional)
+PREVIOUS_PRODUCTION_DEPLOYMENT_ID = dpl_9QefyesJgxVRyD5LxM95N48UBgXv (Vercel API: READY, commit 3ca0cbd; rollback não ensaiado)
+MERGE_STATUS = COMPLETE (PR #180; merge commit confirmado na main remota)
+MERGE_COMMIT_HASH = 4e1bd90289d6aa14ebb6494c6c291d01ffede1ec
+PRODUCTION_DEPLOYMENT_STATUS = READY (Vercel Production, commit e domínio confirmados)
+PRODUCTION_DEPLOYMENT_ID = dpl_aEfGuyKewED3e44VRPkgWRYvRNxf
+PRODUCTION_DEPLOYMENT_URL = https://aruka-h11uc2jjg-leandrosouzafitness.vercel.app
+PRODUCTION_DEPLOYMENT_COMMIT_HASH = 4e1bd90289d6aa14ebb6494c6c291d01ffede1ec
+PRODUCTION_DOMAIN = https://www.aruka.com.br
+PRODUCTION_VERIFICATION_TIMESTAMP = 2026-12-05 01:53 UTC (2026-12-04 22:53 em São Paulo)
+PUBLICATION_STATUS = PUBLISHED
+PUBLIC_SMOKE_STATUS = PASS (390/1440, dez WebP HTTP 200, módulos, temas, FAQ, âncora, login/cadastro sem submissão, legais; browser sem erros observados)
+OPERATOR_QUALIFICATION_STATUS = AWAITING_OPERATOR_VALIDATION (checklist de 22 itens enviado; nenhum resultado presumido)
+MAIN_CI_RUN_ID = 47463820942
+MAIN_CI_STATUS = PASS (run 47463820942, merge 4e1bd902; aviso não bloqueante de depreciação de Node em ações GitHub)
+SCHEMA_CHANGES = NONE
+PRODUCTION_DATA_CHANGES = NONE
+INFRASTRUCTURE_CHANGES = NONE
+ADDITIONAL_RECURRING_COST = BRL 0.00
+EXECUTION_STATUS = AWAITING_OPERATOR_VALIDATION
+NEXT_ACTION = aguardar resultados do checklist do operador; preservar limitações e não encerrar missão antecipadamente.
+
+O checkpoint documental 260b266 foi confirmado limpo, com diff exclusivamente documental após o candidato. A consulta remota autorizada confirmou main em 3ca0cbd e inexistência prévia da branch e do PR; o push e o PR #180 foram concluídos. O workflow validation estava em andamento e os checks Vercel estavam aprovados na primeira consulta. Este registro posterior ao push permanece documental e será consolidado no encerramento; não altera o candidato de produto ou o HEAD do PR.
+
+CI obrigatório do PR passou no run 47462560265 após correção exclusiva de whitespace no roteiro de QA. Merge 4e1bd90289d6aa14ebb6494c6c291d01ffede1ec confirmado na main remota. Vercel Production dpl_aEfGuyKewED3e44VRPkgWRYvRNxf está READY para esse commit; consulta oficial ao domínio www.aruka.com.br retornou o mesmo deployment. Smoke em navegação anônima isolada passou; todos os dez assets responderam HTTP 200 image/webp. Evidência sanitizada em reports/global-light-premium/c10/public-smoke-results.json. O operador recebeu checklist autenticado; recuperação, convite, mudança de senha e gravações financeiras não foram executados. Documentação pós-release permanece sem commit até a integração de encerramento autorizada.
+
+## Histórico anterior — autorização de release
 ## Estado vigente — autorização de release C10.7.4
 
 MISSION_STATUS = IN_PROGRESS
@@ -865,7 +1051,7 @@ QA complementar posterior: smoke do Dashboard manteve os seis KPIs entre Dark e 
 
 Último ajuste visual: spinners de carregamento em Alunos e Agenda agora usam tokens dourado/borda Light. A captura `agenda-light-loading.png` antecede esse ajuste e deve ser refeita antes da homologação; não é evidência do candidato final. Build do candidato final PASS. A recuperação de erro da Agenda e o smoke dos seis KPIs do Dashboard passaram; continuam pendentes a captura de Agenda vazia, revisão de modais mobile/contraste e comparação Dark, assim como lint final em execução no encerramento.
 
-LINT_STATUS = PASS no estado atual. BUILD_STATUS = PASS no candidato atual. EXECUTION_STATUS = CONTINUE_REQUIRED / SESSION_BOUNDARY; C03 não qualificado; checkpoint não iniciado. Primeiro gate pendente: concluir G4/G6 e G7–G9, com estados de formulário e erro nos dois temas, Dark comparativo e smoke de navegação; então completar G11 e avaliar G12.
+LINT_STATUS = PASS no estado atual. BUILD_STATUS = PASS no candidato atual. EXECUTION_STATUS = AWAITING_OPERATOR_VISUAL_APPROVAL; C03 não qualificado; checkpoint não iniciado. Primeiro gate pendente: concluir G4/G6 e G7–G9, com estados de formulário e erro nos dois temas, Dark comparativo e smoke de navegação; então completar G11 e avaliar G12.
 
 ## C03 — refinamento visual e QA de retomada
 

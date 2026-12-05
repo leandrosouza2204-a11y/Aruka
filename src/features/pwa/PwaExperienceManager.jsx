@@ -290,7 +290,7 @@ function PwaPanel({
             onChange={(event) => onHideBannerChange(event.target.checked)}
             type="checkbox"
           />
-          <span>Nao mostrar novamente</span>
+          <span>Não mostrar novamente</span>
         </label>
       )}
       <button className="pwa-panel-close" type="button" onClick={onDismiss} aria-label="Fechar sugestão">

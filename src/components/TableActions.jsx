@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MoreHorizontal } from "lucide-react";
 
@@ -12,7 +12,7 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
   const [posicao, setPosicao] = useState({
     left: MENU_MARGIN,
     top: MENU_MARGIN,
-    maxHeight: 360,
+    maxHeight: 0,
   });
   const menuId = useId();
   const triggerRef = useRef(null);
@@ -32,20 +32,21 @@ function TableActions({ children, label = "Mais ações", testIdPrefix = "aluno"
       Math.max(MENU_MARGIN, rect.right - menuWidth),
       viewportWidth - menuWidth - MENU_MARGIN
     );
-    const espacoAbaixo = viewportHeight - rect.bottom - MENU_MARGIN;
-    const espacoAcima = rect.top - MENU_MARGIN;
-    const abrirParaCima = espacoAbaixo < 180 && espacoAcima > espacoAbaixo;
-    const espacoDisponivel = Math.max(
-      96,
-      abrirParaCima ? espacoAcima - MENU_OFFSET : espacoAbaixo - MENU_OFFSET
-    );
-    const maxHeight = Math.min(360, espacoDisponivel);
+    const espacoAbaixo = Math.max(0, viewportHeight - rect.bottom - MENU_MARGIN - MENU_OFFSET);
+    const espacoAcima = Math.max(0, rect.top - MENU_MARGIN - MENU_OFFSET);
+    const alturaMenu = menuRef.current?.scrollHeight ?? Infinity;
+    const abrirParaCima = alturaMenu > espacoAbaixo && espacoAcima > espacoAbaixo;
+    const maxHeight = abrirParaCima ? espacoAcima : espacoAbaixo;
     const top = abrirParaCima
       ? Math.min(viewportHeight - MENU_MARGIN, rect.top - MENU_OFFSET)
       : Math.min(rect.bottom + MENU_OFFSET, viewportHeight - MENU_MARGIN - maxHeight);
 
     setPosicao({ left, top, maxHeight, transform: abrirParaCima ? "translateY(-100%)" : undefined });
   }
+
+  useLayoutEffect(() => {
+    if (aberto) calcularPosicao();
+  }, [aberto]);
 
   function alternarMenu(event) {
     event.stopPropagation();

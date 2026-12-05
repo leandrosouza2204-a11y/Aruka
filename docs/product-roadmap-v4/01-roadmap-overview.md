@@ -132,3 +132,9 @@ Each cycle must include focused static checks plus authenticated runtime checks 
 - Lint and build pass.
 - Focused QA for the changed module passes.
 - If database changes exist, `qa:supabase-ci-full-local` passes and `DB_PUSH_NEEDED` is explicitly reviewed.
+
+## Missões futuras — Agenda Professional Evolution e Aruka Smart Notifications
+
+**Agenda Professional Evolution — backlog, não implementada.** Solicitação de confirmação de aula por WhatsApp com aluno, data e horário; registro da solicitação sem presumir envio ou resposta e registro manual de confirmação. Estados: agendada, confirmada, realizada, falta, cancelada e remarcada. Remarcação preserva histórico e vínculo entre ocorrências; tratar recorrência, conflitos, motivo e responsável. Histórico por aluno acessível pela Agenda e cadastro; filtros de período e status; indicadores mensais de realizadas, faltas, cancelamentos, remarcações e pendências; taxa de comparecimento com regra explícita e prevenção de dupla contagem. Decisões futuras de produto: reposição, consumo de aulas contratadas, efeitos financeiros de faltas e cancelamentos e alterações em séries recorrentes.
+
+**Aruka Smart Notifications — backlog, dependente da evolução da Agenda, não implementada.** Central interna, contagem de não lidas, preferências individuais e lembretes configuráveis para confirmação e proximidade de aulas, aulas sem confirmação ou conclusão, parcelas próximas ou vencidas, renovação de contratos, check-in, revisão de treinos e reavaliações. Prever adiamento, dispensa, navegação contextual, deduplicação, invalidação de lembretes obsoletos, horário silencioso, fuso e privacidade. Investigar Web Push com PWA fechada, compatibilidade Android, iOS e desktop, registro seguro de dispositivos e integração com Service Worker existente. Avaliar viabilidade técnica e econômica com custo adicional recorrente de R$ 0,00; nenhum serviço externo ou recurso faturável está autorizado.

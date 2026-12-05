@@ -44,9 +44,9 @@ export function getInstallPromptCopy(role, { platform = "android" } = {}) {
     return {
       title: "Instale o Aruka no seu iPhone",
       description:
-        "Adicione o Aruka a Tela de Inicio para acessar o sistema como um aplicativo.",
+        "Adicione o Aruka à Tela de Início para acessar o sistema como um aplicativo.",
       actionLabel: "Como instalar",
-      laterLabel: "Agora nao",
+      laterLabel: "Agora não",
     };
   }
 
@@ -56,7 +56,7 @@ export function getInstallPromptCopy(role, { platform = "android" } = {}) {
       description:
         "Acesse seus treinos, histórico, vídeos e timer diretamente pela tela inicial.",
       actionLabel: "Instalar aplicativo",
-      laterLabel: "Agora nao",
+      laterLabel: "Agora não",
       iosActionLabel: "Entendi",
       iosDescription:
         "Para instalar o Aruka no iPhone, toque em Compartilhar e depois em Adicionar à Tela de Início.",
@@ -68,7 +68,7 @@ export function getInstallPromptCopy(role, { platform = "android" } = {}) {
     description:
       "Tenha acesso mais rápido aos seus alunos e treinos, direto pela tela inicial.",
     actionLabel: "Instalar aplicativo",
-    laterLabel: "Agora nao",
+    laterLabel: "Agora não",
     iosActionLabel: "Entendi",
     iosDescription:
       "Para instalar o Aruka no iPhone, toque em Compartilhar e depois em Adicionar à Tela de Início.",
