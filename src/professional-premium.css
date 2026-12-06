@@ -1502,6 +1502,8 @@ body[data-theme="dark"] .professional-account-page .security-requirement-wait { 
 
 /* Tabela administrativa Dark: preservar largura mínima para datas e cabeçalhos legíveis. */
 @media (min-width: 768px) {
+  /* O overflow inline da tabela cria um contêiner que impede o sticky no tema claro. */
+  .financeiro-table .financeiro-desktop-table { overflow: visible !important; }
   body[data-theme="dark"] .admin-users-page .admin-table-scroll { overflow-x: auto !important; }
   body[data-theme="dark"] .admin-users-page .admin-table-scroll .app-table { min-width: 1200px; table-layout: fixed; }
   body[data-theme="dark"] .admin-users-page .admin-table-scroll th { white-space: nowrap !important; overflow-wrap: normal; word-break: normal; }

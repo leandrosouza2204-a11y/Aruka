@@ -44,7 +44,7 @@ function FinanceiroList() {
           </section>
         )}
 
-        <FinanceiroCards resumo={page.resumo} styles={styles} />
+        <FinanceiroCards resumo={page.resumo} styles={styles} carregando={page.carregando} erroCarregamento={page.erroCarregamento} />
 
         <FinanceiroFilters
           busca={page.busca}

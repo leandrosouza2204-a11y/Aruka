@@ -37,8 +37,13 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   const [installClosed, setInstallClosed] = useState(false);
   const [installGuidanceOpen, setInstallGuidanceOpen] = useState(false);
   const [updateDismissed, setUpdateDismissed] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState("idle");
   const [operationalDialogOpen, setOperationalDialogOpen] = useState(false);
   const installActionRef = useRef(null);
+  const updateTimerRef = useRef(null);
+  const updateRequestedRef = useRef(false);
+
+  useEffect(() => () => window.clearTimeout(updateTimerRef.current), []);
 
   useEffect(() => {
     const syncDialogs = () => setOperationalDialogOpen(Boolean(
@@ -55,6 +60,14 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
     updateServiceWorker,
   } = useRegisterSW({
     onRegistered() {},
+    onNeedReload() {
+      if (updateRequestedRef.current) {
+        window.location.reload();
+      } else {
+        setUpdateDismissed(false);
+        setUpdateStatus("activated");
+      }
+    },
     onRegisterError(error) {
       console.error("Não foi possível registrar o service worker do PWA.", error);
     },
@@ -123,8 +136,8 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   }, []);
 
   const updateVisible = shouldShowUpdatePrompt({
-    hasWaitingWorker: needRefresh,
-    activeWorkout,
+    hasWaitingWorker: needRefresh || updateStatus === "activated",
+    activeWorkout: activeWorkout || operationalDialogOpen,
     updateDismissed,
   });
   const installVisible =
@@ -184,8 +197,24 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
     dismissInstall();
   }
 
-  function updateNow() {
-    updateServiceWorker(true);
+  async function updateNow() {
+    if (updateStatus === "updating") return;
+    if (!window.confirm("A atualização recarrega o aplicativo. Salve as alterações não salvas antes de continuar. Deseja atualizar agora?")) return;
+    if (updateStatus === "activated") {
+      window.location.reload();
+      return;
+    }
+    setUpdateStatus("updating");
+    updateRequestedRef.current = true;
+    window.clearTimeout(updateTimerRef.current);
+    updateTimerRef.current = window.setTimeout(() => { updateRequestedRef.current = false; setUpdateStatus("error"); }, 15000);
+    try {
+      await updateServiceWorker(true);
+    } catch {
+      window.clearTimeout(updateTimerRef.current);
+      updateRequestedRef.current = false;
+      setUpdateStatus("error");
+    }
   }
 
   const contextValue = {
@@ -205,11 +234,13 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
       <PwaPanel
         icon={<RefreshCcw size={18} aria-hidden="true" />}
         title={copy.title}
-        description={copy.description}
-        actionLabel={copy.actionLabel}
+        description={updateStatus === "updating" ? "Atualizando o aplicativo…" : updateStatus === "error" ? "Não foi possível concluir a atualização. Tente novamente." : copy.description}
+        actionLabel={updateStatus === "updating" ? "Atualizando…" : updateStatus === "error" ? "Tentar novamente" : copy.actionLabel}
         laterLabel={copy.laterLabel}
         onAction={updateNow}
         onDismiss={() => setUpdateDismissed(true)}
+        actionDisabled={updateStatus === "updating"}
+        dismissDisabled={updateStatus === "updating"}
       />
     );
   } else if (installVisible) {
@@ -254,6 +285,8 @@ function PwaPanel({
   laterLabel,
   onAction,
   onDismiss,
+  actionDisabled = false,
+  dismissDisabled = false,
   actionRef,
   hideBannerChecked = false,
   onHideBannerChange,
@@ -273,13 +306,13 @@ function PwaPanel({
       <div className="pwa-panel-icon">{icon}</div>
       <div className="pwa-panel-copy">
         <h2 id="pwa-panel-title">{title}</h2>
-        <p id="pwa-panel-description">{description}</p>
+        <p id="pwa-panel-description" aria-live="polite">{description}</p>
       </div>
       <div className="pwa-panel-actions">
-        <button ref={actionRef} className="pwa-panel-primary" type="button" onClick={onAction}>
+        <button ref={actionRef} className="pwa-panel-primary" type="button" onClick={onAction} disabled={actionDisabled}>
           {actionLabel}
         </button>
-        <button className="pwa-panel-secondary" type="button" onClick={onDismiss}>
+        <button className="pwa-panel-secondary" type="button" onClick={onDismiss} disabled={dismissDisabled}>
           {laterLabel}
         </button>
       </div>
@@ -293,7 +326,7 @@ function PwaPanel({
           <span>Não mostrar novamente</span>
         </label>
       )}
-      <button className="pwa-panel-close" type="button" onClick={onDismiss} aria-label="Fechar sugestão">
+      <button className="pwa-panel-close" type="button" onClick={onDismiss} disabled={dismissDisabled} aria-label="Fechar sugestão">
         <X size={16} aria-hidden="true" />
       </button>
     </section>

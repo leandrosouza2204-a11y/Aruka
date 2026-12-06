@@ -83,6 +83,7 @@ export function useFinanceiroPage() {
   const [visaoAcompanhamento, setVisaoAcompanhamento] = useState("em_acompanhamento");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const [erroCarregamento, setErroCarregamento] = useState(false);
   const [atualizandoId, setAtualizandoId] = useState("");
   const [modalPagamento, setModalPagamento] = useState(null);
   const [modalHistorico, setModalHistorico] = useState(null);
@@ -104,6 +105,7 @@ export function useFinanceiroPage() {
   async function carregarDados() {
     setCarregando(true);
     setErro("");
+    setErroCarregamento(false);
 
     try {
       const [alunosSupabase, pagamentosSupabase, planosSupabase, contratosSupabase] = await Promise.all([
@@ -120,6 +122,7 @@ export function useFinanceiroPage() {
     } catch (error) {
       console.error(error);
       setErro(userFacingError("carregar os dados financeiros", error));
+      setErroCarregamento(true);
       setAlunos([]);
       setPagamentos([]);
       setPlanos([]);
@@ -681,6 +684,7 @@ export function useFinanceiroPage() {
     atualizandoId,
     busca,
     carregando,
+    erroCarregamento,
     confirmarRenovacaoPlano,
     confirmarEncerramentoAcompanhamento,
     contadoresAcompanhamento,
