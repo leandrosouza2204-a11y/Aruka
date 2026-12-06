@@ -20,6 +20,10 @@ As matrizes de navegador foram executadas com dados sintéticos e não demonstra
 
 ## Encerramento operacional
 
-A integração desta documentação, o cleanup seguro e a sincronização da main ainda precisam ser concluídos. Enquanto esses gates estiverem pendentes, a missão permanece em andamento. Nenhum recurso pago ou custo recorrente adicional foi introduzido: **R$ 0,00**.
+A primeira consolidação documental foi integrada pelo [PR #185](https://github.com/leandrosouza2204-a11y/Aruka/pull/185), com CI `47643508279` aprovado, merge `7d2d9ac89a5c32f437e7d7332d721c11937d6a3f` e auto-deploy documental `8325148586` concluído. Não foi um novo release funcional.
+
+O cleanup seguro removeu quatro builds locais regeneráveis desta missão e dez cópias comerciais comprovadamente idênticas aos assets versionados, totalizando 84.102.196 bytes de arquivos medidos. Perfis de navegador, evidências locais não classificadas como dispensáveis, worktrees e trabalhos independentes foram preservados; o valor não representa medição de espaço livre recuperado no disco.
+
+A branch `main` local foi avançada por fast-forward e, na auditoria, coincidiu com `origin/main` em `7d2d9ac89a5c32f437e7d7332d721c11937d6a3f`. O diretório principal permanece na branch independente `fix/post-release-critical-hotfix` e contém três itens não rastreados independentes preservados; não foi declarado limpo. Após a integração documental complementar, é necessário conferir novamente o hash remoto e atualizar a referência local. Enquanto os critérios finais aplicáveis estiverem pendentes, a missão permanece em andamento. Nenhum recurso pago ou custo recorrente adicional foi introduzido: **R$ 0,00**.
 
 Próxima missão planejada: **Agenda Professional Evolution**, incluindo confirmação contextual por WhatsApp, histórico mensal por aluno, aulas realizadas, faltas, cancelamentos, reagendamentos, histórico de alterações e indicadores operacionais. Na sequência: **PWA Smart Notifications**, com escopo e viabilidade Android/iOS a definir. Nenhuma dessas implementações foi iniciada nesta missão.
