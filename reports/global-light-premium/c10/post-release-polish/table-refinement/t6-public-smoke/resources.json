@@ -1,0 +1,62 @@
+{
+  "css": [
+    {
+      "path": "/assets/index-BJdKvJZX.css",
+      "status": 200,
+      "matchingBuild": true,
+      "adminRule": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "dashboard-light-desktop",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "dashboard-dark-desktop",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "dashboard-light-mobile",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "dashboard-dark-mobile",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "students-light",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "schedule-light",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "workouts-light",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "assessments-light",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "management-light",
+      "status": 200,
+      "matchingApproved": true
+    },
+    {
+      "name": "finance-light",
+      "status": 200,
+      "matchingApproved": true
+    }
+  ]
+}
