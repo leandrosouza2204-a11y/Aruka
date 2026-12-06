@@ -1,0 +1,40 @@
+{
+  "client": 1011,
+  "scroll": 1200,
+  "table": 1200,
+  "columns": [
+    {
+      "label": "PROFISSIONAL",
+      "width": 204
+    },
+    {
+      "label": "ESTADO COMERCIAL",
+      "width": 168
+    },
+    {
+      "label": "ASSINATURA",
+      "width": 168
+    },
+    {
+      "label": "ATENÇÃO",
+      "width": 192
+    },
+    {
+      "label": "CRIADO EM",
+      "width": 120
+    },
+    {
+      "label": "INÍCIO",
+      "width": 108
+    },
+    {
+      "label": "VENCIMENTO",
+      "width": 120
+    },
+    {
+      "label": "AÇÕES",
+      "width": 120
+    }
+  ],
+  "sidebarCollapsed": false
+}
