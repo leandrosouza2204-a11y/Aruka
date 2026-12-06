@@ -6,6 +6,7 @@ import LoadingFallback from "../components/LoadingFallback";
 import PageHero from "../components/PageHero";
 import AccessibleModal from "../components/AccessibleModal";
 import TableActions, { TableActionItem } from "../components/TableActions";
+import TableScrollFrame from "../components/TableScrollFrame";
 import { useConfirm } from "../hooks/useConfirm";
 import { formatarData } from "../data/alunosUtils";
 import {
@@ -382,7 +383,7 @@ function AdminUsuarios() {
             </div>
           </div>
 
-          <div className="admin-table-scroll app-table-scroll desktop-table" style={tabelaScroll}>
+          <TableScrollFrame className="admin-table-scroll app-table-scroll desktop-table" label="Tabela de usuários" style={tabelaScroll}>
             <table className="app-table" style={tabela}>
               <thead>
                 <tr style={linhaCabecalho}>
@@ -434,7 +435,7 @@ function AdminUsuarios() {
                 )}
               </tbody>
             </table>
-          </div>
+          </TableScrollFrame>
 
           <div className="mobile-card-list admin-users-mobile-list">
             {carregando ? (

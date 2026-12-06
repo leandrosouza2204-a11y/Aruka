@@ -1,0 +1,195 @@
+{
+  "admin": [
+    {
+      "theme": "light",
+      "collapsed": false,
+      "client": 925,
+      "scroll": 1200,
+      "topVisible": true,
+      "actionVisible": true,
+      "doc": 1265,
+      "width": 1265,
+      "sync": {
+        "table": 200,
+        "top": 200
+      }
+    },
+    {
+      "theme": "light",
+      "collapsed": true,
+      "client": 1113,
+      "scroll": 1200,
+      "topVisible": true,
+      "actionVisible": true,
+      "doc": 1265,
+      "width": 1265,
+      "sync": {
+        "table": 87,
+        "top": 87
+      }
+    },
+    {
+      "theme": "dark",
+      "collapsed": false,
+      "client": 925,
+      "scroll": 925,
+      "topVisible": false,
+      "actionVisible": true,
+      "doc": 1265,
+      "width": 1265,
+      "sync": {
+        "table": 0,
+        "top": 0
+      }
+    },
+    {
+      "theme": "dark",
+      "collapsed": true,
+      "client": 1113,
+      "scroll": 1113,
+      "topVisible": false,
+      "actionVisible": true,
+      "doc": 1265,
+      "width": 1265,
+      "sync": {
+        "table": 0,
+        "top": 0
+      }
+    }
+  ],
+  "security": [
+    {
+      "theme": "light",
+      "met": 5,
+      "columns": "699.594px 466.391px",
+      "reqX": 842.59375,
+      "inputX": 115
+    },
+    {
+      "theme": "dark",
+      "met": 5,
+      "columns": "699.594px 466.391px",
+      "reqX": 842.59375,
+      "inputX": 115
+    }
+  ],
+  "finance": {
+    "client": 1143,
+    "scroll": 1220,
+    "topVisible": true,
+    "doc": 1265,
+    "width": 1265
+  },
+  "fixture": "synthetic local and intercepted admin",
+  "securityMobile": {
+    "doc": 390,
+    "width": 390,
+    "display": "flex"
+  },
+  "sidebarMobile": {
+    "sidebar": [
+      {
+        "theme": "light",
+        "collapsed": false,
+        "label": "Recolher menu",
+        "title": "Recolher menu",
+        "expanded": "true",
+        "svg": "lucide lucide-chevrons-left"
+      },
+      {
+        "theme": "light",
+        "collapsed": true,
+        "label": "Expandir menu",
+        "title": "Expandir menu",
+        "expanded": "false",
+        "svg": "lucide lucide-chevrons-right"
+      },
+      {
+        "theme": "dark",
+        "collapsed": false,
+        "label": "Recolher menu",
+        "title": "Recolher menu",
+        "expanded": "true",
+        "svg": "lucide lucide-chevrons-left"
+      },
+      {
+        "theme": "dark",
+        "collapsed": true,
+        "label": "Expandir menu",
+        "title": "Expandir menu",
+        "expanded": "false",
+        "svg": "lucide lucide-chevrons-right"
+      }
+    ],
+    "mobile": [
+      {
+        "width": 320,
+        "scroll": 320,
+        "nav": 5,
+        "requirements": 5,
+        "display": "flex"
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "nav": 5,
+        "requirements": 5,
+        "display": "flex"
+      },
+      {
+        "width": 430,
+        "scroll": 430,
+        "nav": 5,
+        "requirements": 5,
+        "display": "flex"
+      }
+    ],
+    "fixture": "local synthetic account",
+    "emptySubmit": "Informe sua senha atual."
+  },
+  "pwa": {
+    "source": "branding/app/app-icon/app-icon-1024.png",
+    "maskableRadiusFraction": 0.3185,
+    "maskableLimitFraction": 0.4,
+    "manifest": "PASS",
+    "precache": "PASS",
+    "physicalDevice": "NOT_VALIDATED"
+  },
+  "newTests": "23/23 unit tests PASS",
+  "reusedEvidence": "PWA installation callback and previous P7 smoke",
+  "landing": [
+    "dashboard-light-desktop",
+    "dashboard-dark-desktop",
+    "students-light",
+    "schedule-light",
+    "workouts-light",
+    "assessments-light",
+    "management-light"
+  ],
+  "notebook": {
+    "result": [
+      {
+        "w": 1366,
+        "h": 768,
+        "client": 1199,
+        "scroll": 1200,
+        "topVisible": false,
+        "actions": true,
+        "doc": 1351,
+        "width": 1351
+      },
+      {
+        "w": 1280,
+        "h": 600,
+        "client": 1113,
+        "scroll": 1200,
+        "topVisible": true,
+        "actions": true,
+        "doc": 1265,
+        "width": 1265
+      }
+    ],
+    "keyboardScroll": 22
+  },
+  "landingSmoke": "PASS"
+}

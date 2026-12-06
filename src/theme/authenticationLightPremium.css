@@ -29,3 +29,4 @@ body[data-theme="light"] .auth-security-card .auth-security-eyebrow { color:var(
   body[data-theme="light"] :is(.professional-auth-card,.auth-security-card) { padding:20px!important; max-width:100%; }
   body[data-theme="light"] .professional-account-page .page-hero { padding:14px; margin-bottom:10px; }
 }
+body[data-theme="light"] .professional-account-page :is(.security-requirements-card,.security-advice-card) { border-color: var(--lp-border); }

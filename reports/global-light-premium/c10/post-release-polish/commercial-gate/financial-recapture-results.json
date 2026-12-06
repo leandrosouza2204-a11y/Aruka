@@ -1,0 +1,97 @@
+{
+  "assets": [
+    {
+      "name": "dashboard-light-desktop",
+      "w": 1440,
+      "h": 900
+    },
+    {
+      "name": "dashboard-light-mobile",
+      "w": 390,
+      "h": 844
+    },
+    {
+      "name": "dashboard-dark-desktop",
+      "w": 1440,
+      "h": 900
+    },
+    {
+      "name": "dashboard-dark-mobile",
+      "w": 390,
+      "h": 844
+    },
+    {
+      "name": "finance",
+      "w": 1440,
+      "h": 900
+    }
+  ],
+  "fixture": "isolated browser read-only interception; local synthetic authentication",
+  "missing": [],
+  "requests": [
+    {
+      "name": "alunos",
+      "method": "GET"
+    },
+    {
+      "name": "pagamentos",
+      "method": "GET"
+    },
+    {
+      "name": "planos",
+      "method": "GET"
+    },
+    {
+      "name": "aluno_contratos",
+      "method": "GET"
+    },
+    {
+      "name": "alunos",
+      "method": "GET"
+    },
+    {
+      "name": "pagamentos",
+      "method": "GET"
+    },
+    {
+      "name": "planos",
+      "method": "GET"
+    },
+    {
+      "name": "aluno_contratos",
+      "method": "GET"
+    },
+    {
+      "name": "alunos",
+      "method": "GET"
+    },
+    {
+      "name": "alunos",
+      "method": "GET"
+    },
+    {
+      "name": "pagamentos",
+      "method": "GET"
+    },
+    {
+      "name": "planos",
+      "method": "GET"
+    },
+    {
+      "name": "aluno_contratos",
+      "method": "GET"
+    },
+    {
+      "name": "aluno_contratos",
+      "method": "GET"
+    },
+    {
+      "name": "planos",
+      "method": "GET"
+    },
+    {
+      "name": "pagamentos",
+      "method": "GET"
+    }
+  ]
+}

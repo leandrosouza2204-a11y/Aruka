@@ -8379,3 +8379,13 @@ body[data-theme="dark"] .table-actions-dropdown::-webkit-scrollbar-thumb { backg
 }
 .app-sidebar .app-sidebar-brand { height: 40px; overflow: hidden; }
 @media (min-width: 1025px) { .app-sidebar-header .professional-sidebar-collapse { z-index: 3; } }
+/* Rolagem horizontal adicional e ações acessíveis somente nas tabelas afetadas. */
+.table-scroll-frame { min-width: 0; max-width: 100%; }
+.table-scroll-top { overflow-x: auto; overflow-y: hidden; height: 14px; scrollbar-width: thin; scrollbar-color: #a89e8e transparent; }
+.table-scroll-top[hidden] { display: none; }
+.table-scroll-top:focus-visible { outline: 2px solid #b38330; outline-offset: 2px; }
+@media (min-width: 768px) {
+  :is(.admin-table-scroll,.financeiro-table) :is(th:last-child,td:last-child:not([colspan])) { position: sticky; right: 0; z-index: 2; background: #fff !important; box-shadow: -2px 0 5px rgba(23,32,46,.10); }
+  body[data-theme="dark"] :is(.admin-table-scroll,.financeiro-table) :is(th:last-child,td:last-child:not([colspan])) { background: #182235 !important; }
+}
+@media (max-width: 767px) { .table-scroll-frame { display: none; } }

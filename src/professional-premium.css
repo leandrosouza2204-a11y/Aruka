@@ -1483,3 +1483,35 @@ body[data-theme="dark"] .historico-financeiro-modal :is(.financeiro-modal-action
     color: var(--professional-accent);
   }
 }
+/* Organização visual da segurança; validação e submissão permanecem no formulário existente. */
+@media (min-width: 900px) {
+  .professional-account-page .professional-password-form { display: grid !important; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); align-items: start; column-gap: 28px !important; }
+  .professional-account-page .security-form-title, .professional-account-page .security-current, .professional-account-page .security-new, .professional-account-page .security-confirm, .professional-account-page .password-validation, .professional-account-page .password-success, .professional-account-page .professional-password-form > button { grid-column: 1; }
+  .professional-account-page .security-requirements-card { grid-column: 2; grid-row: 1 / span 4; }
+  .professional-account-page .security-advice-card { grid-column: 2; grid-row: 5 / span 4; }
+}
+.professional-account-page :is(.security-form-title,.security-requirements-card h2,.security-advice-card h2) { margin: 0 0 12px; font-size: 18px; }
+.professional-account-page :is(.security-requirements-card,.security-advice-card) { min-width: 0; padding: 18px; border: 1px solid var(--professional-border, #e1ded6); border-radius: 10px; }
+.professional-account-page .security-requirements-card .professional-password-requirements { margin: 0 !important; }
+.professional-account-page .security-advice-card ul { margin: 0; padding-left: 20px; line-height: 1.7; list-style: disc; }
+@media (max-width: 899px) { .professional-account-page .professional-password-form { display: flex !important; flex-direction: column; } }
+.professional-account-page .security-requirement-ok { color: #167041; font-weight: 800; }
+.professional-account-page .security-requirement-wait { color: #626b78; font-weight: 800; }
+body[data-theme="dark"] .professional-account-page .security-requirement-ok { color: #79d8a6; }
+body[data-theme="dark"] .professional-account-page .security-requirement-wait { color: #b9c3d1; }
+
+/* Tabela administrativa Dark: preservar largura mínima para datas e cabeçalhos legíveis. */
+@media (min-width: 768px) {
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll { overflow-x: auto !important; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll .app-table { min-width: 1200px; table-layout: fixed; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll th { white-space: nowrap !important; overflow-wrap: normal; word-break: normal; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(1) { width: 17%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(2) { width: 14%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(3) { width: 14%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(4) { width: 16%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(5) { width: 10%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(6) { width: 9%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(7) { width: 10%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll :is(th,td):nth-child(8) { width: 10%; }
+  body[data-theme="dark"] .admin-users-page .admin-table-scroll td:nth-child(n+5):nth-child(-n+7) { white-space: nowrap !important; word-break: normal; }
+}

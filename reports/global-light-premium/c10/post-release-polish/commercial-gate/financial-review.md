@@ -1,0 +1,13 @@
+# Gate financeiro comercial — P7.R.9
+
+Resultado: **PASS_AFTER_FIX**. A avaliação usa exclusivamente a fixture comercial sintética e as regras existentes da aplicação.
+
+Antes do ajuste, a fixture continha 24 alunos e 18 pagamentos. Dois pagamentos de R$ 320 tinham datas anteriores ao início dos contratos atuais. A função `filtrarPagamentosContratoAtual` excluía esses pagamentos do saldo corrente. `montarRegistroFinanceiro` soma todos os pagamentos do aluno no total recebido, mas calcula a pendência apenas com os pagamentos do contrato atual. Assim, R$ 7.440 previstos, menos R$ 5.580 recebidos historicamente, resultavam em R$ 1.860; a pendência corrente era R$ 2.500 porque R$ 640 dos pagamentos não pertenciam ao ciclo atual. Os acompanhamentos da fixture estavam todos operacionais. A regra do Dashboard também inclui acompanhamentos encerrados no saldo, embora não haja nenhum nesta fixture.
+
+As datas dos dois pagamentos demonstrativos foram ajustadas para não anteceder o início do contrato, sem alterar dados reais, fixture técnica ou regras da aplicação. A função existente foi executada sobre os dados corrigidos: previsto R$ 7.440, recebido total e no contrato atual R$ 5.580, pendente R$ 1.860; nenhum pagamento ficou fora do intervalo do contrato. Foram recapturados somente os quatro dashboards e o Financeiro. O recebimento de R$ 1.540 no Dashboard refere-se ao mês selecionado e não ao histórico integral de R$ 5.580.
+
+A prova intermediária local `demo-dashboard-proof.webp` registrou R$ 1.860 antes da captura definitiva anterior; o estado exato da fixture daquela execução não foi preservado, portanto não se atribui uma causa específica à diferença entre as duas provas. A imagem intermediária não é asset publicado.
+
+Os assets publicados estão em `public/landing-product/`; `commercial-*.webp` locais são cópias de trabalho. Capturas integrais da landing são regeneráveis, enquanto as capturas de hero e resultados JSON versionados preservam o registro. Scripts e capturas não rastreados em `final-residual/` são material intermediário ou de QA local a revisar antes do cleanup final; o arquivo mobile com loading é descartado como asset. Não houve exclusão nesta etapa. As ressalvas de Agenda, Treinos, scrollbar do Financeiro e concentração visual do gráfico permanecem como oportunidades para os respectivos backlogs.
+
+Isolamento: `demo-capture.mjs` exige endpoint local de QA, intercepta leituras das tabelas demonstrativas no navegador e retorna 403 para escritas interceptadas. Perfil, assinatura e aceite técnico são consultados somente no ambiente local. Não há import da fixture no runtime de `src`, nem alteração de dependências, migrations, RLS, infraestrutura ou fórmulas financeiras neste release.

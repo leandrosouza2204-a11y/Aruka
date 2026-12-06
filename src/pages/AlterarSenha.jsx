@@ -11,8 +11,8 @@ function AlterarSenha() {
         <PageHero
           variant="operational"
           eyebrow="SEGURANÇA"
-          title="Alterar senha"
-          description="Confirme sua senha atual e escolha uma nova senha que atenda aos requisitos."
+          title="Segurança da conta"
+          description="Gerencie a proteção e as credenciais da sua conta."
         />
         <section className="app-card professional-password-panel" style={card}>
           <AlterarSenhaForm />
@@ -35,7 +35,6 @@ const card = {
   boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
   display: "grid",
   gap: "24px",
-  maxWidth: "720px",
   padding: "24px",
 };
 

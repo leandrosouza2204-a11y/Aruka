@@ -1,5 +1,147 @@
 # ARUKA Global Light Premium — execution state
 
+## ESTADO VIGENTE - P7.R.9 checkpoint comercial (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED (checkpoint complementar; indice Git protegido pelo sandbox)
+CURRENT_GATE = P7.R.9.4
+NEXT_GATE = CHECKPOINT_COMPLEMENTAR_THEN_P7.R.10_PUSH_PR_CI_MERGE
+OPERATOR_RELEASE_DECISION = PROCEED_CONDITIONALLY
+OPERATOR_AUTHENTICATED_LOCAL_QA = NOT_PERFORMED
+OPERATOR_AUTHENTICATED_QA = DEFERRED_TO_POST_RELEASE
+OPERATOR_FINAL_VISUAL_APPROVAL = DEFERRED_TO_POST_RELEASE
+PUBLICATION_AUTHORIZATION = CONDITIONAL_ON_REQUIRED_GATES
+CHECKPOINT_INITIAL = 945027bd88a9b8988557095e8b3a13adcaed6aa9
+CHECKPOINT_COMERCIAL = 12813d6c9892c49a997f530e3504c188b5d30f2e
+BASELINE = 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0
+REMOTE_PREFLIGHT = PASS (main na baseline; branch remota e PR ausentes em 2026-12-05)
+P7.R.9.0 = PASS (branch e main remota confirmadas; nenhum PR existente)
+P7.R.9.1 = PASS_AFTER_REMEDIATION (dez assets comerciais substituidos; sem loading ou identificadores QA nas capturas entregues)
+P7.R.9.2 = PASS (fixture sintetica isolada, interceptacao de leitura local e bloqueio de escritas; evidencias em commercial-gate)
+P7.R.9.3 = PASS (admin Dark, PWA e smoke direcionado da landing; lint e build aprovados; validacao limitada ao ambiente local)
+COMMERCIAL_DEMO_DATA_STATUS = PASS
+COMMERCIAL_VISUAL_STATUS = PASS_WITH_MINOR_REMARKS
+COMMERCIAL_ASSETS_STATUS = PASS_AFTER_FINANCIAL_RECAPTURE
+COMMERCIAL_LOADING_STATES = PASS
+COMMERCIAL_FIXTURE_ISOLATION = PASS
+COMMERCIAL_FINANCIAL_COHERENCE = PASS_AFTER_FIX (detalhes em commercial-gate/financial-review.md)
+RELEASE_CANDIDATE_STATUS = PENDING_COMPLEMENTARY_COMMIT
+ADMIN_TABLE_READABILITY = PASS_DIRECTED
+PWA_PROMPT_INTERACTION = PASS_DIRECTED
+DIRECTED_REGRESSION_QA = PASS_LOCAL
+PHYSICAL_DEVICE_VALIDATION = NOT_VALIDATED
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (indice .git somente leitura; checkpoint anterior preservado)
+PUBLISH_STATUS = NOT_PUBLISHED; PUSH_PR_MERGE_DEPLOY = NOT_STARTED
+
+## ESTADO VIGENTE — P7.R.8 aguardando aprovação visual (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+CURRENT_GATE = P7.R.8
+EXECUTION_STATUS = AWAITING_OPERATOR_FINAL_VISUAL_APPROVAL
+BASELINE_HASH = 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0
+BRANCH = fix/global-premium-final-residual
+CHECKPOINT_STATUS = OPERATOR_ACTION_REQUIRED (restrição conhecida de índice; nenhuma tentativa repetida)
+CHECKPOINT_HASH = NONE
+RELEASE_CANDIDATE_STATUS = PREPARED_UNCOMMITTED
+RELEASE_CANDIDATE_HASH = NONE
+VISUAL_APPROVAL = PENDING_FOR_RESIDUAL
+PUBLICATION_AUTHORIZATION = NOT_GRANTED
+OPERATOR_VALIDATION = PASS_WITH_RESIDUAL_REMARKS (apenas pontos confirmados; demais itens anteriores permanecem não validados)
+SIDEBAR_STATUS = IMPLEMENTED; chevrons acessíveis em ambos os temas e estados.
+ADMIN_TABLE_OVERFLOW_STATUS = PASS_DIRECTED; ADMIN_ACTION_COLUMN_STATUS = PASS_DIRECTED
+FINANCE_REGRESSION_STATUS = PASS_DIRECTED_WITH_LIMITATIONS
+SECURITY_LAYOUT_STATUS = PASS_DIRECTED; PASSWORD_POLICY_CHANGE = NONE
+PWA_ICON_STATUS = GENERATED_FROM_OFFICIAL_RASTER; PWA_MASKABLE_STATUS = PASS_GEOMETRY (raio medido <= 0.319 da dimensão, limite 0.4)
+PWA_MANIFEST_STATUS = PASS_BUILD; PWA_EXISTING_INSTALL_UPDATE_STATUS = NOT_VALIDATED
+LANDING_ASSET_STATUS = UPDATED_7_DESKTOP; mobile e Financeiro sem sidebar preservados.
+NEW_QA_STATUS = PASS_WITH_LIMITATIONS (23/23 testes unitários, Chromium sintético, menu e scroll bidirecional, teclado e desktop 1280x600/720, 1366x768 e 1440x900; mobile 320/390/430, formulário sem gravação; smoke landing; manifest e precache; lint/build/diff-check)
+REUSED_QA_STATUS = PWA callback/ocultação, P7 smoke público e cobertura anterior de navegação; sem recontagem.
+PHYSICAL_DEVICE_VALIDATION = NOT_VALIDATED
+LINT_STATUS = PASS; BUILD_STATUS = PASS; DIFF_CHECK_STATUS = PASS
+SCHEMA_CHANGES = NONE; PRODUCTION_DATA_CHANGES = NONE; INFRASTRUCTURE_CHANGES = NONE; ADDITIONAL_RECURRING_COST = BRL 0.00
+PREVIEW_URL = http://127.0.0.1:5182/dashboard
+EVIDENCE_PATH = reports/global-light-premium/c10/post-release-polish/final-residual/index.html
+NEXT_GATE = P7.R.9 após aprovação visual e autorização específica de publicação.
+
+Administração Light mediu 1200 px de conteúdo para 925 px de área em 1280x720; ações permaneceram visíveis, e a barra superior sincronizou nos dois sentidos. No Dark observado a tabela coube sem overflow; Financeiro Light mediu 1220/1143 px e apresentou barra. Cabeçalho vertical sticky não foi introduzido, evitando novo contêiner vertical. Filtros após alteração de conteúdo, todos os estados de menus financeiros, visibilidade interativa da senha e dispositivos físicos não foram exaustivamente exercitados. Teste mobile inicial encontrou navegação ainda carregando; reexecução aguardou perfil e passou. A primeira comparação de barras identificou diferença de 2 px e foi corrigida, com reteste aprovado.
+
+A marca Dark Gold foi isolada do raster oficial branding/app/app-icon/app-icon-1024.png; não foi encontrado SVG institucional do monograma. Favicon SVG contém o raster gerado, preservando geometria; não é vetor nativo. Assets são opacos e maskable não tem cantos pré-renderizados. Novas instalações receberão os assets do build; instalações existentes podem atualizar conforme navegador e sistema operacional, sem garantia de prazo. Nenhuma sessão ou cache do usuário foi limpo. A prancha mostra máscara squircle aproximada por CSS; testes físicos continuam pendentes.
+
+Arquivos de produto principais: Sidebar, TableScrollFrame, AdminUsuarios, FinanceiroTable, AlterarSenha, AlterarSenhaForm, CSS de temas, index.html e ícones PWA. Scripts reutilizáveis de geração e QA foram adicionados. As sete imagens desktop da landing alteradas exibiam o controle anterior; demais assets foram mantidos. A documentação anterior e o smoke pós-release foram preservados. O candidato ainda não possui commit ou hash. A produção permanece intacta.
+
+
+## ESTADO VIGENTE — P7.R refinamento residual (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = IN_PROGRESS
+CURRENT_GATE = P7.R.6
+NEXT_GATE = P7.R.6_QA
+P7.R.0 = PASS (origin/main confirmado em 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0; worktree residual criada; 3662983168 bytes livres antes da criação; QA local disponível)
+BASELINE_HASH = 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0
+BRANCH = fix/global-premium-final-residual
+OPERATOR_VALIDATION = PASS_WITH_RESIDUAL_REMARKS (somente os aspectos confirmados; checklist completo não validado)
+RESIDUAL_REMARKS = chevrons sidebar; tabelas administração/financeiro; layout segurança; identidade PWA Dark Gold.
+PUBLICATION_AUTHORIZATION = NOT_GRANTED
+A documentação e os resultados de smoke anteriores permanecem preservados na worktree global-premium-post-release-polish; este arquivo incorpora seu estado pós-release. Nova publicação depende de autorização específica.
+
+
+
+P7.R.1 = IMPLEMENTED_PENDING_QA: chevrons e nomes acessíveis; demais controles preservados.
+P7.R.2 = IMPLEMENTED_PENDING_QA: barra superior sincronizada por ResizeObserver e MutationObserver; ações sticky restritas às tabelas afetadas. Cabeçalho vertical sticky não aplicado para evitar novo contêiner vertical. Diagnóstico de overflow quantitativo ainda pendente.
+P7.R.3 = IMPLEMENTED_PENDING_QA: layout visual de segurança; cinco critérios da política original preservados; indicadores também usam símbolos.
+P7.R.4 = INITIAL_ASSETS_PENDING_QA: PNG original oficial branding/app/app-icon/app-icon-1024.png isolado por cor, sem redesenho manual, e recolorido; família de ícones opacos gerada. SVG favicon incorpora o raster do monograma gerado. Ainda é necessário verificar fidelidade, máscara, manifest, cache e prancha.
+P7.R.5 = PENDING: avaliar capturas comerciais afetadas.
+P7.R.6 = IN_PROGRESS: preview local 5182 ativo. Nenhum teste final executado nesta etapa ainda.
+
+## ESTADO VIGENTE — P7.6 aguardando validação operacional (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = AWAITING_OPERATOR_VALIDATION
+CURRENT_GATE = P7.6
+NEXT_GATE = P7.7 (após confirmação operacional do operador)
+VISUAL_APPROVAL = APPROVED
+CHECKPOINT_HASH = d953abdf90083302e89e168ca98cbab9bee2aa6a
+RELEASE_CANDIDATE_HASH = d953abdf90083302e89e168ca98cbab9bee2aa6a
+PUBLICATION_AUTHORIZATION = GRANTED
+BRANCH = fix/global-premium-post-release-polish
+PR_NUMBER = 181
+PR_URL = https://github.com/leandrosouza2204-a11y/Aruka/pull/181
+PR_CI_STATUS = PASS (run 47574229052, validation 38s; Vercel e Preview Comments PASS)
+MERGE_HASH = 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0
+MAIN_CI_STATUS = NOT_OBSERVED (consulta direta ao commit não retornou check runs; não presumir execução)
+PRODUCTION_DEPLOYMENT_STATUS = READY
+PRODUCTION_DEPLOYMENT_ID = dpl_ExmVJ4734yEHCQ56iWkeSxs8iXhM
+PRODUCTION_DEPLOYMENT_URL = https://aruka-2x3givhz0-leandrosouzafitness.vercel.app
+PRODUCTION_VERSION = 2d196c249cecc2c55a4721d9a3bd8d2d7e37d3d0
+PRODUCTION_DOMAIN = https://www.aruka.com.br (inspeção Vercel confirma o mesmo deployment READY)
+POST_RELEASE_TECHNICAL_QA = PASS_ANONYMOUS_DIRECTED
+OPERATOR_VALIDATION = PENDING
+DOCUMENTATION_STATUS = LOCAL_POST_RELEASE_NOT_INTEGRATED
+CLEANUP_STATUS = PENDING_AFTER_OPERATOR_VALIDATION
+MAIN_SYNC_STATUS = NOT_YET_SYNCHRONIZED
+SCHEMA_CHANGES = NONE; PRODUCTION_DATA_CHANGES = NONE; INFRASTRUCTURE_CHANGES = NONE; ADDITIONAL_RECURRING_COST = BRL 0.00
+
+P7.3: PR #181 passou no CI obrigatório para o hash candidato e foi mesclado sem force push. P7.4: GitHub associou o status Vercel do merge ao deployment dpl_ExmVJ4734yEHCQ56iWkeSxs8iXhM; inspeção Vercel confirmou production READY e domínio apontando para o mesmo ID. P7.5: navegador anônimo executou smoke landing, alternância de tema, seis módulos, links, FAQ e rotas legais; zero erros observados; /dashboard, /agenda e /alunos redirecionaram para /login. Os dez assets de landing responderam e seus SHA-256 coincidiram com o candidato local. Evidências em reports/global-light-premium/c10/post-release-polish/p7-public-smoke/. Não houve autenticação real, gravação, pagamento, migração ou modificação de infraestrutura.
+
+Limitações: instalação real da PWA e dispositivos físicos dependem do operador; callback foi validado apenas por simulação; acessibilidade integral não auditada. Preservar a documentação pós-release local e evidências até P7.7. Rollback: deployment anterior READY dpl_aEfGuyKewED3e44VRPkgWRYvRNxf pelo fluxo Vercel, somente se necessário e autorizado. Aguardando checklist operacional; não declarar missão COMPLETE nem limpar worktree nesta etapa.
+
+
+## ESTADO VIGENTE — P7 release autorizado (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = IN_PROGRESS
+CURRENT_GATE = P7.3
+NEXT_GATE = P7.4 (após checks obrigatórios aprovados)
+VISUAL_APPROVAL = APPROVED
+PUBLICATION_AUTHORIZATION = GRANTED
+CHECKPOINT_HASH = d953abdf90083302e89e168ca98cbab9bee2aa6a
+RELEASE_CANDIDATE_HASH = d953abdf90083302e89e168ca98cbab9bee2aa6a
+BRANCH = fix/global-premium-post-release-polish
+BASE_MAIN = 4e1bd90289d6aa14ebb6494c6c291d01ffede1ec
+P7.0 = PASS: HEAD, escopo, árvore rastreada e origem verificados; 2270146560 bytes livres; evidências do índice versionadas.
+P7.1 = PASS: candidato formalizado; diff limitado a UI, copy PWA, assets, documentação e evidências; sem alteração de schema, dependências ou infraestrutura.
+P7.2 = PASS: autorização explícita registrada; rollback objetivo via deployment anterior READY dpl_aEfGuyKewED3e44VRPkgWRYvRNxf pelo fluxo Vercel, somente se necessário e autorizado.
+P7.3 = IN_PROGRESS: push concluído, PR https://github.com/leandrosouza2204-a11y/Aruka/pull/181 criado; checks oficiais pendentes.
+PUBLICATION_STATUS = NOT_YET_PUBLISHED
+
+Arquivos não rastreados são capturas históricas, scripts e resultados de QA sem necessidade no bundle; preservados para cleanup seletivo após validação do operador. Evidências finais referenciadas pelo índice foram incluídas no checkpoint. QA anterior reaproveitado, sem recontagem. Nenhum dado de produção foi alterado.
+
+
 ## ESTADO VIGENTE — P6.7 refinamento residual concluído (2026-12-05)
 MISSION_STATUS = IN_PROGRESS
 EXECUTION_STATUS = AWAITING_OPERATOR_FINAL_VISUAL_APPROVAL
