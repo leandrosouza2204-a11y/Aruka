@@ -1,0 +1,62 @@
+[
+  {
+    "name": "dashboard-light-desktop",
+    "status": 200,
+    "bytes": 84472,
+    "matchingSha256": true
+  },
+  {
+    "name": "dashboard-dark-desktop",
+    "status": 200,
+    "bytes": 86460,
+    "matchingSha256": true
+  },
+  {
+    "name": "dashboard-light-mobile",
+    "status": 200,
+    "bytes": 33610,
+    "matchingSha256": true
+  },
+  {
+    "name": "dashboard-dark-mobile",
+    "status": 200,
+    "bytes": 34502,
+    "matchingSha256": true
+  },
+  {
+    "name": "students-light",
+    "status": 200,
+    "bytes": 60472,
+    "matchingSha256": true
+  },
+  {
+    "name": "schedule-light",
+    "status": 200,
+    "bytes": 52862,
+    "matchingSha256": true
+  },
+  {
+    "name": "workouts-light",
+    "status": 200,
+    "bytes": 55378,
+    "matchingSha256": true
+  },
+  {
+    "name": "assessments-light",
+    "status": 200,
+    "bytes": 61614,
+    "matchingSha256": true
+  },
+  {
+    "name": "management-light",
+    "status": 200,
+    "bytes": 49706,
+    "matchingSha256": true
+  },
+  {
+    "name": "finance-light",
+    "status": 200,
+    "bytes": 53402,
+    "matchingSha256": true
+  }
+]

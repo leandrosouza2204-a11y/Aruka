@@ -1,0 +1,126 @@
+{
+  "admin": [
+    {
+      "w": 1920,
+      "h": 900,
+      "width": 1200,
+      "scroll": 1200,
+      "tableMin": "1200px",
+      "heads": [
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "dateSpace": "normal",
+      "dateHeight": 66.625,
+      "actions": true,
+      "bar": false,
+      "doc": 1920,
+      "viewport": 1920
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "width": 1085,
+      "scroll": 1200,
+      "tableMin": "1200px",
+      "heads": [
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "dateSpace": "normal",
+      "dateHeight": 66.625,
+      "actions": true,
+      "bar": true,
+      "doc": 1425,
+      "viewport": 1425
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "width": 1011,
+      "scroll": 1200,
+      "tableMin": "1200px",
+      "heads": [
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "dateSpace": "normal",
+      "dateHeight": 66.625,
+      "actions": true,
+      "bar": true,
+      "doc": 1351,
+      "viewport": 1351
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "width": 925,
+      "scroll": 1200,
+      "tableMin": "1200px",
+      "heads": [
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "dateSpace": "normal",
+      "dateHeight": 66.625,
+      "actions": true,
+      "bar": true,
+      "doc": 1265,
+      "viewport": 1265
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "width": 949,
+      "scroll": 963,
+      "tableMin": "0px",
+      "heads": [
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "dateSpace": "normal",
+      "dateHeight": 66.625,
+      "actions": true,
+      "bar": true,
+      "doc": 1009,
+      "viewport": 1009
+    }
+  ],
+  "pwa": {
+    "dismiss": "PASS",
+    "fieldFocus": "PASS",
+    "toggleVisibility": "PASS",
+    "realPasswordChange": "NOT_PERFORMED"
+  },
+  "fixture": "local synthetic profile; browser-intercepted admin"
+}

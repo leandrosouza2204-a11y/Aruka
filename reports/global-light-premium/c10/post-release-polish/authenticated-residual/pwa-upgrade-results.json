@@ -1,0 +1,20 @@
+{
+  "aToB": "PASS",
+  "bToC": "PASS",
+  "cancelConfirmation": "PASS",
+  "syntheticQaSession": "PRESERVED",
+  "theme": "PRESERVED",
+  "reopenSimulation": "BROWSER_TAB_CLOSED_AND_REOPENED",
+  "physicalAndroid": "NOT_TESTED",
+  "afterB": {
+    "path": "/dashboard",
+    "theme": "dark",
+    "controlled": true
+  },
+  "final": {
+    "path": "/dashboard",
+    "theme": "dark",
+    "controlled": true,
+    "prompt": false
+  }
+}

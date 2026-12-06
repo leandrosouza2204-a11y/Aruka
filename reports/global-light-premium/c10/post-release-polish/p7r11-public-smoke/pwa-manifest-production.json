@@ -1,0 +1,64 @@
+{
+  "status": 200,
+  "cache": "public, max-age=0, must-revalidate",
+  "etag": "\"79d0c358b5d3e67655f23421fd9502e2\"",
+  "id": null,
+  "start_url": "/",
+  "scope": "/",
+  "name": "Aruka",
+  "short_name": "Aruka",
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "purpose": "any",
+      "declaredType": "image/png",
+      "status": 200,
+      "type": "image/png",
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": "\"74100d667f4fe7a5215674912113d470\"",
+      "width": 192,
+      "height": 192,
+      "matchesLocal": true
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "purpose": "any",
+      "declaredType": "image/png",
+      "status": 200,
+      "type": "image/png",
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": "\"1b690d9f23f4f92465d61814f522752f\"",
+      "width": 512,
+      "height": 512,
+      "matchesLocal": true
+    },
+    {
+      "src": "/pwa/maskable-icon-192.png",
+      "sizes": "192x192",
+      "purpose": "maskable",
+      "declaredType": "image/png",
+      "status": 200,
+      "type": "image/png",
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": "\"1d44257ff599852ee53605f20d275821\"",
+      "width": 192,
+      "height": 192,
+      "matchesLocal": true
+    },
+    {
+      "src": "/pwa/maskable-icon-512.png",
+      "sizes": "512x512",
+      "purpose": "maskable",
+      "declaredType": "image/png",
+      "status": 200,
+      "type": "image/png",
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": "\"c3c526b356aab80e82d6a59b8c682316\"",
+      "width": 512,
+      "height": 512,
+      "matchesLocal": true
+    }
+  ]
+}

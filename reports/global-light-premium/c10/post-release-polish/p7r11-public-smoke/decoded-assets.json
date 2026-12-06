@@ -1,0 +1,52 @@
+[
+  {
+    "name": "dashboard-light-desktop",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "dashboard-dark-desktop",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "dashboard-light-mobile",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "name": "dashboard-dark-mobile",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "name": "students-light",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "schedule-light",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "workouts-light",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "assessments-light",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "management-light",
+    "width": 1425,
+    "height": 900
+  },
+  {
+    "name": "finance-light",
+    "width": 1165,
+    "height": 650
+  }
+]

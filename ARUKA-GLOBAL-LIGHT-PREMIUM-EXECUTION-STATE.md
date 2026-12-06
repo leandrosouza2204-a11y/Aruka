@@ -1,5 +1,45 @@
 # ARUKA Global Light Premium — execution state
 
+## ESTADO VIGENTE — qualificacao residual autenticada R1-R5 (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED (checkpoint Git complementar e autorizacao de nova publicacao)
+CURRENT_GATE = R6
+NEXT_GATE = CHECKPOINT_THEN_OPERATOR_PUBLICATION_DECISION
+PUBLISHED_BASELINE = 118c87d62fb1ee95f11e9855080f03a80ceb7805
+WORKING_BRANCH = fix/global-premium-final-residual (ancestral da main publicada)
+OPERATOR_QUALIFICATION = PARTIAL_WITH_RESIDUALS (desktop e Android fisico conforme relato; sem inferir testes nao demonstrados)
+PWA_01 = PASS_LOCAL_WITH_LIMITATIONS (ausencia de feedback corrigida; teste de troca de workers e sessao sintetica aprovado; causa exata do relato nao comprovada)
+PWA_02 = PLATFORM_CAUSE_UNDETERMINED (manifesto e quatro icones publicos conferidos; Android instalado ainda nao validado apos eventual correcao)
+TABLE_01 = PASS_AFTER_FIX_DIRECTED (Financeiro Light sticky; matrizes locais; detalhes e limites no relatorio)
+UX_01 = PASS_AFTER_FIX_DIRECTED (Financeiro; Dashboard principal possui estados separados)
+QA_STATUS = PASS_WITH_LIMITATIONS (teste PWA entre versoes, matrizes, unitarios, lint, build e diff-check; Android fisico pendente)
+NEW_PUBLICATION_AUTHORIZATION = NOT_GRANTED
+RELEASE_STATUS = PUBLISHED_PREVIOUS_RELEASE_ONLY
+ADDITIONAL_RECURRING_COST = BRL_0
+
+## ESTADO VIGENTE — P8.1 aguardando validacao autenticada (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = AWAITING_OPERATOR_POST_RELEASE_QA
+CURRENT_GATE = P8.1
+NEXT_GATE = OPERATOR_POST_RELEASE_QA_THEN_P8.2_DOCUMENTATION
+RELEASE_CANDIDATE = d569a3340132abc4d8c656d7dced392fcf5cb54e
+COMMERCIAL_FINANCIAL_COHERENCE = PASS_AFTER_FIX
+COMMERCIAL_VISUAL_STATUS = PASS_WITH_MINOR_REMARKS
+PR = https://github.com/leandrosouza2204-a11y/Aruka/pull/182
+CI_RUN = https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/47584922880
+CI_STATUS = PASS (validation 10m57s; Vercel preview PASS)
+MERGE_COMMIT = 118c87d62fb1ee95f11e9855080f03a80ceb7805
+DEPLOYMENT_ID = 8317939893
+DEPLOYMENT_STATUS = SUCCESS (Production; commit 118c87d62fb1ee95f11e9855080f03a80ceb7805)
+PRODUCTION_URL = https://www.aruka.com.br/
+PUBLISHED_COMMIT = 118c87d62fb1ee95f11e9855080f03a80ceb7805
+RELEASE_STATUS = PUBLISHED
+PUBLIC_SMOKE_STATUS = PASS (landing desktop/mobile; login/cadastro sem submissao; sobre e rotas legais; tema, modulos, FAQ e CTAs; 10 assets HTTP 200, hash e decode)
+PUBLIC_SMOKE_EVIDENCE = reports/global-light-premium/c10/post-release-polish/p7r11-public-smoke/
+OPERATOR_AUTHENTICATED_QA = DEFERRED_POST_RELEASE
+PWA_PHYSICAL_INSTALLATION = NOT_VALIDATED
+ADDITIONAL_RECURRING_COST = BRL_0
+
 ## ESTADO VIGENTE - P7.R.9 checkpoint comercial (2026-12-05)
 MISSION_STATUS = IN_PROGRESS
 EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED (checkpoint complementar; indice Git protegido pelo sandbox)
