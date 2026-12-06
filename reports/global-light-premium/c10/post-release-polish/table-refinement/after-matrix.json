@@ -1,0 +1,341 @@
+{
+  "measurements": [
+    {
+      "theme": "dark",
+      "viewport": 1920,
+      "client": 1580,
+      "scroll": 1580,
+      "table": 1580,
+      "overflow": 0,
+      "widths": [
+        300,
+        221,
+        174,
+        221,
+        142,
+        142,
+        174,
+        205
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(24, 34, 53)",
+      "barVisible": false,
+      "doc": 1920,
+      "docClient": 1920,
+      "collapsed": false
+    },
+    {
+      "theme": "dark",
+      "viewport": 1440,
+      "client": 1100,
+      "scroll": 1100,
+      "table": 1100,
+      "overflow": 0,
+      "widths": [
+        209,
+        154,
+        121,
+        154,
+        99,
+        99,
+        121,
+        143
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(24, 34, 53)",
+      "barVisible": false,
+      "doc": 1440,
+      "docClient": 1440,
+      "collapsed": false
+    },
+    {
+      "theme": "dark",
+      "viewport": 1366,
+      "client": 1011,
+      "scroll": 1011,
+      "table": 1011,
+      "overflow": 0,
+      "widths": [
+        192,
+        142,
+        111,
+        142,
+        91,
+        91,
+        111,
+        131
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(24, 34, 53)",
+      "barVisible": false,
+      "doc": 1351,
+      "docClient": 1351,
+      "collapsed": false
+    },
+    {
+      "theme": "dark",
+      "viewport": 1280,
+      "client": 925,
+      "scroll": 1000,
+      "table": 1000,
+      "overflow": 75,
+      "widths": [
+        190,
+        140,
+        110,
+        140,
+        90,
+        90,
+        110,
+        130
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(24, 34, 53)",
+      "barVisible": true,
+      "doc": 1265,
+      "docClient": 1265,
+      "collapsed": false
+    },
+    {
+      "theme": "dark",
+      "viewport": 1024,
+      "client": 949,
+      "scroll": 949,
+      "table": 949,
+      "overflow": 0,
+      "widths": [
+        180,
+        133,
+        104,
+        133,
+        85,
+        85,
+        104,
+        123
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(24, 34, 53)",
+      "barVisible": false,
+      "doc": 1009,
+      "docClient": 1009,
+      "collapsed": false
+    },
+    {
+      "theme": "dark",
+      "client": 1199,
+      "scroll": 1199,
+      "collapsed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 1920,
+      "client": 1200,
+      "scroll": 1200,
+      "table": 1200,
+      "overflow": 0,
+      "widths": [
+        228,
+        168,
+        132,
+        168,
+        108,
+        108,
+        132,
+        156
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(255, 255, 255)",
+      "barVisible": false,
+      "doc": 1920,
+      "docClient": 1920,
+      "collapsed": false
+    },
+    {
+      "theme": "light",
+      "viewport": 1440,
+      "client": 1100,
+      "scroll": 1100,
+      "table": 1100,
+      "overflow": 0,
+      "widths": [
+        209,
+        154,
+        121,
+        154,
+        99,
+        99,
+        121,
+        143
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(255, 255, 255)",
+      "barVisible": false,
+      "doc": 1440,
+      "docClient": 1440,
+      "collapsed": false
+    },
+    {
+      "theme": "light",
+      "viewport": 1366,
+      "client": 1011,
+      "scroll": 1011,
+      "table": 1011,
+      "overflow": 0,
+      "widths": [
+        192,
+        142,
+        111,
+        142,
+        91,
+        91,
+        111,
+        131
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(255, 255, 255)",
+      "barVisible": false,
+      "doc": 1351,
+      "docClient": 1351,
+      "collapsed": false
+    },
+    {
+      "theme": "light",
+      "viewport": 1280,
+      "client": 925,
+      "scroll": 1000,
+      "table": 1000,
+      "overflow": 75,
+      "widths": [
+        190,
+        140,
+        110,
+        140,
+        90,
+        90,
+        110,
+        130
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(255, 255, 255)",
+      "barVisible": true,
+      "doc": 1265,
+      "docClient": 1265,
+      "collapsed": false
+    },
+    {
+      "theme": "light",
+      "viewport": 1024,
+      "client": 949,
+      "scroll": 949,
+      "table": 949,
+      "overflow": 0,
+      "widths": [
+        180,
+        133,
+        104,
+        133,
+        85,
+        85,
+        104,
+        123
+      ],
+      "dates": [
+        "10/01/2026",
+        "10/01/2026",
+        "10/01/2027"
+      ],
+      "dateFits": true,
+      "textFits": true,
+      "headDueClear": true,
+      "actionVisible": true,
+      "actionBg": "rgb(255, 255, 255)",
+      "barVisible": false,
+      "doc": 1009,
+      "docClient": 1009,
+      "collapsed": false
+    },
+    {
+      "theme": "light",
+      "client": 1199,
+      "scroll": 1199,
+      "collapsed": true
+    }
+  ],
+  "mobile": {
+    "cards": true,
+    "doc": 390,
+    "client": 390
+  }
+}

@@ -1,5 +1,50 @@
 # ARUKA Global Light Premium — execution state
 
+## ESTADO VIGENTE — T5 refinamento final da tabela (2026-12-05)
+MISSION_STATUS = IN_PROGRESS
+EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED (checkpoint complementar; publicacao requer autorizacao especifica)
+CURRENT_GATE = T5
+NEXT_GATE = CHECKPOINT_THEN_OPERATOR_PUBLICATION_DECISION
+PUBLISHED_BASELINE = 678024f91ea58006c614e81aadd8a3dae4dd88dd
+PWA_UPDATE_NOTICE = PASS
+PWA_UPDATE_ACTION = PASS
+PWA_SESSION_THEME_PERSISTENCE = PASS
+FINANCE_LIGHT_STICKY_ACTIONS = PASS
+FINANCE_LOADING_STATE = PASS
+ANDROID_EXISTING_INSTALL_ICON = FAIL
+ANDROID_REINSTALLED_ICON = PASS
+ANDROID_OPERATOR_ICON_ISSUE = RESOLVED
+ANDROID_ICON_ROOT_CAUSE = INCONCLUSIVE
+ADMIN_TABLE_SPACE_EFFICIENCY = PASS_AFTER_LOCAL_FIX (1366: 189px para 0px de excesso)
+ADMIN_TABLE_REFINEMENT = PASS_LOCAL_WITH_LIMITATIONS
+FINANCE_TABLE_REFINEMENT = NOT_REQUIRED
+NEW_RELEASE_AUTHORIZATION = NOT_GRANTED
+QA = PASS (matriz sintetica Light/Dark, datas, menu, mobile; lint, build e diff-check)
+EVIDENCE = reports/global-light-premium/c10/post-release-polish/table-refinement/
+ADDITIONAL_RECURRING_COST = BRL_0
+
+## ESTADO VIGENTE — R8 aguardando validacao fisica (2026-12-05)
+MISSION_STATUS = RELEASED_AWAITING_OPERATOR_VALIDATION
+EXECUTION_STATUS = AWAITING_OPERATOR_POST_RELEASE_QA
+CURRENT_GATE = R8
+NEXT_GATE = OPERATOR_PHYSICAL_VALIDATION_THEN_R9
+RELEASE_AUTHORIZATION = GRANTED
+RELEASE_CANDIDATE = f978b236fc2f6fdf08a83096abd334c186422fe7
+PR = https://github.com/leandrosouza2204-a11y/Aruka/pull/183
+CI = PASS (run 47592359873; validacao leve; gates Supabase dispensados pelo workflow para este escopo)
+MERGE_COMMIT = 678024f91ea58006c614e81aadd8a3dae4dd88dd
+DEPLOYMENT_ID = 8318749940
+DEPLOYMENT_STATUS = SUCCESS (Production; mesmo commit do merge)
+PRODUCTION_URL = https://www.aruka.com.br/
+PUBLIC_SMOKE_STATUS = PASS (landing, login e rotas publicas; manifesto e service worker HTTP 200; quatro icones e dez assets conferidos por hash)
+PUBLIC_SMOKE_EVIDENCE = reports/global-light-premium/c10/post-release-polish/authenticated-residual/r7-public-smoke/
+PWA_01 = RELEASED_PHYSICAL_VALIDATION_PENDING (causa do relato original inconclusiva)
+PWA_02 = INCONCLUSIVE (icone instalado antigo; manifesto e assets publicos conferidos)
+TABLE_01 = RELEASED_PHYSICAL_VALIDATION_PENDING
+UX_01 = RELEASED_PHYSICAL_VALIDATION_PENDING
+PWA_PHYSICAL_VALIDATION = PENDING
+ADDITIONAL_RECURRING_COST = BRL_0
+
 ## ESTADO VIGENTE — qualificacao residual autenticada R1-R5 (2026-12-05)
 MISSION_STATUS = IN_PROGRESS
 EXECUTION_STATUS = OPERATOR_ACTION_REQUIRED (checkpoint Git complementar e autorizacao de nova publicacao)
