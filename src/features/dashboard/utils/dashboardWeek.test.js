@@ -13,3 +13,8 @@ test("weekly totals exclude cancelled and out-of-week events and sort upcoming",
 test("empty week contains seven zero counts", () => {
   assert.deepEqual(summarizeWeek([], "2026-01-05").counts, [0, 0, 0, 0, 0, 0, 0]);
 });
+
+test("confirmed appointments remain in the upcoming list", () => {
+  const events = [{ id: "confirmed", inicio: "2026-01-05T12:00:00Z", fim: "2026-01-05T13:00:00Z", status: "confirmado" }];
+  assert.deepEqual(summarizeWeek(events, "2026-01-05", new Date("2026-01-05T11:00:00Z")).upcoming.map(item => item.id), ["confirmed"]);
+});

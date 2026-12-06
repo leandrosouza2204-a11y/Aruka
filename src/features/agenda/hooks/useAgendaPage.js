@@ -5,6 +5,7 @@ import {
   atualizarCompromissoAgenda,
   atualizarStatusAgenda,
   buscarCompromissosAgenda,
+  buscarCompromissoAgendaPorId,
   cancelarCompromissoAgenda,
   criarCompromissoAgenda,
 } from "../../../services/agendaService";
@@ -13,6 +14,7 @@ import { useToast } from "../../../hooks/useToast";
 import {
   agendaRange,
   AGENDA_TIME_ZONE,
+  eventDateKey,
   localDateTimeToIso,
   moveAgendaDate,
   todayKey,
@@ -91,8 +93,30 @@ export function useAgendaPage() {
     if (!intent || handledIntent.current === intent) return;
 
     const event = compromissoId ? events.find((item) => item.id === compromissoId) : null;
-    if (compromissoId && !event) return;
     if (novaData && !/^\d{4}-\d{2}-\d{2}$/.test(novaData)) return;
+
+    if (compromissoId && !event) {
+      let active = true;
+      handledIntent.current = intent;
+      buscarCompromissoAgendaPorId(compromissoId).then((found) => {
+        if (!active) return;
+        if (found) {
+          setDateKey(eventDateKey(found.inicio));
+          setDetails(found);
+          setFormOpen(false);
+        } else {
+          toast.erro("Compromisso não encontrado", "Ele pode não estar disponível para sua conta.");
+        }
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete("compromisso");
+        setSearchParams(nextParams, { replace: true });
+      }).catch(() => {
+        if (!active) return;
+        handledIntent.current = "";
+        toast.erro("Não foi possível abrir o compromisso", "Tente novamente.");
+      });
+      return () => { active = false; };
+    }
 
     const timer = window.setTimeout(() => {
       if (event) {
@@ -112,7 +136,7 @@ export function useAgendaPage() {
       setSearchParams(nextParams, { replace: true });
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [events, searchParams, setSearchParams, status]);
+  }, [events, searchParams, setSearchParams, status, toast]);
 
   function openNew(prefillDate = dateKey) {
     setActionError(null);

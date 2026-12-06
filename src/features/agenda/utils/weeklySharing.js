@@ -20,7 +20,7 @@ export function weeklyRange(next = false, now = new Date()) {
 function activeEventsInRange(events, range) {
   const start = Date.parse(agendaMidnight(range.start));
   const end = Date.parse(agendaMidnight(range.end));
-  return events.filter(e => e.tipo === 'atendimento' && e.status === 'agendado' && Date.parse(e.inicio) < end && Date.parse(e.fim) > start);
+  return events.filter(e => e.tipo === 'atendimento' && ['agendado', 'confirmado'].includes(e.status) && Date.parse(e.inicio) < end && Date.parse(e.fim) > start);
 }
 export function individualEvents(events, studentId, range) {
   const seen = new Set();

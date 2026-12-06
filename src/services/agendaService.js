@@ -30,6 +30,18 @@ export async function buscarCompromissosAgenda(startIso, endIso) {
   return rows.map((row) => mapCommitment(row, byCommitment[row.id] || []));
 }
 
+export async function buscarCompromissoAgendaPorId(id) {
+  const user = await buscarUsuarioLogado();
+  const { data: row, error } = await supabase.from("agenda_compromissos")
+    .select("*").eq("profissional_id", user.id).eq("id", id).maybeSingle();
+  if (error) throw error;
+  if (!row) return null;
+  const { data: participants, error: participantsError } = await supabase.from("agenda_participantes")
+    .select("aluno_id, alunos(id, nome)").eq("profissional_id", user.id).eq("compromisso_id", id);
+  if (participantsError) throw participantsError;
+  return mapCommitment(row, (participants || []).map(item => ({ id: item.aluno_id, nome: item.alunos?.nome || "Aluno" })));
+}
+
 export async function criarCompromissoAgenda(form, requestId = crypto.randomUUID()) {
   const recurrence = form.frequencia === "nenhuma" ? null : {
     frequencia: form.frequencia,
@@ -102,7 +114,7 @@ export async function buscarProximosAtendimentos(startIso, limit = 5, compromiss
   const commitments = compromissosCarregados || await buscarCompromissosAgenda(startIso, end);
   const start = new Date(startIso).getTime();
   return commitments
-    .filter((item) => item.tipo === "atendimento" && item.status === "agendado" && new Date(item.fim).getTime() >= start)
+    .filter((item) => item.tipo === "atendimento" && ["agendado", "confirmado"].includes(item.status) && new Date(item.fim).getTime() >= start)
     .slice(0, limit);
 }
 

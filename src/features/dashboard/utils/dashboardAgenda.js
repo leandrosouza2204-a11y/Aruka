@@ -15,9 +15,9 @@ export function selecionarAgendaDeHoje(compromissos = [], now = new Date(), limi
 
 export function statusAgendaNoMomento(compromisso, now = new Date()) {
   const agora = now instanceof Date ? now.getTime() : new Date(now).getTime();
-  if (compromisso.status !== "agendado") return compromisso.status;
+  if (!["agendado", "confirmado"].includes(compromisso.status)) return compromisso.status;
   if (new Date(compromisso.inicio).getTime() <= agora && new Date(compromisso.fim).getTime() >= agora) {
     return "em_andamento";
   }
-  return "agendado";
+  return compromisso.status;
 }
