@@ -115,7 +115,10 @@ export function useAgendaPage() {
         handledIntent.current = "";
         toast.erro("Não foi possível abrir o compromisso", "Tente novamente.");
       });
-      return () => { active = false; };
+      return () => {
+        active = false;
+        if (handledIntent.current === intent) handledIntent.current = "";
+      };
     }
 
     const timer = window.setTimeout(() => {

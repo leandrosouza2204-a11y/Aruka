@@ -1,0 +1,45 @@
+﻿-- Synthetic-only test: invoke with ON_ERROR_STOP against an isolated test DB.
+-- Runs as postgres with JWT claims: this does not establish RLS security.
+begin;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+insert into public.agenda_compromissos (id,profissional_id,titulo,tipo,inicio,fim)
+values ('22222222-2222-4222-8222-222222222222','11111111-1111-4111-8111-111111111111','Teste sintetico','pessoal',now()+interval '1 hour',now()+interval '2 hours');
+do $$
+declare v public.agenda_compromissos%rowtype; r public.agenda_compromissos%rowtype; s public.agenda_compromissos%rowtype;
+begin
+ select * into v from public.agenda_compromissos where id='22222222-2222-4222-8222-222222222222';
+ begin
+   perform public.agenda_transicionar_status(v.id,'falta',v.updated_at,'33333333-3333-4333-8333-333333333333',null,null);
+   raise exception 'expected temporal rejection';
+ exception when sqlstate '22023' then if sqlerrm <> 'AGENDA_NOT_FINISHED' then raise; end if; end;
+ r := public.agenda_transicionar_status(v.id,'confirmado',v.updated_at,'44444444-4444-4444-8444-444444444444',null,'resposta do aluno');
+ if r.status <> 'confirmado' or r.confirmacao_autor <> '11111111-1111-4111-8111-111111111111' then raise exception 'confirmation failed'; end if;
+ perform public.agenda_transicionar_status(v.id,'confirmado',v.updated_at,'44444444-4444-4444-8444-444444444444',null,'resposta do aluno');
+ begin
+   perform public.agenda_transicionar_status(v.id,'confirmado',v.updated_at,'44444444-4444-4444-8444-444444444444',null,'outra origem');
+   raise exception 'expected reused request rejection';
+ exception when sqlstate '22023' then if sqlerrm <> 'AGENDA_REQUEST_ID_REUSED' then raise; end if; end;
+ if (select count(*) from public.agenda_eventos where compromisso_id=v.id) <> 1 then raise exception 'replay duplicated'; end if;
+ s := public.agenda_reagendar_ocorrencia(v.id,r.updated_at,'77777777-7777-4777-8777-777777777777',r.inicio+interval '1 day',r.fim+interval '1 day',null);
+ if s.status <> 'agendado' or s.confirmacao_em is not null then raise exception 'confirmation was not invalidated'; end if;
+ if not exists (select 1 from public.agenda_eventos where compromisso_id=v.id and tipo='reagendamento' and confirmacao_origem_anterior='resposta do aluno') then raise exception 'confirmation history missing'; end if;
+ perform public.agenda_reagendar_ocorrencia(v.id,r.updated_at,'77777777-7777-4777-8777-777777777777',r.inicio+interval '1 day',r.fim+interval '1 day',null);
+ if (select count(*) from public.agenda_eventos where compromisso_id=v.id and tipo='reagendamento') <> 1 then raise exception 'reschedule replay duplicated'; end if;
+ begin
+   perform public.agenda_reagendar_ocorrencia(v.id,r.updated_at,'88888888-8888-4888-8888-888888888888',r.inicio+interval '2 days',r.fim+interval '2 days',null);
+   raise exception 'expected stale rejection';
+ exception when serialization_failure then if sqlerrm <> 'AGENDA_STALE_VERSION' then raise; end if; end;
+ r := public.agenda_transicionar_status(v.id,'cancelado',s.updated_at,'99999999-9999-4999-8999-999999999999',null,null);
+ begin
+   perform public.agenda_transicionar_status(v.id,'agendado',r.updated_at,'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',null,null);
+   raise exception 'expected correction reason rejection';
+ exception when sqlstate '22023' then if sqlerrm <> 'AGENDA_CORRECTION_REQUIRED' then raise; end if; end;
+ s := public.agenda_transicionar_status(v.id,'agendado',r.updated_at,'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','Correção de teste',null);
+ if s.status <> 'agendado' or not exists (select 1 from public.agenda_eventos where compromisso_id=v.id and tipo='correcao' and motivo='Correção de teste') then raise exception 'correction failed'; end if;
+ perform set_config('request.jwt.claim.sub','55555555-5555-4555-8555-555555555555',true);
+ begin
+   perform public.agenda_transicionar_status(v.id,'cancelado',s.updated_at,'66666666-6666-4666-8666-666666666666',null,null);
+   raise exception 'expected ownership rejection';
+ exception when no_data_found then null; end;
+end $$;
+rollback;
