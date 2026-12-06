@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { eventDateKey, formatAgendaDate, formatAgendaTime } from "../utils/agendaDate";
 import { STATUS_LABELS, TYPE_LABELS } from "./AgendaEventCard";
 
-export function AgendaDetailsModal({ event, busy, error, onCancel, onChangeStatus, onClose, onEdit, onRetryCancel }) {
+export function AgendaDetailsModal({ event, busy, error, onCancel, onChangeStatus, onClose, onEdit, onPrepareConfirmation, onRetryCancel }) {
   return (
     <AccessibleModal isOpen title={event.titulo} description={`${TYPE_LABELS[event.tipo]} · ${STATUS_LABELS[event.status]}`} onClose={busy ? undefined : onClose} closeOnEscape={!busy} closeOnOverlayClick={!busy} showCloseButton={!busy} size="md" contentClassName="agenda-details-modal" aria-busy={busy || undefined}>
       <dl className="agenda-details-list">
@@ -18,6 +18,7 @@ export function AgendaDetailsModal({ event, busy, error, onCancel, onChangeStatu
       <div className="agenda-details-actions">
         {["agendado", "confirmado"].includes(event.status) && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onEdit(event)} type="button">Editar ou remarcar</button>}
         {event.status === "agendado" && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "confirmado")} type="button">Registrar confirmação do aluno</button>}
+        {event.tipo === "atendimento" && ["agendado", "confirmado"].includes(event.status) && event.alunos.length > 0 && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onPrepareConfirmation(event)} type="button">Preparar pedido de confirmação</button>}
         {["agendado", "confirmado"].includes(event.status) && <><button className="app-button app-button-primary" disabled={busy} onClick={() => onChangeStatus(event, "concluido")} type="button">Registrar realização</button><button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "falta")} type="button">Registrar falta</button></>}
         {event.status !== "agendado" && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "agendado")} type="button">{event.status === "confirmado" ? "Retirar confirmação" : "Corrigir status"}</button>}
         {["agendado", "confirmado"].includes(event.status) && <button className="app-button app-button-danger" data-testid="agenda-cancel-occurrence" disabled={busy} onClick={() => onCancel(event, "ocorrencia")} type="button">{busy ? "Processando..." : "Cancelar ocorrência"}</button>}

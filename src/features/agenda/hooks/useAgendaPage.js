@@ -43,6 +43,7 @@ export function useAgendaPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [mutation, setMutation] = useState("");
   const [actionError, setActionError] = useState(null);
+  const [communication, setCommunication] = useState(null);
   const mutationRef = useRef("");
   const toast = useToast();
   const { confirmar } = useConfirm();
@@ -177,7 +178,12 @@ export function useAgendaPage() {
           const confirmed = await confirmar({ titulo: "Alterar série?", descricao: `${previa.afetados} ocorrências futuras serão alteradas; ${previa.preservados} serão preservadas.`, textoConfirmar: "Alterar série" });
           if (!confirmed) return { ok: false, ignored: true };
         }
-        await atualizarCompromissoAgenda(editing.id, scope, form, editing.versao, previa);
+        const updated = await atualizarCompromissoAgenda(editing.id, scope, form, editing.versao, previa);
+        if (scope !== "serie" && form.tipo === "atendimento" && updated?.inicio &&
+          (Date.parse(editing.inicio) !== Date.parse(updated.inicio) || Date.parse(editing.fim) !== Date.parse(updated.fim))) {
+          const alunos = (form.alunoIds || []).map(id => allStudents.find(student => student.id === id) || editing.alunos.find(student => student.id === id)).filter(Boolean);
+          setCommunication({ kind: "reagendamento", previous: editing, event: { ...editing, inicio: updated.inicio, fim: updated.fim, alunos } });
+        }
       } else await criarCompromissoAgenda(form);
       toast.sucesso(editing?.id ? "Compromisso atualizado" : "Compromisso criado", "A agenda já está atualizada.");
       setFormOpen(false);
@@ -235,6 +241,7 @@ export function useAgendaPage() {
       if (!confirmed) return;
       setMutation(`cancel-${event.id}`);
       await cancelarCompromissoAgenda(event.id, scope, event.versao, previa);
+      if (scope === "ocorrencia" && event.tipo === "atendimento" && event.alunos.length) setCommunication({ kind: "cancelamento", event });
       setDetails(null);
       toast.sucesso("Compromisso cancelado", scope === "serie" ? "A série foi cancelada." : "A ocorrência foi cancelada.");
       window.dispatchEvent(new Event(DASHBOARD_AGENDA_UPDATED_EVENT));
@@ -260,7 +267,9 @@ export function useAgendaPage() {
 
   return {
     view, setView, dateKey, setDateKey, events, students, allStudents, studentsStatus, studentsError, status, error, load, loadStudents,
-    editing, details, formOpen, mutation, actionError, openNew, openDetails, openEdit, closeForm,
+    editing, details, formOpen, mutation, actionError, communication, openNew, openDetails, openEdit, closeForm,
+    prepareConfirmation: (event) => { setDetails(null); setCommunication({ kind: "confirmacao", event }); },
+    closeCommunication: () => setCommunication(null),
     closeDetails: () => { setActionError(null); setDetails(null); }, save, changeStatus, cancel,
     goToday: () => setDateKey(todayKey(new Date(), AGENDA_TIME_ZONE)),
     move: (direction) => setDateKey((current) => moveAgendaDate(current, view, direction)),
