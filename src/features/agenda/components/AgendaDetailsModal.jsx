@@ -16,11 +16,12 @@ export function AgendaDetailsModal({ event, busy, error, onCancel, onChangeStatu
       </dl>
       {error && <div className="agenda-action-error" data-testid="agenda-cancel-error" role="alert"><span>{error}</span><button className="app-button app-button-secondary" disabled={busy} onClick={onRetryCancel} type="button">Tentar novamente</button></div>}
       <div className="agenda-details-actions">
-        {event.status !== "cancelado" && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onEdit(event)} type="button">Editar ou remarcar</button>}
-        {event.status === "agendado" && <><button className="app-button app-button-primary" disabled={busy} onClick={() => onChangeStatus(event, "concluido")} type="button">Concluir</button><button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "falta")} type="button">Registrar falta</button></>}
-        {event.status !== "agendado" && event.status !== "cancelado" && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "agendado")} type="button">Voltar para agendado</button>}
-        {event.status !== "cancelado" && <button className="app-button app-button-danger" data-testid="agenda-cancel-occurrence" disabled={busy} onClick={() => onCancel(event, "ocorrencia")} type="button">{busy ? "Processando..." : "Cancelar ocorrência"}</button>}
-        {event.serieId && event.status !== "cancelado" && <button className="agenda-cancel-series" disabled={busy} onClick={() => onCancel(event, "serie")} type="button">Cancelar série inteira</button>}
+        {["agendado", "confirmado"].includes(event.status) && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onEdit(event)} type="button">Editar ou remarcar</button>}
+        {event.status === "agendado" && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "confirmado")} type="button">Registrar confirmação do aluno</button>}
+        {["agendado", "confirmado"].includes(event.status) && <><button className="app-button app-button-primary" disabled={busy} onClick={() => onChangeStatus(event, "concluido")} type="button">Registrar realização</button><button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "falta")} type="button">Registrar falta</button></>}
+        {event.status !== "agendado" && <button className="app-button app-button-secondary" disabled={busy} onClick={() => onChangeStatus(event, "agendado")} type="button">{event.status === "confirmado" ? "Retirar confirmação" : "Corrigir status"}</button>}
+        {["agendado", "confirmado"].includes(event.status) && <button className="app-button app-button-danger" data-testid="agenda-cancel-occurrence" disabled={busy} onClick={() => onCancel(event, "ocorrencia")} type="button">{busy ? "Processando..." : "Cancelar ocorrência"}</button>}
+        {event.serieId && <button className="agenda-cancel-series" disabled={busy} onClick={() => onCancel(event, "serie")} type="button">Cancelar ocorrências futuras da série</button>}
       </div>
     </AccessibleModal>
   );

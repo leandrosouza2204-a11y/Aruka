@@ -73,6 +73,24 @@ insert into public.agenda_compromissos (id, profissional_id, serie_id, ocorrenci
 ('aaaaaaaa-4444-4444-8444-444444444444','11111111-1111-4111-8111-111111111111','aaaaaaaa-2222-4222-8222-222222222222',now()+interval '11 days','Excecao','pessoal',now()+interval '11 days',now()+interval '11 days 1 hour','agendado',true),
 ('aaaaaaaa-5555-4555-8555-555555555555','11111111-1111-4111-8111-111111111111','aaaaaaaa-2222-4222-8222-222222222222',now()-interval '2 days','Passado','pessoal',now()-interval '2 days',now()-interval '1 day 23 hours','concluido',false);
 do $$
+declare p jsonb; result jsonb; original public.agenda_compromissos%rowtype; confirmed public.agenda_compromissos%rowtype;
+begin
+ select * into original from public.agenda_compromissos where id='aaaaaaaa-3333-4333-8333-333333333333';
+ confirmed := public.agenda_transicionar_status(original.id,'confirmado',original.updated_at,'66666666-2222-4222-8222-222222222222',null,'resposta');
+ p := public.agenda_previa_serie(original.id,'editar');
+ perform public.agenda_editar_serie_protegida(original.id,p,'66666666-3333-4333-8333-333333333333','Somente titulo','pessoal',confirmed.inicio,confirmed.fim,'nota',array[]::uuid[],null);
+ if not exists (select 1 from public.agenda_compromissos where id=original.id and status='confirmado' and confirmacao_origem='resposta') then raise exception 'metadata-only series edit invalidated confirmation'; end if;
+ select * into original from public.agenda_compromissos where id=original.id;
+ p := public.agenda_previa_serie(original.id,'editar');
+ result := public.agenda_editar_serie_protegida(original.id,p,'77777777-2222-4222-8222-222222222222','Serie alterada','pessoal',original.inicio+interval '2 hours',original.fim+interval '2 hours','nota',array[]::uuid[],null);
+ if (result->>'atualizados')::integer <> 1 then raise exception 'wrong series edit count'; end if;
+ if not exists (select 1 from public.agenda_compromissos where id=original.id and inicio=original.inicio+interval '2 hours' and not is_exception) then raise exception 'series edit changed identity or exception'; end if;
+ if not exists (select 1 from public.agenda_eventos where compromisso_id=original.id and tipo='reagendamento') then raise exception 'series edit missing history'; end if;
+ if not exists (select 1 from public.agenda_compromissos where id=original.id and status='agendado' and confirmacao_origem is null) then raise exception 'series reschedule did not invalidate confirmation'; end if;
+ if exists (select 1 from public.agenda_compromissos where id in ('aaaaaaaa-4444-4444-8444-444444444444','aaaaaaaa-5555-4555-8555-555555555555') and titulo='Serie alterada') then raise exception 'series edit touched protected events'; end if;
+ if public.agenda_editar_serie_protegida(original.id,p,'77777777-2222-4222-8222-222222222222','Serie alterada','pessoal',original.inicio+interval '2 hours',original.fim+interval '2 hours','nota',array[]::uuid[],null) is distinct from result then raise exception 'series edit replay differs'; end if;
+end $$;
+do $$
 declare p jsonb; result jsonb;
 begin
  p := public.agenda_previa_serie('aaaaaaaa-3333-4333-8333-333333333333','cancelar');

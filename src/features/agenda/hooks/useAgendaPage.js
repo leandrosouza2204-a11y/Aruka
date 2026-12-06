@@ -6,6 +6,7 @@ import {
   atualizarStatusAgenda,
   buscarCompromissosAgenda,
   buscarCompromissoAgendaPorId,
+  buscarPreviaSerieAgenda,
   cancelarCompromissoAgenda,
   criarCompromissoAgenda,
 } from "../../../services/agendaService";
@@ -21,7 +22,6 @@ import {
 } from "../utils/agendaDate";
 import { DASHBOARD_AGENDA_UPDATED_EVENT } from "../../dashboard/hooks/useDashboardAgenda";
 import {
-  applyAgendaCancellation,
   describeAgendaCancellationFailure,
   describeAgendaSaveFailure,
 } from "../utils/agendaMutation";
@@ -170,8 +170,15 @@ export function useAgendaPage() {
   async function save(form, scope) {
     if (!beginMutation("save")) return { ok: false, ignored: true };
     try {
-      if (editing?.id) await atualizarCompromissoAgenda(editing.id, scope, form);
-      else await criarCompromissoAgenda(form);
+      if (editing?.id) {
+        let previa = null;
+        if (scope === "serie") {
+          previa = await buscarPreviaSerieAgenda(editing.id, "editar");
+          const confirmed = await confirmar({ titulo: "Alterar série?", descricao: `${previa.afetados} ocorrências futuras serão alteradas; ${previa.preservados} serão preservadas.`, textoConfirmar: "Alterar série" });
+          if (!confirmed) return { ok: false, ignored: true };
+        }
+        await atualizarCompromissoAgenda(editing.id, scope, form, editing.versao, previa);
+      } else await criarCompromissoAgenda(form);
       toast.sucesso(editing?.id ? "Compromisso atualizado" : "Compromisso criado", "A agenda já está atualizada.");
       setFormOpen(false);
       setEditing(null);
@@ -189,7 +196,16 @@ export function useAgendaPage() {
     if (!beginMutation(`status-${event.id}`)) return;
     setActionError(null);
     try {
-      await atualizarStatusAgenda(event.id, nextStatus);
+      let motivo = null;
+      if (nextStatus === "agendado" && ["concluido", "falta", "cancelado"].includes(event.status)) {
+        motivo = window.prompt("Informe o motivo da correção:");
+        if (!motivo?.trim()) return;
+      }
+      if (nextStatus === "confirmado") {
+        const confirmed = await confirmar({ titulo: "Registrar confirmação?", descricao: "Confirme que o aluno respondeu e confirmou presença neste horário.", textoConfirmar: "Registrar confirmação" });
+        if (!confirmed) return;
+      }
+      await atualizarStatusAgenda(event.id, nextStatus, event.versao, motivo, nextStatus === "confirmado" ? "resposta do aluno registrada pelo profissional" : null);
       setDetails(null);
       toast.sucesso("Status atualizado", "O atendimento foi atualizado.");
       await load();
@@ -205,10 +221,11 @@ export function useAgendaPage() {
     if (!beginMutation(`confirm-cancel-${event.id}`)) return;
     setActionError(null);
     try {
+      const previa = scope === "serie" ? await buscarPreviaSerieAgenda(event.id, "cancelar") : null;
       const confirmed = await confirmar({
         titulo: scope === "serie" ? "Cancelar toda a série?" : "Cancelar este compromisso?",
         descricao: scope === "serie"
-          ? "Todas as ocorrências da série serão canceladas."
+          ? `${previa.afetados} ocorrências futuras serão canceladas; ${previa.preservados} serão preservadas.`
           : event.serieId
             ? "Somente esta ocorrência será cancelada. As demais datas da série serão preservadas."
             : "O horário ficará disponível novamente.",
@@ -217,8 +234,7 @@ export function useAgendaPage() {
       });
       if (!confirmed) return;
       setMutation(`cancel-${event.id}`);
-      await cancelarCompromissoAgenda(event.id, scope);
-      setEvents((current) => applyAgendaCancellation(current, event, scope));
+      await cancelarCompromissoAgenda(event.id, scope, event.versao, previa);
       setDetails(null);
       toast.sucesso("Compromisso cancelado", scope === "serie" ? "A série foi cancelada." : "A ocorrência foi cancelada.");
       window.dispatchEvent(new Event(DASHBOARD_AGENDA_UPDATED_EVENT));
