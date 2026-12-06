@@ -219,4 +219,179 @@ $$;
 revoke all on function public.agenda_reagendar_ocorrencia(uuid, timestamptz, uuid, timestamptz, timestamptz, text) from public, anon;
 grant execute on function public.agenda_reagendar_ocorrencia(uuid, timestamptz, uuid, timestamptz, timestamptz, text) to authenticated;
 
+-- Private replay ledger allows metadata-only edits to be idempotent without
+-- inventing a rescheduling event. Cascading deletion preserves account cleanup.
+create table private.agenda_edicao_requests (
+  profissional_id uuid not null,
+  compromisso_id uuid not null,
+  request_id uuid not null,
+  payload jsonb not null,
+  primary key (profissional_id, compromisso_id, request_id),
+  foreign key (compromisso_id, profissional_id)
+    references public.agenda_compromissos(id, profissional_id) on delete cascade
+);
+revoke all on private.agenda_edicao_requests from public, anon, authenticated;
+
+create or replace function public.agenda_editar_ocorrencia(
+  p_compromisso_id uuid, p_versao timestamptz, p_request_id uuid,
+  p_titulo text, p_tipo text, p_inicio timestamptz, p_fim timestamptz,
+  p_observacoes text, p_aluno_ids uuid[], p_motivo text default null
+) returns public.agenda_compromissos
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_actor uuid := auth.uid();
+  v_old public.agenda_compromissos%rowtype;
+  v_new public.agenda_compromissos%rowtype;
+  v_ids uuid[];
+  v_payload jsonb;
+  v_previous jsonb;
+begin
+  if v_actor is null then raise exception using errcode = '28000', message = 'AUTH_REQUIRED'; end if;
+  if p_compromisso_id is null or p_versao is null or p_request_id is null
+    or char_length(btrim(coalesce(p_titulo, ''))) not between 1 and 160
+    or p_tipo is null or p_tipo not in ('atendimento', 'pessoal', 'bloqueio', 'outro')
+    or p_inicio is null or p_fim is null or p_fim <= p_inicio or p_fim > p_inicio + interval '24 hours'
+    or char_length(coalesce(p_observacoes, '')) > 2000 then
+    raise exception using errcode = '22023', message = 'AGENDA_INVALID_REQUEST';
+  end if;
+  select coalesce(array_agg(distinct aluno_id order by aluno_id), '{}'::uuid[]) into v_ids
+    from unnest(coalesce(p_aluno_ids, '{}'::uuid[])) as aluno_id where aluno_id is not null;
+  if p_tipo = 'atendimento' and cardinality(v_ids) = 0 then
+    raise exception using errcode = '22023', message = 'AGENDA_STUDENT_REQUIRED';
+  end if;
+  select * into v_old from public.agenda_compromissos
+    where id = p_compromisso_id and profissional_id = v_actor for update;
+  if not found then raise exception using errcode = 'P0002', message = 'AGENDA_COMMITMENT_NOT_FOUND'; end if;
+  v_payload := jsonb_build_object('versao', p_versao, 'titulo', btrim(p_titulo), 'tipo', p_tipo,
+    'inicio', p_inicio, 'fim', p_fim, 'observacoes', coalesce(p_observacoes, ''),
+    'alunos', to_jsonb(v_ids), 'motivo', nullif(btrim(p_motivo), ''));
+  select payload into v_previous from private.agenda_edicao_requests
+    where profissional_id = v_actor and compromisso_id = p_compromisso_id and request_id = p_request_id;
+  if found then
+    if v_previous is distinct from v_payload then raise exception using errcode = '22023', message = 'AGENDA_REQUEST_ID_REUSED'; end if;
+    return v_old;
+  end if;
+  if v_old.updated_at is distinct from p_versao then raise exception using errcode = '40001', message = 'AGENDA_STALE_VERSION'; end if;
+  if v_old.status not in ('agendado', 'confirmado') then raise exception using errcode = '22023', message = 'AGENDA_FINAL_STATE'; end if;
+  if (select count(*) from public.alunos a where a.id = any(v_ids) and a.user_id = v_actor) <> cardinality(v_ids) then
+    raise exception using errcode = '42501', message = 'AGENDA_STUDENT_OWNER_MISMATCH';
+  end if;
+  if v_old.inicio is distinct from p_inicio or v_old.fim is distinct from p_fim then
+    perform public.agenda_reagendar_ocorrencia(p_compromisso_id, p_versao, p_request_id, p_inicio, p_fim, p_motivo);
+  end if;
+  update public.agenda_compromissos set titulo = btrim(p_titulo), tipo = p_tipo,
+    observacoes = coalesce(p_observacoes, ''), is_exception = (serie_id is not null)
+    where id = p_compromisso_id and profissional_id = v_actor returning * into v_new;
+  delete from public.agenda_participantes where compromisso_id = p_compromisso_id and profissional_id = v_actor;
+  insert into public.agenda_participantes (compromisso_id, aluno_id, profissional_id)
+    select p_compromisso_id, aluno_id, v_actor from unnest(v_ids) as aluno_id;
+  if v_old.serie_id is not null then
+    insert into public.agenda_excecoes (serie_id, compromisso_id, profissional_id, ocorrencia_original, acao)
+      values (v_old.serie_id, v_old.id, v_actor, v_old.ocorrencia_original, 'modificada')
+      on conflict (serie_id, ocorrencia_original) do update set compromisso_id = excluded.compromisso_id, acao = excluded.acao;
+  end if;
+  insert into private.agenda_edicao_requests (profissional_id, compromisso_id, request_id, payload)
+    values (v_actor, p_compromisso_id, p_request_id, v_payload);
+  return v_new;
+end;
+$$;
+revoke all on function public.agenda_editar_ocorrencia(uuid, timestamptz, uuid, text, text, timestamptz, timestamptz, text, uuid[], text) from public, anon;
+grant execute on function public.agenda_editar_ocorrencia(uuid, timestamptz, uuid, text, text, timestamptz, timestamptz, text, uuid[], text) to authenticated;
+
+-- Preview is a value to compare, never authority to mutate. Execution must
+-- lock the owning series and its rows before recomputing this exact snapshot.
+create or replace function public.agenda_previa_serie(p_compromisso_id uuid, p_operacao text)
+returns jsonb language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_actor uuid := auth.uid();
+  v_anchor public.agenda_compromissos%rowtype;
+  v_result jsonb;
+begin
+  if v_actor is null then raise exception using errcode = '28000', message = 'AUTH_REQUIRED'; end if;
+  if p_operacao is null or p_operacao not in ('editar', 'cancelar') then
+    raise exception using errcode = '22023', message = 'AGENDA_INVALID_SCOPE';
+  end if;
+  select * into v_anchor from public.agenda_compromissos
+    where id = p_compromisso_id and profissional_id = v_actor;
+  if not found or v_anchor.serie_id is null then
+    raise exception using errcode = 'P0002', message = 'AGENDA_SERIES_NOT_FOUND';
+  end if;
+  with candidates as (
+    select c.id, c.updated_at,
+      (c.inicio > statement_timestamp() and c.status in ('agendado', 'confirmado')
+        and not c.is_exception and (p_operacao = 'cancelar' or c.ocorrencia_original >= v_anchor.ocorrencia_original)) as elegivel
+    from public.agenda_compromissos c
+    where c.serie_id = v_anchor.serie_id and c.profissional_id = v_actor
+  )
+  select jsonb_build_object('serie_id', v_anchor.serie_id, 'ancora', p_compromisso_id,
+    'operacao', p_operacao,
+    'itens', coalesce(jsonb_agg(jsonb_build_object('id', id, 'versao', updated_at) order by id)
+      filter (where elegivel), '[]'::jsonb),
+    'afetados', count(*) filter (where elegivel),
+    'preservados', count(*) filter (where not elegivel)) into v_result from candidates;
+  return v_result;
+end;
+$$;
+revoke all on function public.agenda_previa_serie(uuid, text) from public, anon;
+grant execute on function public.agenda_previa_serie(uuid, text) to authenticated;
+
+create table private.agenda_serie_requests (
+  profissional_id uuid not null,
+  serie_id uuid not null references public.agenda_series(id) on delete cascade,
+  request_id uuid not null,
+  payload jsonb not null,
+  resultado jsonb not null,
+  primary key (profissional_id, serie_id, request_id)
+);
+revoke all on private.agenda_serie_requests from public, anon, authenticated;
+
+create or replace function public.agenda_cancelar_serie_protegida(
+  p_compromisso_id uuid, p_previa jsonb, p_request_id uuid
+) returns jsonb language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_actor uuid := auth.uid();
+  v_serie uuid;
+  v_previa jsonb;
+  v_registro private.agenda_serie_requests%rowtype;
+  v_item jsonb;
+  v_result jsonb;
+begin
+  if v_actor is null then raise exception using errcode = '28000', message = 'AUTH_REQUIRED'; end if;
+  if p_compromisso_id is null or p_previa is null or p_request_id is null then
+    raise exception using errcode = '22023', message = 'AGENDA_INVALID_REQUEST';
+  end if;
+  select serie_id into v_serie from public.agenda_compromissos
+    where id = p_compromisso_id and profissional_id = v_actor;
+  if not found or v_serie is null then raise exception using errcode = 'P0002', message = 'AGENDA_SERIES_NOT_FOUND'; end if;
+  -- Parent row lock also serializes new child references through the FK.
+  perform 1 from public.agenda_series where id = v_serie and profissional_id = v_actor for update;
+  if not found then raise exception using errcode = 'P0002', message = 'AGENDA_SERIES_NOT_FOUND'; end if;
+  select * into v_registro from private.agenda_serie_requests
+    where profissional_id = v_actor and serie_id = v_serie and request_id = p_request_id;
+  if found then
+    if v_registro.payload is distinct from p_previa then raise exception using errcode = '22023', message = 'AGENDA_REQUEST_ID_REUSED'; end if;
+    return v_registro.resultado;
+  end if;
+  perform 1 from public.agenda_compromissos where serie_id = v_serie and profissional_id = v_actor order by id for update;
+  v_previa := public.agenda_previa_serie(p_compromisso_id, 'cancelar');
+  if v_previa is distinct from p_previa then
+    raise exception using errcode = '40001', message = 'AGENDA_STALE_PREVIEW';
+  end if;
+  for v_item in select value from jsonb_array_elements(v_previa->'itens') loop
+    perform public.agenda_transicionar_status((v_item->>'id')::uuid, 'cancelado',
+      (v_item->>'versao')::timestamptz, p_request_id, null, null);
+  end loop;
+  v_result := jsonb_build_object('serie_id', v_serie, 'cancelados', (v_previa->>'afetados')::integer,
+    'preservados', (v_previa->>'preservados')::integer);
+  insert into private.agenda_serie_requests (profissional_id, serie_id, request_id, payload, resultado)
+    values (v_actor, v_serie, p_request_id, p_previa, v_result);
+  return v_result;
+end;
+$$;
+revoke all on function public.agenda_cancelar_serie_protegida(uuid, jsonb, uuid) from public, anon;
+grant execute on function public.agenda_cancelar_serie_protegida(uuid, jsonb, uuid) to authenticated;
+
 commit;

@@ -42,4 +42,59 @@ begin
    raise exception 'expected ownership rejection';
  exception when no_data_found then null; end;
 end $$;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+insert into public.agenda_compromissos (id,profissional_id,titulo,tipo,inicio,fim)
+values ('aaaaaaaa-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111111','Original','pessoal',now()+interval '5 hour',now()+interval '6 hours');
+do $$
+declare v public.agenda_compromissos%rowtype; r public.agenda_compromissos%rowtype; s public.agenda_compromissos%rowtype;
+begin
+ select * into v from public.agenda_compromissos where id='aaaaaaaa-1111-4111-8111-111111111111';
+ r := public.agenda_transicionar_status(v.id,'confirmado',v.updated_at,'11111111-aaaa-4aaa-8aaa-aaaaaaaaaaaa',null,'resposta');
+ s := public.agenda_editar_ocorrencia(v.id,r.updated_at,'22222222-aaaa-4aaa-8aaa-aaaaaaaaaaaa','Editado','pessoal',r.inicio,r.fim,'nota',array[]::uuid[],null);
+ if s.status <> 'confirmado' or s.confirmacao_origem <> 'resposta' then raise exception 'metadata edit invalidated confirmation'; end if;
+ if exists (select 1 from public.agenda_eventos where compromisso_id=v.id and tipo='reagendamento') then raise exception 'spurious reschedule'; end if;
+ perform public.agenda_editar_ocorrencia(v.id,r.updated_at,'22222222-aaaa-4aaa-8aaa-aaaaaaaaaaaa','Editado','pessoal',r.inicio,r.fim,'nota',array[]::uuid[],null);
+ begin
+   perform public.agenda_editar_ocorrencia(v.id,r.updated_at,'22222222-aaaa-4aaa-8aaa-aaaaaaaaaaaa','Alterado','pessoal',r.inicio,r.fim,'nota',array[]::uuid[],null);
+   raise exception 'expected edit replay rejection';
+ exception when sqlstate '22023' then if sqlerrm <> 'AGENDA_REQUEST_ID_REUSED' then raise; end if; end;
+ r := public.agenda_editar_ocorrencia(v.id,s.updated_at,'33333333-aaaa-4aaa-8aaa-aaaaaaaaaaaa','Editado','pessoal',s.inicio+interval '1 day',s.fim+interval '1 day','nota',array[]::uuid[],null);
+ if r.status <> 'agendado' or not exists (select 1 from public.agenda_eventos where compromisso_id=v.id and tipo='reagendamento') then raise exception 'edit did not record reschedule'; end if;
+ s := public.agenda_transicionar_status(v.id,'cancelado',r.updated_at,'44444444-aaaa-4aaa-8aaa-aaaaaaaaaaaa',null,null);
+ begin
+   perform public.agenda_editar_ocorrencia(v.id,s.updated_at,'55555555-aaaa-4aaa-8aaa-aaaaaaaaaaaa','Editado','pessoal',s.inicio,s.fim,'nota',array[]::uuid[],null);
+   raise exception 'expected final-state rejection';
+ exception when sqlstate '22023' then if sqlerrm <> 'AGENDA_FINAL_STATE' then raise; end if; end;
+end $$;
+insert into public.agenda_series (id, profissional_id, titulo, tipo, frequencia, primeiro_inicio, duracao_minutos, limite_ocorrencias, client_request_id)
+values ('aaaaaaaa-2222-4222-8222-222222222222','11111111-1111-4111-8111-111111111111','Serie sintetica','pessoal','semanal',now()+interval '10 days',60,4,'88888888-2222-4222-8222-222222222222');
+insert into public.agenda_compromissos (id, profissional_id, serie_id, ocorrencia_original, titulo, tipo, inicio, fim, status, is_exception) values
+('aaaaaaaa-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111','aaaaaaaa-2222-4222-8222-222222222222',now()+interval '10 days','Futura','pessoal',now()+interval '10 days',now()+interval '10 days 1 hour','agendado',false),
+('aaaaaaaa-4444-4444-8444-444444444444','11111111-1111-4111-8111-111111111111','aaaaaaaa-2222-4222-8222-222222222222',now()+interval '11 days','Excecao','pessoal',now()+interval '11 days',now()+interval '11 days 1 hour','agendado',true),
+('aaaaaaaa-5555-4555-8555-555555555555','11111111-1111-4111-8111-111111111111','aaaaaaaa-2222-4222-8222-222222222222',now()-interval '2 days','Passado','pessoal',now()-interval '2 days',now()-interval '1 day 23 hours','concluido',false);
+do $$
+declare p jsonb; result jsonb;
+begin
+ p := public.agenda_previa_serie('aaaaaaaa-3333-4333-8333-333333333333','cancelar');
+ if (p->>'afetados')::integer <> 1 or (p->>'preservados')::integer <> 2
+    or p->'itens'->0->>'id' <> 'aaaaaaaa-3333-4333-8333-333333333333' then
+   raise exception 'series preview did not preserve exception and past: %', p;
+ end if;
+ update public.agenda_compromissos set titulo = 'Alterada depois da previa' where id='aaaaaaaa-3333-4333-8333-333333333333';
+ begin
+   perform public.agenda_cancelar_serie_protegida('aaaaaaaa-3333-4333-8333-333333333333',p,'99999999-2222-4222-8222-222222222222');
+   raise exception 'expected stale preview rejection';
+ exception when serialization_failure then if sqlerrm <> 'AGENDA_STALE_PREVIEW' then raise; end if; end;
+ p := public.agenda_previa_serie('aaaaaaaa-3333-4333-8333-333333333333','cancelar');
+ result := public.agenda_cancelar_serie_protegida('aaaaaaaa-3333-4333-8333-333333333333',p,'99999999-2222-4222-8222-222222222222');
+ if (result->>'cancelados')::integer <> 1 then raise exception 'wrong cancelled count'; end if;
+ if (select status from public.agenda_compromissos where id='aaaaaaaa-3333-4333-8333-333333333333') <> 'cancelado'
+   or (select status from public.agenda_compromissos where id='aaaaaaaa-4444-4444-8444-444444444444') <> 'agendado'
+   or (select status from public.agenda_compromissos where id='aaaaaaaa-5555-4555-8555-555555555555') <> 'concluido' then
+   raise exception 'series cancellation overwrote protected occurrence';
+ end if;
+ if public.agenda_cancelar_serie_protegida('aaaaaaaa-3333-4333-8333-333333333333',p,'99999999-2222-4222-8222-222222222222') is distinct from result then
+   raise exception 'series cancellation replay differs';
+ end if;
+end $$;
 rollback;
