@@ -1,0 +1,25 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "loaded": true
+    },
+    {
+      "path": "/login",
+      "loaded": true
+    },
+    {
+      "path": "/sobre",
+      "loaded": true
+    },
+    {
+      "path": "/politica-privacidade",
+      "loaded": true
+    },
+    {
+      "path": "/termos-de-uso",
+      "loaded": true
+    }
+  ],
+  "browserErrors": 0
+}
