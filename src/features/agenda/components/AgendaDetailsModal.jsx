@@ -12,7 +12,7 @@ export function AgendaDetailsModal({ event, busy, error, onCancel, onChangeStatu
   const active = ["agendado", "confirmado"].includes(event.status);
   const pending = active && Date.parse(event.fim) <= openedAt;
   if (correcting) {
-    return <AccessibleModal key="correcao" isOpen title="Corrigir classificação" description="A correção volta o compromisso para Agendado e registra o motivo no histórico." onClose={busy ? undefined : () => setCorrecting(false)} closeOnEscape={!busy} closeOnOverlayClick={!busy} size="md" contentClassName="agenda-form-modal">
+    return <AccessibleModal key="correcao" isOpen title="Corrigir classificação" description="A correção volta o compromisso para Agendado e registra o motivo no histórico." onClose={busy ? undefined : () => setCorrecting(false)} closeOnEscape={!busy} closeOnOverlayClick={!busy} size="md" className="agenda-form-overlay" contentClassName="agenda-form-modal">
       <form className="weekly-share" onSubmit={submit => { submit.preventDefault(); if (!busy && reason.trim()) onChangeStatus(event, "agendado", reason.trim()); }}>
         <label htmlFor="agenda-correction-reason">Motivo da correção</label>
         <textarea id="agenda-correction-reason" rows="4" required maxLength={500} value={reason} onChange={input => setReason(input.target.value)} disabled={busy} />

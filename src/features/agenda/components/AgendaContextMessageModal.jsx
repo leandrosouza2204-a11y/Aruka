@@ -28,7 +28,7 @@ export function AgendaContextMessageModal({ context, students, onClose }) {
     try { await navigator.clipboard.writeText(message); setFeedback('Mensagem copiada.'); }
     catch { setFeedback('Não foi possível copiar. Selecione o texto para copiar.'); }
   }
-  return <AccessibleModal isOpen onClose={onClose} title="Preparar mensagem" description="Revise o texto e escolha um aluno por vez. A abertura do WhatsApp não confirma envio ou presença." size="md" contentClassName="agenda-form-modal">
+  return <AccessibleModal isOpen onClose={onClose} title="Preparar mensagem" description="Revise o texto e escolha um aluno por vez. A abertura do WhatsApp não confirma envio ou presença." size="md" className="agenda-form-overlay" contentClassName="agenda-form-modal">
     {!participants.length ? <p>Este compromisso não possui alunos vinculados.</p> : <div className="weekly-share">
       {context.occurrences && <>
         <label htmlFor="agenda-message-occurrence">Ocorrência alterada</label>

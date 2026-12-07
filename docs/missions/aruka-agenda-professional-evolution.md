@@ -79,15 +79,15 @@ Plano de migração futuro: inventariar estado real e dados legados com consulta
 |---|---|---|
 | G0 | Inventário e lacunas sustentados por código/migrations; limites de verificação declarados | Concluído por inspeção local |
 | G1 | Contrato e refinamentos aprovados | Concluído |
-| G2 | Estados, correções e pendências transacionais e isolados testados | Pendente |
-| G3 | Remarcação atômica, histórico sucessivo, série e concorrência sem duplicidade | Pendente |
-| G4 | Mensagens editáveis, telefone e abertura manual sem inferir envio | Pendente |
-| G5 | Histórico e indicadores conforme fórmulas, filtros e dados ausentes | Pendente |
-| G6 | Integração responsiva Light/Dark preservando Global Premium | Pendente |
-| G7 | QA sintético funcional, fuso, RLS, conflitos e regressões relevantes | Pendente |
-| G8 | Release candidate e autorização explícita | Pendente |
-| G9 | Publicação autorizada e validação física | Pendente |
-| G10 | Evidências, encerramento e cleanup preservando worktrees independentes | Pendente |
+| G2 | Estados, correções e pendências transacionais e isolados testados | Aprovado no QA local |
+| G3 | Remarcação atômica, histórico sucessivo, série e concorrência sem duplicidade | Aprovado no QA local |
+| G4 | Mensagens editáveis, telefone e abertura manual sem inferir envio | Aprovado no QA local |
+| G5 | Histórico e indicadores conforme fórmulas, filtros e dados ausentes | Aprovado no QA local |
+| G6 | Integração responsiva Light/Dark preservando Global Premium | Aprovado no QA local |
+| G7 | QA sintético funcional, fuso, RLS, conflitos e regressões relevantes | Aprovado no QA local |
+| G8 | Release candidate preparado em checkpoint local | Concluído. Autorização de publicação pendente |
+| G9 | Publicação autorizada e validação física | Não autorizado |
+| G10 | Evidências, encerramento e cleanup preservando worktrees independentes | Não autorizado |
 
 ## Decisões para aprovação
 
@@ -108,8 +108,20 @@ As decisões acima registram a proposta original. Os refinamentos aprovados e o 
 | Anterior | Anterior | Fluxos da baseline G0. |
 | Anterior | Revisado | O banco mantém leitura e criação. O frontend anterior pode omitir `confirmado` em listas de próximos atendimentos. Edição, status e cancelamento legados são recusados. O PWA precisa atualizar para recuperar essas ações. |
 | Revisado | Anterior | Leitura e criação mantêm o contrato. Ações protegidas e histórico sinalizam indisponibilidade enquanto os novos RPCs estiverem ausentes. |
-| Revisado | Revisado | Operações protegidas, trilha e histórico individual. O aceite depende do smoke integrado na instância isolada. |
+| Revisado | Revisado | Operações protegidas, trilha e histórico individual aprovados no smoke da instância isolada. |
+
+Na qualificação local, a liberação de leitura e criação e a recusa das mutações legadas foram verificadas no banco revisado. A ausência de RPCs novos foi simulada com `PGRST202` no gateway do Chrome. A falha do cancelamento preservou o status e encerrou a ação antes da comunicação. O teste passou sem escrita alternativa. O histórico exibiu a falha, manteve os indicadores ocultos e permitiu recuperar com nova consulta. A combinação frontend anterior e banco anterior permanece documentada na auditoria G0.
+
+O ensaio de atualização do PWA em Chrome carregou o bundle anterior (`b952f8a`) sob seu service worker, aceitou a confirmação nativa de atualização e conferiu o novo bundle sob controle do service worker. A sessão permaneceu autenticada com um único login por senha e abriu o deep link de um atendimento sintético. A validação em aplicativo instalado no aparelho integra G9.
 
 Para G9, reservar uma janela coordenada e verificar antecipadamente que o deploy automático tem condições de terminar dentro dela. Durante a janela, comunicar a suspensão temporária de alterações na Agenda e orientar usuários do PWA a fechar e reabrir o aplicativo após a atualização. Aplicar a migration autorizada, confirmar exposição e grants dos novos RPCs e somente então liberar a integração do frontend na main. Verificar a criação, edição, confirmação, cancelamento, reagendamento, histórico e o acesso independente de dois profissionais no ambiente aprovado. Conferir a atualização de um cliente PWA já instalado e de uma sessão que permaneceu aberta.
 
 Interromper a liberação se a migration falhar, se uma operação revogada continuar acessível, se houver perda de histórico ou se clientes atualizados não conseguirem usar a Agenda. Preservar a trilha e os estados novos durante a recuperação. Tratar a correção do banco como uma migration aditiva e retomar com um frontend compatível. A volta do frontend anterior isoladamente mantém as incompatibilidades descritas na matriz.
+
+### Validação física após autorização
+
+- Antes da janela, verificar a versão do schema no destino autorizado e a capacidade de recuperação a partir do backup previsto no procedimento de publicação.
+- Após a migration, verificar a disponibilidade das novas assinaturas, a recusa das mutações legadas e o isolamento entre dois profissionais de teste. Liberar o frontend depois dessas verificações.
+- No desktop e no celular, testar calendário, detalhes, confirmação, edição, cancelamento e histórico em Light e Dark. No celular, verificar volta à tela anterior, áreas seguras, teclado e rolagem dos modais.
+- Em cliente PWA previamente instalado e com sessão ativa, aceitar a atualização, reabrir o aplicativo, verificar a sessão e abrir um deep link da Agenda. Repetir em uma aba que tenha permanecido aberta durante a atualização.
+- Preparar uma mensagem sintética, verificar o contexto e o destinatário e encerrar o teste antes do envio.

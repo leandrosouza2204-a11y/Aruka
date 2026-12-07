@@ -130,11 +130,11 @@ function localToken(role) {
   return `${body}.${createHmac("sha256", secret).update(body).digest("base64url")}`;
 }
 
-async function browser(owner, appointmentId) {
+async function browser(owner, appointmentId, scenarios = {}) {
   const { verifyAgendaInBrowser } = await import("./browser-smoke.mjs");
   await verifyAgendaInBrowser({
     credentials: owner.credentials, studentId: owner.student, appointmentId,
-    anonToken: localToken("anon"), authPort, restPort,
+    anonToken: localToken("anon"), authPort, restPort, ...scenarios,
   });
 }
 
@@ -144,17 +144,145 @@ async function deleteSyntheticOwner(owner) {
   assert.equal(sql(`select count(*) from public.agenda_eventos where profissional_id='${owner.id}'`), "0");
 }
 
-if (process.argv.includes("--browser-only")) {
+async function verifyCompetingStatusAndSeries() {
   const owner = await professional();
-  const start = Date.now() + 9 * 86400000;
-  const { compromisso_id: id } = ok(await rpc("agenda_criar_compromisso", {
-    p_titulo: "Atendimento QA do navegador", p_tipo: "atendimento",
-    p_inicio: new Date(start).toISOString(), p_fim: new Date(start + 3600000).toISOString(), p_aluno_ids: [owner.student],
-  }, owner), "create browser fixture");
+  const start = Date.now() + 3 * 86400000;
+  const timing = {
+    p_inicio: new Date(start).toISOString(),
+    p_fim: new Date(start + 3600000).toISOString(),
+  };
+  const creation = { ...timing, p_titulo: "Concorrência QA", p_tipo: "atendimento", p_aluno_ids: [owner.student] };
   try {
-    await browser(owner, id);
+    const { compromisso_id: id } = ok(await rpc("agenda_criar_compromisso", creation, owner), "create competing status fixture");
+    const [appointment] = ok(await select(`/agenda_compromissos?id=eq.${id}`, owner), "read status fixture");
+    const responses = await Promise.all(["confirmado", "cancelado"].map(status =>
+      rpc("agenda_transicionar_status", {
+        p_compromisso_id: id, p_versao: appointment.updated_at, p_novo_status: status, p_request_id: randomUUID(),
+        p_origem_confirmacao: status === "confirmado" ? "QA" : null,
+      }, owner)));
+    assert.equal(responses.filter(response => response.ok).length, 1);
+    assert.equal(responses.find(response => !response.ok).status, 409);
+    const statusHistory = ok(await select(`/agenda_eventos?compromisso_id=eq.${id}`, owner), "status race history");
+    assert.equal(statusHistory.length, 1);
+    assert.equal(statusHistory[0].status_novo, responses.find(response => response.ok).data.status);
+
+    const seriesTime = {
+      p_inicio: new Date(start + 86400000).toISOString(),
+      p_fim: new Date(start + 90000000).toISOString(),
+    };
+    const { compromisso_ids: [anchor, sibling] } = ok(await rpc("agenda_criar_compromisso", {
+      ...creation, ...seriesTime, p_recorrencia: { frequencia: "semanal", intervalo: 1, quantidade: 2 },
+    }, owner), "create individual versus series fixture");
+    const [base] = ok(await select(`/agenda_compromissos?id=eq.${anchor}`, owner), "read anchor");
+    const preview = ok(await rpc("agenda_previa_serie", { p_compromisso_id: anchor, p_operacao: "editar" }, owner), "series preview");
+    assert.equal(preview.ancora_versao, base.updated_at);
+    const edit = { ...creation, ...seriesTime, p_compromisso_id: anchor, p_observacoes: "" };
+    const [single, bulk] = await Promise.all([
+      rpc("agenda_editar_ocorrencia", { ...edit, p_titulo: "Edição individual", p_versao: base.updated_at, p_request_id: randomUUID() }, owner),
+      rpc("agenda_editar_serie_protegida", { ...edit, p_titulo: "Edição da série", p_previa: preview, p_request_id: randomUUID() }, owner),
+    ]);
+    assert.equal([single, bulk].filter(response => response.ok).length, 1);
+    assert.equal([single, bulk].find(response => !response.ok).status, 409);
+    const rows = ok(await select(`/agenda_compromissos?id=in.(${anchor},${sibling})`, owner), "inspect competing edits");
+    assert.equal(rows.find(row => row.id === anchor).is_exception, single.ok);
+    assert.equal(rows.find(row => row.id === sibling).titulo, single.ok ? creation.p_titulo : "Edição da série");
+    console.log("PASS: competing status transitions and individual edit versus series edit, with one winner and no partial updates.");
   } finally {
     await deleteSyntheticOwner(owner);
+  }
+}
+
+if (process.argv.includes("--race-only")) {
+  await verifyCompetingStatusAndSeries();
+  process.exit(0);
+}
+
+if (process.argv.includes("--history-only")) {
+  const owner = await professional();
+  try {
+    const now = new Date();
+    const nextMonth = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 5, 1, 3);
+    const previousMonth = new Date(nextMonth - 86400000).toISOString().slice(0, 7);
+    const destinationMonth = new Date(nextMonth).toISOString().slice(0, 7);
+    const readMonth = async (month) => ok(await rpc("agenda_historico_aluno", {
+      p_aluno_id: owner.student, p_mes: `${month}-01`,
+    }, owner), `read student month ${month}`);
+    const { compromisso_id: id } = ok(await rpc("agenda_criar_compromisso", {
+      p_titulo: "Fronteira mensal QA", p_tipo: "atendimento", p_aluno_ids: [owner.student],
+      p_inicio: new Date(nextMonth - 60000).toISOString(), p_fim: new Date(nextMonth).toISOString(),
+    }, owner), "create just before São Paulo month boundary");
+    assert.deepEqual((await readMonth(previousMonth)).aulas.map(row => row.id), [id]);
+    assert.deepEqual((await readMonth(destinationMonth)).aulas, []);
+    let [appointment] = ok(await select(`/agenda_compromissos?id=eq.${id}`, owner), "read monthly fixture");
+    for (const seconds of [0, 3600]) {
+      const start = nextMonth + seconds * 1000;
+      appointment = ok(await rpc("agenda_reagendar_ocorrencia", {
+        p_compromisso_id: id, p_versao: appointment.updated_at, p_request_id: randomUUID(),
+        p_inicio: new Date(start).toISOString(), p_fim: new Date(start + 60000).toISOString(),
+      }, owner), "reschedule across or within the boundary");
+      assert.equal(appointment.id, id);
+    }
+    assert.deepEqual((await readMonth(previousMonth)).aulas, []);
+    assert.deepEqual((await readMonth(destinationMonth)).aulas.map(row => row.id), [id]);
+    const occurrenceMonth = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit",
+    }).format(now).slice(0, 7);
+    const { eventos: events } = await readMonth(occurrenceMonth);
+    assert.equal(events.length, 2);
+    assert.equal(new Set(events.map(event => event.id)).size, 2);
+    assert.ok(events.every(event => event.compromisso_id === id && event.tipo === "reagendamento"));
+    assert.equal(Date.parse(events[0].inicio_novo), Date.parse(events[1].inicio_anterior));
+    console.log("PASS: São Paulo month boundary, stable occurrence ID and two distinct, ordered reschedule events.");
+  } finally {
+    await deleteSyntheticOwner(owner);
+  }
+  process.exit(0);
+}
+
+if (process.argv.includes("--browser-only")) {
+  const owner = await professional();
+  const other = await professional();
+  try {
+    const start = new Date(Date.now() + 9 * 86400000).setUTCHours(15, 0, 0, 0);
+    const secondStudent = randomUUID();
+    sql(`insert into public.alunos(id,user_id,nome,whatsapp,inicio,plano)
+      values ('${secondStudent}', '${owner.id}', 'Segundo aluno QA', '(11) 99999-0000', current_date, 'Plano QA')`);
+    const { compromisso_id: id } = ok(await rpc("agenda_criar_compromisso", {
+      p_titulo: "Atendimento QA do navegador", p_tipo: "atendimento",
+      p_inicio: new Date(start).toISOString(), p_fim: new Date(start + 3600000).toISOString(), p_aluno_ids: [owner.student, secondStudent],
+    }, owner), "create browser fixture");
+    const now = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format();
+    const month = now.slice(0, 7);
+    ok(await rpc("agenda_criar_compromisso", {
+      p_titulo: "Agenda mensal QA", p_tipo: "atendimento", p_aluno_ids: [owner.student],
+      p_inicio: `${month}-01T06:00:00.000Z`, p_fim: `${month}-01T07:00:00.000Z`,
+      p_recorrencia: { frequencia: "diaria", intervalo: 1, quantidade: 23 },
+    }, owner), "create more than one history presentation page");
+    const seriesStart = start + 25 * 86400000;
+    const { compromisso_ids: seriesIds } = ok(await rpc("agenda_criar_compromisso", {
+      p_titulo: "Série QA do navegador", p_tipo: "atendimento", p_aluno_ids: [owner.student],
+      p_inicio: new Date(seriesStart).toISOString(), p_fim: new Date(seriesStart + 3600000).toISOString(),
+      p_recorrencia: { frequencia: "semanal", intervalo: 1, quantidade: 2 },
+    }, owner), "create preview fixture");
+    const { compromisso_id: foreignId } = ok(await rpc("agenda_criar_compromisso", {
+      p_titulo: "Outro profissional QA", p_tipo: "atendimento", p_aluno_ids: [other.student],
+      p_inicio: new Date(start).toISOString(), p_fim: new Date(start + 3600000).toISOString(),
+    }, other), "create cross-owner deep-link fixture");
+    const classificationIds = [];
+    if (process.argv.includes("--access")) {
+      for (const daysAgo of [1, 2]) {
+        const past = new Date(Date.now() - daysAgo * 86400000).setUTCHours(15, 0, 0, 0);
+        const { compromisso_id: classificationId } = ok(await rpc("agenda_criar_compromisso", {
+          p_titulo: "Classificação pendente QA", p_tipo: "pessoal",
+          p_inicio: new Date(past).toISOString(), p_fim: new Date(past + 3600000).toISOString(),
+        }, owner), "create pending classification fixture");
+        classificationIds.push(classificationId);
+      }
+    }
+    await browser(owner, id, { seriesIds, foreignId, secondStudent, classificationIds, missingId: randomUUID(), checkPagination: true, checkPwa: process.argv.includes("--pwa") });
+  } finally {
+    await deleteSyntheticOwner(owner);
+    await deleteSyntheticOwner(other);
   }
   process.exit(0);
 }
@@ -283,3 +411,4 @@ if (process.argv.includes("--browser")) await browser(owner, id);
 await deleteSyntheticOwner(owner);
 assert.equal(sql(`select count(*) from auth.users where id='${other.id}'`), "1");
 console.log("PASS: deleting the synthetic professional through Auth removes only that professional's agenda and history.");
+await deleteSyntheticOwner(other);

@@ -42,6 +42,23 @@ begin
    raise exception 'expected ownership rejection';
  exception when no_data_found then null; end;
 end $$;
+
+-- The state machine permits realization once a session starts, and a no-show
+-- only once the planned session ends. These positive fixtures are synthetic.
+insert into public.agenda_compromissos (id, profissional_id, titulo, tipo, inicio, fim) values
+ ('ff111111-1111-4111-8111-111111111111', '11111111-1111-4111-8111-111111111111', 'Em curso QA', 'pessoal', now() - interval '20 minutes', now() + interval '40 minutes'),
+ ('ff222222-2222-4222-8222-222222222222', '11111111-1111-4111-8111-111111111111', 'Encerrado QA', 'pessoal', now() - interval '8 hours', now() - interval '7 hours');
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+do $$
+declare em_curso public.agenda_compromissos%rowtype; encerrado public.agenda_compromissos%rowtype;
+begin
+ select * into strict em_curso from public.agenda_compromissos where id='ff111111-1111-4111-8111-111111111111';
+ select * into strict encerrado from public.agenda_compromissos where id='ff222222-2222-4222-8222-222222222222';
+ if (public.agenda_transicionar_status(em_curso.id,'concluido',em_curso.updated_at,gen_random_uuid())).status <> 'concluido'
+   or (public.agenda_transicionar_status(encerrado.id,'falta',encerrado.updated_at,gen_random_uuid())).status <> 'falta' then
+   raise exception 'allowed temporal classification did not persist';
+ end if;
+end $$;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
 insert into public.agenda_compromissos (id,profissional_id,titulo,tipo,inicio,fim)
 values ('aaaaaaaa-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111111','Original','pessoal',now()+interval '5 hour',now()+interval '6 hours');

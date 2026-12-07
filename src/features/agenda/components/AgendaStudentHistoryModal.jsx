@@ -44,7 +44,7 @@ export function AgendaStudentHistoryModal({ studentId, onClose }) {
     setEventLimit(PAGE_SIZE);
   }
 
-  return <AccessibleModal isOpen onClose={onClose} title="Histórico de atendimentos" size="lg" contentClassName="agenda-form-modal">
+  return <AccessibleModal isOpen onClose={onClose} title="Histórico de atendimentos" size="lg" className="agenda-form-overlay" contentClassName="agenda-form-modal">
     <div className="weekly-share">
       <nav aria-label="Mês do histórico" className="weekly-share-options">
         <button type="button" className="app-button app-button-secondary" onClick={() => navigate(-1)}>Mês anterior</button>
