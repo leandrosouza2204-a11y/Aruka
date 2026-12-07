@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative } from "node:path";
+import { EXPECTED_LOCAL_PUBLIC_TABLES } from "./supabase-cycle-8-lib.mjs";
 import { CYCLE_9_DECISION, writeJsonReport, writeMarkdownReport } from "./supabase-cycle-9-lib.mjs";
 import { printReportWriteMode, shouldWriteCanonicalReport } from "./lib/report-write-mode.mjs";
 import { EXPECTED_EXECUTABLE_MIGRATIONS } from "./lib/supabase-local-environment.mjs";
@@ -71,7 +72,7 @@ try {
   const localRuntimeValidator = "scripts/supabase-local-validate.ps1";
   const localRuntimeText = readFileSync(join(root, localRuntimeValidator), "utf8");
   for (const [name, value] of [
-    ["ExpectedTables", "39"],
+    ["ExpectedTables", String(EXPECTED_LOCAL_PUBLIC_TABLES)],
     ["ExpectedFunctions", "79"],
     ["ExpectedTriggers", "19"],
     ["ExpectedIndexes", "105"],
