@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AgendaWeeklyShareModal } from "./AgendaWeeklyShareModal";
 import { ChevronLeft, ChevronRight, Plus, RefreshCcw, Share2 } from "lucide-react";
 import Sidebar from "../../../components/Sidebar";
@@ -9,11 +10,21 @@ import { AgendaCalendar } from "./AgendaCalendar";
 import { AgendaDetailsModal } from "./AgendaDetailsModal";
 import { AgendaFormModal } from "./AgendaFormModal";
 import { AgendaContextMessageModal } from "./AgendaContextMessageModal";
+import { AgendaStudentHistoryModal } from "./AgendaStudentHistoryModal";
 import { formatAgendaPeriod } from "../utils/agendaDate";
 
 export default function AgendaPage() {
   const agenda = useAgendaPage();
   const [shareOpen, setShareOpen] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const historyId = params.get("historico");
+  function closeHistory() {
+    setParams(current => {
+      const next = new URLSearchParams(current);
+      next.delete("historico");
+      return next;
+    }, { replace: true });
+  }
   return (
     <div className="app-shell agenda-shell">
       <Sidebar />
@@ -51,6 +62,7 @@ export default function AgendaPage() {
         {agenda.formOpen && <AgendaFormModal busy={agenda.mutation === "save"} editing={agenda.editing} onClose={agenda.closeForm} onRetryStudents={agenda.loadStudents} onSave={agenda.save} students={agenda.students} studentsError={agenda.studentsError} studentsStatus={agenda.studentsStatus} />}
         {agenda.details && <AgendaDetailsModal busy={Boolean(agenda.mutation)} error={agenda.actionError?.message || ""} event={agenda.details} onCancel={agenda.cancel} onChangeStatus={agenda.changeStatus} onClose={agenda.closeDetails} onEdit={agenda.openEdit} onPrepareConfirmation={agenda.prepareConfirmation} onRetryCancel={() => agenda.cancel(agenda.details, agenda.actionError?.scope || "ocorrencia")} />}
         {agenda.communication && <AgendaContextMessageModal context={agenda.communication} students={agenda.allStudents} onClose={agenda.closeCommunication} />}
+        {historyId && <AgendaStudentHistoryModal key={historyId} studentId={historyId} onClose={closeHistory} />}
       </main>
     </div>
   );

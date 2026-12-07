@@ -11,6 +11,22 @@ test('indicadores usam aulas distintas e excluem futuros e cancelados das taxas'
   const result = summarizeAttendanceMonth(rows, changes, '2026-12', now);
   assert.deepEqual([result.previstas, result.realizadas, result.faltas, result.cancelamentos, result.pendentes, result.reagendamentos], [4, 1, 1, 1, 1, 1]);
   assert.equal(result.taxaRealizacao, 100 / 3); assert.equal(result.presencaObservada, 50); assert.equal(result.ocupacao, null);
+  assert.deepEqual([result.frequenciaObservada, result.horasPlanejadas, result.horasRealizadas, result.horasFuturas], [1, 4, 1, 1]);
+});
+
+test('mês usa a fronteira de São Paulo e uma remarcação não vira aula', () => {
+  const boundary = '2026-12-01T03:00:00Z';
+  const rows = [
+    row('novembro', 'concluido', '2026-12-01T02:59:00Z', boundary),
+    row('atual', 'concluido', boundary, '2026-12-01T04:00:00Z'),
+  ];
+  const changes = [
+    { id: 'e1', tipo: 'reagendamento', ocorrido_em: boundary },
+    { id: 'e2', tipo: 'reagendamento', ocorrido_em: '2026-12-02T03:00:00Z' },
+    { id: 'e2', tipo: 'reagendamento', ocorrido_em: '2026-12-02T03:00:00Z' },
+  ];
+  const result = summarizeAttendanceMonth(rows, changes, '2026-12', now);
+  assert.deepEqual([result.previstas, result.reagendamentos, result.horasPlanejadas], [1, 2, 1]);
 });
 test('sem denominador apresenta indisponível e destaca dados futuros inconsistentes', () => {
   const result = summarizeAttendanceMonth([row('future', 'concluido', '2026-12-31T12:00:00Z', '2026-12-31T13:00:00Z')], [], '2026-12', now);

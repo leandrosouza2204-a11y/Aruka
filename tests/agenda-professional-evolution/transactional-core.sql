@@ -1,5 +1,5 @@
-﻿-- Synthetic-only test: invoke with ON_ERROR_STOP against an isolated test DB.
--- Runs as postgres with JWT claims: this does not establish RLS security.
+-- Synthetic-only test: invoke with ON_ERROR_STOP against an isolated test DB.
+-- Administrative transaction tests. Role-scoped assertions are separate below.
 begin;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
 insert into public.agenda_compromissos (id,profissional_id,titulo,tipo,inicio,fim)
@@ -28,7 +28,7 @@ begin
  begin
    perform public.agenda_reagendar_ocorrencia(v.id,r.updated_at,'88888888-8888-4888-8888-888888888888',r.inicio+interval '2 days',r.fim+interval '2 days',null);
    raise exception 'expected stale rejection';
- exception when serialization_failure then if sqlerrm <> 'AGENDA_STALE_VERSION' then raise; end if; end;
+ exception when sqlstate 'PT409' then if sqlerrm <> 'AGENDA_STALE_VERSION' then raise; end if; end;
  r := public.agenda_transicionar_status(v.id,'cancelado',s.updated_at,'99999999-9999-4999-8999-999999999999',null,null);
  begin
    perform public.agenda_transicionar_status(v.id,'agendado',r.updated_at,'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',null,null);
@@ -82,6 +82,15 @@ begin
  if not exists (select 1 from public.agenda_compromissos where id=original.id and status='confirmado' and confirmacao_origem='resposta') then raise exception 'metadata-only series edit invalidated confirmation'; end if;
  select * into original from public.agenda_compromissos where id=original.id;
  p := public.agenda_previa_serie(original.id,'editar');
+ begin
+   perform public.agenda_editar_serie_protegida(original.id,p,'66666666-4444-4444-8444-444444444444','Conflito QA','pessoal',original.inicio+interval '1 day',original.fim+interval '1 day','nota',array[]::uuid[],null);
+   set constraints public.agenda_no_overlap immediate;
+   raise exception 'expected series schedule conflict';
+ exception when exclusion_violation then null; end;
+ if not exists (select 1 from public.agenda_compromissos where id=original.id and inicio=original.inicio and titulo=original.titulo)
+   or exists (select 1 from public.agenda_eventos where client_request_id='66666666-4444-4444-8444-444444444444') then
+   raise exception 'failed series edit left changes or events';
+ end if;
  result := public.agenda_editar_serie_protegida(original.id,p,'77777777-2222-4222-8222-222222222222','Serie alterada','pessoal',original.inicio+interval '2 hours',original.fim+interval '2 hours','nota',array[]::uuid[],null);
  if (result->>'atualizados')::integer <> 1 then raise exception 'wrong series edit count'; end if;
  if not exists (select 1 from public.agenda_compromissos where id=original.id and inicio=original.inicio+interval '2 hours' and not is_exception) then raise exception 'series edit changed identity or exception'; end if;
@@ -102,7 +111,7 @@ begin
  begin
    perform public.agenda_cancelar_serie_protegida('aaaaaaaa-3333-4333-8333-333333333333',p,'99999999-2222-4222-8222-222222222222');
    raise exception 'expected stale preview rejection';
- exception when serialization_failure then if sqlerrm <> 'AGENDA_STALE_PREVIEW' then raise; end if; end;
+ exception when sqlstate 'PT409' then if sqlerrm <> 'AGENDA_STALE_PREVIEW' then raise; end if; end;
  p := public.agenda_previa_serie('aaaaaaaa-3333-4333-8333-333333333333','cancelar');
  result := public.agenda_cancelar_serie_protegida('aaaaaaaa-3333-4333-8333-333333333333',p,'99999999-2222-4222-8222-222222222222');
  if (result->>'cancelados')::integer <> 1 then raise exception 'wrong cancelled count'; end if;
@@ -113,6 +122,71 @@ begin
  end if;
  if public.agenda_cancelar_serie_protegida('aaaaaaaa-3333-4333-8333-333333333333',p,'99999999-2222-4222-8222-222222222222') is distinct from result then
    raise exception 'series cancellation replay differs';
+ end if;
+end $$;
+
+-- Force a history failure after the appointment update and check atomicity.
+create function pg_temp.reject_qa_agenda_history() returns trigger language plpgsql as $$
+begin
+ if new.client_request_id = '99999999-aaaa-4aaa-8aaa-aaaaaaaaaaaa' then
+   raise exception using errcode = '22000', message = 'QA_HISTORY_REJECTED';
+ end if;
+ return new;
+end
+$$;
+create trigger qa_reject_agenda_history before insert on public.agenda_eventos
+  for each row execute function pg_temp.reject_qa_agenda_history();
+
+do $$
+declare v public.agenda_compromissos%rowtype;
+begin
+ select * into v from public.agenda_compromissos where id='aaaaaaaa-4444-4444-8444-444444444444';
+ begin
+   perform public.agenda_reagendar_ocorrencia(v.id,v.updated_at,'99999999-aaaa-4aaa-8aaa-aaaaaaaaaaaa',v.inicio+interval '1 day',v.fim+interval '1 day');
+   raise exception 'expected history failure';
+ exception when data_exception then if sqlerrm <> 'QA_HISTORY_REJECTED' then raise; end if; end;
+ if not exists (select 1 from public.agenda_compromissos where id=v.id and inicio=v.inicio and fim=v.fim and updated_at=v.updated_at) then
+   raise exception 'history failure did not roll back appointment change';
+ end if;
+ if exists (select 1 from public.agenda_eventos where client_request_id='99999999-aaaa-4aaa-8aaa-aaaaaaaaaaaa') then
+   raise exception 'history failure left a partial event';
+ end if;
+end $$;
+rollback;
+
+begin;
+insert into public.agenda_compromissos (id, profissional_id, titulo, tipo, inicio, fim) values
+ ('dddddddd-1111-4111-8111-111111111111', '11111111-1111-4111-8111-111111111111', 'Próprio QA', 'pessoal', now() + interval '8 hours', now() + interval '9 hours'),
+ ('eeeeeeee-2222-4222-8222-222222222222', '55555555-5555-4555-8555-555555555555', 'Outro QA', 'pessoal', now() + interval '8 hours', now() + interval '9 hours');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+do $$
+declare v public.agenda_compromissos%rowtype;
+begin
+ select * into strict v from public.agenda_compromissos where id='dddddddd-1111-4111-8111-111111111111';
+ if exists (select 1 from public.agenda_compromissos where id='eeeeeeee-2222-4222-8222-222222222222') then
+   raise exception 'cross-owner read through authenticated role';
+ end if;
+ begin
+   update public.agenda_compromissos set status='concluido' where id=v.id;
+   raise exception 'authenticated direct write was permitted';
+ exception when insufficient_privilege then null; end;
+ perform public.agenda_transicionar_status(v.id,'cancelado',v.updated_at,gen_random_uuid());
+ if (select count(*) from public.agenda_eventos where compromisso_id=v.id) <> 1 then
+   raise exception 'protected write did not produce component history';
+ end if;
+ if has_table_privilege('public.agenda_eventos','INSERT,UPDATE,DELETE')
+   or has_function_privilege('public.agenda_atualizar_status(uuid,text)','EXECUTE') then
+   raise exception 'authenticated role inherited a bypass privilege';
+ end if;
+end $$;
+reset role;
+set local role anon;
+do $$
+begin
+ if has_table_privilege('public.agenda_compromissos','SELECT')
+   or has_function_privilege('public.agenda_transicionar_status(uuid,text,timestamptz,uuid,text,text)','EXECUTE') then
+   raise exception 'anon role inherited a protected Agenda privilege';
  end if;
 end $$;
 rollback;

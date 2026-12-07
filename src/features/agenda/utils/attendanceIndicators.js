@@ -18,12 +18,20 @@ export function summarizeAttendanceMonth(events, changes, monthKey, now = new Da
   const faltasEncerradas = faltas.filter(item => Date.parse(item.fim) <= instant);
   const reschedules = new Set(changes.filter(item => item.tipo === 'reagendamento' && Date.parse(item.ocorrido_em) >= start && Date.parse(item.ocorrido_em) < end).map(item => item.id));
   const ratio = (n, d) => d ? 100 * n / d : null;
+  const hours = list => list.reduce((sum, item) => sum + Math.max(0, Date.parse(item.fim) - Date.parse(item.inicio)), 0) / 3600000;
+  const inconsistentes = rows.filter(item =>
+    (item.status === 'concluido' && Date.parse(item.inicio) > instant)
+    || (item.status === 'falta' && Date.parse(item.fim) > instant));
   return {
     previstas: previstos.length, realizadas: realizados.length, faltas: faltas.length,
     cancelamentos: cancelados.length, pendentes: pendentes.length, reagendamentos: reschedules.size,
     taxaRealizacao: ratio(realizadosEncerrados.length, encerrados.length),
     presencaObservada: ratio(realizadosEncerrados.length, realizadosEncerrados.length + faltasEncerradas.length),
     ocupacao: null,
-    inconsistenciasTemporais: rows.filter(item => ['concluido', 'falta'].includes(item.status) && Date.parse(item.fim) > instant).length,
+    frequenciaObservada: realizados.length,
+    horasPlanejadas: hours(previstos),
+    horasRealizadas: hours(realizados),
+    horasFuturas: hours(previstos.filter(item => ['agendado', 'confirmado'].includes(item.status) && Date.parse(item.inicio) > instant)),
+    inconsistenciasTemporais: inconsistentes.length,
   };
 }

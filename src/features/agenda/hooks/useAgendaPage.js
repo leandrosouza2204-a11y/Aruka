@@ -175,10 +175,16 @@ export function useAgendaPage() {
         let previa = null;
         if (scope === "serie") {
           previa = await buscarPreviaSerieAgenda(editing.id, "editar");
+          if (previa.ancora_versao !== editing.versao) {
+            return { ok: false, error: { field: "form", message: "Este compromisso foi alterado. Reabra a edição para revisar a versão atual." } };
+          }
           const confirmed = await confirmar({ titulo: "Alterar série?", descricao: `${previa.afetados} ocorrências futuras serão alteradas; ${previa.preservados} serão preservadas.`, textoConfirmar: "Alterar série" });
           if (!confirmed) return { ok: false, ignored: true };
         }
         const updated = await atualizarCompromissoAgenda(editing.id, scope, form, editing.versao, previa);
+        if (scope === "serie" && updated?.comunicacoes?.length) {
+          setCommunication({ kind: "reagendamento", occurrences: updated.comunicacoes });
+        }
         if (scope !== "serie" && form.tipo === "atendimento" && updated?.inicio &&
           (Date.parse(editing.inicio) !== Date.parse(updated.inicio) || Date.parse(editing.fim) !== Date.parse(updated.fim))) {
           const alunos = (form.alunoIds || []).map(id => allStudents.find(student => student.id === id) || editing.alunos.find(student => student.id === id)).filter(Boolean);
@@ -198,15 +204,10 @@ export function useAgendaPage() {
     }
   }
 
-  async function changeStatus(event, nextStatus) {
+  async function changeStatus(event, nextStatus, motivo = null) {
     if (!beginMutation(`status-${event.id}`)) return;
     setActionError(null);
     try {
-      let motivo = null;
-      if (nextStatus === "agendado" && ["concluido", "falta", "cancelado"].includes(event.status)) {
-        motivo = window.prompt("Informe o motivo da correção:");
-        if (!motivo?.trim()) return;
-      }
       if (nextStatus === "confirmado") {
         const confirmed = await confirmar({ titulo: "Registrar confirmação?", descricao: "Confirme que o aluno respondeu e confirmou presença neste horário.", textoConfirmar: "Registrar confirmação" });
         if (!confirmed) return;
@@ -240,7 +241,10 @@ export function useAgendaPage() {
       });
       if (!confirmed) return;
       setMutation(`cancel-${event.id}`);
-      await cancelarCompromissoAgenda(event.id, scope, event.versao, previa);
+      const result = await cancelarCompromissoAgenda(event.id, scope, event.versao, previa);
+      if (scope === "serie" && result?.comunicacoes?.length) {
+        setCommunication({ kind: "cancelamento", occurrences: result.comunicacoes });
+      }
       if (scope === "ocorrencia" && event.tipo === "atendimento" && event.alunos.length) setCommunication({ kind: "cancelamento", event });
       setDetails(null);
       toast.sucesso("Compromisso cancelado", scope === "serie" ? "A série foi cancelada." : "A ocorrência foi cancelada.");

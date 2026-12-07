@@ -72,6 +72,16 @@ export async function buscarPreviaSerieAgenda(id, operacao) {
   return data;
 }
 
+export async function buscarHistoricoAlunoAgenda(alunoId, mes) {
+  const { data, error } = await supabase.rpc("agenda_historico_aluno", {
+    p_aluno_id: alunoId,
+    p_mes: `${mes}-01`,
+  });
+  if (error) throw normalizeAgendaError(error);
+  if (!data) throw new Error("Aluno não disponível para a sua conta.");
+  return data;
+}
+
 export async function atualizarCompromissoAgenda(id, scope, form, version, previa, requestId = crypto.randomUUID()) {
   const args = {
     p_compromisso_id: id,
@@ -152,6 +162,9 @@ export async function buscarPainelAgendaHoje(dateKey, startIso, limit = 3) {
 
 export function normalizeAgendaError(error) {
   const detail = `${error?.message || ""} ${error?.details || ""}`;
+  if (error?.code === "PGRST202") {
+    return Object.assign(new Error("Esta operação está indisponível nesta versão da Agenda. Atualize o aplicativo e tente novamente."), { code: "AGENDA_CLIENT_UPDATE_REQUIRED" });
+  }
   if (error?.code === "23P01" || detail.includes("AGENDA_CONFLICT")) {
     return Object.assign(new Error("Já existe um compromisso nesse horário. Escolha outro intervalo."), { code: "AGENDA_CONFLICT" });
   }

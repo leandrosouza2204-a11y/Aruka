@@ -49,6 +49,8 @@ create table public.agenda_eventos (
   fim_novo timestamptz,
   motivo text,
   client_request_id uuid not null,
+  alunos_ids uuid[] not null default '{}',
+  tipo_compromisso text not null,
   constraint agenda_eventos_compromisso_owner_fkey
     foreign key (compromisso_id, profissional_id)
     references public.agenda_compromissos(id, profissional_id) on delete cascade,
@@ -66,6 +68,72 @@ create policy "Profissionais consultam eventos da propria agenda"
   using (profissional_id = (select auth.uid()));
 revoke all on public.agenda_eventos from public, anon, authenticated;
 grant select on public.agenda_eventos to authenticated;
+
+-- Keep the participants and type as they were when the change was recorded.
+-- The existing writers record events before replacing participant links.
+create function private.agenda_evento_contexto()
+returns trigger language plpgsql security invoker set search_path = ''
+as $$
+begin
+  select c.tipo into strict new.tipo_compromisso
+    from public.agenda_compromissos c
+    where c.id = new.compromisso_id and c.profissional_id = new.profissional_id;
+  select coalesce(array_agg(p.aluno_id order by p.aluno_id), '{}') into new.alunos_ids
+    from public.agenda_participantes p
+    where p.compromisso_id = new.compromisso_id and p.profissional_id = new.profissional_id;
+  return new;
+end;
+$$;
+revoke all on function private.agenda_evento_contexto() from public, anon, authenticated;
+create trigger agenda_evento_contexto before insert on public.agenda_eventos
+  for each row execute function private.agenda_evento_contexto();
+
+create table public.agenda_historico_cobertura (cobertura_desde timestamptz primary key);
+insert into public.agenda_historico_cobertura values (statement_timestamp());
+alter table public.agenda_historico_cobertura enable row level security;
+create policy "Profissionais consultam o inicio da cobertura"
+  on public.agenda_historico_cobertura for select to authenticated using (true);
+revoke all on public.agenda_historico_cobertura from public, anon, authenticated;
+grant select on public.agenda_historico_cobertura to authenticated;
+
+-- One statement snapshot for the complete month avoids REST row limits and
+-- prevents totals from mixing rows read before and after a concurrent edit.
+create function public.agenda_historico_aluno(p_aluno_id uuid, p_mes date)
+returns jsonb language sql stable security invoker set search_path = ''
+as $$
+  with owned as (
+    select a.id, a.user_id
+    from public.alunos a
+    where a.id = p_aluno_id and a.user_id = (select auth.uid())
+  ), limites as (
+    select date_trunc('month', p_mes::timestamp) at time zone 'America/Sao_Paulo' as inicio,
+           (date_trunc('month', p_mes::timestamp) + interval '1 month') at time zone 'America/Sao_Paulo' as fim
+  ), aulas as (
+    select c.id, c.titulo, c.tipo, c.status, c.inicio, c.fim,
+      (select count(*) from public.agenda_participantes membros where membros.compromisso_id = c.id
+        and membros.profissional_id = c.profissional_id) > 1 as coletivo
+    from owned o
+    join public.agenda_participantes p on p.aluno_id = o.id and p.profissional_id = o.user_id
+    join public.agenda_compromissos c on c.id = p.compromisso_id and c.profissional_id = o.user_id
+    cross join limites l
+    where c.tipo = 'atendimento' and c.inicio >= l.inicio and c.inicio < l.fim
+  ), mudancas as (
+    select e.id, e.compromisso_id, e.tipo, e.ocorrido_em, e.status_anterior, e.status_novo,
+      e.inicio_anterior, e.inicio_novo, cardinality(e.alunos_ids) > 1 as coletivo
+    from owned o
+    join public.agenda_eventos e on e.profissional_id = o.user_id and o.id = any(e.alunos_ids)
+    cross join limites l
+    where e.tipo_compromisso = 'atendimento' and e.ocorrido_em >= l.inicio and e.ocorrido_em < l.fim
+  )
+  select case when p_mes is not null and exists (select 1 from owned) then jsonb_build_object(
+    'aulas', coalesce((select jsonb_agg(a order by a.inicio, a.id) from aulas a), '[]'),
+    'eventos', coalesce((select jsonb_agg(m order by m.ocorrido_em, m.id) from mudancas m), '[]'),
+    'agora', statement_timestamp(),
+    'cobertura_desde', (select min(cobertura_desde) from public.agenda_historico_cobertura)
+  ) end
+$$;
+revoke all on function public.agenda_historico_aluno(uuid, date) from public, anon;
+grant execute on function public.agenda_historico_aluno(uuid, date) to authenticated;
 
 -- All protected occurrence mutations acquire the series before the row. The
 -- series lock also conflicts with FK key-share locks for concurrent inserts.
@@ -125,7 +193,7 @@ begin
     return v_old;
   end if;
   if v_old.updated_at is distinct from p_versao then
-    raise exception using errcode = '40001', message = 'AGENDA_STALE_VERSION';
+    raise exception using errcode = 'PT409', message = 'AGENDA_STALE_VERSION';
   end if;
   v_correction := v_old.status in ('concluido', 'falta', 'cancelado');
   if v_correction then
@@ -204,7 +272,7 @@ begin
     return v_old;
   end if;
   if v_old.updated_at is distinct from p_versao then
-    raise exception using errcode = '40001', message = 'AGENDA_STALE_VERSION';
+    raise exception using errcode = 'PT409', message = 'AGENDA_STALE_VERSION';
   end if;
   if v_old.status not in ('agendado', 'confirmado') then
     raise exception using errcode = '22023', message = 'AGENDA_FINAL_STATE';
@@ -293,7 +361,7 @@ begin
     if v_previous is distinct from v_payload then raise exception using errcode = '22023', message = 'AGENDA_REQUEST_ID_REUSED'; end if;
     return v_old;
   end if;
-  if v_old.updated_at is distinct from p_versao then raise exception using errcode = '40001', message = 'AGENDA_STALE_VERSION'; end if;
+  if v_old.updated_at is distinct from p_versao then raise exception using errcode = 'PT409', message = 'AGENDA_STALE_VERSION'; end if;
   if v_old.status not in ('agendado', 'confirmado') then raise exception using errcode = '22023', message = 'AGENDA_FINAL_STATE'; end if;
   if (select count(*) from public.alunos a where a.id = any(v_ids) and a.user_id = v_actor) <> cardinality(v_ids) then
     raise exception using errcode = '42501', message = 'AGENDA_STUDENT_OWNER_MISMATCH';
@@ -368,6 +436,29 @@ create table private.agenda_serie_requests (
 );
 revoke all on private.agenda_serie_requests from public, anon, authenticated;
 
+create function private.agenda_comunicacoes_serie(p_profissional uuid, p_serie uuid, p_request uuid, p_previa jsonb, p_tipo_evento text)
+returns jsonb language sql security invoker set search_path = ''
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', c.id, 'titulo', c.titulo, 'inicio', e.inicio_novo, 'fim', e.fim_novo,
+    'inicioAnterior', e.inicio_anterior, 'fimAnterior', e.fim_anterior, 'alunos', participantes.alunos
+  ) order by e.inicio_novo, c.id), '[]'::jsonb)
+  from jsonb_array_elements(p_previa->'itens') item
+  join public.agenda_compromissos c on c.id = (item->>'id')::uuid
+    and c.serie_id = p_serie and c.profissional_id = p_profissional
+  join public.agenda_eventos e on e.compromisso_id = c.id and e.profissional_id = p_profissional
+    and e.client_request_id = p_request and e.tipo = p_tipo_evento
+  cross join lateral (
+    select jsonb_agg(jsonb_build_object('id', a.id, 'nome', a.nome) order by a.nome, a.id) as alunos
+    from public.agenda_participantes p
+    join public.alunos a on a.id = p.aluno_id and a.user_id = p_profissional
+    where p.compromisso_id = c.id and p.profissional_id = p_profissional
+  ) participantes
+  where c.tipo = 'atendimento' and participantes.alunos is not null
+    and (p_tipo_evento = 'reagendamento' or e.status_novo = 'cancelado')
+$$;
+revoke all on function private.agenda_comunicacoes_serie(uuid, uuid, uuid, jsonb, text) from public, anon, authenticated;
+
 create or replace function public.agenda_cancelar_serie_protegida(
   p_compromisso_id uuid, p_previa jsonb, p_request_id uuid
 ) returns jsonb language plpgsql security definer set search_path = ''
@@ -399,14 +490,15 @@ begin
   perform 1 from public.agenda_compromissos where serie_id = v_serie and profissional_id = v_actor order by id for update;
   v_previa := public.agenda_previa_serie(p_compromisso_id, 'cancelar');
   if v_previa is distinct from p_previa then
-    raise exception using errcode = '40001', message = 'AGENDA_STALE_PREVIEW';
+    raise exception using errcode = 'PT409', message = 'AGENDA_STALE_PREVIEW';
   end if;
   for v_item in select value from jsonb_array_elements(v_previa->'itens') loop
     perform public.agenda_transicionar_status((v_item->>'id')::uuid, 'cancelado',
       (v_item->>'versao')::timestamptz, p_request_id, null, null);
   end loop;
   v_result := jsonb_build_object('serie_id', v_serie, 'cancelados', (v_previa->>'afetados')::integer,
-    'preservados', (v_previa->>'preservados')::integer);
+    'preservados', (v_previa->>'preservados')::integer,
+    'comunicacoes', private.agenda_comunicacoes_serie(v_actor, v_serie, p_request_id, v_previa, 'status'));
   insert into private.agenda_serie_requests (profissional_id, serie_id, request_id, payload, resultado)
     values (v_actor, v_serie, p_request_id, p_previa, v_result);
   return v_result;
@@ -465,7 +557,7 @@ begin
   -- Re-read after locking; the anchor can itself have changed before our locks.
   select * into v_anchor from public.agenda_compromissos where id = p_compromisso_id and profissional_id = v_actor;
   v_previa := public.agenda_previa_serie(p_compromisso_id, 'editar');
-  if v_previa is distinct from p_previa then raise exception using errcode = '40001', message = 'AGENDA_STALE_PREVIEW'; end if;
+  if v_previa is distinct from p_previa then raise exception using errcode = 'PT409', message = 'AGENDA_STALE_PREVIEW'; end if;
   if (v_previa->>'afetados')::integer = 0 then raise exception using errcode = '22023', message = 'AGENDA_NO_ELIGIBLE_OCCURRENCES'; end if;
   v_delta := p_inicio - v_anchor.inicio;
   v_duration := p_fim - p_inicio;
@@ -496,7 +588,8 @@ begin
     duracao_minutos = floor(extract(epoch from v_duration) / 60)::integer
     where id = v_anchor.serie_id and profissional_id = v_actor;
   v_result := jsonb_build_object('serie_id', v_anchor.serie_id, 'atualizados', (v_previa->>'afetados')::integer,
-    'preservados', (v_previa->>'preservados')::integer);
+    'preservados', (v_previa->>'preservados')::integer,
+    'comunicacoes', private.agenda_comunicacoes_serie(v_actor, v_anchor.serie_id, p_request_id, v_previa, 'reagendamento'));
   insert into private.agenda_serie_requests (profissional_id, serie_id, request_id, payload, resultado)
     values (v_actor, v_anchor.serie_id, p_request_id, v_payload, v_result);
   return v_result;
@@ -515,5 +608,21 @@ revoke all on function public.agenda_atualizar_compromisso(uuid, text, text, tex
 revoke all on function public.agenda_atualizar_status(uuid, text) from public, anon, authenticated;
 revoke all on function public.agenda_cancelar_compromisso(uuid, text) from public, anon, authenticated;
 alter function public.agenda_criar_compromisso(text, text, timestamptz, timestamptz, text, uuid[], jsonb, uuid, text) security definer;
+
+-- Auth deletes owned students after this trigger. Removing the account's
+-- agenda first releases the participant FK while preserving the regular
+-- restriction on deleting a student referenced by a retained attendance.
+create function private.agenda_limpar_conta_excluida()
+returns trigger language plpgsql security definer set search_path = ''
+as $$
+begin
+  delete from public.agenda_series where profissional_id = old.id;
+  delete from public.agenda_compromissos where profissional_id = old.id;
+  return old;
+end;
+$$;
+revoke all on function private.agenda_limpar_conta_excluida() from public, anon, authenticated;
+create trigger agenda_limpar_conta_excluida before delete on auth.users
+  for each row execute function private.agenda_limpar_conta_excluida();
 
 commit;

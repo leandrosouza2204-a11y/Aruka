@@ -78,7 +78,7 @@ Plano de migração futuro: inventariar estado real e dados legados com consulta
 | Gate | Aceite resumido | Estado |
 |---|---|---|
 | G0 | Inventário e lacunas sustentados por código/migrations; limites de verificação declarados | Concluído por inspeção local |
-| G1 | Contratos e alternativas documentados para decisão | Proposto; aguardando aprovação |
+| G1 | Contrato e refinamentos aprovados | Concluído |
 | G2 | Estados, correções e pendências transacionais e isolados testados | Pendente |
 | G3 | Remarcação atômica, histórico sucessivo, série e concorrência sem duplicidade | Pendente |
 | G4 | Mensagens editáveis, telefone e abertura manual sem inferir envio | Pendente |
@@ -99,4 +99,17 @@ Plano de migração futuro: inventariar estado real e dados legados com consulta
 6. Rascunhos manuais e seleção de destinatário quando telefone inválido; sem registrar envio automático.
 7. Estratégia de migration, fechamento de bypass por escrita direta e validação de produção futura separada.
 
-Próxima ação: obter aprovação do contrato ou ajustes; após autorização expressa iniciar G2. Não há implementação autorizada nesta execução.
+As decisões acima registram a proposta original. Os refinamentos aprovados e o estado de execução orientam a implementação atual.
+
+## Compatibilidade para qualificação de release
+
+| Frontend | Banco | Comportamento esperado |
+|---|---|---|
+| Anterior | Anterior | Fluxos da baseline G0. |
+| Anterior | Revisado | O banco mantém leitura e criação. O frontend anterior pode omitir `confirmado` em listas de próximos atendimentos. Edição, status e cancelamento legados são recusados. O PWA precisa atualizar para recuperar essas ações. |
+| Revisado | Anterior | Leitura e criação mantêm o contrato. Ações protegidas e histórico sinalizam indisponibilidade enquanto os novos RPCs estiverem ausentes. |
+| Revisado | Revisado | Operações protegidas, trilha e histórico individual. O aceite depende do smoke integrado na instância isolada. |
+
+Para G9, reservar uma janela coordenada e verificar antecipadamente que o deploy automático tem condições de terminar dentro dela. Durante a janela, comunicar a suspensão temporária de alterações na Agenda e orientar usuários do PWA a fechar e reabrir o aplicativo após a atualização. Aplicar a migration autorizada, confirmar exposição e grants dos novos RPCs e somente então liberar a integração do frontend na main. Verificar a criação, edição, confirmação, cancelamento, reagendamento, histórico e o acesso independente de dois profissionais no ambiente aprovado. Conferir a atualização de um cliente PWA já instalado e de uma sessão que permaneceu aberta.
+
+Interromper a liberação se a migration falhar, se uma operação revogada continuar acessível, se houver perda de histórico ou se clientes atualizados não conseguirem usar a Agenda. Preservar a trilha e os estados novos durante a recuperação. Tratar a correção do banco como uma migration aditiva e retomar com um frontend compatível. A volta do frontend anterior isoladamente mantém as incompatibilidades descritas na matriz.
