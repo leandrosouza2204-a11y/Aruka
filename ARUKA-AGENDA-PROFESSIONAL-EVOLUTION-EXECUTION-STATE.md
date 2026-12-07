@@ -1,6 +1,6 @@
 ﻿# Estado de execução — Agenda Professional Evolution
 
-O estado mais recente está em [G9 autorizado e preflight de produção](#g9-autorizado-e-preflight-de-produção).
+O estado mais recente está em [PR #187 e CI de publicação](#pr-187-e-ci-de-publicação).
 
 ## Primeiro checkpoint da missão
 
@@ -116,3 +116,4 @@ O estado mais recente está em [G9 autorizado e preflight de produção](#g9-aut
 - Preview Vercel aprovado. A execução inicial [47806269840](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/47806269840) do check `validation` abortou no `git diff --check` aplicado à diferença completa com a main. A saída apontou uma linha em branco ao fim de `reports/agenda-professional-evolution/auditoria.md`. A correção é editorial e preserva o hash da migration. G9.5 depende do resultado do novo CI para o HEAD corrigido.
 - CLI Supabase `2.109.1` obtida do release oficial com SHA-256 do ZIP verificado. A autenticação existente da CLI reconheceu o projeto `vrizeuhuhvtvbrmtvdik`. A janela do operador e os checks do HEAD vigente devem ser confirmados antes da migration.
 - A execução [47806675661](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/47806675661) passou no lint, build e validação estática. O bootstrap recusou a migration autorizada porque o catálogo do preflight PowerShell ainda terminava na versão anterior. Foram alinhados os catálogos explícitos, as contagens verificadas no QA e os cenários de regressão que ainda chamavam as RPCs legadas. O teste de cancelamento individual verifica a gravação do evento e a exclusão da ocorrência na prévia de série. Passaram 57 asserções pgTAP com rollback no QA, os testes dirigidos de Agenda e dashboard e o validador de reprodutibilidade. Código funcional e SHA-256 da migration preservados.
+- A execução [47808289539](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/47808289539) confirmou que o segundo validador estático ainda esperava as contagens da versão anterior. A checagem agora usa as contagens medidas após a migration e cobre as 46 versões ativas do manifesto fixado. G9.5 segue em andamento até a aprovação do check obrigatório no HEAD vigente. A confirmação de disponibilidade do operador para a janela coordenada segue pendente.
