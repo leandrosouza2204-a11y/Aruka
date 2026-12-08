@@ -240,6 +240,8 @@ if (process.argv.includes("--history-only")) {
 }
 
 if (process.argv.includes("--browser-only")) {
+  const premiumEvidence = process.argv.find(argument => argument.startsWith("--premium-evidence="))?.split("=")[1];
+  if (premiumEvidence) assert.ok(candidate && ["before", "after", "polish-before", "polish-after"].includes(premiumEvidence));
   const owner = await professional();
   const other = await professional();
   try {
@@ -269,6 +271,50 @@ if (process.argv.includes("--browser-only")) {
       p_inicio: new Date(start).toISOString(), p_fim: new Date(start + 3600000).toISOString(),
     }, other), "create cross-owner deep-link fixture");
     const classificationIds = [];
+    let polishFixtures;
+    if (premiumEvidence) {
+      for (const [days, hour, title, status] of [
+        [-1, 15, "Força e estabilidade", "concluido"],
+        [-1, 17, "Mobilidade funcional", "falta"],
+        [0, 16, "Treino de potência", "cancelado"],
+        [1, 15, "Preparação física", "confirmado"],
+        [2, 18, "Treino de recuperação", "agendado"],
+      ]) {
+        const from = new Date(Date.now() + days * 86400000).setUTCHours(hour, 0, 0, 0);
+        const { compromisso_id: fixtureId } = ok(await rpc("agenda_criar_compromisso", {
+          p_titulo: title, p_tipo: "atendimento", p_aluno_ids: [owner.student],
+          p_inicio: new Date(from).toISOString(), p_fim: new Date(from + 3600000).toISOString(),
+        }, owner), "create visual evidence fixture");
+        const [fixture] = ok(await select(`/agenda_compromissos?id=eq.${fixtureId}&select=updated_at`, owner), "read visual fixture version");
+        assert.ok(fixture?.updated_at);
+        const version = fixture.updated_at;
+        if (status !== "agendado") {
+          ok(await rpc("agenda_transicionar_status", {
+            p_compromisso_id: fixtureId, p_versao: version, p_request_id: randomUUID(),
+            p_novo_status: status, p_origem_confirmacao: status === "confirmado" ? "Resposta sintética QA" : null,
+          }, owner), "classify visual evidence fixture");
+        } else {
+          ok(await rpc("agenda_reagendar_ocorrencia", {
+            p_compromisso_id: fixtureId, p_versao: version, p_request_id: randomUUID(),
+            p_inicio: new Date(from + 3600000).toISOString(), p_fim: new Date(from + 7200000).toISOString(),
+          }, owner), "record visual evidence reschedule");
+        }
+      }
+    }
+    if (premiumEvidence?.startsWith("polish-")) {
+      const longTitle = "Treino de força e estabilidade com progressão de cargas";
+      const fixtureDate = new Date(Date.now() - 86400000);
+      const lastDay = fixtureDate.setUTCHours(20, 0, 0, 0);
+      const fixtures = [];
+      for (const [title, time] of [[longTitle, lastDay], ["Pilates", lastDay + 3600000]]) {
+        const { compromisso_id: fixtureId } = ok(await rpc("agenda_criar_compromisso", {
+          p_titulo: title, p_tipo: "atendimento", p_aluno_ids: [owner.student],
+          p_inicio: new Date(time).toISOString(), p_fim: new Date(time + 3600000).toISOString(),
+        }, owner), "create polish evidence appointment");
+        fixtures.push(fixtureId);
+      }
+      polishFixtures = { pendingId: fixtures[0], longTitle, secondStudent };
+    }
     if (process.argv.includes("--access")) {
       for (const daysAgo of [1, 2]) {
         const past = new Date(Date.now() - daysAgo * 86400000).setUTCHours(15, 0, 0, 0);
@@ -279,7 +325,7 @@ if (process.argv.includes("--browser-only")) {
         classificationIds.push(classificationId);
       }
     }
-    await browser(owner, id, { seriesIds, foreignId, secondStudent, classificationIds, missingId: randomUUID(), checkPagination: true, checkPwa: process.argv.includes("--pwa") });
+    await browser(owner, id, { seriesIds, foreignId, secondStudent, classificationIds, missingId: randomUUID(), checkPagination: true, checkPwa: process.argv.includes("--pwa"), premiumEvidence, polishFixtures });
   } finally {
     await deleteSyntheticOwner(owner);
     await deleteSyntheticOwner(other);

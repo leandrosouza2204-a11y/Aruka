@@ -32,10 +32,6 @@ body[data-theme="light"] .agenda-heading .page-hero-content { gap:4px; }
 body[data-theme="light"] .agenda-page .agenda-toolbar { margin-top:12px; padding:10px 12px; }
 body[data-theme="light"] .agenda-page :is(.agenda-calendar,.agenda-day-list) { padding:10px; }
 body[data-theme="light"] .agenda-calendar-semana .agenda-calendar-day { min-height:240px; }
-body[data-theme="light"] .agenda-event :is(strong,.agenda-event-meta,.agenda-event-students) { overflow:visible; overflow-wrap:anywhere; white-space:normal; }
-body[data-theme="light"] .agenda-event-repeat { position:static; align-self:end; margin-top:-2px; }
-body[data-theme="light"] .agenda-event-cancelado { filter:none; opacity:1; text-decoration:none; background:var(--lp-surface-secondary); border-color:var(--lp-border); border-left-color:var(--lp-text-muted); }
-body[data-theme="light"] .agenda-event-cancelado strong { text-decoration:line-through; }
 body[data-theme="light"] .agenda-page .loading-state { display:flex; justify-content:center; align-items:center; gap:10px; }
 body[data-theme="light"] .agenda-page .loading-spinner { margin:0; flex:none; }
 @media (min-width:1100px) {
@@ -52,6 +48,3 @@ body[data-theme="light"] .agenda-page .loading-spinner { margin:0; flex:none; }
 body[data-theme="light"] .agenda-page .app-empty-state { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text); }
 body[data-theme="light"] .agenda-page .app-empty-state .app-button-primary { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
 body[data-theme="light"] .agenda-page .app-empty-state .btn-primary { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
-@media (max-width:767px) {
-  body[data-theme="light"] .agenda-details-modal { height:auto!important; min-height:0!important; align-self:center; max-height:calc(100dvh - 24px); overflow-y:auto; }
-}

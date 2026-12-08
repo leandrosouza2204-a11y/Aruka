@@ -10,6 +10,8 @@ import {
   startChromeQa, waitForBrowserReadiness,
 } from "../../scripts/lib/browser-qa-runtime.mjs";
 import { stopOwnedProcessTree } from "../../scripts/lib/qa-process-cleanup.mjs";
+import { capturePremiumEvidence } from "./premium-evidence.mjs";
+import { capturePolishEvidence } from "./polish-evidence.mjs";
 
 const pagePort = process.argv.includes("--pwa") ? 45176 : 45174;
 const cdpPort = pagePort + 1;
@@ -39,9 +41,11 @@ export async function removeBrowserWorkDir(work) {
       Remove-Item -LiteralPath $qaFolder -Recurse -Force
     `], {
       env: { ...process.env, ARUKA_AGENDA_BROWSER_FOLDER: folder, ARUKA_AGENDA_BROWSER_ROOT: tempRoot },
-      timeout: 15000, encoding: "utf8", windowsHide: true,
+      timeout: 30000, encoding: "utf8", windowsHide: true,
     });
-    if (remove.status !== 0 || existsSync(folder)) throw new Error("Could not remove the isolated QA browser directory", { cause: remove.error || error });
+    if (remove.status !== 0 || existsSync(folder)) {
+      throw new Error("Could not remove the isolated QA browser directory", { cause: remove.error || new Error(remove.stderr.trim(), { cause: error }) });
+    }
   }
 }
 
@@ -68,10 +72,15 @@ function createQAGateway(authPort, restPort, state, faults) {
       return;
     }
     const url = new URL(incoming.url, pageOrigin);
+    if (incoming.method === "POST" && url.pathname === "/rest/v1/rpc/agenda_historico_aluno") state.historyRequests++;
     if (faults.missingRpcs?.has(url.pathname)) {
       incoming.resume();
-      outgoing.writeHead(404, { "content-type": "application/json" });
-      outgoing.end(JSON.stringify({ code: "PGRST202", message: "Function absent from the schema cache" }));
+      const send = () => {
+        outgoing.writeHead(404, { "content-type": "application/json" });
+        outgoing.end(JSON.stringify({ code: "PGRST202", message: "Function absent from the schema cache" }));
+      };
+      if (faults.delay) setTimeout(send, faults.delay);
+      else send();
       return;
     }
     if (faults.missingRpcs && /^\/rest\/v1\/(?:rpc\/)?agenda_/.test(url.pathname) && !["GET", "HEAD", "OPTIONS"].includes(incoming.method)) {
@@ -117,11 +126,11 @@ function buildFrontend(cwd, dist, anonToken) {
   assert.equal(build.status, 0, build.error?.message || build.stderr.slice(-2000));
 }
 
-function buildLegacyFrontend(work, anonToken) {
+function buildCommittedFrontend(work, anonToken, revision) {
   const source = join(work, "legacy-source");
   const archive = join(work, "legacy.tar");
   mkdirSync(source);
-  const archived = spawnSync("git", ["archive", "--format=tar", `--output=${archive}`, "b952f8a", "src", "public", "index.html", "package.json", "vite.config.js"], { encoding: "utf8", windowsHide: true });
+  const archived = spawnSync("git", ["archive", "--format=tar", `--output=${archive}`, revision, "src", "public", "index.html", "package.json", "vite.config.js"], { encoding: "utf8", windowsHide: true });
   assert.equal(archived.status, 0, archived.error?.message || archived.stderr);
   const extracted = spawnSync("tar", ["-xf", archive, "-C", source], { encoding: "utf8", windowsHide: true });
   assert.equal(extracted.status, 0, extracted.error?.message || extracted.stderr);
@@ -132,19 +141,29 @@ function buildLegacyFrontend(work, anonToken) {
 }
 
 export async function verifyAgendaInBrowser({
-  credentials, anonToken, studentId, appointmentId, authPort, restPort, seriesIds, foreignId, secondStudent, classificationIds, missingId, checkPagination, checkPwa,
+  credentials, anonToken, studentId, appointmentId, authPort, restPort, seriesIds, foreignId, secondStudent, classificationIds, missingId, checkPagination, checkPwa, premiumEvidence, polishFixtures,
 }) {
   const work = mkdtempSync(join(tmpdir(), "aruka-agenda-browser-"));
   const profile = join(work, "chrome");
   const dist = join(work, "dist");
   const faults = {};
-  const state = { dist, passwordRequests: 0 };
+  const state = { dist, passwordRequests: 0, historyRequests: 0 };
   const gateway = createQAGateway(authPort, restPort, state, faults);
   let chrome;
   let client;
+  let scenarioError;
   try {
-    buildFrontend(process.cwd(), dist, anonToken);
-    if (checkPwa) state.dist = buildLegacyFrontend(work, anonToken);
+    const source = premiumEvidence === "before" ? resolve("..", "..") : process.cwd();
+    if (source !== process.cwd()) {
+      const baseline = spawnSync("git", ["diff", "--quiet", "35a046a3c80fb1b04b38607acc3b73739341e9d5", "--", "src", "vite.config.js", "index.html", "public"], { cwd: source, encoding: "utf8" });
+      assert.equal(baseline.status, 0, "Published baseline must be unchanged.");
+    }
+    if (premiumEvidence === "polish-before") {
+      state.dist = buildCommittedFrontend(work, anonToken, "a77b0d197a300fa2a15cdbd1e7758ba1f647726c");
+    } else {
+      buildFrontend(source, dist, anonToken);
+    }
+    if (checkPwa) state.dist = buildCommittedFrontend(work, anonToken, "b952f8a");
     await new Promise((resolve, reject) => {
       gateway.once("error", reject);
       gateway.listen(pagePort, "127.0.0.1", resolve);
@@ -225,6 +244,19 @@ export async function verifyAgendaInBrowser({
         })()`);
         await evaluate("document.querySelector('form').requestSubmit()");
         await waitFor("location.pathname !== '/login'");
+        if (polishFixtures) {
+          await capturePolishEvidence({
+            client, evaluate, waitFor, pageOrigin, studentId, appointmentId, polishFixtures,
+            before: premiumEvidence === "polish-before", historyRequestCount: () => state.historyRequests,
+          });
+          assert.equal(state.passwordRequests, 1);
+          return;
+        }
+        if (premiumEvidence) {
+          await capturePremiumEvidence({ client, evaluate, waitFor, pageOrigin, studentId, appointmentId, variant: premiumEvidence, faults });
+          assert.equal(state.passwordRequests, 1);
+          return;
+        }
         if (classificationIds?.length) {
           await client.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 740, deviceScaleFactor: 1, mobile: true });
           await client.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 24, topMax: 24, bottom: 20, bottomMax: 20 } });
@@ -391,11 +423,11 @@ export async function verifyAgendaInBrowser({
       if (checkPagination) {
         const total = await evaluate("Number(document.querySelector('[role=dialog] dd').textContent)");
         assert.ok(total > 20);
-        assert.equal(await evaluate("document.querySelector('[role=dialog] ul').children.length"), 20);
+        assert.equal(await evaluate("document.querySelector('[role=dialog] tbody').rows.length"), 20);
         await evaluate("[...document.querySelectorAll('[role=dialog] button')].find(button => button.textContent.includes('Mostrar mais atendimentos')).click()");
-        await waitFor(`document.querySelector('[role=dialog] ul').children.length === ${total}`);
+        await waitFor(`document.querySelector('[role=dialog] tbody').rows.length === ${total}`);
         assert.equal(await evaluate("Number(document.querySelector('[role=dialog] dd').textContent)"), total);
-        await evaluate("[...document.querySelectorAll('[role=dialog] button')].find(button => button.textContent.includes('Mês anterior')).click()");
+        await evaluate("document.querySelector('[role=dialog] button[aria-label=\"Mês anterior\"]').click()");
         await waitFor("document.querySelector('[role=dialog]')?.textContent.includes('Nenhum atendimento para este mês e filtro')");
         assert.equal(await evaluate("Number(document.querySelector('[role=dialog] dd').textContent)"), 0);
         console.log("PASS: monthly totals use the full dataset, through pagination and an empty period.");
@@ -466,11 +498,31 @@ export async function verifyAgendaInBrowser({
         console.log("PASS: manual confirmation and individual reschedule preserve the link and require reconfirmation.");
       }
     }
+  } catch (error) {
+    scenarioError = error;
+    throw error;
   } finally {
+    if (client && chrome?.child.exitCode === null) {
+      await new Promise(resolve => {
+        const settle = () => {
+          clearTimeout(timeout);
+          chrome.child.removeListener("exit", settle);
+          resolve();
+        };
+        const timeout = setTimeout(settle, 2000);
+        chrome.child.once("exit", settle);
+        client.send("Browser.close").catch(() => {});
+      });
+    }
     client?.close();
-    stopOwnedProcessTree(chrome?.child);
+    if (chrome?.child.exitCode === null) stopOwnedProcessTree(chrome.child);
     gateway.closeAllConnections();
     gateway.close();
-    await removeBrowserWorkDir(work);
+    try {
+      await removeBrowserWorkDir(work);
+    } catch (error) {
+      if (scenarioError) throw new AggregateError([scenarioError, error], "Browser scenario and cleanup failed");
+      throw error;
+    }
   }
 }

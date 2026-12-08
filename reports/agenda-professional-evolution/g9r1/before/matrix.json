@@ -1,0 +1,134 @@
+[
+  {
+    "theme": "light",
+    "width": 1440,
+    "view": "history",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": 12,
+    "bottom": 888,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "view": "details",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": 159.39324951171875,
+    "bottom": 740.7027587890625,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "view": "details",
+    "page": 0,
+    "viewportBottom": 844,
+    "top": 24,
+    "bottom": 824,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "view": "Dia",
+    "page": -15,
+    "viewportBottom": 900,
+    "top": null,
+    "bottom": null,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "view": "Semana",
+    "page": -15,
+    "viewportBottom": 900,
+    "top": null,
+    "bottom": null,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "view": "Mês",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": null,
+    "bottom": null,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "view": "history",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": 12,
+    "bottom": 888,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "view": "details",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": 159.91201782226562,
+    "bottom": 740.7848205566406,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "view": "details",
+    "page": 0,
+    "viewportBottom": 844,
+    "top": 24,
+    "bottom": 824,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "view": "Dia",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": null,
+    "bottom": null,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "view": "Semana",
+    "page": -15,
+    "viewportBottom": 900,
+    "top": null,
+    "bottom": null,
+    "internal": 0,
+    "clipped": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "view": "Mês",
+    "page": 0,
+    "viewportBottom": 900,
+    "top": null,
+    "bottom": null,
+    "internal": 0,
+    "clipped": 0
+  }
+]

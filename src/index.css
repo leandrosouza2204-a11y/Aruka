@@ -162,7 +162,6 @@
 .dashboard-agenda-empty { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; display: grid; font-size: 13px; gap: 3px; padding: 14px; }
 .dashboard-agenda-empty span { color: #3f6650; }
 .agenda-details-students { display: flex; flex-wrap: wrap; gap: 6px; }
-.agenda-details-students a { color: #1d4ed8; font-weight: 750; text-underline-offset: 3px; }
 @keyframes dashboard-agenda-pulse { 50% { opacity: .5; } }
 
 @media (max-width: 640px) {
@@ -7899,17 +7898,11 @@ body[data-theme="dark"] .app-sidebar .app-sidebar-link-active svg { color: var(-
 
 .agenda-event {
   align-items: flex-start;
-  background: #eef6ff;
-  border: 1px solid #b9d9f8;
-  border-left: 4px solid #2563eb;
   border-radius: 9px;
-  color: #172033;
   display: flex;
   flex-direction: column;
-  gap: 4px;
   min-width: 0;
   padding: 9px 10px;
-  position: relative;
   text-align: left;
   width: 100%;
 }
@@ -7920,15 +7913,7 @@ body[data-theme="dark"] .app-sidebar .app-sidebar-link-active svg { color: var(-
   transform: translateY(-1px);
 }
 
-.agenda-event-pessoal { background: #f4f0ff; border-color: #d8c9ff; border-left-color: #7c3aed; }
-.agenda-event-bloqueio { background: #fff5ed; border-color: #fed7aa; border-left-color: #ea580c; }
-.agenda-event-outro { background: #effaf5; border-color: #bbf7d0; border-left-color: #16a34a; }
-.agenda-event-cancelado { filter: grayscale(.6); opacity: .62; text-decoration: line-through; }
-.agenda-event-concluido { border-left-color: #16a34a; }
-.agenda-event-falta { border-left-color: #dc2626; }
-
-.agenda-event-time,
-.agenda-event-students {
+.agenda-event-time {
   align-items: center;
   display: flex;
   font-size: 12px;
@@ -7937,19 +7922,7 @@ body[data-theme="dark"] .app-sidebar .app-sidebar-link-active svg { color: var(-
 }
 
 .agenda-event strong,
-.agenda-event-meta,
-.agenda-event-students {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  width: 100%;
-}
-
-.agenda-event-meta { color: #53627a; font-size: 11px; }
-.agenda-event-repeat { position: absolute; right: 7px; top: 7px; }
-.agenda-event.is-compact { gap: 2px; padding: 6px 7px; }
-.agenda-event.is-compact .agenda-event-time { font-size: 10px; }
-.agenda-event.is-compact strong { font-size: 11px; padding-right: 14px; }
+.agenda-event-students { width: 100%; }
 
 .agenda-day-header {
   align-items: flex-end;
@@ -8270,8 +8243,6 @@ body[data-theme="dark"] .app-sidebar .app-sidebar-link-active svg { color: var(-
 .agenda-details-list dd { color: var(--app-text, #111827); margin: 0; }
 .agenda-details-actions { display: grid; gap: 9px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
 .agenda-details-actions button { min-height: 44px; }
-.agenda-details-actions .app-button-danger { background: #b42318; border-color: #b42318; color: #fff; }
-.agenda-cancel-series { background: transparent; border: 0; color: #b42318; font-weight: 800; grid-column: 1 / -1; text-decoration: underline; }
 
 @media (max-width: 767px) {
   .agenda-form-overlay { padding: 0; }
@@ -8324,11 +8295,9 @@ body[data-theme="dark"] .app-sidebar .app-sidebar-link-active svg { color: var(-
   .agenda-recurrence-end { align-items: stretch; flex-direction: column; }
   .agenda-recurrence-end > label { grid-template-columns: auto auto minmax(72px, 1fr) auto; }
   .agenda-modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .agenda-details-modal { max-height: calc(100dvh - 24px); overflow-y: auto; width: calc(100vw - 24px); }
   .agenda-details-actions { grid-template-columns: minmax(0, 1fr); }
   .agenda-action-error { align-items: stretch; flex-direction: column; }
   .agenda-action-error .app-button { width: 100%; }
-  .agenda-cancel-series { grid-column: auto; }
 }
 
 @media (max-height: 700px) {

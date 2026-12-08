@@ -51,3 +51,7 @@ Série materializa ocorrências. Edição da série usa delta para ocorrências 
 Fluxos manuais: operação de status, comunicação e seleção do aluno separadas; ações de status ficam no modal de detalhes. Ausentes histórico, pendências identificadas e mensagens de alteração/cancelamento. Há feedback de sucesso/erro/retry; nomes “Editar ou remarcar” e “Enviar pelo WhatsApp” podem sugerir rastreabilidade ou envio que abertura não comprova, embora o modal explique a limitação. Ocupação não tem disponibilidade versionada identificada nesta auditoria, portanto não deve ser inferida. Datas de exibição usam São Paulo mas `localDateTimeToIso` constrói data no fuso do dispositivo: risco de divergência fora desse fuso.
 
 Contrato, decisões, indicadores, segurança e critérios estão em `docs/missions/aruka-agenda-professional-evolution.md`.
+
+## Refinamento visual pós-publicação
+
+A auditoria do G9.R registra o diagnóstico visual, os cenários dirigidos e as capturas comparativas da versão publicada e do candidato. [Relatório G9.R](g9r/README.md).
