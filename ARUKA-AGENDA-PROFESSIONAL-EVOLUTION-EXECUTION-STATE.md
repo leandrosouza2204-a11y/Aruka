@@ -1,6 +1,6 @@
 ﻿# Estado de execução — Agenda Professional Evolution
 
-O estado mais recente está em [G9.R — Refinamento visual da Agenda](#g9r--refinamento-visual-da-agenda).
+O estado mais recente está em [G9.R.1 — Polimento final da Agenda](#g9r1--polimento-final-da-agenda).
 
 ## Primeiro checkpoint da missão
 
@@ -148,3 +148,11 @@ O estado mais recente está em [G9.R — Refinamento visual da Agenda](#g9r--ref
 - O visual do histórico, calendário e detalhes foi refinado. Os contratos de dados, os indicadores e a trilha persistida conservam a implementação publicada. O RPC atual omite o motivo do evento e a interface só o exibe quando presente.
 - `G9.R_IMPLEMENTATION = PASS` e `G9.R_QA = PASS`. Chrome no QA isolado, 90 verificações de layout em nove larguras e dois temas, com eventos sintéticos. Regressão do navegador, 47 testes dirigidos, lint, build e revisão de diff concluídos. [Relatório e comparações G9.R](reports/agenda-professional-evolution/g9r/README.md).
 - `MISSION_STATUS = CONTINUE_REQUIRED` e `REASON = VISUAL_APPROVAL_PENDING`. Candidato em commit local na worktree do refinamento. A primeira ação é registrar a aprovação visual explícita. Depois publicar o candidato pelo fluxo de PR e CI, validar fisicamente os componentes alterados e concluir G9.14–G9.17. G10 segue pendente. Backup, stack QA reutilizável e acesso sintético da produção ficam preservados. Custo recorrente adicional de R$ 0,00.
+
+## G9.R.1 — Polimento final da Agenda
+
+- `G9.R.1_IMPLEMENTATION = PASS`. O candidato está na branch local `fix/agenda-premium-refinement`, com `a77b0d197a300fa2a15cdbd1e7758ba1f647726c` como checkpoint pai. A publicação documentada segue em `35a046a3c80fb1b04b38607acc3b73739341e9d5`. O diff se limita à apresentação de histórico, calendário e detalhes, aos testes dirigidos e às evidências.
+- `G9.R.1_QA = PASS`. Passaram 47 testes dirigidos, lint, build e `git diff --check`. O Chrome no QA isolado confirmou 84 medições em sete larguras e dois temas, com 0 px de overflow horizontal, e 13 indicadores iguais aos da referência. As dez comparações foram geradas com fixtures sintéticas. [Relatório e capturas G9.R.1](reports/agenda-professional-evolution/g9r1/README.md).
+- `MISSION_STATUS = CONTINUE_REQUIRED` e `REASON = VISUAL_APPROVAL_PENDING`. A próxima intervenção é a aprovação visual explícita do operador. Após aprovação, seguir pelo protocolo de PR, CI, deployment e smoke do G9.R, com publicação exclusivamente de frontend.
+- Após o deployment, concluir a validação física direcionada, inclusive o desktop pendente e a atualização do PWA já instalado. A causa da falha inicial de atualização permanece indeterminada. Em seguida, consolidar G9.17 e G10 com os backups e a stack QA preservados, removendo somente os recursos sintéticos temporários identificados.
+- O RPC de histórico omite o motivo da alteração no payload atual. O custo recorrente adicional permanece em R$ 0,00.

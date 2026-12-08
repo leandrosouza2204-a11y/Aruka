@@ -11,6 +11,7 @@ import {
 } from "../../scripts/lib/browser-qa-runtime.mjs";
 import { stopOwnedProcessTree } from "../../scripts/lib/qa-process-cleanup.mjs";
 import { capturePremiumEvidence } from "./premium-evidence.mjs";
+import { capturePolishEvidence } from "./polish-evidence.mjs";
 
 const pagePort = process.argv.includes("--pwa") ? 45176 : 45174;
 const cdpPort = pagePort + 1;
@@ -71,6 +72,7 @@ function createQAGateway(authPort, restPort, state, faults) {
       return;
     }
     const url = new URL(incoming.url, pageOrigin);
+    if (incoming.method === "POST" && url.pathname === "/rest/v1/rpc/agenda_historico_aluno") state.historyRequests++;
     if (faults.missingRpcs?.has(url.pathname)) {
       incoming.resume();
       const send = () => {
@@ -124,11 +126,11 @@ function buildFrontend(cwd, dist, anonToken) {
   assert.equal(build.status, 0, build.error?.message || build.stderr.slice(-2000));
 }
 
-function buildLegacyFrontend(work, anonToken) {
+function buildCommittedFrontend(work, anonToken, revision) {
   const source = join(work, "legacy-source");
   const archive = join(work, "legacy.tar");
   mkdirSync(source);
-  const archived = spawnSync("git", ["archive", "--format=tar", `--output=${archive}`, "b952f8a", "src", "public", "index.html", "package.json", "vite.config.js"], { encoding: "utf8", windowsHide: true });
+  const archived = spawnSync("git", ["archive", "--format=tar", `--output=${archive}`, revision, "src", "public", "index.html", "package.json", "vite.config.js"], { encoding: "utf8", windowsHide: true });
   assert.equal(archived.status, 0, archived.error?.message || archived.stderr);
   const extracted = spawnSync("tar", ["-xf", archive, "-C", source], { encoding: "utf8", windowsHide: true });
   assert.equal(extracted.status, 0, extracted.error?.message || extracted.stderr);
@@ -139,13 +141,13 @@ function buildLegacyFrontend(work, anonToken) {
 }
 
 export async function verifyAgendaInBrowser({
-  credentials, anonToken, studentId, appointmentId, authPort, restPort, seriesIds, foreignId, secondStudent, classificationIds, missingId, checkPagination, checkPwa, premiumEvidence,
+  credentials, anonToken, studentId, appointmentId, authPort, restPort, seriesIds, foreignId, secondStudent, classificationIds, missingId, checkPagination, checkPwa, premiumEvidence, polishFixtures,
 }) {
   const work = mkdtempSync(join(tmpdir(), "aruka-agenda-browser-"));
   const profile = join(work, "chrome");
   const dist = join(work, "dist");
   const faults = {};
-  const state = { dist, passwordRequests: 0 };
+  const state = { dist, passwordRequests: 0, historyRequests: 0 };
   const gateway = createQAGateway(authPort, restPort, state, faults);
   let chrome;
   let client;
@@ -156,8 +158,12 @@ export async function verifyAgendaInBrowser({
       const baseline = spawnSync("git", ["diff", "--quiet", "35a046a3c80fb1b04b38607acc3b73739341e9d5", "--", "src", "vite.config.js", "index.html", "public"], { cwd: source, encoding: "utf8" });
       assert.equal(baseline.status, 0, "Published baseline must be unchanged.");
     }
-    buildFrontend(source, dist, anonToken);
-    if (checkPwa) state.dist = buildLegacyFrontend(work, anonToken);
+    if (premiumEvidence === "polish-before") {
+      state.dist = buildCommittedFrontend(work, anonToken, "a77b0d197a300fa2a15cdbd1e7758ba1f647726c");
+    } else {
+      buildFrontend(source, dist, anonToken);
+    }
+    if (checkPwa) state.dist = buildCommittedFrontend(work, anonToken, "b952f8a");
     await new Promise((resolve, reject) => {
       gateway.once("error", reject);
       gateway.listen(pagePort, "127.0.0.1", resolve);
@@ -238,6 +244,14 @@ export async function verifyAgendaInBrowser({
         })()`);
         await evaluate("document.querySelector('form').requestSubmit()");
         await waitFor("location.pathname !== '/login'");
+        if (polishFixtures) {
+          await capturePolishEvidence({
+            client, evaluate, waitFor, pageOrigin, studentId, appointmentId, polishFixtures,
+            before: premiumEvidence === "polish-before", historyRequestCount: () => state.historyRequests,
+          });
+          assert.equal(state.passwordRequests, 1);
+          return;
+        }
         if (premiumEvidence) {
           await capturePremiumEvidence({ client, evaluate, waitFor, pageOrigin, studentId, appointmentId, variant: premiumEvidence, faults });
           assert.equal(state.passwordRequests, 1);

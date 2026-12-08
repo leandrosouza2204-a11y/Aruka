@@ -12,3 +12,9 @@ export const STATUS_LABELS = {
   falta: "Falta",
   cancelado: "Cancelado",
 };
+
+export const PENDING_STATUS_LABEL = "Pendente";
+
+export function isPendingAgendaClassification(event, referenceTime) {
+  return ["agendado", "confirmado"].includes(event.status) && Date.parse(event.fim) <= referenceTime;
+}

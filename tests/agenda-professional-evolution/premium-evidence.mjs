@@ -12,6 +12,7 @@ export async function capturePremiumEvidence({ client, evaluate, waitFor, pageOr
   const detailsReady = "Boolean(document.querySelector('.agenda-details-modal'))";
   const navigate = path => client.send("Page.navigate", { url: pageOrigin + path });
   const click = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const showHistorySection = section => evaluate(`document.querySelector('[data-history-target="${section}"]')?.click()`);
   const screenshot = async (name) => {
     const image = await client.send("Page.captureScreenshot", { format: "png" });
     writeFileSync(resolve(directory, `${name}.png`), Buffer.from(image.data, "base64"));
@@ -51,10 +52,12 @@ export async function capturePremiumEvidence({ client, evaluate, waitFor, pageOr
     assert.equal(await evaluate("document.body.dataset.theme"), theme);
     for (const [width, height] of viewports) {
       await viewport(width, height);
+      if (width <= 390) await showHistorySection("resumo");
       await evaluate("document.querySelector('.accessible-modal-body').scrollTop = 0");
       await verifyLayout(theme, width, "history");
       if ([1440, 390].includes(width)) await screenshot(`history-${theme}-${width}`);
       if (variant === "after" && width === 390) {
+        await showHistorySection("atendimentos");
         await evaluate("document.querySelector('.agenda-history-table').scrollIntoView({ block: 'start' })");
         await screenshot(`table-${theme}-390`);
       }
@@ -96,8 +99,9 @@ export async function capturePremiumEvidence({ client, evaluate, waitFor, pageOr
   if (variant === "after") {
     await navigate(history);
     await waitFor(historyReady);
-    const summary = () => evaluate("document.querySelector('.agenda-history-summary').innerText");
+    const summary = () => evaluate("document.querySelector('.agenda-history-summary').textContent");
     const totals = await summary();
+    await showHistorySection("atendimentos");
     assert.equal(await evaluate("document.querySelector('.agenda-history-table tbody').rows.length"), 20);
     await click(".agenda-history-more");
     await waitFor("document.querySelector('.agenda-history-table tbody').rows.length > 20");
@@ -108,6 +112,12 @@ export async function capturePremiumEvidence({ client, evaluate, waitFor, pageOr
     })()`);
     await waitFor("document.querySelector('.agenda-history-table tbody').rows.length === 1");
     assert.equal(await summary(), totals);
+    await evaluate(`(() => {
+      const select = document.querySelector('#agenda-history-status');
+      select.value = '';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    })()`);
+    await waitFor("document.querySelector('.agenda-history-table tbody').rows.length === 20");
     const scroll = await evaluate(`(() => {
       const dialog = document.querySelector('[role=dialog]');
       const body = dialog.querySelector('.accessible-modal-body');
@@ -127,6 +137,7 @@ export async function capturePremiumEvidence({ client, evaluate, waitFor, pageOr
     faults.delay = 0;
     await click("[role=dialog] [role=alert] button");
     await waitFor(historyReady);
+    await showHistorySection("atendimentos");
     await click('[aria-label="Mês anterior"]');
     await waitFor("document.querySelector('[role=dialog]')?.textContent.includes('Nenhum atendimento para este mês e filtro')");
     await click('[aria-label="Próximo mês"]');

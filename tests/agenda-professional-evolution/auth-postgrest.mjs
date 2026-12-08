@@ -241,7 +241,7 @@ if (process.argv.includes("--history-only")) {
 
 if (process.argv.includes("--browser-only")) {
   const premiumEvidence = process.argv.find(argument => argument.startsWith("--premium-evidence="))?.split("=")[1];
-  if (premiumEvidence) assert.ok(candidate && ["before", "after"].includes(premiumEvidence));
+  if (premiumEvidence) assert.ok(candidate && ["before", "after", "polish-before", "polish-after"].includes(premiumEvidence));
   const owner = await professional();
   const other = await professional();
   try {
@@ -271,6 +271,7 @@ if (process.argv.includes("--browser-only")) {
       p_inicio: new Date(start).toISOString(), p_fim: new Date(start + 3600000).toISOString(),
     }, other), "create cross-owner deep-link fixture");
     const classificationIds = [];
+    let polishFixtures;
     if (premiumEvidence) {
       for (const [days, hour, title, status] of [
         [-1, 15, "Força e estabilidade", "concluido"],
@@ -300,6 +301,20 @@ if (process.argv.includes("--browser-only")) {
         }
       }
     }
+    if (premiumEvidence?.startsWith("polish-")) {
+      const longTitle = "Treino de força e estabilidade com progressão de cargas";
+      const fixtureDate = new Date(Date.now() - 86400000);
+      const lastDay = fixtureDate.setUTCHours(20, 0, 0, 0);
+      const fixtures = [];
+      for (const [title, time] of [[longTitle, lastDay], ["Pilates", lastDay + 3600000]]) {
+        const { compromisso_id: fixtureId } = ok(await rpc("agenda_criar_compromisso", {
+          p_titulo: title, p_tipo: "atendimento", p_aluno_ids: [owner.student],
+          p_inicio: new Date(time).toISOString(), p_fim: new Date(time + 3600000).toISOString(),
+        }, owner), "create polish evidence appointment");
+        fixtures.push(fixtureId);
+      }
+      polishFixtures = { pendingId: fixtures[0], longTitle, secondStudent };
+    }
     if (process.argv.includes("--access")) {
       for (const daysAgo of [1, 2]) {
         const past = new Date(Date.now() - daysAgo * 86400000).setUTCHours(15, 0, 0, 0);
@@ -310,7 +325,7 @@ if (process.argv.includes("--browser-only")) {
         classificationIds.push(classificationId);
       }
     }
-    await browser(owner, id, { seriesIds, foreignId, secondStudent, classificationIds, missingId: randomUUID(), checkPagination: true, checkPwa: process.argv.includes("--pwa"), premiumEvidence });
+    await browser(owner, id, { seriesIds, foreignId, secondStudent, classificationIds, missingId: randomUUID(), checkPagination: true, checkPwa: process.argv.includes("--pwa"), premiumEvidence, polishFixtures });
   } finally {
     await deleteSyntheticOwner(owner);
     await deleteSyntheticOwner(other);

@@ -1,14 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, CircleCheck, CircleMinus, History, ListChecks, PencilLine, TrendingUp } from "lucide-react";
 import AccessibleModal from "../../../components/AccessibleModal";
 import { buscarHistoricoAlunoAgenda } from "../../../services/agendaService";
 import { eventDateKey, formatAgendaDate, formatAgendaPeriod, formatAgendaTime, moveAgendaDate, todayKey } from "../utils/agendaDate";
 import { summarizeAttendanceMonth } from "../utils/attendanceIndicators";
-import { STATUS_LABELS } from "../agendaPresentation";
+import { isPendingAgendaClassification, STATUS_LABELS } from "../agendaPresentation";
 import { AgendaStatusBadge } from "./AgendaStatusBadge";
 
 const PAGE_SIZE = 20;
+const HISTORY_SECTIONS = [
+  { id: "resumo", label: "Resumo" },
+  { id: "atendimentos", label: "Atendimentos" },
+  { id: "alteracoes", label: "Alterações" },
+];
 const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 const percentage = value => value === null ? "Indisponível" : `${decimal.format(value)}%`;
 const dateTime = value => value ? `${formatAgendaDate(eventDateKey(value), { year: true })}, ${formatAgendaTime(value)}` : "—";
@@ -18,10 +23,10 @@ function MetricCard({ Icon, title, items }) {
   return <section className="agenda-history-metric-card">
     <h3><Icon aria-hidden="true" size={18} />{title}</h3>
     <dl className="agenda-history-metrics">
-      {items.map(([label, value, meter]) => <div key={label}>
+      {items.map(([label, value, { meter, tone } = {}]) => <div key={label}>
         <dt>{label}</dt>
         <dd>
-          <span>{value}</span>
+          <span className={meter != null ? "agenda-history-percent" : undefined} data-agenda-metric-tone={tone}>{value}</span>
           {meter != null && <progress aria-hidden="true" max={100} value={meter} />}
         </dd>
       </div>)}
@@ -49,7 +54,7 @@ function HistoryTable({ rows, isPending }) {
         </td>
         <td className="agenda-history-desktop">{hours}</td>
         <td className="agenda-history-desktop"><strong>{item.titulo}</strong></td>
-        <td><AgendaStatusBadge status={item.status} />{isPending(item) && <small className="agenda-history-row-meta">Pendente de classificação</small>}</td>
+        <td><AgendaStatusBadge status={item.status} pending={isPending(item)} /></td>
         <td className="agenda-history-action"><Link className="agenda-history-link" to={appointmentLink(item.id)} aria-label={`Abrir ${item.titulo}`}><span>Abrir</span><ArrowUpRight aria-hidden="true" size={14} /></Link></td>
       </tr>;
     })}</tbody>
@@ -88,6 +93,9 @@ function HistoryTimeline({ items }) {
 }
 
 export function AgendaStudentHistoryModal({ studentId, onClose }) {
+  const sectionPrefix = useId();
+  const contentRef = useRef(null);
+  const [section, setSection] = useState("resumo");
   const [date, setDate] = useState(() => todayKey());
   const [filter, setFilter] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -108,7 +116,8 @@ export function AgendaStudentHistoryModal({ studentId, onClose }) {
   const current = result?.key === key ? result : null;
   const data = current?.data;
   const metrics = data && summarizeAttendanceMonth(data.aulas, data.eventos, month, data.agora);
-  const isPending = item => ["agendado", "confirmado"].includes(item.status) && Date.parse(item.fim) <= Date.parse(data?.agora);
+  const referenceTime = Date.parse(data?.agora);
+  const isPending = item => isPendingAgendaClassification(item, referenceTime);
   const rows = data?.aulas.filter(item => {
     if (filter === "pendente") return isPending(item);
     return !filter || item.status === filter;
@@ -120,34 +129,50 @@ export function AgendaStudentHistoryModal({ studentId, onClose }) {
     setEventLimit(PAGE_SIZE);
   }
 
+  function selectSection(id) {
+    setSection(id);
+    contentRef.current?.parentElement?.scrollTo({ top: 0 });
+  }
+
   return <AccessibleModal isOpen onClose={onClose} title="Histórico de atendimentos" size="lg" className="agenda-premium-overlay" contentClassName="agenda-history-modal">
-    <div className="agenda-history">
-      <nav aria-label="Mês do histórico" className="agenda-history-period">
-        <button type="button" aria-label="Mês anterior" disabled={!current} onClick={() => navigate(-1)}><ChevronLeft size={19} aria-hidden="true" /></button>
-        <strong aria-live="polite">{formatAgendaPeriod(date, "mes")}</strong>
-        <button type="button" aria-label="Próximo mês" disabled={!current} onClick={() => navigate(1)}><ChevronRight size={19} aria-hidden="true" /></button>
-      </nav>
+    <div className="agenda-history" ref={contentRef}>
+      <div className="agenda-history-toolbar">
+        <nav aria-label="Mês do histórico" className="agenda-history-period">
+          <button type="button" aria-label="Mês anterior" disabled={!current} onClick={() => navigate(-1)}><ChevronLeft size={19} aria-hidden="true" /></button>
+          <strong aria-live="polite">{formatAgendaPeriod(date, "mes")}</strong>
+          <button type="button" aria-label="Próximo mês" disabled={!current} onClick={() => navigate(1)}><ChevronRight size={19} aria-hidden="true" /></button>
+        </nav>
+        <nav aria-label="Seções do histórico" className="agenda-history-sections">
+          {HISTORY_SECTIONS.map(({ id, label }) => <button key={id} type="button" aria-controls={metrics ? `${sectionPrefix}-${id}` : undefined} aria-pressed={section === id} data-history-target={id} onClick={() => selectSection(id)}>{label}</button>)}
+        </nav>
+      </div>
       {!current && <p className="agenda-history-state" role="status">Carregando histórico…</p>}
       {current?.error && <div className="agenda-history-state" role="alert"><p>{current.error}</p><button type="button" className="app-button app-button-secondary" onClick={() => setRetry(value => value + 1)}>Tentar novamente</button></div>}
       {metrics && <>
-        <div className="agenda-history-summary">
-          <MetricCard Icon={ListChecks} title="Resumo de atendimentos" items={[
-            ["Planejados", metrics.previstas], ["Realizados", metrics.realizadas], ["Faltas", metrics.faltas],
-            ["Cancelamentos", metrics.cancelamentos], ["Pendências", metrics.pendentes], ["Reagendamentos registrados", metrics.reagendamentos],
-          ]} />
-          <MetricCard Icon={TrendingUp} title="Desempenho e frequência" items={[
-            ["Taxa de realização", percentage(metrics.taxaRealizacao), metrics.taxaRealizacao],
-            ["Presença observada", percentage(metrics.presencaObservada), metrics.presencaObservada],
-            ["Frequência observada", `${metrics.frequenciaObservada} no mês`],
-            ["Horas previstas", `${decimal.format(metrics.horasPlanejadas)} h`],
-            ["Horas futuras previstas", `${decimal.format(metrics.horasFuturas)} h`],
-            ["Duração prevista dos realizados", `${decimal.format(metrics.horasRealizadas)} h`],
-            ["Ocupação da agenda", percentage(metrics.ocupacao)],
-          ]} />
+        <div className="agenda-history-overview" id={`${sectionPrefix}-resumo`} data-history-section="resumo" data-history-active={section === "resumo"}>
+          <div className="agenda-history-summary">
+            <MetricCard Icon={ListChecks} title="Resumo de atendimentos" items={[
+              ["Planejados", metrics.previstas],
+              ["Realizados", metrics.realizadas, { tone: "success" }],
+              ["Faltas", metrics.faltas, { tone: "danger" }],
+              ["Cancelamentos", metrics.cancelamentos, { tone: "muted" }],
+              ["Pendências", metrics.pendentes, { tone: "warning" }],
+              ["Reagendamentos registrados", metrics.reagendamentos, { tone: "info" }],
+            ]} />
+            <MetricCard Icon={TrendingUp} title="Desempenho e frequência" items={[
+              ["Taxa de realização", percentage(metrics.taxaRealizacao), { meter: metrics.taxaRealizacao }],
+              ["Presença observada", percentage(metrics.presencaObservada), { meter: metrics.presencaObservada }],
+              ["Frequência observada", `${metrics.frequenciaObservada} no mês`],
+              ["Horas previstas", `${decimal.format(metrics.horasPlanejadas)} h`],
+              ["Horas futuras previstas", `${decimal.format(metrics.horasFuturas)} h`],
+              ["Duração prevista dos realizados", `${decimal.format(metrics.horasRealizadas)} h`],
+              ["Ocupação da agenda", percentage(metrics.ocupacao)],
+            ]} />
+          </div>
+          {metrics.inconsistenciasTemporais > 0 && <p className="agenda-history-note">Há classificações com horários inconsistentes neste mês. Elas ficam fora das taxas.</p>}
+          {(data.aulas.some(item => item.coletivo) || data.eventos.some(item => item.coletivo)) && <p className="agenda-history-note">Em atendimentos coletivos, o status se refere à ocorrência. A presença individual não é registrada.</p>}
         </div>
-        {metrics.inconsistenciasTemporais > 0 && <p className="agenda-history-note">Há classificações com horários inconsistentes neste mês. Elas ficam fora das taxas.</p>}
-        {(data.aulas.some(item => item.coletivo) || data.eventos.some(item => item.coletivo)) && <p className="agenda-history-note">Em atendimentos coletivos, o status se refere à ocorrência. A presença individual não é registrada.</p>}
-        <section className="agenda-history-section">
+        <section className="agenda-history-section" id={`${sectionPrefix}-atendimentos`} data-history-section="atendimentos" data-history-active={section === "atendimentos"}>
           <div className="agenda-history-section-header">
             <h3>Atendimentos</h3>
             <div className="agenda-history-filter">
@@ -162,7 +187,7 @@ export function AgendaStudentHistoryModal({ studentId, onClose }) {
           {rows.length ? <HistoryTable rows={rows.slice(0, limit)} isPending={isPending} /> : <p className="agenda-history-state">Nenhum atendimento para este mês e filtro.</p>}
           {rows.length > limit && <button type="button" className="app-button app-button-secondary agenda-history-more" onClick={() => setLimit(value => value + PAGE_SIZE)}>Mostrar mais atendimentos</button>}
         </section>
-        <section className="agenda-history-section">
+        <section className="agenda-history-section" id={`${sectionPrefix}-alteracoes`} data-history-section="alteracoes" data-history-active={section === "alteracoes"}>
           <h3>Alterações registradas</h3>
           {data.cobertura_desde && <p className="agenda-history-note">Histórico de alterações disponível desde {dateTime(data.cobertura_desde)}.</p>}
           {data.eventos.length ? <HistoryTimeline items={data.eventos.slice(0, eventLimit)} /> : <p className="agenda-history-state">Nenhuma alteração registrada no mês.</p>}

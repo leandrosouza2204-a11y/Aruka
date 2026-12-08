@@ -1,5 +1,5 @@
-import { CalendarClock, Check, CircleCheck, CircleMinus, CircleX } from "lucide-react";
-import { STATUS_LABELS } from "../agendaPresentation";
+import { CalendarClock, Check, CircleCheck, CircleMinus, CircleX, Clock3 } from "lucide-react";
+import { PENDING_STATUS_LABEL, STATUS_LABELS } from "../agendaPresentation";
 
 const STATUS_ICONS = {
   agendado: CalendarClock,
@@ -9,11 +9,14 @@ const STATUS_ICONS = {
   cancelado: CircleMinus,
 };
 
-export function AgendaStatusBadge({ status }) {
-  const Icon = STATUS_ICONS[status];
+export function AgendaStatusBadge({ status, pending = false }) {
+  const Icon = pending ? Clock3 : STATUS_ICONS[status];
   if (!Icon) return null;
-  return <span className="agenda-status-badge" data-agenda-status={status}>
+  const badge = <span className="agenda-status-badge" data-agenda-status={status} data-agenda-pending={pending || undefined}>
     <Icon aria-hidden="true" size={14} />
-    <span>{STATUS_LABELS[status]}</span>
+    <span>{pending ? PENDING_STATUS_LABEL : STATUS_LABELS[status]}</span>
   </span>;
+  return pending ? <span className="agenda-status-with-note">
+    {badge}<small>Aguardando classificação.</small>
+  </span> : badge;
 }

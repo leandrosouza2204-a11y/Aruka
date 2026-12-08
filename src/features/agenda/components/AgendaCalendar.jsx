@@ -1,4 +1,5 @@
 import { CalendarClock } from "lucide-react";
+import { useEffect, useState } from "react";
 import EmptyState from "../../../components/EmptyState";
 import { AgendaEventCard } from "./AgendaEventCard";
 import { eventsByDate, formatAgendaDate, monthGridDateKeys, todayKey, visibleDateKeys } from "../utils/agendaDate";
@@ -6,6 +7,11 @@ import { eventsByDate, formatAgendaDate, monthGridDateKeys, todayKey, visibleDat
 const WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
 
 export function AgendaCalendar({ dateKey, events, onNew, onOpen, view }) {
+  const [referenceTime, setReferenceTime] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setReferenceTime(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
   const grouped = eventsByDate(events);
   const isMonth = view === "mes";
   const dateKeys = isMonth ? monthGridDateKeys(dateKey) : visibleDateKeys(dateKey, view);
@@ -16,7 +22,7 @@ export function AgendaCalendar({ dateKey, events, onNew, onOpen, view }) {
     return (
       <section className="agenda-day-list app-card" aria-label={`Compromissos de ${formatAgendaDate(dateKey, { year: true })}`}>
         <AgendaDayHeader dateKey={dateKey} count={dayEvents.length} isToday={dateKey === today} />
-        {dayEvents.length ? dayEvents.map((event) => <AgendaEventCard event={event} key={event.id} onOpen={onOpen} />) : (
+        {dayEvents.length ? dayEvents.map((event) => <AgendaEventCard event={event} key={event.id} onOpen={onOpen} referenceTime={referenceTime} />) : (
           <EmptyState titulo="Nenhum compromisso neste dia." descricao="O horário está livre para um novo atendimento ou bloqueio." acaoLabel="Novo compromisso" onAcao={() => onNew(dateKey)} />
         )}
       </section>
@@ -47,7 +53,7 @@ export function AgendaCalendar({ dateKey, events, onNew, onOpen, view }) {
                 <strong>{key.slice(-2)}</strong>
               </button>
               <div className="agenda-calendar-events">
-                {dayEvents.map((event) => <AgendaEventCard compact={view === "mes"} event={event} key={event.id} onOpen={onOpen} />)}
+                {dayEvents.map((event) => <AgendaEventCard compact={view === "mes"} event={event} key={event.id} onOpen={onOpen} referenceTime={referenceTime} />)}
                 {!dayEvents.length && <span className="agenda-calendar-empty"><CalendarClock aria-hidden="true" size={16} /> Livre</span>}
               </div>
             </article>
