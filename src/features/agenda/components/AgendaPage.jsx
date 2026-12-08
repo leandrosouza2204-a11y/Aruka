@@ -12,6 +12,7 @@ import { AgendaFormModal } from "./AgendaFormModal";
 import { AgendaContextMessageModal } from "./AgendaContextMessageModal";
 import { AgendaStudentHistoryModal } from "./AgendaStudentHistoryModal";
 import { formatAgendaPeriod } from "../utils/agendaDate";
+import "../agenda-premium.css";
 
 export default function AgendaPage() {
   const agenda = useAgendaPage();
