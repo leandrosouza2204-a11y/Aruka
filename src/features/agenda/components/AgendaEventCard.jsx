@@ -10,7 +10,8 @@ const TYPE_LABELS = {
 
 const STATUS_LABELS = {
   agendado: "Agendado",
-  concluido: "Concluído",
+  confirmado: "Confirmado",
+  concluido: "Realizado",
   falta: "Falta",
   cancelado: "Cancelado",
 };

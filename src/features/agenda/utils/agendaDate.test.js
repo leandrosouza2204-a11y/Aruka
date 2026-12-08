@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import process from "node:process";
 import {
   addDays,
   agendaRange,
@@ -7,9 +9,22 @@ import {
   formatAgendaPeriod,
   monthGridDateKeys,
   moveAgendaDate,
+  localDateTimeToIso,
   startOfWeek,
   validateAgendaForm,
 } from "./agendaDate.js";
+
+test("agenda wall time is interpreted in São Paulo regardless of device timezone", () => {
+  const moduleUrl = new URL("./agendaDate.js", import.meta.url).href;
+  const script = `import { localDateTimeToIso } from ${JSON.stringify(moduleUrl)}; console.log(JSON.stringify([localDateTimeToIso('2026-12-31','23:30'), localDateTimeToIso('2027-01-01','00:00'), localDateTimeToIso('2026-10-19','08:00')]));`;
+  for (const tz of ["America/Sao_Paulo", "UTC", "Asia/Tokyo"]) {
+    const result = spawnSync(process.execPath, ["--input-type=module", "-e", script], { env: { ...process.env, TZ: tz }, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), ["2027-01-01T02:30:00.000Z", "2027-01-01T03:00:00.000Z", "2026-10-19T11:00:00.000Z"]);
+  }
+  assert.throws(() => localDateTimeToIso("2026-02-30", "08:00"), /Data inválida/);
+  assert.throws(() => localDateTimeToIso("2026-01-01", "25:00"), /Horário inválido/);
+});
 
 test("agenda ranges keep day, Monday-first week and calendar month boundaries", () => {
   assert.deepEqual(agendaRange("2026-10-21", "dia"), { startKey: "2026-10-21", endKey: "2026-10-22" });

@@ -66,10 +66,25 @@ export function moveAgendaDate(dateKey, view, direction) {
 
 export function localDateTimeToIso(dateKey, time) {
   assertDateKey(dateKey);
-  if (!/^\d{2}:\d{2}$/.test(time)) throw new Error("Horário inválido.");
-  const date = new Date(`${dateKey}T${time}:00`);
-  if (Number.isNaN(date.getTime())) throw new Error("Data ou horário inválido.");
-  return date.toISOString();
+  const minutes = parseAgendaTime(time);
+  if (minutes === null) throw new Error("Horário inválido.");
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const target = Date.UTC(year, month - 1, day, Math.floor(minutes / 60), minutes % 60);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+  if (calendarDate.getUTCFullYear() !== year || calendarDate.getUTCMonth() !== month - 1 || calendarDate.getUTCDate() !== day) throw new Error("Data inválida.");
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: AGENDA_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  });
+  let instant = target;
+  for (let i = 0; i < 4; i++) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(instant)).map(({ type, value }) => [type, value]));
+    const represented = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+    const delta = target - represented;
+    if (delta === 0) return new Date(instant).toISOString();
+    instant += delta;
+  }
+  throw new Error("Horário inexistente no fuso da agenda.");
 }
 
 export function eventDateKey(isoValue, timeZone = AGENDA_TIME_ZONE) {

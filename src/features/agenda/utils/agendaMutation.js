@@ -4,10 +4,14 @@ export function describeAgendaSaveFailure(error) {
   if (error?.code === "AGENDA_CONFLICT") {
     return { field: "schedule", message: AGENDA_CONFLICT_MESSAGE };
   }
+  if (["AGENDA_STALE", "AGENDA_CLIENT_UPDATE_REQUIRED"].includes(error?.code)) {
+    return { field: "form", message: error.message };
+  }
   return { field: "form", message: "Não foi possível salvar o compromisso. Tente novamente." };
 }
 
 export function describeAgendaCancellationFailure(error) {
+  if (["AGENDA_STALE", "AGENDA_CLIENT_UPDATE_REQUIRED"].includes(error?.code)) return error.message;
   if (error?.code === "AGENDA_COMMITMENT_NOT_FOUND") {
     return "Este compromisso não está mais disponível. Atualize a agenda e tente novamente.";
   }

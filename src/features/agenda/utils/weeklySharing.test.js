@@ -7,6 +7,9 @@ import { agendaMidnight, weeklyRange, individualEvents, messageFor, brazilPhone,
 
 const range = weeklyRange(false, new Date('2026-11-11T12:00:00Z'));
 const event = { id: '12345678-abcd', inicio: '2026-11-10T12:00:00Z', fim: '2026-11-10T13:00:00Z', tipo: 'atendimento', status: 'agendado', alunos: [{ id: 'a', nome: 'Ana' }, { id: 'b', nome: 'Segredo' }], observacoes: 'privado' };
+test('compartilhamento inclui atendimento confirmado sem incluir cancelado', () => {
+  assert.deepEqual(individualEvents([{ ...event, status: 'confirmado' }, { ...event, id: 'cancel', status: 'cancelado' }], 'a', range).map(item => item.id), [event.id]);
+});
 test('semana e limites independem do fuso do processo', () => {
   assert.deepEqual(range, { start: '2026-11-09', end: '2026-11-16', last: '2026-11-15' });
   assert.equal(agendaMidnight(range.start), '2026-11-09T03:00:00.000Z');

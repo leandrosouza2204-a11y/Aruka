@@ -30,6 +30,18 @@ export async function buscarCompromissosAgenda(startIso, endIso) {
   return rows.map((row) => mapCommitment(row, byCommitment[row.id] || []));
 }
 
+export async function buscarCompromissoAgendaPorId(id) {
+  const user = await buscarUsuarioLogado();
+  const { data: row, error } = await supabase.from("agenda_compromissos")
+    .select("*").eq("profissional_id", user.id).eq("id", id).maybeSingle();
+  if (error) throw error;
+  if (!row) return null;
+  const { data: participants, error: participantsError } = await supabase.from("agenda_participantes")
+    .select("aluno_id, alunos(id, nome)").eq("profissional_id", user.id).eq("compromisso_id", id);
+  if (participantsError) throw participantsError;
+  return mapCommitment(row, (participants || []).map(item => ({ id: item.aluno_id, nome: item.alunos?.nome || "Aluno" })));
+}
+
 export async function criarCompromissoAgenda(form, requestId = crypto.randomUUID()) {
   const recurrence = form.frequencia === "nenhuma" ? null : {
     frequencia: form.frequencia,
@@ -54,34 +66,57 @@ export async function criarCompromissoAgenda(form, requestId = crypto.randomUUID
   return data;
 }
 
-export async function atualizarCompromissoAgenda(id, scope, form) {
-  const { data, error } = await supabase.rpc("agenda_atualizar_compromisso", {
+export async function buscarPreviaSerieAgenda(id, operacao) {
+  const { data, error } = await supabase.rpc("agenda_previa_serie", { p_compromisso_id: id, p_operacao: operacao });
+  if (error) throw normalizeAgendaError(error);
+  return data;
+}
+
+export async function buscarHistoricoAlunoAgenda(alunoId, mes) {
+  const { data, error } = await supabase.rpc("agenda_historico_aluno", {
+    p_aluno_id: alunoId,
+    p_mes: `${mes}-01`,
+  });
+  if (error) throw normalizeAgendaError(error);
+  if (!data) throw new Error("Aluno não disponível para a sua conta.");
+  return data;
+}
+
+export async function atualizarCompromissoAgenda(id, scope, form, version, previa, requestId = crypto.randomUUID()) {
+  const args = {
     p_compromisso_id: id,
-    p_escopo: scope,
+    p_request_id: requestId,
     p_titulo: form.titulo.trim(),
     p_tipo: form.tipo,
     p_inicio: localDateTimeToIso(form.data, form.inicio),
     p_fim: localDateTimeToIso(form.data, form.fim),
     p_observacoes: form.observacoes?.trim() || "",
     p_aluno_ids: form.alunoIds || [],
+    p_motivo: null,
+    ...(scope === "serie" ? { p_previa: previa } : { p_versao: version }),
+  };
+  const { data, error } = await supabase.rpc(scope === "serie" ? "agenda_editar_serie_protegida" : "agenda_editar_ocorrencia", args);
+  if (error) throw normalizeAgendaError(error);
+  return data;
+}
+
+export async function atualizarStatusAgenda(id, status, version, motivo = null, origem = null, requestId = crypto.randomUUID()) {
+  const { data, error } = await supabase.rpc("agenda_transicionar_status", {
+    p_compromisso_id: id,
+    p_novo_status: status,
+    p_versao: version,
+    p_request_id: requestId,
+    p_motivo: motivo,
+    p_origem_confirmacao: origem,
   });
   if (error) throw normalizeAgendaError(error);
   return data;
 }
 
-export async function atualizarStatusAgenda(id, status) {
-  const { data, error } = await supabase.rpc("agenda_atualizar_status", {
-    p_compromisso_id: id,
-    p_status: status,
-  });
-  if (error) throw normalizeAgendaError(error);
-  return data;
-}
-
-export async function cancelarCompromissoAgenda(id, scope = "ocorrencia") {
-  const { data, error } = await supabase.rpc("agenda_cancelar_compromisso", {
-    p_compromisso_id: id,
-    p_escopo: scope,
+export async function cancelarCompromissoAgenda(id, scope = "ocorrencia", version, previa, requestId = crypto.randomUUID()) {
+  if (scope !== "serie") return atualizarStatusAgenda(id, "cancelado", version, null, null, requestId);
+  const { data, error } = await supabase.rpc("agenda_cancelar_serie_protegida", {
+    p_compromisso_id: id, p_previa: previa, p_request_id: requestId,
   });
   if (error) throw normalizeAgendaError(error);
   if (!data || Number(data.cancelados) < 1) {
@@ -102,7 +137,7 @@ export async function buscarProximosAtendimentos(startIso, limit = 5, compromiss
   const commitments = compromissosCarregados || await buscarCompromissosAgenda(startIso, end);
   const start = new Date(startIso).getTime();
   return commitments
-    .filter((item) => item.tipo === "atendimento" && item.status === "agendado" && new Date(item.fim).getTime() >= start)
+    .filter((item) => item.tipo === "atendimento" && ["agendado", "confirmado"].includes(item.status) && new Date(item.fim).getTime() >= start)
     .slice(0, limit);
 }
 
@@ -127,6 +162,9 @@ export async function buscarPainelAgendaHoje(dateKey, startIso, limit = 3) {
 
 export function normalizeAgendaError(error) {
   const detail = `${error?.message || ""} ${error?.details || ""}`;
+  if (error?.code === "PGRST202") {
+    return Object.assign(new Error("Esta operação está indisponível nesta versão da Agenda. Atualize o aplicativo e tente novamente."), { code: "AGENDA_CLIENT_UPDATE_REQUIRED" });
+  }
   if (error?.code === "23P01" || detail.includes("AGENDA_CONFLICT")) {
     return Object.assign(new Error("Já existe um compromisso nesse horário. Escolha outro intervalo."), { code: "AGENDA_CONFLICT" });
   }
@@ -135,6 +173,9 @@ export function normalizeAgendaError(error) {
   }
   if (detail.includes("AGENDA_RECURRENCE")) {
     return Object.assign(new Error("Revise os limites da recorrência."), { code: "AGENDA_INVALID_RECURRENCE" });
+  }
+  if (detail.includes("AGENDA_STALE_PREVIEW") || detail.includes("AGENDA_STALE_VERSION")) {
+    return Object.assign(new Error("A agenda foi alterada. Atualize e revise a operação antes de tentar novamente."), { code: "AGENDA_STALE" });
   }
   if (error?.code === "P0002" || detail.includes("AGENDA_COMMITMENT_NOT_FOUND")) {
     return Object.assign(new Error("Compromisso não encontrado."), { code: "AGENDA_COMMITMENT_NOT_FOUND" });
@@ -153,6 +194,7 @@ function mapCommitment(row, alunos) {
     inicio: row.inicio,
     fim: row.fim,
     status: row.status,
+    versao: row.updated_at,
     observacoes: row.observacoes || "",
     isException: Boolean(row.is_exception),
     alunos,

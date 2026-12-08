@@ -5,6 +5,8 @@ import {
   atualizarCompromissoAgenda,
   atualizarStatusAgenda,
   buscarCompromissosAgenda,
+  buscarCompromissoAgendaPorId,
+  buscarPreviaSerieAgenda,
   cancelarCompromissoAgenda,
   criarCompromissoAgenda,
 } from "../../../services/agendaService";
@@ -13,13 +15,13 @@ import { useToast } from "../../../hooks/useToast";
 import {
   agendaRange,
   AGENDA_TIME_ZONE,
+  eventDateKey,
   localDateTimeToIso,
   moveAgendaDate,
   todayKey,
 } from "../utils/agendaDate";
 import { DASHBOARD_AGENDA_UPDATED_EVENT } from "../../dashboard/hooks/useDashboardAgenda";
 import {
-  applyAgendaCancellation,
   describeAgendaCancellationFailure,
   describeAgendaSaveFailure,
 } from "../utils/agendaMutation";
@@ -41,6 +43,7 @@ export function useAgendaPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [mutation, setMutation] = useState("");
   const [actionError, setActionError] = useState(null);
+  const [communication, setCommunication] = useState(null);
   const mutationRef = useRef("");
   const toast = useToast();
   const { confirmar } = useConfirm();
@@ -91,8 +94,33 @@ export function useAgendaPage() {
     if (!intent || handledIntent.current === intent) return;
 
     const event = compromissoId ? events.find((item) => item.id === compromissoId) : null;
-    if (compromissoId && !event) return;
     if (novaData && !/^\d{4}-\d{2}-\d{2}$/.test(novaData)) return;
+
+    if (compromissoId && !event) {
+      let active = true;
+      handledIntent.current = intent;
+      buscarCompromissoAgendaPorId(compromissoId).then((found) => {
+        if (!active) return;
+        if (found) {
+          setDateKey(eventDateKey(found.inicio));
+          setDetails(found);
+          setFormOpen(false);
+        } else {
+          toast.erro("Compromisso não encontrado", "Ele pode não estar disponível para sua conta.");
+        }
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete("compromisso");
+        setSearchParams(nextParams, { replace: true });
+      }).catch(() => {
+        if (!active) return;
+        handledIntent.current = "";
+        toast.erro("Não foi possível abrir o compromisso", "Tente novamente.");
+      });
+      return () => {
+        active = false;
+        if (handledIntent.current === intent) handledIntent.current = "";
+      };
+    }
 
     const timer = window.setTimeout(() => {
       if (event) {
@@ -112,7 +140,7 @@ export function useAgendaPage() {
       setSearchParams(nextParams, { replace: true });
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [events, searchParams, setSearchParams, status]);
+  }, [events, searchParams, setSearchParams, status, toast]);
 
   function openNew(prefillDate = dateKey) {
     setActionError(null);
@@ -143,8 +171,26 @@ export function useAgendaPage() {
   async function save(form, scope) {
     if (!beginMutation("save")) return { ok: false, ignored: true };
     try {
-      if (editing?.id) await atualizarCompromissoAgenda(editing.id, scope, form);
-      else await criarCompromissoAgenda(form);
+      if (editing?.id) {
+        let previa = null;
+        if (scope === "serie") {
+          previa = await buscarPreviaSerieAgenda(editing.id, "editar");
+          if (previa.ancora_versao !== editing.versao) {
+            return { ok: false, error: { field: "form", message: "Este compromisso foi alterado. Reabra a edição para revisar a versão atual." } };
+          }
+          const confirmed = await confirmar({ titulo: "Alterar série?", descricao: `${previa.afetados} ocorrências futuras serão alteradas; ${previa.preservados} serão preservadas.`, textoConfirmar: "Alterar série" });
+          if (!confirmed) return { ok: false, ignored: true };
+        }
+        const updated = await atualizarCompromissoAgenda(editing.id, scope, form, editing.versao, previa);
+        if (scope === "serie" && updated?.comunicacoes?.length) {
+          setCommunication({ kind: "reagendamento", occurrences: updated.comunicacoes });
+        }
+        if (scope !== "serie" && form.tipo === "atendimento" && updated?.inicio &&
+          (Date.parse(editing.inicio) !== Date.parse(updated.inicio) || Date.parse(editing.fim) !== Date.parse(updated.fim))) {
+          const alunos = (form.alunoIds || []).map(id => allStudents.find(student => student.id === id) || editing.alunos.find(student => student.id === id)).filter(Boolean);
+          setCommunication({ kind: "reagendamento", previous: editing, event: { ...editing, inicio: updated.inicio, fim: updated.fim, alunos } });
+        }
+      } else await criarCompromissoAgenda(form);
       toast.sucesso(editing?.id ? "Compromisso atualizado" : "Compromisso criado", "A agenda já está atualizada.");
       setFormOpen(false);
       setEditing(null);
@@ -158,11 +204,15 @@ export function useAgendaPage() {
     }
   }
 
-  async function changeStatus(event, nextStatus) {
+  async function changeStatus(event, nextStatus, motivo = null) {
     if (!beginMutation(`status-${event.id}`)) return;
     setActionError(null);
     try {
-      await atualizarStatusAgenda(event.id, nextStatus);
+      if (nextStatus === "confirmado") {
+        const confirmed = await confirmar({ titulo: "Registrar confirmação?", descricao: "Confirme que o aluno respondeu e confirmou presença neste horário.", textoConfirmar: "Registrar confirmação" });
+        if (!confirmed) return;
+      }
+      await atualizarStatusAgenda(event.id, nextStatus, event.versao, motivo, nextStatus === "confirmado" ? "resposta do aluno registrada pelo profissional" : null);
       setDetails(null);
       toast.sucesso("Status atualizado", "O atendimento foi atualizado.");
       await load();
@@ -178,10 +228,11 @@ export function useAgendaPage() {
     if (!beginMutation(`confirm-cancel-${event.id}`)) return;
     setActionError(null);
     try {
+      const previa = scope === "serie" ? await buscarPreviaSerieAgenda(event.id, "cancelar") : null;
       const confirmed = await confirmar({
         titulo: scope === "serie" ? "Cancelar toda a série?" : "Cancelar este compromisso?",
         descricao: scope === "serie"
-          ? "Todas as ocorrências da série serão canceladas."
+          ? `${previa.afetados} ocorrências futuras serão canceladas; ${previa.preservados} serão preservadas.`
           : event.serieId
             ? "Somente esta ocorrência será cancelada. As demais datas da série serão preservadas."
             : "O horário ficará disponível novamente.",
@@ -190,8 +241,11 @@ export function useAgendaPage() {
       });
       if (!confirmed) return;
       setMutation(`cancel-${event.id}`);
-      await cancelarCompromissoAgenda(event.id, scope);
-      setEvents((current) => applyAgendaCancellation(current, event, scope));
+      const result = await cancelarCompromissoAgenda(event.id, scope, event.versao, previa);
+      if (scope === "serie" && result?.comunicacoes?.length) {
+        setCommunication({ kind: "cancelamento", occurrences: result.comunicacoes });
+      }
+      if (scope === "ocorrencia" && event.tipo === "atendimento" && event.alunos.length) setCommunication({ kind: "cancelamento", event });
       setDetails(null);
       toast.sucesso("Compromisso cancelado", scope === "serie" ? "A série foi cancelada." : "A ocorrência foi cancelada.");
       window.dispatchEvent(new Event(DASHBOARD_AGENDA_UPDATED_EVENT));
@@ -217,7 +271,9 @@ export function useAgendaPage() {
 
   return {
     view, setView, dateKey, setDateKey, events, students, allStudents, studentsStatus, studentsError, status, error, load, loadStudents,
-    editing, details, formOpen, mutation, actionError, openNew, openDetails, openEdit, closeForm,
+    editing, details, formOpen, mutation, actionError, communication, openNew, openDetails, openEdit, closeForm,
+    prepareConfirmation: (event) => { setDetails(null); setCommunication({ kind: "confirmacao", event }); },
+    closeCommunication: () => setCommunication(null),
     closeDetails: () => { setActionError(null); setDetails(null); }, save, changeStatus, cancel,
     goToday: () => setDateKey(todayKey(new Date(), AGENDA_TIME_ZONE)),
     move: (direction) => setDateKey((current) => moveAgendaDate(current, view, direction)),

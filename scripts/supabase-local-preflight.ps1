@@ -58,6 +58,7 @@ $ExpectedActiveMigrations = @(
   "20261021153551_agenda_least_privilege_grants.sql"
   "20261109002142_agenda_introduction_confirmation.sql"
   "20261130233609_post_release_financial_renewal.sql"
+  "20261206151840_agenda_professional_evolution.sql"
 )
 $IsCi = $env:CI -eq "true"
 $IsCiLocalOnly = $env:SUPABASE_CI_LOCAL_ONLY -eq "true"

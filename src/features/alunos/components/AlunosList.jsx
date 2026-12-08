@@ -609,6 +609,13 @@ function AlunoDetalhesResponsivo({
             >
               Ver financeiro
             </Link>
+            <Link
+              className="table-button table-button-primary"
+              to={`/agenda?historico=${encodeURIComponent(aluno.id)}`}
+              style={styles.acaoContextualLink}
+            >
+              Ver histórico de atendimentos
+            </Link>
           </div>
         </section>
 

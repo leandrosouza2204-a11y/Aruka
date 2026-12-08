@@ -1,13 +1,15 @@
 import { readFileSync } from "node:fs";
+import { EXPECTED_LOCAL_PUBLIC_TABLES } from "./supabase-cycle-8-lib.mjs";
 
 const library = readFileSync("scripts/supabase-cycle-8-lib.mjs", "utf8");
 const reset = readFileSync("scripts/reset-supabase-local-safe.mjs", "utf8");
 const bootstrap = readFileSync("scripts/supabase-local-bootstrap-canonical.mjs", "utf8");
+const runtime = readFileSync("scripts/supabase-local-validate.ps1", "utf8").replace(/\r\n/g, "\n");
 
 const checks = [
   [library, "waitForPostResetStability", "post-reset stability gate"],
-  [library, "EXPECTED_LOCAL_PUBLIC_TABLES", "canonical table-count contract"],
-  [library, "EXPECTED_LOCAL_PUBLIC_TABLES = 37", "canonical table count including agenda introductions"],
+  [library, "Number(lastTableCount) === EXPECTED_LOCAL_PUBLIC_TABLES", "canonical table-count contract"],
+  [runtime, `$ExpectedTables = ${EXPECTED_LOCAL_PUBLIC_TABLES}\n`, "runtime table count matches post-reset readiness"],
   [library, "EXPECTED_EPHEMERAL_MIGRATION_HISTORY.at(-1)", "latest migration probe"],
   [library, '"select 1"', "canonical SQL readiness probe"],
   [library, "if (sqlProbe.status !== 0 || sqlProbe.stdout.trim() !== \"1\")", "transient SQL errors remain retryable"],

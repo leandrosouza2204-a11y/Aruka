@@ -1,8 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
+import { EXPECTED_LOCAL_PUBLIC_TABLES } from "./supabase-cycle-8-lib.mjs";
 import { CYCLE_9_DECISION, writeJsonReport, writeMarkdownReport } from "./supabase-cycle-9-lib.mjs";
 import { printReportWriteMode, shouldWriteCanonicalReport } from "./lib/report-write-mode.mjs";
+import { EXPECTED_EXECUTABLE_MIGRATIONS } from "./lib/supabase-local-environment.mjs";
 
 const root = process.cwd();
 const writeReport = shouldWriteCanonicalReport();
@@ -70,19 +72,21 @@ try {
   const localRuntimeValidator = "scripts/supabase-local-validate.ps1";
   const localRuntimeText = readFileSync(join(root, localRuntimeValidator), "utf8");
   for (const [name, value] of [
-    ["ExpectedTables", "37"],
-    ["ExpectedFunctions", "72"],
-    ["ExpectedIndexes", "103"],
-    ["ExpectedPolicies", "87"],
-    ["ExpectedPublicPolicies", "79"],
+    ["ExpectedTables", String(EXPECTED_LOCAL_PUBLIC_TABLES)],
+    ["ExpectedFunctions", "79"],
+    ["ExpectedTriggers", "19"],
+    ["ExpectedIndexes", "105"],
+    ["ExpectedPolicies", "89"],
+    ["ExpectedPublicPolicies", "81"],
     ["ExpectedStoragePolicies", "8"],
-    ["ExpectedPublicRlsEnabledTables", "37"],
+    ["ExpectedPublicRlsEnabledTables", "39"],
   ]) {
     if (!new RegExp(`\\$${name}\\s*=\\s*${value}\\b`).test(localRuntimeText)) {
       errors.push(`${localRuntimeValidator} must validate current local runtime ${name}=${value}`);
     }
   }
-  for (const version of ["20260728030000", "20260730090000", "20260731190000", "20260801143335", "20260801173000", "20260801180000", "20260811090000", "20260815120000", "20260816120000", "20260819090000", "20260821120000", "20260822120000", "20260824120000", "20260829120000", "20260829173000", "20260830203000", "20260831090000", "20260905120000", "20260906020000", "20260907090000", "20260907120000", "20260907150000", "20260908110000", "20260908120000", "20260909110000", "20260914130000", "20260914131000", "20260914132000", "20260914185833", "20260915014848", "20260915140229", "20260915201101", "20260919120000", "20260919231657", "20260920104727", "20260920144904", "20260921010053", "20260926174027", "20261003163830", "20261004133801", "20261021001403", "20261021153551"]) {
+  for (const file of EXPECTED_EXECUTABLE_MIGRATIONS) {
+    const version = basename(file).slice(0, 14);
     if (!localRuntimeText.includes(`"${version}"`)) {
       errors.push(`${localRuntimeValidator} must validate executable migration version ${version}`);
     }

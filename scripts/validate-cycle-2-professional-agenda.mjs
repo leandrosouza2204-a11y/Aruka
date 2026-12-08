@@ -4,6 +4,7 @@ import { visibleNavigationGroups } from "../src/components/professionalNavigatio
 
 const migration = read("supabase/migrations/20261021001403_professional_agenda.sql");
 const grantMigration = read("supabase/migrations/20261021153551_agenda_least_privilege_grants.sql");
+const evolution = read("supabase/migrations/20261206151840_agenda_professional_evolution.sql");
 const app = read("src/App.jsx");
 const sidebar = read("src/components/Sidebar.jsx");
 const mobileNav = read("src/components/MobileBottomNavigation.jsx");
@@ -31,10 +32,21 @@ assert.match(migration, /AGENDA_STUDENT_OWNER_MISMATCH/, "student ownership must
 assert.match(migration, /security invoker/g, "agenda functions must retain caller RLS");
 assert.doesNotMatch(migration, /security definer/i, "agenda must not add privileged functions");
 
-for (const rpc of ["agenda_criar_compromisso", "agenda_atualizar_compromisso", "agenda_atualizar_status", "agenda_cancelar_compromisso"]) {
-  assert.match(migration, new RegExp(`create or replace function public\\.${rpc}`), `${rpc} must exist`);
-  assert.match(service, new RegExp(`rpc\\("${rpc}"`), `${rpc} must be used by the client service`);
+assert.match(migration, /create or replace function public\.agenda_criar_compromisso/);
+assert.match(service, /rpc\("agenda_criar_compromisso"/);
+for (const rpc of ["agenda_atualizar_compromisso", "agenda_atualizar_status", "agenda_cancelar_compromisso"]) {
+  assert.match(evolution, new RegExp(`revoke all on function public\\.${rpc}\\([^\\n]+\\) from public, anon, authenticated`));
+  assert.doesNotMatch(service, new RegExp(`"${rpc}"`), `${rpc} must not be used by the client service`);
 }
+for (const rpc of ["agenda_transicionar_status", "agenda_previa_serie", "agenda_cancelar_serie_protegida", "agenda_historico_aluno"]) {
+  assert.match(evolution, new RegExp(`grant execute on function public\\.${rpc}\\([^\\n]+\\) to authenticated`));
+  assert.match(service, new RegExp(`rpc\\("${rpc}"`));
+}
+for (const rpc of ["agenda_editar_ocorrencia", "agenda_editar_serie_protegida"]) {
+  assert.match(evolution, new RegExp(`grant execute on function public\\.${rpc}\\([^\\n]+\\) to authenticated`));
+}
+assert.match(service, /rpc\(scope === "serie" \? "agenda_editar_serie_protegida" : "agenda_editar_ocorrencia"/);
+assert.match(evolution, /revoke insert, update, delete, truncate, references, trigger on public\.agenda_series, public\.agenda_compromissos, public\.agenda_participantes, public\.agenda_excecoes from public, anon, authenticated/);
 
 assert.match(app, /path="\/agenda"[\s\S]*?<ProfessionalRoute>[\s\S]*?<Agenda \/>/, "agenda route must require professional access");
 const professionalGroups = visibleNavigationGroups({ professional: true, admin: false });
