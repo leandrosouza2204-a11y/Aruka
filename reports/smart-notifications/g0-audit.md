@@ -48,3 +48,7 @@ A checagem de papel no frontend não garante autorização de dados: a migration
 ## Ambiente local independente
 
 Stack `aruka-smart-notifications-qa`: rede e volume próprios; Postgres/Auth/PostgREST ligados apenas ao loopback. Aplicadas localmente 48 migrations incluindo a candidata, com histórico conferido. Signup Auth e isolamento PostgREST com dois profissionais sintéticos, negação de aluno/anônimo e negação de inserção pelo cliente passaram. Isso não cobre todos os cenários RLS nem valida desempenho, envio real ou produção. Containers continuam ativos para a retomada; nenhuma stack anterior foi modificada.
+
+## Fechamento da auditoria local
+
+G0 = PASS no escopo local. A stack de Auth/PostgREST existente foi confirmada saudável, com o destino isolado e o papel profissional exercitado por sessão real. A Agenda fornece ocorrência, estados, transições e histórico de reagendamento. Os contratos assinados têm identidade, vencimento e status em aluno_contratos. Pagamentos de parcelas passam pela conciliação existente em contractPayments.js, com casos de quitação ambígua e alteração somente na projeção do aluno. A implementação deve partir do contrato ativo, sem inferir parcelas não pagas por ausência isolada de lançamento. A revisão de treino registra histórico, e programação de avaliação ou de check-in precisa de uma fonte explícita. O PWA usa Workbox generateSW com atualização por confirmação. As evidências Free continuam vinculadas ao período registrado. QA de Web Push e autorização de produção pertencem a gates posteriores.

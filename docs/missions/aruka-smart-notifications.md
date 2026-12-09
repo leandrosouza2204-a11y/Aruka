@@ -35,3 +35,9 @@ A migration 20261209130522_smart_notifications_foundation.sql cria notificaçõe
 ## Revisão de segurança local
 
 O predicado profissional foi alinhado à Agenda (`perfis.status=ativo` e admin ou user beta/assinante); a função smart_management tem contrato diferente e não foi reutilizada. A política depende de a sessão conseguir consultar o próprio perfil sob a RLS existente, exigindo QA real. Destinos atualmente aceitam somente `/agenda?compromisso=<uuid>`; expandir por whitelist quando forem implementadas outras rotas. Regras JSON ficam limitadas ao objeto vazio até serem implementadas chaves e limites validados. Timestamps de leitura, dispensa e atualização são gerados pelo banco. Inscrições e entregas continuam pendentes; não há processamento ou transporte.
+
+## Contrato consolidado para implementação local
+
+G1 = PASS. A confirmação inicial, o reforço, a proximidade e a classificação têm defaults de 48 h, 24 h, 2 h e após o encerramento. Zero desativa o horário configurável. O cálculo segue a janela válida mais próxima para confirmação, enquanto proximidade e classificação permanecem independentes. O ID do último reagendamento integra a versão para distinguir retornos ao horário anterior. A ativação fica registrada no primeiro ciclo SQL.
+
+A classificação pendente expira após sete dias. O adiamento interno de uma hora é oferecido na interface, com máximo de sete dias validado no banco. A dispensa e a leitura são irreversíveis pelo cliente. O histórico tem proposta inicial de 90 dias, com execução de retenção a qualificar antes do RC. Inscrições são privadas e associadas à sessão de Auth. Revogar a inscrição cancela suas entregas pendentes. Após troca de conta, o navegador deve criar uma nova inscrição. Uma entrega externa pode repetir após falha ambígua. O resultado do transporte e a leitura seguem independentes.
