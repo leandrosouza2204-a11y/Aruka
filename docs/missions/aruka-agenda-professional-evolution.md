@@ -2,6 +2,8 @@
 
 G1 aprovado com refinamentos em 06/12/2026. A auditoria e suas evidências estão em [relatório técnico](../../reports/agenda-professional-evolution/auditoria.md); o estado retomável está em [execution state](../../ARUKA-AGENDA-PROFESSIONAL-EVOLUTION-EXECUTION-STATE.md).
 
+A publicação funcional, o refinamento visual, a validação física e o cleanup estão consolidados no [relatório final](../../reports/agenda-professional-evolution/relatorio-final.md).
+
 ## Refinamentos aprovados — contrato vigente
 
 - G2–G8 estão autorizados localmente; G9 e produção exigem autorização específica. G0 permanece inspeção estática, sem validação visual ou remota inferida.
@@ -85,9 +87,9 @@ Plano de migração futuro: inventariar estado real e dados legados com consulta
 | G5 | Histórico e indicadores conforme fórmulas, filtros e dados ausentes | Aprovado no QA local |
 | G6 | Integração responsiva Light/Dark preservando Global Premium | Aprovado no QA local |
 | G7 | QA sintético funcional, fuso, RLS, conflitos e regressões relevantes | Aprovado no QA local |
-| G8 | Release candidate preparado em checkpoint local | Concluído. Autorização de publicação pendente |
-| G9 | Publicação autorizada e validação física | Não autorizado |
-| G10 | Evidências, encerramento e cleanup preservando worktrees independentes | Não autorizado |
+| G8 | Release candidate preparado em checkpoint local | Aprovado, candidato `d8f90d32` |
+| G9 | Publicação autorizada e validação física | Aprovado, PRs #187 e #188 e checklist físico consolidado em G9.17 |
+| G10 | Evidências, encerramento e cleanup preservando worktrees independentes | Evidências e cleanup concluídos. CI documental, deployment e sincronização registrados no PR de encerramento |
 
 ## Decisões para aprovação
 

@@ -1,6 +1,6 @@
 ﻿# Estado de execução — Agenda Professional Evolution
 
-O estado mais recente está em [G9.R.1 — Polimento final da Agenda](#g9r1--polimento-final-da-agenda).
+O estado mais recente está em [G9.17 e encerramento G10](#g917-e-encerramento-g10). [Relatório final](reports/agenda-professional-evolution/relatorio-final.md).
 
 ## Primeiro checkpoint da missão
 
@@ -156,3 +156,12 @@ O estado mais recente está em [G9.R.1 — Polimento final da Agenda](#g9r1--pol
 - `MISSION_STATUS = CONTINUE_REQUIRED` e `REASON = VISUAL_APPROVAL_PENDING`. A próxima intervenção é a aprovação visual explícita do operador. Após aprovação, seguir pelo protocolo de PR, CI, deployment e smoke do G9.R, com publicação exclusivamente de frontend.
 - Após o deployment, concluir a validação física direcionada, inclusive o desktop pendente e a atualização do PWA já instalado. A causa da falha inicial de atualização permanece indeterminada. Em seguida, consolidar G9.17 e G10 com os backups e a stack QA preservados, removendo somente os recursos sintéticos temporários identificados.
 - O RPC de histórico omite o motivo da alteração no payload atual. O custo recorrente adicional permanece em R$ 0,00.
+
+## G9.17 e encerramento G10
+
+- `G9.R.1_IMPLEMENTATION = PASS`, `G9.R.1_QA = PASS`, `G9.R.1_VISUAL_REVIEW = PASS` e `G9.R.1_RELEASE = PASS`. O candidato `c24ddccb9841e199913676cc2629ad4542463c8b` foi aprovado pelo operador e integrado pelo PR #188 em `2edf99820fe4d835f6059e2e399b5bdc5b6fd5ee`. O CI `48159224990` e o smoke dirigido passaram. Deployment de produção `dpl_8cXZSsHxoxc1XFWh6Dwtj3U6UVKH`. [PR #188](https://github.com/leandrosouza2204-a11y/Aruka/pull/188) · [CI](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/48159224990).
+- `G9.17 = PASS`, `DESKTOP_PHYSICAL = PASS`, `ANDROID_16_PHYSICAL = PASS`, `PWA_VERSION = PASS`, `PWA_SESSION = PASS` e `PWA_UPDATE_PROMPT = PASS`. O operador registrou 27 itens aprovados e zero falhas, com um item N/A. `PWA_DEEP_LINK_PHYSICAL = NOT_TESTED`. A revisão amostral dos dois vídeos, relatada pelo operador, complementa o checklist.
+- `G10.1 = PASS`, `G10.2 = PASS` e `G10.3 = PASS`. Evidências consolidadas. Sessões revogadas e conta sintética da validação removida pelo Auth após conferência de IDs e titularidade. O compromisso, o aluno, o vínculo e a requisição de edição associados ficaram com zero resíduos. Os fingerprints dos demais registros da Agenda coincidiram nas duas leituras. Cleanup local de 1.128.715.252 bytes lógicos, com ganho líquido observado de 14.159.872 bytes em C:.
+- `BACKUP_CREATED = PASS`, `BACKUP_INTEGRITY_VERIFIED = PASS` e `RESTORE_REHEARSED = NOT_TESTED`. Backup, manifesto, hashes, permissões restritas e stacks QA reutilizáveis preservados.
+- `PWA_INITIAL_FAILURE_ROOT_CAUSE = UNKNOWN`, `HISTORY_CHANGE_REASON_PAYLOAD = NOT_AVAILABLE` e `SAME_VISIT_DEEP_LINK_REOPEN = KNOWN_LIMITATION_NOT_REPRODUCED_BY_OPERATOR`. `ADDITIONAL_RECURRING_COST = BRL 0.00`.
+- A integração documental registra os resultados de G10.4–G10.6 após o CI, o merge, a verificação do deployment READY e a sincronização da `main`. [Integração documental](https://github.com/leandrosouza2204-a11y/Aruka/pulls?q=is%3Apr+head%3Adocs%2Fagenda-evolution-closeout).
