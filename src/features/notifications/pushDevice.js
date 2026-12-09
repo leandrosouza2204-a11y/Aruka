@@ -1,0 +1,80 @@
+﻿import { supabase } from '../../services/supabase.js';
+
+const cacheName = 'aruka-push-device-v1';
+const bindingPath = '/__aruka_push_binding__';
+
+export function pushAvailability() {
+  if (!window.isSecureContext || !('Notification' in window) ||
+      !('PushManager' in window) || !('serviceWorker' in navigator) || !('caches' in window)) return 'unsupported';
+  if (!import.meta.env?.VITE_WEB_PUSH_VAPID_PUBLIC_KEY) return 'unconfigured';
+  return Notification.permission;
+}
+
+async function binding() {
+  if (!('caches' in window)) return null;
+  const response = await (await caches.open(cacheName)).match(bindingPath);
+  return response ? await response.json() : null;
+}
+
+export async function listPushDevices() {
+  const { data, error } = await supabase.rpc('smart_push_devices');
+  if (error) throw error;
+  return data;
+}
+
+export async function clearPushBinding(userId) {
+  if (!('serviceWorker' in navigator) || !('caches' in window)) return;
+  const current = await binding();
+  if (!current || (userId && current.owner === userId)) return;
+  await (await caches.open(cacheName)).delete(bindingPath);
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) return;
+  const notices = await registration.getNotifications();
+  for (const notice of notices) {
+    if (notice.tag.startsWith('aruka:')) notice.close();
+  }
+  const subscription = await registration.pushManager?.getSubscription();
+  await subscription?.unsubscribe();
+}
+
+export async function revokePushDevice(id) {
+  const current = await binding();
+  if (current?.id === id) await clearPushBinding();
+  const { error } = await supabase.rpc('smart_push_revoke', { p_id: id });
+  if (error) throw error;
+}
+
+export async function activatePushDevice() {
+  const available = pushAvailability();
+  if (!['default', 'granted'].includes(available)) return available;
+  const permission = available === 'granted' ? 'granted' : await Notification.requestPermission();
+  if (permission !== 'granted') return permission;
+
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) throw authError ?? new Error('Session required');
+  await clearPushBinding(user.id);
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration?.active) throw new Error('Service worker inactive');
+  const publicKey = import.meta.env.VITE_WEB_PUSH_VAPID_PUBLIC_KEY;
+  const bytes = Uint8Array.from(atob(publicKey.replaceAll('-', '+').replaceAll('_', '/')), value => value.charCodeAt(0));
+  let subscription = await registration.pushManager.getSubscription();
+  if (subscription) {
+    const bound = await binding();
+    const oldKey = new Uint8Array(subscription.options.applicationServerKey ?? []);
+    if (bound?.owner !== user.id || oldKey.length !== bytes.length || oldKey.some((value, index) => value !== bytes[index])) {
+      if (!(await subscription.unsubscribe())) throw new Error('Could not replace subscription');
+      subscription = null;
+    }
+  }
+  subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+  const { endpoint, keys } = subscription.toJSON();
+  const { data: id, error } = await supabase.rpc('smart_push_register', { p_endpoint: endpoint, p_p256dh: keys?.p256dh, p_auth: keys?.auth });
+  if (error) throw error;
+  const { data: { user: verified } } = await supabase.auth.getUser();
+  if (verified?.id !== user.id) {
+    await subscription.unsubscribe();
+    throw new Error('Account changed');
+  }
+  await (await caches.open(cacheName)).put(bindingPath, new Response(JSON.stringify({ id, owner: user.id })));
+  return 'activated';
+}

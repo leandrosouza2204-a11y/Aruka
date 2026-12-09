@@ -234,6 +234,11 @@ try {
   for (const reservation of sql(claim(scheduledAt)).split('\n').filter(Boolean)) sql(complete(reservation, scheduledAt));
   assert.equal(count('private.smart_notification_jobs', findJobs(disabled) + " and state='cancelled'"), 1);
 
+
+  const preferenceRow = '/smart_notification_preferences?professional_id=eq.' + a.id;
+  assert.equal((await api(preferenceRow, a, 'PATCH', { contract_lead_days: [31] })).status, 400);
+  assert.equal((await api(preferenceRow, a, 'PATCH', { quiet_start: '24:00' })).status, 400);
+  assert.equal((await api(preferenceRow, a, 'PATCH', { contract_lead_days: [5] })).status, 204);
   const contract = randomUUID();
   sql("insert into public.aluno_contratos(id,user_id,aluno_id,inicio,vencimento) values ('" + contract + "','" + a.id + "','" + pupil +
     "',(now() at time zone 'America/Sao_Paulo')::date-30,(now() at time zone 'America/Sao_Paulo')::date+3);");
@@ -241,6 +246,7 @@ try {
   const finance = '/smart_notifications?category=eq.financeiro&select=title,target_path';
   assert.equal((await api(finance, a)).data.filter(row => row.target_path === '/financeiro?alunoId=' + pupil).length, 1);
   assert.deepEqual((await api(finance, b)).data, []);
+  assert.equal(count('private.smart_notification_jobs', "source_id='" + contract + "' and event_key like '%:5'"), 1);
   sql("update public.aluno_contratos set status='renovado' where id='" + contract + "'; select private.smart_contract_cycle(now()+interval '3 days',now()-interval '1 day',100);");
   assert.equal((await api(finance, a)).data.length, 1, 'renewed contract creates no additional reminders');
 

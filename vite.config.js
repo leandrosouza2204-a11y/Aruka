@@ -61,6 +61,7 @@ export default defineConfig({
       workbox: {
         navigateFallback: "/index.html",
         cleanupOutdatedCaches: true,
+        importScripts: ["/aruka-push.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,woff2}"],
         runtimeCaching: [],
       },

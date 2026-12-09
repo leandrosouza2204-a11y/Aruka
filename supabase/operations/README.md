@@ -13,3 +13,7 @@ Este diretorio contem SQL operacional dependente de ambiente. Arquivos aqui nao 
 - Nunca versionar secrets.
 - Validar URL, secret Vault e janela operacional antes de aplicar.
 
+
+- `smart_notifications_schedule.sql` configura apenas o ciclo SQL de notificações.
+- `smart_notifications_enable_push.sql` usa o mesmo job e acrescenta a chamada do worker somente quando há entrega elegível. Requer autorização de ativação, credenciais do transporte e entradas Vault nomeadas no próprio arquivo.
+- Para parar apenas Smart Notifications, executar `select cron.unschedule('aruka-smart-notifications');` no banco autorizado.
