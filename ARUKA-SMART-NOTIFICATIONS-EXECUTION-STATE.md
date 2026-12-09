@@ -1,4 +1,17 @@
-﻿# Aruka Smart Notifications — estado de execução
+# Aruka Smart Notifications — estado de execução
+
+## Estado atual consolidado — fluxo funcional e QA local
+
+- MISSION_STATUS = CONTINUE_REQUIRED. REASON = SESSION_BOUNDARY. CURRENT_GATE = G5. G0, G1, G2, G3, G4, G6 e G7 = PASS no escopo local. G5 parcial, G8 em validação, G9 parcial, G10 pendente. PRODUCTION_ACTIVATION = NOT_AUTHORIZED. WHATSAPP_INTEGRATION = DEFERRED.
+- Checkpoints preservados b578a5c e 5dfddd4. Novos checkpoints 60a05a2 (persistência e Agenda), bb6bb07 (scheduler, contratos, check-ins e links) e af2e240 (central, preferências e transporte). O commit que contém esta seção registra o estado atual. Confirmar HEAD e status reais com Git ao retomar.
+- Stack sintética aruka-smart-notifications-qa ativa, isolada em 127.0.0.1 nas portas 46422, 46425 e 46426. 56 versões aplicadas e conferidas, até 20261209155301. O job temporário do scheduler foi desagendado após duas verificações de execução. Nenhum outro job ou stack foi alterado.
+- Implementação local gera lembretes da Agenda, vencimentos do contrato ativo, encerramentos automáticos já registrados e check-ins configurados por profissional. A central lê registros persistidos, com contador, paginação, leitura, adiamento, dispensa, filtros e links internos. Preferências, inscrições, entregas e retentativas são persistidas.
+- A checagem de alvo de push é restrita a provedores suportados, conexão por IPv4 público resolvido e fixado, TLS e ausência de redirecionamentos. A tela bloqueada mostra texto genérico. O transporte e o service worker foram exercitados por testes locais e sinais sintéticos. A inscrição real no provedor não respondeu no prazo no Chrome headless. Entrega pelo provedor e qualificação do Edge hospedado permanecem pendentes. O ensaio em Chrome de atualização 35cfe790 para o build atual confirmou o aviso, mas a recarga preservou o HTML antigo e o aplicativo não montou. Reproduzido também ao reabrir no mesmo perfil de QA.
+- Atraso de parcela e cobrança dependem de levar a projeção existente de Financeiro ao servidor com a mesma regra de competência, preservando a revalidação em mudanças de pagamento e renovação. Não inferir atraso do vencimento contratual. Treino apresenta data de conclusão/última revisão e Avaliações registram atendimento efetivo. Faltam fontes explícitas de agendamento futuro para esses eventos.
+- Testes, capturas e hashes estão em reports/smart-notifications. CUSTO adicional contratado = R$ 0,00. Nenhum push real, publicação, alteração remota ou WhatsApp.
+- Próxima ação executável: aproveitar a função financeira canônica em uma projeção confiável de parcelas e revalidar com fixtures de pagamento e renovação. Qualificar o runtime Edge e a entrega em perfil sintético compatível, diagnosticar a recarga PWA com node tests/smart-notifications/browser-smoke.mjs --pwa-upgrade e consolidar G9/G10 apenas com as evidências correspondentes.
+
+## Histórico preservado
 
 - MISSION_STATUS: CONTINUE_REQUIRED
 - REASON: SESSION_BOUNDARY
