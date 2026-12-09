@@ -44,3 +44,7 @@ Painel All projects, organização Free: database 0,034/0,5 GB; egress 0,011/5 G
 ## Revisão operacional
 
 A checagem de papel no frontend não garante autorização de dados: a migration candidata passou a adotar o predicado da Agenda sobre public.perfis. O predicado smart_management_current_user_is_professional existente é diferente e não representa integralmente o contrato da Agenda. O teste local com perfil simulado não prova grants ou RLS reais de perfis. Infraestrutura QA independente com Auth/PostgREST ainda pendente. Disco C: 22.331.068.416 bytes livres no preflight; containers de Agenda parados com rede e volumes próprios, preservados.
+
+## Ambiente local independente
+
+Stack `aruka-smart-notifications-qa`: rede e volume próprios; Postgres/Auth/PostgREST ligados apenas ao loopback. Aplicadas localmente 48 migrations incluindo a candidata, com histórico conferido. Signup Auth e isolamento PostgREST com dois profissionais sintéticos, negação de aluno/anônimo e negação de inserção pelo cliente passaram. Isso não cobre todos os cenários RLS nem valida desempenho, envio real ou produção. Containers continuam ativos para a retomada; nenhuma stack anterior foi modificada.
