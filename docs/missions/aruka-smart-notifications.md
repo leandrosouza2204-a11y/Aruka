@@ -1,0 +1,37 @@
+﻿# Aruka Smart Notifications
+
+Missão em andamento; consultar o estado na raiz e o relatório G0. Não há release candidate.
+
+## Princípios de arquitetura propostos
+
+Eventos de domínio, regras, destinatários e preferências devem ser separados do registro interno e de suas entregas por canal. Leitura, processamento e entrega são estados independentes. IN_APP deve funcionar sem push. WEB_PUSH depende de avaliação de viabilidade e segurança. WHATSAPP é apenas uma extensão futura, sem integração, fila ou credenciais nesta missão.
+
+A identidade deve derivar da sessão autenticada; tabelas expostas devem ter RLS, grants mínimos e índices adequados. Clientes não podem criar eventos arbitrários nem trocar proprietários. Jobs devem ser idempotentes, retomar após interrupção e revalidar origem e prazo antes de criar ou entregar um alerta. Hora de silêncio afeta apenas push. A ativação inicial não deve retroagir indiscriminadamente. Estas diretrizes ainda não são um contrato implementável completo: concluir G1 antes de persistência.
+
+O adaptador futuro de WhatsApp poderá receber um evento, destinatário autorizado, regra, contexto, preferências, chave de idempotência e resultado de tentativas. Consentimento, templates, provedor, webhooks, respostas, custos e opt-out são decisões futuras, sem implementação atual.
+
+## Regras temporais locais em preparação
+
+A implementação pura em `src/features/notifications/timeRules.js` avalia silêncio na zona America/Sao_Paulo, incluindo intervalos atravessando meia-noite, e seleciona apenas a janela mais próxima entre janelas equivalentes já atingidas. Janela com início igual ao fim significa silêncio desativado. A seleção não combina tipos de evento distintos: confirmação e próximo atendimento têm regras e deduplicação separadas. A função não agenda, não persiste e não envia alertas; ativação inicial, revalidação e política de recuperação ainda dependem do contrato G1.
+
+## G1 — contrato inicial de implementação local (2026-12-09)
+
+Destinatário é o profissional autenticado, identificado por `auth.uid()`. O domínio gera eventos internos a partir de fontes confiáveis; cliente não cria notificações nem define resultado de entrega. IN_APP é independente de WEB_PUSH; WHATSAPP é apenas futuro e não gera filas. Leitura, processamento e entrega são estados distintos. Uma aceitação de push não prova visualização.
+
+Identidade da Agenda: proprietário, id imutável da ocorrência, regra e versão temporal `inicio`/`fim`, mais antecedência. Deduplicação persistente por identidade de regra e versão de origem; reagendamento torna anterior obsoleta e confirmação suprime solicitações pendentes. Confirmado ou agendado admite próximo atendimento; somente agendado admite pedido de confirmação; classificação pendente requer fim ultrapassado e status ainda agendado ou confirmado. Cancelado, falta e concluído não geram lembretes futuros. Antes de processamento ou envio, reler origem e comparar identidade, estado e horário. Ao iniciar, considerar apenas eventos futuros; para classificação, somente ocorrências encerradas após ativação. Caso criação ou ativação ocorra dentro de várias janelas da mesma regra, gerar apenas a mais próxima; regras distintas não são colapsadas. Antecedências iniciais configuráveis: confirmação 48 h e reforço 24 h, atendimento 2 h. Classificação após fim; nunca alterar status da Agenda.
+
+Instantes em timestamptz; calendário e silêncio em America/Sao_Paulo. Silêncio inicial 22:00–07:00, limite inicial inclusivo e final exclusivo; horas iguais desativam silêncio. IN_APP não é adiado; push adiado deve ser revalidado e descartado se obsoleto. Deep links apenas caminhos internos permitidos, incluindo `/agenda?compromisso=<uuid>`; a página e RLS tornam destino inexistente ou alheio inacessível.
+
+Notificações têm leitura independente (read_at), categoria, título, corpo e referência; consumidor não altera remetente ou conteúdo. Jobs têm `pending`, `processing`, `completed`, `cancelled`, `failed`, expiração, tentativas e lease de recuperação. Entregas por inscrição têm `pending`, `processing`, `accepted`, `failed`, `cancelled`; accepted significa aceito pelo serviço de push. Limite inicial 5 tentativas, backoff exponencial limitado, classificação 404/410 invalida inscrição; não há entrega simulada. Retenção candidata 90 dias, ainda a validar no QA. Exclusão da conta remove dados por FK.
+
+Preferências por profissional incluem categorias, eventos, antecedências, push e silêncio; default deve ser registrado de modo explícito e editável. RLS e grants por coluna impedem criar notificações, trocar proprietário ou falsificar entregas; inscrições e chaves devem ser privadas ao dono, sem registrar endpoint em logs. Um scheduler global a cada cinco minutos processa lotes limitados; SQL pode gerar IN_APP, e transporte externo só quando houver entrega elegível. Nenhum cron ou Edge Function será ativado remotamente nesta execução.
+
+Vencimento e parcela só podem usar a semântica de fontes financeiras existentes, com revalidação de pagamento e renovação; não inventar cobrança. `data_revisao` é apresentada como última revisão e não prova vencimento futuro. Avaliações futuras e periodicidade de check-in requerem fonte explícita. Ausência de dados não é entrega nem evento. Esses pontos continuam sujeitos a auditoria e testes antes de implementação dos respectivos alertas.
+
+## Persistência local candidata
+
+A migration 20261209130522_smart_notifications_foundation.sql cria notificações, preferências e jobs privados. RLS permite ao proprietário ler e alterar somente estado de leitura/dispensa; inserção de notificação pelo cliente é negada. Preferências são próprias; jobs não estão acessíveis aos papéis de cliente. O código ainda não implementa inscrições, entregas, processamento, retenção efetiva ou integração visual; esta estrutura não é release candidate. A segurança foi testada apenas em Postgres local com auth.uid simulado, não em Auth/PostgREST reais.
+
+## Revisão de segurança local
+
+O predicado profissional foi alinhado à Agenda (`perfis.status=ativo` e admin ou user beta/assinante); a função smart_management tem contrato diferente e não foi reutilizada. A política depende de a sessão conseguir consultar o próprio perfil sob a RLS existente, exigindo QA real. Destinos atualmente aceitam somente `/agenda?compromisso=<uuid>`; expandir por whitelist quando forem implementadas outras rotas. Regras JSON ficam limitadas ao objeto vazio até serem implementadas chaves e limites validados. Timestamps de leitura, dispensa e atualização são gerados pelo banco. Inscrições e entregas continuam pendentes; não há processamento ou transporte.

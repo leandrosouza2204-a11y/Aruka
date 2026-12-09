@@ -1,0 +1,51 @@
+﻿# Aruka Smart Notifications — estado de execução
+
+- MISSION_STATUS: CONTINUE_REQUIRED
+- REASON: SESSION_BOUNDARY
+- Gate atual: G0, auditoria e viabilidade em andamento.
+- Gates concluídos: nenhum.
+- Branch: feat/aruka-smart-notifications
+- HEAD inicial: 35cfe790d6015c6bffb693a2a37edb37f0e3d032 (origin/main local; remoto não atualizado nesta sessão).
+- Worktree: .dashboard-qa/smart-notifications. Diretório principal permanece na branch feat/agenda-professional-evolution, HEAD 789538fb, com alteração preexistente no estado da missão Agenda; não alterar nem apagar.
+- Arquivos desta missão: este estado, docs/missions/aruka-smart-notifications.md e reports/smart-notifications/g0-audit.md.
+- Decisões e evidências parciais: ver os dois documentos acima. Nenhum componente funcional, migration ou scheduler criado ou ativado.
+- QA: inspeção estática e consultas Supabase somente leitura. Lint, build, RLS, testes funcionais, PWA e dispositivos: NOT_TESTED.
+- Ambiente: organização Supabase Free; projeto aruka ativo; HML inativo. pg_cron e pg_net instalados no projeto ativo. Docker indisponível ao processo por acesso negado; nenhuma imagem baixada. Não se determinou uso mensal ou folga da organização.
+- Riscos: limites de recursos compartilhados, scheduler e push sem viabilidade financeira comprovada, testes de segurança ainda não executados. Nenhuma produção alterada.
+- Autorizações pendentes: publicação, migrations remotas, ativação de scheduler/push e envio a dispositivos reais. Nenhuma delas é necessária para continuar a auditoria e implementação local.
+- Próxima ação executável: concluir G0 verificando utilização e capacidade real, QA isolado, contratos dos dados e documentação oficial; concluir contrato G1 antes de persistência. Revalidar git status e HEAD ao retomar. Prosseguir pelos gates independentes sem presumir push disponível.
+- Custo recorrente adicional contratado: R$ 0,00.
+
+## Continuação 2026-12-09
+
+- Git fetch concluído: origin/main = HEAD = 35cfe790d6015c6bffb693a2a37edb37f0e3d032; nenhuma divergência.
+- G0 permanece em andamento; evidências adicionais e classificações em reports/smart-notifications/g0-audit.md. Consumo agregado requer operador; isso não impede trabalho local.
+- Docker operacional fora do sandbox; duas stacks anteriores de QA estão paradas e preservadas. Isolamento e dados não foram verificados; nenhum serviço foi iniciado.
+- Implementação local independente: src/features/notifications/timeRules.js e teste correspondente; três testes PASS. Não há integração, persistência, migration, scheduler ou push funcional.
+- G1 não concluído; avançar com auditoria de contratos e política de ativação antes da persistência. Em seguida validar QA isolado preservando evidências, implementar gates subsequentes e verificar capacidade antes de ativação remota.
+- Arquivos alterados nesta continuação: estado, documentação da missão, relatório G0, timeRules.js e timeRules.test.js. Sem commit.
+- Serviços iniciados: nenhum. Autorizações de publicação e envio real continuam pendentes. Custo adicional contratado: R$ 0,00.
+
+## Continuação consolidada — progresso local
+
+- MISSION_STATUS=CONTINUE_REQUIRED; REASON=SESSION_BOUNDARY. Nenhum release candidate; produção não autorizada.
+- HEAD=35cfe790d6015c6bffb693a2a37edb37f0e3d032; branch feat/aruka-smart-notifications; arquivos abaixo não commitados. origin/main não foi atualizado novamente nesta sessão.
+- Evidência de uso do operador incorporada ao G0: FREE_PLAN_VERIFIED=PASS; PROJECT_USAGE_VERIFIED=PASS; ORGANIZATION_USAGE_VERIFIED=PASS; CURRENT_QUOTA_HEADROOM=PASS para o período informado, com proveniência explícita. Revalidar antes da ativação.
+- G0 parcialmente concluído: auditoria funcional e isolamento Auth/PostgREST permanecem pendentes; não se declara gate concluído. G1 tem contrato inicial em docs/missions/aruka-smart-notifications.md, ainda com dependências de finanças, retenção e transporte. Gate atual G2 em andamento em paralelo; nenhum gate formalmente concluído.
+- Criada pela CLI migration candidata local supabase/migrations/20261209130522_smart_notifications_foundation.sql, SHA256 E66DB2112E31A4B6906C3020A9E7994A76A28B6F5BC02FE82A1E26A1FAFA36BB. Contém notificações, preferências e jobs privados; não contém inscrições, entregas, scheduler ou processamento. Nenhuma migration aplicada ao remoto.
+- QA SQL: PASS para criação da migration e testes sintéticos de isolamento de leitura, atualização própria, proibição de inserção arbitrária, troca de proprietário e acesso anônimo, usando Postgres 17 sem rede e auth.uid simulado. NÃO comprova Auth/PostgREST reais nem todas as políticas. Scripts de evidência reports/smart-notifications/qa-bootstrap.sql e qa-security.sql.
+- Container criado nesta missão aruka-smart-notifications-sql-qa, imagem postgres:17 já existente, sem rede, parado e preservado; nenhuma stack anterior foi alterada. Ambiente QA completo com Auth/PostgREST ainda INCONCLUSIVE.
+- Implementação independente: src/features/notifications/agendaRules.js e agendaRules.test.js; testes puramente funcionais, ainda sem integração ou geração real. Regras temporais anteriores preservadas. `node --test src/features/notifications/*.test.js`: 6 PASS; ESLint dirigido em src/features/notifications: PASS; git diff --check: PASS para alterações rastreadas (arquivos novos ainda não rastreados). Build e QA integrado: NOT_TESTED.
+- Próximo passo: completar G0/G1 e projetar inscrições e entregas seguras, implementar motor transacional com idempotência e revalidação de Agenda, testar com stack Auth/PostgREST isolada. Depois central, preferências, fontes financeiras comprovadas, push e regressões. Avaliar migration e decisões de retenção antes de qualquer release. Confirmar segurança de deep links e proteção de endpoint na integração.
+- Funcionalidades não implementadas: central, preferências UI, scheduler, processador, eventos persistentes, financeiro, acompanhamento e push. Não há evidências visuais. Custo recorrente adicional contratado R$ 0,00; nenhuma alteração de plano, publicação ou integração WhatsApp.
+
+## Estado atual consolidado — retomada operacional
+
+- MISSION_STATUS=CONTINUE_REQUIRED; REASON=SESSION_BOUNDARY. CURRENT_GATE=G0; G0=IN_PROGRESS; G1=IN_PROGRESS; G2=IN_PROGRESS; gates concluídos: nenhum. G2 tem implementação parcial em paralelo, não corresponde a aprovação do gate.
+- Branch feat/aruka-smart-notifications; baseline 35cfe790d6015c6bffb693a2a37edb37f0e3d032. Consultar `git log -1` para HEAD do checkpoint e `git status` ao retomar.
+- Migration candidata local revisada: supabase/migrations/20261209130522_smart_notifications_foundation.sql; SHA256 48F0CF788873592824D53CF77EDF0C6E43026C633D8D3828A71DACFD740A56C0. Não foi aplicada remotamente. Aplica predicado de perfil ativo usado pela Agenda (admin ou user beta/assinante), restringe caminhos à ocorrência da Agenda, restringe JSON de regras ao objeto vazio até definir esquema, e controla timestamps de estado e atualização no servidor. Inscrições, entregas, adiamento e motor não foram implementados. O grant de timestamp de leitura permite limpar o estado; validar transições finais no contrato antes de RC.
+- QA SQL PASS em banco novo smart_revision no container isolado sem rede aruka-smart-notifications-sql-qa, com auth.uid e perfis simulados: dois profissionais, aluno, anônimo, isolamento, inserção falsificada, troca de dono, caminho inválido, JSON inválido e timestamps. NÃO é teste Auth/PostgREST real; grants reais de perfis e cadeia completa também precisam ser verificados. Container parado e preservado, nenhum serviço remoto alterado.
+- QA: seis testes puros PASS e ESLint dirigido PASS. Build, Auth/PostgREST, segurança integrada, push e visual NOT_TESTED. Evidências SQL em reports/smart-notifications/qa-*.sql.
+- Espaço em C: aproximadamente 22,3 GB livres. Stacks Agenda QA existentes paradas; portas e volumes dedicados inspecionados, mas origem completa e preservação ainda não comprovadas. Nenhuma stack existente foi alterada.
+- NEXT_ACTION: montar QA independente Auth/PostgREST com imagens locais, comprovar cadeia e credenciais sintéticas; completar G0/G1, inscrições e entregas seguras, implementar motor transacional e teste vertical da Agenda. Revalidar o predicado de perfis com RLS real. Analisar validação SSRF antes de criar transporte; não persistir uma solução incompleta como pronta.
+- Sem publicação, merge, push de branch, migration remota, ativação ou envio real. Custo adicional contratado: R$ 0,00. Evidências de capacidade do operador permanecem válidas para o período informado; revalidar antes de produção.
