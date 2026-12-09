@@ -17,6 +17,7 @@ function fixture({ current = subscription, existingWindow = false } = {}) {
   };
   const self = {
     location: { origin: 'https://aruka.example' },
+    skipWaiting: async () => calls.push({ action: 'activate' }),
     registration: { showNotification: async (title, options) => calls.push({ action: 'show', title, options }) },
     clients: {
       matchAll: async () => existingWindow ? [window] : [],
@@ -33,6 +34,14 @@ function fixture({ current = subscription, existingWindow = false } = {}) {
   }
   return { calls, fire };
 }
+
+test('keeps the worker alive only when the update prompt requests activation', async () => {
+  const current = fixture();
+  await current.fire('message', { data: { type: 'OTHER' } });
+  assert.deepEqual(current.calls, []);
+  await current.fire('message', { data: { type: 'SKIP_WAITING' } });
+  assert.deepEqual(current.calls, [{ action: 'activate' }]);
+});
 
 test('notification uses private lock screen copy and ignores other device bindings', async () => {
   const current = fixture();

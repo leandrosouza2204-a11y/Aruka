@@ -1,6 +1,12 @@
 const bindingCache = 'aruka-push-device-v1';
 const bindingPath = '/__aruka_push_binding__';
 
+// Workbox's prompt sends this message after the user confirms the update.
+// Keep the worker alive until activation has been requested.
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+});
+
 async function currentBinding() {
   const stored = await (await caches.open(bindingCache)).match(bindingPath);
   return stored ? await stored.json() : null;
