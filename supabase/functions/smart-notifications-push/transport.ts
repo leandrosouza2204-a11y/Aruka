@@ -46,9 +46,23 @@ export function buildPushRequest(delivery: Delivery, vapidDetails: VapidDetails)
   }, contents, { TTL: delivery.ttl, vapidDetails, urgency: "normal" });
 }
 
+async function resolveAddresses(hostname: string, signal: AbortSignal) {
+  let onTimeout: (() => void) | undefined;
+  try {
+    const timeout = new Promise<never>((_resolve, reject) => {
+      onTimeout = () => reject(signal.reason);
+      signal.addEventListener("abort", onTimeout, { once: true });
+    });
+    return await Promise.race([Deno.resolveDns(hostname, "A"), timeout]);
+  } finally {
+    if (onTimeout) signal.removeEventListener("abort", onTimeout);
+  }
+}
+
 export async function send(delivery: Delivery, vapidDetails: VapidDetails) {
   const endpoint = permitted(delivery.endpoint);
-  const addresses = await Deno.resolveDns(endpoint.hostname, "A");
+  const signal = AbortSignal.timeout(8000);
+  const addresses = await resolveAddresses(endpoint.hostname, signal);
   if (!addresses.length || addresses.some(address => restricted.check(address, "ipv4"))) {
     throw new Error("Unsupported push network");
   }
@@ -61,7 +75,7 @@ export async function send(delivery: Delivery, vapidDetails: VapidDetails) {
       host: addresses[0], servername: endpoint.hostname, port: 443, agent: false,
       method: "POST", path: endpoint.pathname,
       headers: { ...details.headers, Host: endpoint.hostname },
-      signal: AbortSignal.timeout(8000),
+      signal,
     }, incoming => {
       incoming.resume();
       resolve(incoming.statusCode ?? 502);

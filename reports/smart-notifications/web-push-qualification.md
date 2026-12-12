@@ -1,0 +1,17 @@
+# Qualificação local do Web Push
+
+| Critério | Resultado | Evidência ou dependência |
+| --- | --- | --- |
+| `WEB_PUSH_PERSISTENCE` | PASS local | Auth e PostgREST com inscrições sintéticas, revogação por sessão, cancelamento, concorrência, lease inválido, horário de silêncio, expiração e respostas 201, 410 e 503 simuladas. A confirmação 2xx representa aceitação pelo transporte. |
+| `WEB_PUSH_CRYPTOGRAPHY` | PASS local | Deno gerou a requisição `aes128gcm` e autorização VAPID com chaves de QA. O payload contém os IDs de entrega e inscrição. |
+| `WEB_PUSH_SERVICE_WORKER` | PASS emulado | Chrome recebeu evento Push no Workbox registrado e o aviso usou texto genérico. Os testes do worker cobriram vínculo com conta e dispositivo, clique, URL na mesma origem e atualização por `SKIP_WAITING`. |
+| `WEB_PUSH_PROVIDER_SUBSCRIPTION` | INCONCLUSIVE | No Chrome headless, com contexto seguro em loopback, worker ativo, permissão concedida e chave VAPID sintética, `PushManager.subscribe()` excedeu o prazo de 10 segundos. A causa específica da inscrição segue indeterminada. |
+| `WEB_PUSH_PROVIDER_DELIVERY` | NOT_TESTED | Depende de uma inscrição válida e envio autorizado para um perfil de QA. |
+| `WEB_PUSH_EDGE_RUNTIME` | NOT_TESTED no hospedado | `deno check`, testes e sondagem DNS/TLS passaram no Deno local. O ambiente Docker de QA não tinha a imagem Edge Runtime em cache. A validação hospedada exige ambiente aprovado e o runtime de destino. |
+| `WEB_PUSH_PHYSICAL_DEVICE` | NOT_TESTED | Exige navegador e PWA compatíveis em dispositivos físicos autorizados. |
+
+Em 12/12/2026, o Deno local resolveu um IPv4 de `fcm.googleapis.com` e concluiu um handshake com o IP fixado, SNI e validação de certificado do hostname. O teste terminou após o handshake, sem HTTP, chaves ou endpoint de inscrição. Isso verifica o caminho local até o host público do provedor. A conexão usada pelo Chrome para registrar uma inscrição é uma etapa distinta. [Configuração de rede do FCM](https://firebase.google.com/docs/cloud-messaging/network-configuration) · [Requisitos de PushManager.subscribe](https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe)
+
+O transporte valida o hostname e o formato da URL, rejeita redes IPv4 reservadas, solicita a conexão no endereço validado e checa a identidade TLS com o hostname original. O cliente usa o status HTTP sem seguir redirecionamentos. O prazo de oito segundos da aplicação agora cobre a espera pelo DNS e a requisição HTTPS. O retorno do DNS pode chegar depois do prazo, sem iniciar uma entrega. O worker reserva até 12 itens, envia em grupos de quatro e limita cada chamada de fila a cinco segundos. O banco mantém as retentativas e a recuperação de lease. [API de rede do Deno](https://docs.deno.com/api/deno/network/) · [HTTPS no Deno](https://docs.deno.com/api/node/https/) · [Limites de Edge Functions](https://supabase.com/docs/guides/functions/limits)
+
+Em uma janela autorizada, validar primeiro DNS, certificados, conexão ao IP aprovado, compatibilidade do pacote e prazo no Edge Runtime pretendido. Em seguida, fazer uma inscrição com perfil de QA dedicado e testar recebimento em segundo plano, tela bloqueada, abertura pelo aviso e revogação. O job SQL da Central pode operar com o transporte desligado. O desligamento do push volta ao job somente SQL com o mesmo nome. [Ambiente de desenvolvimento de Edge Functions](https://supabase.com/docs/guides/functions/development-environment)
