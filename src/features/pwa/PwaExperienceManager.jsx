@@ -42,6 +42,7 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   const installActionRef = useRef(null);
   const updateTimerRef = useRef(null);
   const updateRequestedRef = useRef(false);
+  const reloadScheduledRef = useRef(false);
 
   useEffect(() => () => window.clearTimeout(updateTimerRef.current), []);
 
@@ -61,7 +62,11 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   } = useRegisterSW({
     onRegistered() {},
     onNeedReload() {
+      if (reloadScheduledRef.current) return;
+      window.clearTimeout(updateTimerRef.current);
       if (updateRequestedRef.current) {
+        updateRequestedRef.current = false;
+        reloadScheduledRef.current = true;
         window.location.reload();
       } else {
         setUpdateDismissed(false);
@@ -136,7 +141,7 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   }, []);
 
   const updateVisible = shouldShowUpdatePrompt({
-    hasWaitingWorker: needRefresh || updateStatus === "activated",
+    hasWaitingWorker: needRefresh || updateStatus === "activated" || updateStatus === "waiting",
     activeWorkout: activeWorkout || operationalDialogOpen,
     updateDismissed,
   });
@@ -198,19 +203,24 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   }
 
   async function updateNow() {
-    if (updateStatus === "updating") return;
+    if (updateRequestedRef.current || reloadScheduledRef.current) return;
     if (!window.confirm("A atualização recarrega o aplicativo. Salve as alterações não salvas antes de continuar. Deseja atualizar agora?")) return;
     if (updateStatus === "activated") {
+      reloadScheduledRef.current = true;
       window.location.reload();
       return;
     }
     setUpdateStatus("updating");
     updateRequestedRef.current = true;
     window.clearTimeout(updateTimerRef.current);
-    updateTimerRef.current = window.setTimeout(() => { updateRequestedRef.current = false; setUpdateStatus("error"); }, 15000);
+    updateTimerRef.current = window.setTimeout(() => {
+      updateRequestedRef.current = false;
+      setUpdateStatus("waiting");
+    }, 15000);
     try {
       await updateServiceWorker(true);
     } catch {
+      if (!updateRequestedRef.current) return;
       window.clearTimeout(updateTimerRef.current);
       updateRequestedRef.current = false;
       setUpdateStatus("error");
@@ -229,13 +239,13 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   let panel = null;
 
   if (updateVisible) {
-    const copy = getUpdatePromptCopy();
+    const copy = getUpdatePromptCopy(updateStatus, standalone);
     panel = (
       <PwaPanel
         icon={<RefreshCcw size={18} aria-hidden="true" />}
         title={copy.title}
-        description={updateStatus === "updating" ? "Atualizando o aplicativo…" : updateStatus === "error" ? "Não foi possível concluir a atualização. Tente novamente." : copy.description}
-        actionLabel={updateStatus === "updating" ? "Atualizando…" : updateStatus === "error" ? "Tentar novamente" : copy.actionLabel}
+        description={copy.description}
+        actionLabel={copy.actionLabel}
         laterLabel={copy.laterLabel}
         onAction={updateNow}
         onDismiss={() => setUpdateDismissed(true)}

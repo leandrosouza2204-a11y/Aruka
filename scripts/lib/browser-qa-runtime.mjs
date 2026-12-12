@@ -101,6 +101,7 @@ export async function removeQaProfileDir(path, {
 export async function startChromeQa({
   cdpPort,
   profileDir,
+  headless = true,
   chromePath = DEFAULT_CHROME,
   attempts = 2,
   timeoutMs = 15_000,
@@ -111,7 +112,8 @@ export async function startChromeQa({
   const history = [];
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     const child = spawnProcess(chromePath, [
-      "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run",
+      ...(headless ? ["--headless=new", "--no-sandbox"] : []),
+      "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run",
       `--user-data-dir=${profileDir}`, `--remote-debugging-port=${cdpPort}`, "about:blank",
     ], { stdio: "ignore", shell: false, windowsHide: true });
     const started = Date.now();

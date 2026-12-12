@@ -1,0 +1,529 @@
+{
+  "nativeUpdate": true,
+  "traces": [
+    {
+      "label": "baseline",
+      "browser": {
+        "slots": {
+          "active": "activated",
+          "waiting": null,
+          "installing": null
+        },
+        "controlling": "activated",
+        "entry": "/assets/index-ixzX4lcb.js",
+        "mounted": true,
+        "workerDiagnostics": false,
+        "navigationWorker": true,
+        "workerCaches": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:47430/",
+            "indexes": [
+              {
+                "revision": "4c7f14dfea4c3bf65fc295c9bf70ca88",
+                "entry": "/assets/index-ixzX4lcb.js"
+              }
+            ]
+          }
+        ],
+        "updateEvents": [
+          {
+            "event": "document",
+            "path": "/login"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          }
+        ]
+      }
+    },
+    {
+      "label": "before-confirm",
+      "browser": {
+        "slots": {
+          "active": "activated",
+          "waiting": "installed",
+          "installing": null
+        },
+        "controlling": "activated",
+        "entry": "/assets/index-ixzX4lcb.js",
+        "mounted": true,
+        "workerDiagnostics": false,
+        "navigationWorker": true,
+        "workerCaches": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:47430/",
+            "indexes": [
+              {
+                "revision": "4c7f14dfea4c3bf65fc295c9bf70ca88",
+                "entry": "/assets/index-ixzX4lcb.js"
+              },
+              {
+                "revision": "545bec62f9e95dcf553a4ff238650a0a",
+                "entry": "/assets/index-DKFs3-X2.js"
+              }
+            ]
+          }
+        ],
+        "updateEvents": [
+          {
+            "event": "document",
+            "path": "/login"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          }
+        ]
+      }
+    },
+    {
+      "label": "after-confirm",
+      "browser": {
+        "slots": {
+          "active": "activated",
+          "waiting": null,
+          "installing": null
+        },
+        "controlling": "activated",
+        "entry": "/assets/index-DKFs3-X2.js",
+        "mounted": true,
+        "workerDiagnostics": false,
+        "navigationWorker": true,
+        "workerCaches": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:47430/",
+            "indexes": [
+              {
+                "revision": "545bec62f9e95dcf553a4ff238650a0a",
+                "entry": "/assets/index-DKFs3-X2.js"
+              }
+            ]
+          }
+        ],
+        "updateEvents": [
+          {
+            "event": "document",
+            "path": "/login"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          },
+          {
+            "event": "confirm",
+            "result": true
+          },
+          {
+            "event": "SKIP_WAITING",
+            "state": "installed"
+          },
+          {
+            "event": "controllerchange"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          }
+        ]
+      }
+    }
+  ],
+  "tabEvidence": {
+    "secondTabControllerChanged": true,
+    "newTabOfflinePrecache": true,
+    "newTabOnlineDeepLink": true
+  },
+  "requests": [
+    {
+      "build": "baseline",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "136130c962ef46e854808376bd7b1472960bbc004d14a8d53c07796539ef7c7d"
+    },
+    {
+      "build": "baseline",
+      "path": "/index.html",
+      "file": "index.html",
+      "sha256": "9ec4f03d643ad39b8fd789106e953cc8aeaff414322224a67fe1745a0682d6eb"
+    },
+    {
+      "build": "baseline",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "136130c962ef46e854808376bd7b1472960bbc004d14a8d53c07796539ef7c7d"
+    },
+    {
+      "build": "baseline",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "136130c962ef46e854808376bd7b1472960bbc004d14a8d53c07796539ef7c7d"
+    },
+    {
+      "build": "candidate",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "e7fb3d06d5673382f3b3c609edf9afcf5761964b4acfc3b2528dab0a207f1387"
+    },
+    {
+      "build": "candidate",
+      "path": "/aruka-push.js",
+      "file": "aruka-push.js",
+      "sha256": "7caf7c82cf7a3c3f77db60b7cb5fe1e59a338bcedc7bdfec87cc51239cc453f2"
+    },
+    {
+      "build": "candidate",
+      "path": "/index.html",
+      "file": "index.html",
+      "sha256": "dba298747f77ac3e422b964a20bb98d4fd15082168e6879d55c92905808c175c"
+    },
+    {
+      "build": "candidate",
+      "path": "/aruka-push.js",
+      "file": "aruka-push.js",
+      "sha256": "7caf7c82cf7a3c3f77db60b7cb5fe1e59a338bcedc7bdfec87cc51239cc453f2"
+    },
+    {
+      "build": "candidate",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "e7fb3d06d5673382f3b3c609edf9afcf5761964b4acfc3b2528dab0a207f1387"
+    },
+    {
+      "build": "candidate",
+      "path": "/aruka-push.js",
+      "file": "aruka-push.js",
+      "sha256": "7caf7c82cf7a3c3f77db60b7cb5fe1e59a338bcedc7bdfec87cc51239cc453f2"
+    },
+    {
+      "build": "candidate",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "e7fb3d06d5673382f3b3c609edf9afcf5761964b4acfc3b2528dab0a207f1387"
+    },
+    {
+      "build": "candidate",
+      "path": "/aruka-push.js",
+      "file": "aruka-push.js",
+      "sha256": "7caf7c82cf7a3c3f77db60b7cb5fe1e59a338bcedc7bdfec87cc51239cc453f2"
+    }
+  ],
+  "versions": [
+    {
+      "versionId": "2",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "1",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "0",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "0",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "0",
+      "status": "installing",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "0",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "0",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "0",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "1",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "1",
+      "status": "installing",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "1",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "1",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "1",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "2",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "2",
+      "status": "installing",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "3",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "3",
+      "status": "installing",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "4",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "4",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "4",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "4",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "4",
+      "status": "installing",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "2",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "2",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "2",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "3",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "3",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "3",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "5",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "5",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "5",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "5",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "5",
+      "status": "installing",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "stopping"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "4",
+      "status": "redundant",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "5",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "6",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "6",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "6",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "6",
+      "status": "new",
+      "runningStatus": "starting"
+    }
+  ],
+  "browserErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "pathname": "/rest/v1/rpc/claim_pending_student_invite"
+    }
+  ]
+}

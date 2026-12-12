@@ -22,4 +22,22 @@ O modo `--trace-worker`, limitado ao servidor sintético, confirmou que o candid
 
 Após a falha, o ensaio fechou as duas abas antigas, abriu uma nova no mesmo perfil e recuperou a Central pelo deep link, com sessão e tema preservados. O teste confirmou um único login, sem limpar cache ou reinstalar. A reabertura online passou nesse cenário de recuperação. [Rastreamento do diagnóstico](pwa-upgrade-worker-diagnostic.json)
 
-Classificação atual do upgrade automático em duas abas: `FAIL` intermitente. A evidência de sucesso anterior, que inclui navegação offline pelo precache, foi preservada em [pwa-upgrade-trace.json](pwa-upgrade-trace.json).
+Classificação no checkpoint anterior: `FAIL` intermitente. A evidência de sucesso daquela fase, que inclui navegação offline pelo precache, foi preservada em [pwa-upgrade-trace.json](pwa-upgrade-trace.json).
+
+## Qualificação do candidato atual
+
+O ensaio dirigido trocou o comando de atualização do DevTools por `ServiceWorkerRegistration.update()`. O primeiro teste com duas abas passou, incluindo fechamento e reabertura reais no mesmo perfil. Os três perfis independentes do candidato também passaram, cada um com uma aba visível, uma em segundo plano, troca de controlador, uma recarga na aba que confirmou e navegação offline pelo precache. O ensaio de uma aba ainda reproduziu a espera após a confirmação. A hipótese de que o comando do DevTools era a única causa ficou descartada. [API de atualização do navegador](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/update)
+
+| Critério | Resultado local | Evidência |
+| --- | --- | --- |
+| `PWA_MULTI_CLIENT_UPGRADE` | PASS nos três ensaios pela API nativa | [1](pwa-upgrade-rc-multi-1.json) · [2](pwa-upgrade-rc-multi-2.json) · [3](pwa-upgrade-rc-multi-3.json) |
+| `PWA_SINGLE_CLIENT_UPGRADE` | FAIL em Chrome headless e gráfico | [Headless](pwa-upgrade-rc-single.json) · [Gráfico](pwa-upgrade-rc-single-headed.json) |
+| `PWA_SESSION_PRESERVATION` | PASS nos fluxos que ativaram o candidato | Os ensaios em duas abas usaram um login por perfil |
+| `PWA_THEME_PRESERVATION` | PASS nos fluxos que ativaram o candidato | Dark preservado na recarga e na nova aba |
+| `PWA_DEEP_LINK` | PASS após ativação | Nova aba abriu a Central com o deep link |
+| `PWA_OFFLINE_REGRESSION` | PASS nos três ensaios em duas abas | Nova aba obteve o HTML do precache e referenciou o bundle candidato |
+| `PWA_RECOVERY_ASSISTED` | PASS no candidato | [Rastreamento](pwa-upgrade-rc-assisted.json) · [Captura mobile](screenshots/qualification/pwa-recovery-dark-390.png) |
+
+A coordenação usa a troca de controlador do próprio registro, com recarga automática somente na aba que confirmou e somente enquanto a solicitação está ativa. As outras abas solicitam confirmação antes da recarga. Um `BroadcastChannel` poderia compartilhar texto de status, mas não resolver a espera do registro. Se o pedido permanecer pendente após 15 segundos, o candidato orienta salvar alterações, fechar as abas ou janelas do Aruka e reabrir o aplicativo. O build de produção anterior pode apresentar apenas sua própria mensagem até carregar o candidato.
+
+A segunda tentativa dirigida usou Chrome gráfico para verificar se a falha se limitava ao modo headless. Com uma única aba, o candidato também ficou instalado e em espera após `SKIP_WAITING`, com o bundle anterior e sem `controllerchange`. A recuperação foi exercitada entre dois builds do candidato com uma espera induzida. A orientação apareceu no prazo, e fechar as duas abas e reabrir no mesmo perfil preservou sessão, tema e deep link.
