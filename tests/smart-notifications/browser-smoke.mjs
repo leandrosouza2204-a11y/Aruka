@@ -14,16 +14,21 @@ const cdpPort = 47431;
 const db = 'aruka-smart-notifications-qa-db';
 const dist = resolve('dist');
 let servedDist = dist;
-const testRecovery = process.argv.includes('--pwa-recovery');
+const recoveryFromBaseline = process.argv.includes('--pwa-recovery-baseline');
+const testRecovery = recoveryFromBaseline || process.argv.includes('--pwa-recovery');
 const checkUpgrade = testRecovery || process.argv.includes('--pwa-upgrade');
 const upgradeOnly = checkUpgrade && process.argv.includes('--upgrade-only');
 const traceWorker = checkUpgrade && process.argv.includes('--trace-worker');
 const nativeUpdate = process.argv.includes('--native-update');
 const singleClient = process.argv.includes('--single-client');
 const verifyInterfaces = process.argv.includes('--final-interfaces');
+const g9Visual = process.argv.includes('--g9-visual');
 const headed = process.argv.includes('--headed');
 const traceLabel = process.argv.find(arg => arg.startsWith('--trace-label='))?.split('=')[1];
+const expectedIndex = process.argv.find(arg => arg.startsWith('--candidate-index-sha256='))?.split('=')[1];
 if (traceLabel) assert.match(traceLabel, /^[a-z0-9-]+$/);
+if (expectedIndex) assert.match(expectedIndex, /^[a-f0-9]{64}$/);
+assert.ok(!g9Visual || verifyInterfaces, 'G9 captures require --final-interfaces');
 const upgradeRequests = [];
 const digest = contents => createHash('sha256').update(contents).digest('hex');
 function docker(args, input) {
@@ -46,21 +51,34 @@ function localToken(role) {
 const browserEnv = { ...process.env, VITE_SUPABASE_URL: origin, VITE_SUPABASE_ANON_KEY: localToken('anon') };
 const vite = new URL('./bin/vite.js', import.meta.resolve('vite/package.json'));
 const { fileURLToPath } = await import('node:url');
-const build = spawnSync(process.execPath, [fileURLToPath(vite), 'build'], { env: browserEnv, encoding: 'utf8', timeout: 60000 });
-assert.equal(build.status, 0, build.stderr?.slice(-1500) || build.error?.message);
+if (!expectedIndex) {
+  const build = spawnSync(process.execPath, [fileURLToPath(vite), 'build'], { env: browserEnv, encoding: 'utf8', timeout: 60000 });
+  assert.equal(build.status, 0, build.stderr?.slice(-1500) || build.error?.message);
+}
+const candidateIndex = readFileSync(join(dist, 'index.html'));
+const candidateEntry = candidateIndex.toString().match(/<script type="module"[^>]*src="([^"]+)"/)?.[1];
+assert.match(candidateEntry, /^\/assets\/[^/]+\.js$/);
+const candidateBuild = {
+  indexSha256: digest(candidateIndex),
+  entry: candidateEntry,
+  entrySha256: digest(readFileSync(join(dist, candidateEntry.slice(1)))),
+  serviceWorkerSha256: digest(readFileSync(join(dist, 'sw.js'))),
+};
+if (expectedIndex) assert.equal(candidateBuild.indexSha256, expectedIndex);
 
 if (checkUpgrade) {
-  const baseline = testRecovery ? process.cwd() : resolve('../agenda-premium-refinement');
+  const stagedCandidate = testRecovery && !recoveryFromBaseline;
+  const baseline = stagedCandidate ? process.cwd() : resolve('../agenda-premium-refinement');
   const git = args => spawnSync('git', ['-c', 'safe.directory=' + baseline, '-C', baseline, ...args], { encoding: 'utf8' });
-  if (!testRecovery) {
+  if (!stagedCandidate) {
     assert.equal(git(['rev-parse', 'HEAD']).stdout.trim(), '35cfe790d6015c6bffb693a2a37edb37f0e3d032');
     assert.equal(git(['status', '--porcelain']).stdout.trim(), '');
   }
   servedDist = join(dist, 'pwa-baseline-qa');
-  const stagedEnv = testRecovery
+  const stagedEnv = stagedCandidate
     ? { ...browserEnv, VITE_WEB_PUSH_VAPID_PUBLIC_KEY: createECDH('prime256v1').generateKeys().toString('base64url') }
     : browserEnv;
-  const previous = spawnSync(process.execPath, [fileURLToPath(vite), 'build', '--configLoader', 'runner', '--outDir', servedDist], {
+  const previous = spawnSync(process.execPath, [fileURLToPath(vite), 'build', '--configLoader', 'runner', '--outDir', servedDist, '--emptyOutDir'], {
     cwd: baseline, env: stagedEnv, encoding: 'utf8', timeout: 60000,
   });
   assert.equal(previous.status, 0, previous.stderr?.slice(-1500) || previous.error?.message);
@@ -126,6 +144,150 @@ async function closeChromeTab(targetUrl) {
   const closed = await fetch(`http://127.0.0.1:${cdpPort}/json/close/${targetId}`);
   assert.ok(closed.ok, 'the Chrome tab closed');
 }
+
+async function verifyG9Visual({ client, evaluate, wait, pupilId }) {
+  const directory = 'reports/smart-notifications/screenshots/g9-final';
+  mkdirSync(directory, { recursive: true });
+  const captures = [];
+  async function capture(scenario, measure) {
+    for (const width of [320, 390, 1366]) {
+      await client.send('Emulation.setDeviceMetricsOverride', { width, height: 820, deviceScaleFactor: 1, mobile: width < 768 });
+      for (const theme of ['light', 'dark']) {
+        await evaluate('document.body.dataset.theme = ' + JSON.stringify(theme));
+        const metrics = await measure(width, theme);
+        const filename = scenario + '-' + theme + '-' + width + '.png';
+        const shot = await client.send('Page.captureScreenshot', { format: 'png' });
+        const bytes = Buffer.from(shot.data, 'base64');
+        writeFileSync(join(directory, filename), bytes);
+        captures.push({ scenario, theme, width, filename, sha256: digest(bytes), ...metrics });
+      }
+    }
+  }
+
+  const openInbox = "document.querySelector('.smart-notifications-trigger').click()";
+  const openPreferences = "document.querySelector('button[aria-label=Preferências]').click()";
+  const selectStudent = `(() => {
+    const select = document.querySelector('.smart-notification-checkins select');
+    select.value = ${JSON.stringify(pupilId)};
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`;
+  const review = '[data-monitoring-kind=workout_review]';
+  const assessment = '[data-monitoring-kind=physical_assessment]';
+  const selectMonitoringStudent = async () => {
+    await evaluate(openPreferences);
+    await wait("document.querySelector('.smart-notification-checkins select')?.options.length === 2");
+    await evaluate(selectStudent);
+    await wait("document.querySelectorAll('.smart-monitoring-form').length === 2");
+  };
+
+  await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
+  await evaluate(openInbox);
+  await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+  await wait("document.activeElement?.classList.contains('accessible-modal-close')");
+  await capture('central', async () => {
+    const metrics = await evaluate(`(() => {
+      const panel = document.querySelector('.smart-notifications-panel');
+      const body = panel.querySelector('.accessible-modal-body');
+      body.scrollTop = 0;
+      return {
+        titleLinked: Boolean(document.getElementById(panel.getAttribute('aria-labelledby'))),
+        unreadBadge: document.querySelector('.smart-notifications-badge').textContent,
+        semanticTones: [...new Set([...body.querySelectorAll('li[data-tone]')].map(card => card.dataset.tone))].sort(),
+        compactFilters: Boolean(body.querySelector('.smart-notifications-filters button[aria-pressed]')),
+        labeledActions: [...body.querySelectorAll('.smart-notifications-actions .smart-notifications-icon-action')].every(button => Boolean(button.getAttribute('aria-label'))),
+        horizontalOverflow: body.scrollWidth - body.clientWidth,
+        lockedScrolling: getComputedStyle(document.documentElement).overflow === 'hidden' && getComputedStyle(body).overflowY === 'auto',
+      };
+    })()`);
+    assert.equal(metrics.unreadBadge, '23');
+    assert.ok(metrics.titleLinked && metrics.compactFilters && metrics.labeledActions && metrics.lockedScrolling);
+    assert.ok(metrics.semanticTones.length >= 4);
+    assert.equal(metrics.horizontalOverflow, 0);
+    return metrics;
+  });
+
+  async function measureMonitoring() {
+    const result = await evaluate(`(() => {
+      const box = document.querySelector('.smart-monitoring-schedules');
+      box.scrollIntoView({ block: 'center' });
+      const actions = [...box.querySelectorAll('.smart-monitoring-action')];
+      return {
+        height: Math.round(box.getBoundingClientRect().height),
+        horizontalOverflow: box.scrollWidth - box.clientWidth,
+        actions: actions.map(button => {
+          const bounds = button.getBoundingClientRect();
+          return { label: button.getAttribute('aria-label'), width: bounds.width, height: bounds.height, disabled: button.disabled };
+        }),
+        actionsOnDateLine: [...box.querySelectorAll('.smart-monitoring-controls')].every(row =>
+          Math.abs(row.querySelector('input').getBoundingClientRect().top - row.querySelector('button').getBoundingClientRect().top) < 1),
+      };
+    })()`);
+    assert.equal(result.horizontalOverflow, 0);
+    assert.equal(result.actions.length, 3);
+    assert.ok(result.actions.every(action => action.label && action.width >= 44 && action.height >= 44));
+    assert.ok(result.actionsOnDateLine);
+    assert.deepEqual(result.actions.map(action => action.disabled), [true, false, true]);
+    return result;
+  }
+
+  await selectMonitoringStudent();
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('[data-agenda-lead]')].map(row =>
+    [row.querySelector('input').value, row.querySelector('select').value])`), [['48', 'hours'], ['24', 'hours'], ['2', 'hours']]);
+  const monitoringDate = await evaluate(`(() => {
+    const input = document.querySelector('${review} input');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, input.min);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return input.min;
+  })()`);
+  await wait(`!document.querySelector('${review} button[type=submit]').disabled`);
+  await evaluate(`document.querySelector('${review} button[type=submit]').click()`);
+  await wait(`document.querySelector('${review} button[type=button]') && document.querySelector('${review} [role=status]').textContent === 'Data programada.'`);
+  await capture('monitoring-preferences', measureMonitoring);
+  await evaluate("Array.from(document.querySelectorAll('button')).find(button => button.textContent === 'Voltar às notificações').click()");
+  await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+  await evaluate("Array.from(document.querySelectorAll('.smart-notifications-context')).find(button => button.textContent.trim() === 'Ver aluno').click()");
+  await wait(`location.pathname === '/alunos' && new URLSearchParams(location.search).get('alunoId') === ${JSON.stringify(pupilId)}
+    && document.querySelector('${review} input')?.value === ${JSON.stringify(monitoringDate)}
+    && document.querySelector('${assessment} input')?.value === ''`);
+  await capture('monitoring-student', async (width, theme) => {
+    await wait(`document.querySelector('${review} input')?.value === ${JSON.stringify(monitoringDate)}`);
+    const metrics = await measureMonitoring();
+    const details = await evaluate(`(() => {
+      const edit = document.querySelector('[data-testid=aluno-details-edit]');
+      const observations = document.querySelector('[data-testid=aluno-details-observacoes] p');
+      return { edit: getComputedStyle(edit).backgroundColor, observations: getComputedStyle(observations).color };
+    })()`);
+    if (theme === 'dark') {
+      assert.equal(details.edit, 'rgb(232, 184, 90)');
+      assert.equal(details.observations, 'rgb(166, 181, 200)');
+    }
+    return { ...metrics, ...details };
+  });
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
+  await wait(`document.querySelector('.aluno-details-sheet ${review} input')?.value === ${JSON.stringify(monitoringDate)}`);
+  const removeAction = `document.querySelector('${review} button[type=button]')`;
+  await evaluate(removeAction + '.focus()');
+  await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await wait("document.activeElement?.dataset.testid === 'monitoring-remove-confirmation-cancel'");
+  await evaluate("document.querySelector('[data-testid=monitoring-remove-confirmation-cancel]').click()");
+  await wait(`document.activeElement === ${removeAction}`);
+  assert.equal(await evaluate(`document.querySelector('${review} input').value`), monitoringDate);
+  await evaluate(removeAction + '.click()');
+  await wait("Boolean(document.querySelector('[data-testid=monitoring-remove-confirmation-confirm]'))");
+  await evaluate("document.querySelector('[data-testid=monitoring-remove-confirmation-confirm]').click()");
+  await wait(`document.querySelector('${review} [role=status]')?.textContent === 'Data removida.'
+    && document.activeElement === document.querySelector('${review} input')`);
+  await client.send('Page.navigate', { url: origin + '/dashboard' });
+  await wait("Boolean(document.querySelector('.smart-notifications-trigger'))");
+  await evaluate(openInbox);
+  await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+  await selectMonitoringStudent();
+  await wait(`document.querySelector('${review} [role=status]')?.textContent === 'Sem data programada.'`);
+  writeFileSync(join(directory, 'inventory.json'), JSON.stringify({ candidateBuild, captures }, null, 2) + '\n');
+  console.log('PASS: approved inbox, compact monitoring in both views, contextual link, keyboard, cancelled removal, confirmation and shared state');
+}
+
 try {
   const pupilId = randomUUID();
   docker(['exec', '-i', db, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1'],
@@ -276,34 +438,56 @@ try {
       const freshTarget = createCdpClient(await getCdpWebSocketUrl(cdpPort));
       await freshTarget.ready;
       try {
+        await freshTarget.send('Page.enable');
+        await freshTarget.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+          if (location.origin !== ${JSON.stringify(origin)}) return;
+          sessionStorage.setItem('aruka-qa-reopened-documents', String(Number(sessionStorage.getItem('aruka-qa-reopened-documents')) + 1));
+        })()` });
         if (secondTargetUrl) await closeChromeTab(secondTargetUrl);
         await closeChromeTab(mainTargetUrl);
         await new Promise(resolve => setTimeout(resolve, 1500));
         await freshTarget.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
         for (let attempt = 0; attempt < 60; attempt++) {
-          tabEvidence.recoveredAfterClosingOldTabs = await evaluateCdp(freshTarget,
-            `Boolean(document.querySelector('.smart-notifications-panel')) && document.body.dataset.theme === 'dark' &&
-              document.querySelector('script[type=module][src]')?.getAttribute('src') !== ${JSON.stringify(priorScript)}`).catch(() => false);
-          if (tabEvidence.recoveredAfterClosingOldTabs) break;
+          const state = await evaluateCdp(freshTarget, `(async () => {
+            const registration = await navigator.serviceWorker.getRegistration();
+            const controller = navigator.serviceWorker.controller;
+            return {
+              entry: document.querySelector('script[type=module][src]')?.getAttribute('src'),
+              currentController: Boolean(controller && controller === registration?.active && !registration.waiting),
+              servedByWorker: performance.getEntriesByType('navigation')[0]?.workerStart > 0,
+              mounted: document.querySelectorAll('.smart-notifications-list li').length === 20,
+              theme: document.body?.dataset.theme,
+              deepLink: location.pathname === '/dashboard' && new URLSearchParams(location.search).get('notificacoes') === '1',
+            };
+          })()`).catch(() => null);
+          if (state?.entry === candidateBuild.entry && state.currentController && state.servedByWorker && state.mounted && state.theme === 'dark' && state.deepLink) {
+            tabEvidence.recoveredDocument = state;
+            break;
+          }
           await new Promise(resolve => setTimeout(resolve, 200));
         }
-        if (tabEvidence.recoveredAfterClosingOldTabs) assert.equal(passwordSignins, 1);
+        tabEvidence.recoveredAfterClosingOldTabs = Boolean(tabEvidence.recoveredDocument);
+        if (tabEvidence.recoveredAfterClosingOldTabs) {
+          await new Promise(resolve => setTimeout(resolve, 1750));
+          tabEvidence.reopenedDocumentCount = await evaluateCdp(freshTarget, "Number(sessionStorage.getItem('aruka-qa-reopened-documents'))");
+          tabEvidence.passwordSignins = passwordSignins;
+          assert.equal(tabEvidence.reopenedDocumentCount, 1, 'reopening did not start a reload loop');
+          assert.equal(passwordSignins, 1, 'the same Auth session survived reopening');
+        }
       } finally {
         freshTarget.close();
       }
     }
     try {
       if (testRecovery) {
-        await wait("document.querySelector('#pwa-panel-title')?.textContent === 'Atualização aguardando ativação'");
+        await wait("navigator.serviceWorker.getRegistration().then(registration => registration?.waiting?.state === 'installed')");
         assert.equal(await evaluate("document.querySelector('script[type=module][src]')?.getAttribute('src')"), priorScript);
-        assert.match(await evaluate("document.querySelector('#pwa-panel-description')?.textContent"), /Salve suas alterações.*feche todas as abas/);
-        traces.push(await snapshot('assisted-guidance'));
-        tabEvidence.assistedGuidanceShown = true;
-        await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
-        const directory = 'reports/smart-notifications/screenshots/qualification';
-        mkdirSync(directory, { recursive: true });
-        const shot = await client.send('Page.captureScreenshot', { format: 'png' });
-        writeFileSync(join(directory, 'pwa-recovery-dark-390.png'), Buffer.from(shot.data, 'base64'));
+        if (!recoveryFromBaseline) {
+          await wait("document.querySelector('#pwa-panel-title')?.textContent === 'Atualização aguardando ativação'");
+          assert.match(await evaluate("document.querySelector('#pwa-panel-description')?.textContent"), /Salve suas alterações.*feche todas as abas/);
+        }
+        tabEvidence.assistedGuidanceShown = await evaluate("document.querySelector('#pwa-panel-title')?.textContent === 'Atualização aguardando ativação'");
+        traces.push(await snapshot('before-assisted-reopen'));
         await reopenAfterClosingTabs();
         assert.equal(tabEvidence.recoveredAfterClosingOldTabs, true, 'assisted recovery preserved session, theme, and deep link');
         console.log('PASS: assisted PWA message, manual close and reopen in the same profile');
@@ -356,7 +540,7 @@ try {
       }
       throw error;
     } finally {
-      if (!traces.some(trace => ['automatic-timeout', 'assisted-guidance'].includes(trace.label))) traces.push(await snapshot('after-confirm'));
+      if (!traces.some(trace => ['automatic-timeout', 'before-assisted-reopen'].includes(trace.label))) traces.push(await snapshot('after-confirm'));
       const versions = [];
       for (let event; (event = client.takeEvent('ServiceWorker.workerVersionUpdated'));) {
         versions.push(...event.params.versions.map(({ versionId, status, runningStatus }) => ({ versionId, status, runningStatus })));
@@ -368,10 +552,12 @@ try {
       const directory = 'reports/smart-notifications';
       const suffix = traceLabel || (testRecovery ? 'assisted-latest' : traceWorker ? 'diagnostic-latest' : 'latest');
       const traceName = `pwa-upgrade-${suffix}.json`;
-      writeFileSync(join(directory, traceName), JSON.stringify({ nativeUpdate, testRecovery, traces, tabEvidence, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
+      writeFileSync(join(directory, traceName), JSON.stringify({ candidateBuild, nativeUpdate, testRecovery, recoveryFromBaseline, traces, tabEvidence, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
     }
   }
-  if (!testRecovery && !upgradeOnly) {
+  if (g9Visual) {
+    await verifyG9Visual({ client, evaluate, wait, pupilId });
+  } else if (!testRecovery && !upgradeOnly) {
     await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
     await wait("navigator.serviceWorker.getRegistration().then(registration => Boolean(registration?.active))");
     const open = "(() => { const trigger = document.querySelector('.smart-notifications-trigger'); trigger.focus(); trigger.click(); })()";
@@ -543,6 +729,8 @@ try {
         return box?.getClientRects().length > 0 && box.scrollWidth === box.clientWidth;
       })()`);
       await evaluate("document.querySelector('[data-monitoring-kind=workout_review] button[type=button]').click()");
+      await wait("Boolean(document.querySelector('[data-testid=monitoring-remove-confirmation-confirm]'))");
+      await evaluate("document.querySelector('[data-testid=monitoring-remove-confirmation-confirm]').click()");
       await wait("document.querySelector('[data-monitoring-kind=workout_review]')?.textContent.includes('Data removida.')");
       console.log('PASS: notification preferences and student details share the monitoring schedule; agenda units persist exact minutes');
     }

@@ -216,24 +216,50 @@ body[data-theme="dark"] .accessible-modal.smart-notifications-panel {
 .smart-notification-devices h3, .smart-notification-checkins h3 { margin: 4px 0 8px; font-size: 15px; }
 .smart-notification-checkins form, .smart-notification-checkins label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .smart-notification-checkins input { min-width: 0; }
-.smart-monitoring-schedules { display: grid; gap: 12px; margin-block: 12px; }
+.smart-monitoring-schedules { display: grid; gap: 8px; margin-block: 8px; }
 .smart-monitoring-schedules p { margin: 0; font-size: .9em; }
-.smart-monitoring-schedules .smart-monitoring-form { display: grid; gap: 6px; min-width: 0; }
-.smart-monitoring-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.smart-monitoring-controls input { min-width: 0; max-width: 100%; min-height: 44px; font: inherit; }
-.smart-monitoring-controls .btn { min-height: 44px; }
-.aluno-details .smart-monitoring-controls {
+.smart-monitoring-schedules .smart-monitoring-form {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-block: 6px;
+  border-block-start: 1px solid var(--notice-border, var(--monitor-border));
+}
+.smart-monitoring-schedules .smart-monitoring-form label { font-weight: 650; }
+.smart-monitoring-controls, .smart-monitoring-actions { display: flex; align-items: center; gap: 6px; }
+.smart-monitoring-controls { flex-wrap: wrap; }
+.smart-monitoring-controls input {
+  inline-size: min(9rem, 100%);
+  min-inline-size: 0;
+  min-block-size: 44px;
+  font: inherit;
+}
+:is(.smart-notifications-panel, .aluno-details) .smart-monitoring-controls .smart-monitoring-action {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  flex: none;
+}
+.smart-monitoring-status { color: var(--notice-muted, var(--monitor-muted)); }
+.aluno-details .smart-monitoring-action:disabled { opacity: .52; cursor: default; }
+.aluno-details .smart-monitoring-schedules {
   --monitor-field: var(--lp-surface, #fff);
   --monitor-border: var(--lp-border, #e2e8f0);
   --monitor-text: var(--lp-text, #111827);
+  --monitor-muted: var(--lp-muted, #475569);
   --monitor-accent: var(--lp-accent-text, #794b14);
   --monitor-highlight: var(--lp-active, #f8eed8);
 }
-body[data-theme="dark"] .aluno-details .smart-monitoring-controls {
+body[data-theme="dark"] .aluno-details .smart-monitoring-schedules {
   color-scheme: dark;
   --monitor-field: var(--professional-bg);
   --monitor-border: var(--professional-border);
   --monitor-text: var(--professional-text);
+  --monitor-muted: var(--professional-muted);
   --monitor-accent: var(--professional-accent);
   --monitor-highlight: color-mix(in srgb, var(--professional-accent) 13%, var(--professional-bg));
 }

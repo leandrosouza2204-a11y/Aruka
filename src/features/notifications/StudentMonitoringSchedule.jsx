@@ -1,4 +1,6 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Save, Trash2 } from 'lucide-react';
+import { useConfirm } from '../../hooks/useConfirm.js';
 import { listMonitoringSchedules, monitoringToday, saveMonitoringSchedule } from './monitoringService.js';
 import './notifications.css';
 
@@ -39,10 +41,21 @@ export default function StudentMonitoringSchedule({ studentId }) {
 
 function MonitoringDate({ studentId, kind, label, initial, onReload }) {
   const inputId = useId();
+  const inputRef = useRef(null);
+  const { confirmar } = useConfirm();
   const [current, setCurrent] = useState(initial);
   const [date, setDate] = useState(initial?.scheduled_on ?? '');
   const [status, setStatus] = useState('');
   const busy = status === 'saving';
+  const conflict = status === 'conflict';
+  const scheduled = Boolean(current?.scheduled_on);
+  const canSave = !busy && !conflict && Boolean(date) && date !== current?.scheduled_on;
+  const statusId = inputId + '-status';
+  const actionContext = label.toLowerCase();
+
+  useEffect(() => {
+    if (status === 'removed') inputRef.current?.focus();
+  }, [status]);
 
   async function save(next) {
     setStatus('saving');
@@ -61,26 +74,46 @@ function MonitoringDate({ studentId, kind, label, initial, onReload }) {
     }
   }
 
+  async function remove() {
+    if (await confirmar({
+      titulo: 'Remover data programada?',
+      descricao: `${label}: o lembrete desta data será cancelado.`,
+      textoConfirmar: 'Remover data',
+      testIdPrefix: 'monitoring-remove',
+    })) await save(null);
+  }
+
+  const feedback = {
+    saving: 'Salvando…',
+    saved: 'Data programada.',
+    removed: 'Data removida.',
+    error: 'Não foi possível salvar a data. Tente novamente.',
+    conflict: 'A data foi alterada em outra sessão.',
+  };
+  const statusText = feedback[status] ?? (canSave ? 'Alteração pendente.' : scheduled ? 'Data programada.' : 'Sem data programada.');
+
   return <form className="smart-monitoring-form" data-monitoring-kind={kind} onSubmit={event => {
     event.preventDefault();
-    if (!busy && status !== 'conflict' && date && date !== current?.scheduled_on) void save(date);
+    if (canSave) void save(date);
   }}>
     <label htmlFor={inputId}>{label}</label>
     <div className="smart-monitoring-controls">
-      <input id={inputId} type="date" min={monitoringToday()} max="2200-01-01" value={date} disabled={busy}
-        onChange={event => { setDate(event.target.value); if (status !== 'conflict') setStatus(''); }} />
-      <button type="submit" className="btn btn-primary" disabled={busy || status === 'conflict' || !date || date === current?.scheduled_on}>
-        Salvar data
-      </button>
-      {current?.scheduled_on && <button type="button" className="btn btn-secondary"
-        disabled={busy || status === 'conflict'} onClick={() => save(null)}>Remover data</button>}
+      <input ref={inputRef} id={inputId} type="date" min={monitoringToday()} max="2200-01-01" value={date}
+        disabled={busy} aria-describedby={statusId}
+        onChange={event => { setDate(event.target.value); if (!conflict) setStatus(''); }} />
+      <div className="smart-monitoring-actions">
+        <button type="submit" className="btn btn-primary smart-monitoring-action" disabled={!canSave}
+          aria-label={`Salvar data: ${actionContext}`} title="Salvar data">
+          <Save size={18} aria-hidden="true" />
+        </button>
+        {scheduled && <button type="button" className="btn btn-secondary smart-monitoring-action"
+          aria-label={`Remover data: ${actionContext}`} title="Remover data"
+          disabled={busy || conflict} onClick={remove}>
+          <Trash2 size={18} aria-hidden="true" />
+        </button>}
+      </div>
     </div>
-    {busy && <p role="status">Salvando…</p>}
-    {status === 'saved' && <p role="status">Data programada.</p>}
-    {status === 'removed' && <p role="status">Data removida.</p>}
-    {status === 'error' && <p role="alert">Não foi possível salvar a data. Tente novamente.</p>}
-    {status === 'conflict' && <p role="alert">A data foi alterada em outra sessão.{' '}
-      <button type="button" className="btn btn-secondary" onClick={onReload}>Carregar datas atuais</button>
-    </p>}
+    <p id={statusId} className="smart-monitoring-status" role={conflict || status === 'error' ? 'alert' : 'status'}>{statusText}</p>
+    {conflict && <button type="button" className="btn btn-secondary" onClick={onReload}>Carregar datas atuais</button>}
   </form>;
 }
