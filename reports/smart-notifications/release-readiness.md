@@ -2,7 +2,8 @@
 
 | Critério | Estado |
 | --- | --- |
-| `RC_LOCAL_QUALIFICATION` | `RISK_DECISION_REQUIRED` para o upgrade automático do PWA |
+| `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
+| `MISSION_STATUS` | `AWAITING_RELEASE_AUTHORIZATION` |
 | `RELEASE_AUTHORIZATION` | `NOT_AUTHORIZED` |
 | `REMOTE_QUALIFICATION` | `NOT_TESTED` |
 | `PHYSICAL_VALIDATION` | `NOT_TESTED` |
@@ -19,7 +20,35 @@ Revalidar na janela autorizada as cotas Free da organização. As evidências an
 | Novo | Novo, scheduler desabilitado | Consulta e alterações de estado disponíveis sobre o histórico já gerado |
 | Novo | Novo, scheduler ativo | Lote recorrente de 100 por domínio. Web Push exige configuração e ativação específicas |
 
-Na janela autorizada, conferir HEAD, `main`, cadeia remota, compatibilidade de frontend e banco e limites do plano Free. Realizar backup proporcional de schema e dados afetados, registrar a recuperação prevista e executar dry-run das migrations. Depois de PR, CI e merge aprovados, aplicar migrations, publicar frontend e validar a abertura da Central, permissões, preferências e atualização do PWA com o scheduler desativado. Ativar apenas o job SQL com `supabase/operations/smart_notifications_schedule.sql` depois do smoke.
+## Sequência para uma janela autorizada
+
+A documentação operacional do Aruka registra deploy automático a partir da `main`. Confirmar a configuração real no preflight autorizado. Com esse fluxo, a verificação de schema e segurança no destino precisa passar antes do merge. Se o preflight encontrar outro gatilho, preservar a mesma ordem entre banco validado e publicação do frontend. [Procedimento Agenda](../../docs/missions/aruka-agenda-professional-evolution.md)
+
+| Passo | Operação posterior |
+| --- | --- |
+| A | Obter autorização explícita do operador para a janela, o destino e as operações previstas. |
+| B | Fazer preflight remoto somente leitura. Conferir o commit publicado, `main`, histórico do banco, gatilho de deployment, URLs e estado do scheduler. |
+| C | Conferir limites e folga do plano Free na organização e no projeto. |
+| D | Fazer backup proporcional de schema e dados afetados e preparar o procedimento de recuperação. |
+| E | Executar o dry-run exato da lista de migrations e comparar seus hashes e ordem com o candidato. |
+| F | Fazer push da branch de trabalho, PR e CI. Confirmar que o preview, se houver, usa o ambiente permitido. |
+| G | Conferir CI, revisão e mergeabilidade. Manter o merge retido até o passo I. |
+| H | Aplicar somente as migrations autorizadas no destino verificado. |
+| I | Verificar schema, segurança, RLS, grants, histórico e compatibilidade com frontend anterior. Qualquer falha mantém o merge retido. |
+| J | Fazer merge e acompanhar o deployment ligado ao commit. |
+| K | Fazer smoke com o scheduler desativado. Verificar Central, permissões, preferências, rotas e versão servida. |
+| L | Validar a atualização do PWA instalado em dispositivos físicos autorizados, incluindo uma e duas abas ou janelas e recuperação manual no mesmo perfil. |
+| M | Com o smoke e a validação física aprovados, ativar o scheduler somente SQL. |
+| N | Confirmar geração interna, contador, leitura, histórico, isolamento e que o Web Push segue desligado. |
+| O | Em etapa independente, qualificar Edge hospedado, VAPID, inscrição revogável e entrega sintética em desktop e Android autorizados. |
+| P | Ativar o transporte de forma controlada somente após a aprovação dos testes reais e a autorização específica. |
+| Q | Registrar evidências, revogar inscrições e segredos temporários, retirar jobs de teste e conferir `main` limpa e sincronizada. |
+
+## Ativação em duas etapas
+
+**Etapa A.** A Central opera com o único job `aruka-smart-notifications` no modo somente SQL. A ativação usa `supabase/operations/smart_notifications_schedule.sql`. A geração interna, os estados de leitura e o histórico são independentes da inscrição.
+
+**Etapa B.** O transporte entra em operação após qualificação do Edge hospedado, configuração de VAPID, inscrição, entrega sintética e validação física. A promoção para Web Push usa `supabase/operations/smart_notifications_enable_push.sql` com o mesmo nome de job. O retorno imediato ao modo interno é reaplicar `supabase/operations/smart_notifications_schedule.sql`, preservando tabelas e histórico. Se for preciso parar também a geração interna, desagendar somente esse job.
 
 Para Web Push, publicar a Edge Function somente após qualificação no runtime de destino. Configurar VAPID no servidor, com somente a chave pública no bundle, e as duas entradas de Vault previstas em `supabase/operations/smart_notifications_enable_push.sql`. Confirmar que os logs não contêm endpoints ou chaves. Executar o smoke com equipamento autorizado e volume baixo antes de habilitar o transporte. O mesmo nome de job é usado para que não existam dois ciclos concorrentes.
 
@@ -29,7 +58,7 @@ Para a verificação física, testar Chrome desktop e PWA instalado em Android e
 
 O checkpoint `c1356dd` projeta parcelas com as regras de Financeiro e revalida pagamento e renovação antes da entrega. A stack isolada registrou 58 migrations e [os hashes da missão](migrations.sha256). O conceito visual e o contrato de acompanhamento foram aprovados. A nova fonte de treino e avaliação passou em Auth/PostgREST, no ciclo SQL e na interface compartilhada. [Contrato de acompanhamento](monitoring-proposal.md)
 
-`733968a` mantém o evento vivo até a solicitação de ativação. O upgrade automático apresentou falha em uma e duas abas. O G10 depende da decisão explícita sobre esse risco. A versão de produção `35cfe790` ainda usa a mensagem anterior. O plano de operação deve incluir a recuperação pelo fechamento das abas antes de qualquer publicação autorizada. [Qualificação do PWA](pwa-upgrade.md)
+O upgrade automático apresentou falha em uma e duas abas. A causa raiz está em aberto. O operador aceitou o risco condicionado, e a recuperação passou com o build final tanto a partir de `35cfe790` quanto entre builds com orientação assistida. Como o primeiro upgrade usa a interface anterior, a comunicação da janela deve orientar a salvar o trabalho aberto, fechar todas as abas ou janelas do Aruka e reabrir no mesmo perfil. Manter o scheduler desativado se houver falha de recuperação, perda de dados ou indisponibilidade persistente durante a validação física. [Qualificação do PWA](pwa-upgrade.md) · [Identificação do candidato](g9-evidence.md)
 
 A Central pode ser ativada de forma independente após autorização e smoke de publicação. A inscrição efêmera no Chrome gráfico local foi confirmada e revogada. Envio pelo provedor, Edge hospedado e dispositivos físicos continuam `NOT_TESTED`. Qualificar primeiro o transporte em ambiente aprovado, testar entrega sintética em desktop e Android e comparar a atualização do PWA instalado à linha de produção. Ao encerrar, revogar inscrições e segredos temporários, desagendar jobs de QA, guardar evidências e conferir `main` limpa e sincronizada. [Qualificação de Web Push](web-push-qualification.md)
 

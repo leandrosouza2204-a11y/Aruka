@@ -43,3 +43,21 @@ A coordenação usa a troca de controlador do próprio registro, com recarga aut
 A segunda tentativa dirigida usou Chrome gráfico para verificar se a falha se limitava ao modo headless. Com uma única aba, o candidato também ficou instalado e em espera após `SKIP_WAITING`, com o bundle anterior e sem `controllerchange`. A recuperação foi exercitada entre dois builds do candidato com uma espera induzida. A orientação apareceu no prazo, e fechar as duas abas e reabrir no mesmo perfil preservou sessão, tema e deep link.
 
 O build com o acabamento visual final foi ensaiado novamente em três perfis independentes, com uma aba visível e uma em segundo plano. O primeiro passou. Nos ensaios 2 e 3 o novo worker permaneceu instalado em espera e a aba principal manteve o bundle anterior. Os [três PASS do conjunto anterior](pwa-upgrade-rc-multi-1.json), [segundo ensaio](pwa-upgrade-rc-multi-2.json) e [terceiro ensaio](pwa-upgrade-rc-multi-3.json) ficam preservados como evidência histórica de intermitência. A decisão de risco abrange uma e duas abas.
+
+## Aceitação condicionada e recuperação no G9
+
+| Estado | Resultado |
+| --- | --- |
+| `PWA_SINGLE_CLIENT_UPGRADE` | `FAIL` |
+| `PWA_MULTI_CLIENT_UPGRADE` | `FAIL_INTERMITTENT` |
+| `PWA_RECOVERY_ASSISTED` | `PASS_LOCAL` |
+| `PWA_ROOT_CAUSE` | `UNRESOLVED` |
+
+O operador aceitou o risco residual do upgrade automático em uma e duas abas, condicionado ao QA final e à recuperação local. Os ensaios a seguir induziram o estado de espera após a confirmação para medir a recuperação isoladamente. Os três hashes do build candidato foram idênticos nas duas transições e nas capturas. [Identificação do build](g9-evidence.md)
+
+| Transição | Resultado dirigido |
+| --- | --- |
+| A. `35cfe790` → candidato final | PASS. A nova orientação ainda não aparece no baseline. Foram fechadas as duas abas do Aruka e o deep link abriu o candidato em uma nova aba no mesmo perfil. [Rastreamento A](pwa-upgrade-g9-baseline-recovery.json) |
+| B. Build com recuperação assistida → build seguinte no QA | PASS. A orientação para salvar alterações e reabrir apareceu depois da espera. Fechar as duas abas e reabrir recuperou o mesmo build final usado em A. A troca de build de origem foi simulada com configuração sintética em QA. [Rastreamento B](pwa-upgrade-g9-assisted-recovery.json) |
+
+Em A e B, o controlador ativo serviu o documento, o bundle candidato montou a Central e a rota de notificação, a sessão e o tema Dark foram preservados. Cada reabertura registrou um documento e o perfil fez um único login no ensaio. A recuperação utilizou o perfil e seu precache existentes. A produção exige ensaio físico do primeiro upgrade e da recuperação antes de ligar o scheduler. Na primeira transição, a orientação de salvar o trabalho aberto e fechar todas as abas ou janelas deve ser comunicada na janela de publicação.

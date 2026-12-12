@@ -44,3 +44,14 @@
 | Web Push | PASS de inscrição e revogação no Chrome gráfico e Push emulado. A entrega pelo provedor, Edge hospedado e dispositivos instalados permanecem NOT_TESTED. [Qualificação](web-push-qualification.md) |
 
 O primeiro teste de invalidar entregas usou uma inscrição que o próprio roteiro anterior havia revogado. Com inscrição específica, Auth/PostgREST confirmou que alteração e remoção tornam a entrega inelegível e cancelada, mantendo exatamente o histórico original. Um reset transitório de conexão foi isolado ao harness e a execução com conexões independentes passou.
+
+## G9 — candidato com aceitação condicionada
+
+| Exercitado nesta sessão | Resultado |
+| --- | --- |
+| Central e acompanhamento no Chrome | PASS. Light e Dark, 320, 390 e 1366 px. Central aprovada preservada, sem overflow horizontal. |
+| Fluxo de acompanhamento | PASS. Salvamento nas preferências, destino contextual, estado compartilhado, nome e foco das ações, alvo de 44 px, cancelamento e confirmação da remoção. |
+| Recuperação do PWA em A e B | PASS. O mesmo build final foi servido pelo novo controlador, reabriu a Central e preservou sessão e tema. |
+| Build Vite, ESLint dirigido e `git diff --check` | PASS. |
+
+As 58 migrations foram conferidas no catálogo atual. Auth/PostgREST, ciclo SQL, paridade financeira com 17 casos, 31 testes Node, três testes Deno e inscrição/revogação gráfica são resultados reaproveitados do checkpoint anterior. Os resultados de upgrade automático continuam registrados como `FAIL` e `FAIL_INTERMITTENT`. A decisão de risco não altera a classificação desses ensaios. [Inventário G9](g9-evidence.md)

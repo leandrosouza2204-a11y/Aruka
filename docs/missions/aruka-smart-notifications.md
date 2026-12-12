@@ -1,6 +1,6 @@
 ﻿# Aruka Smart Notifications
 
-Missão em andamento; consultar o estado na raiz e o relatório G0. Não há release candidate.
+O candidato local está qualificado com risco de PWA aceito condicionalmente. A missão aguarda autorização de publicação. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Qualificação G9](../../reports/smart-notifications/g9-evidence.md)
 
 ## Princípios de arquitetura propostos
 
@@ -55,3 +55,9 @@ O operador aprovou o conceito visual da Central apresentado em `42ad0b6`. A prim
 Próxima revisão de treino e próxima avaliação física são datas pontuais escolhidas pelo profissional nos detalhes do aluno ou nas preferências. Cada tipo tem versão própria, janela de geração às 9h de São Paulo até o fim da data escolhida e deep link do aluno. O histórico e a situação real de treino e avaliação são independentes. [Contrato e implementação local](../../reports/smart-notifications/monitoring-proposal.md)
 
 O histórico de QA está consolidado nos relatórios da missão. A futura operação do WhatsApp permanece separada da confirmação de atendimento e dos canais em uso. [Contrato de extensão](../../reports/smart-notifications/whatsapp-adapter-contract.md)
+
+## Encerramento local do G9
+
+O conceito da Central e as preferências da Agenda estão aprovados. O acompanhamento ganhou controles compactos e a confirmação compartilhada de remoção. O escopo de código do candidato é `2afe435d1bae26fd4a3af391f21a0bc5a9814727`. As 58 versões do banco de QA permaneceram intactas. [Capturas finais](../../reports/smart-notifications/qualification-visual.md) · [QA integrado](../../reports/smart-notifications/qa-vertical.md)
+
+O operador aceitou o risco residual da atualização automática sob condição de recuperação local validada. A espera do novo controlador continua registrada em uma e duas abas. O fechamento e a reabertura no mesmo perfil recuperaram o build de QA a partir do baseline `35cfe790` e entre dois builds com a orientação assistida. A publicação depende de autorização explícita. A atualização do PWA instalado deve ser validada fisicamente antes da ativação operacional. [PWA](../../reports/smart-notifications/pwa-upgrade.md) · [Plano de publicação](../../reports/smart-notifications/release-readiness.md)

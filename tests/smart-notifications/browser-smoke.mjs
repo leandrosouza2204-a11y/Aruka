@@ -242,6 +242,16 @@ async function verifyG9Visual({ client, evaluate, wait, pupilId }) {
   await wait(`!document.querySelector('${review} button[type=submit]').disabled`);
   await evaluate(`document.querySelector('${review} button[type=submit]').click()`);
   await wait(`document.querySelector('${review} button[type=button]') && document.querySelector('${review} [role=status]').textContent === 'Data programada.'`);
+  await evaluate(`document.querySelector('${review} button[type=button]').click()`);
+  await wait("document.activeElement?.dataset.testid === 'monitoring-remove-confirmation-cancel'");
+  assert.ok(await evaluate(`(() => {
+    const cancel = document.activeElement;
+    const { x, y, width, height } = cancel.getBoundingClientRect();
+    return cancel.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  })()`), 'confirmation remains above the preferences modal');
+  await evaluate("document.querySelector('[data-testid=monitoring-remove-confirmation-cancel]').click()");
+  await wait(`!document.querySelector('[data-testid=monitoring-remove-confirmation-dialog]')
+    && document.querySelector('${review} input').value === ${JSON.stringify(monitoringDate)}`);
   await capture('monitoring-preferences', measureMonitoring);
   await evaluate("Array.from(document.querySelectorAll('button')).find(button => button.textContent === 'Voltar às notificações').click()");
   await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
@@ -249,26 +259,41 @@ async function verifyG9Visual({ client, evaluate, wait, pupilId }) {
   await wait(`location.pathname === '/alunos' && new URLSearchParams(location.search).get('alunoId') === ${JSON.stringify(pupilId)}
     && document.querySelector('${review} input')?.value === ${JSON.stringify(monitoringDate)}
     && document.querySelector('${assessment} input')?.value === ''`);
-  await capture('monitoring-student', async (width, theme) => {
-    await wait(`document.querySelector('${review} input')?.value === ${JSON.stringify(monitoringDate)}`);
-    const metrics = await measureMonitoring();
-    const details = await evaluate(`(() => {
+  const detailColors = `(() => {
       const edit = document.querySelector('[data-testid=aluno-details-edit]');
       const observations = document.querySelector('[data-testid=aluno-details-observacoes] p');
-      return { edit: getComputedStyle(edit).backgroundColor, observations: getComputedStyle(observations).color };
-    })()`);
+      const probe = document.createElement('span');
+      probe.style.backgroundColor = 'var(--professional-accent)';
+      probe.style.color = 'var(--professional-muted)';
+      observations.append(probe);
+      const colors = {
+        edit: getComputedStyle(edit).backgroundColor,
+        observations: getComputedStyle(observations).color,
+        accentToken: getComputedStyle(probe).backgroundColor,
+        mutedToken: getComputedStyle(probe).color,
+      };
+      probe.remove();
+      return colors;
+    })()`;
+  await capture('monitoring-student', async (_width, theme) => {
+    await wait(`document.querySelector('${review} input')?.value === ${JSON.stringify(monitoringDate)}`);
     if (theme === 'dark') {
-      assert.equal(details.edit, 'rgb(232, 184, 90)');
-      assert.equal(details.observations, 'rgb(166, 181, 200)');
+      await wait(`(() => {
+        const colors = ${detailColors};
+        return colors.edit === colors.accentToken && colors.observations === colors.mutedToken;
+      })()`);
     }
-    return { ...metrics, ...details };
+    return { ...await measureMonitoring(), ...await evaluate(detailColors) };
   });
   await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
   await wait(`document.querySelector('.aluno-details-sheet ${review} input')?.value === ${JSON.stringify(monitoringDate)}`);
+  await wait("document.activeElement?.matches('.aluno-details-sheet .accessible-modal-close')");
   const removeAction = `document.querySelector('${review} button[type=button]')`;
   await evaluate(removeAction + '.focus()');
-  await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-  await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await wait(`document.activeElement === ${removeAction}`);
+  const space = { key: ' ', code: 'Space', windowsVirtualKeyCode: 32, nativeVirtualKeyCode: 32 };
+  await client.send('Input.dispatchKeyEvent', { ...space, type: 'keyDown', text: ' ', unmodifiedText: ' ' });
+  await client.send('Input.dispatchKeyEvent', { ...space, type: 'keyUp' });
   await wait("document.activeElement?.dataset.testid === 'monitoring-remove-confirmation-cancel'");
   await evaluate("document.querySelector('[data-testid=monitoring-remove-confirmation-cancel]').click()");
   await wait(`document.activeElement === ${removeAction}`);
@@ -490,7 +515,9 @@ try {
         traces.push(await snapshot('before-assisted-reopen'));
         await reopenAfterClosingTabs();
         assert.equal(tabEvidence.recoveredAfterClosingOldTabs, true, 'assisted recovery preserved session, theme, and deep link');
-        console.log('PASS: assisted PWA message, manual close and reopen in the same profile');
+        console.log(recoveryFromBaseline
+          ? 'PASS: baseline closed and candidate reopened in the same profile'
+          : 'PASS: assisted PWA message, manual close and reopen in the same profile');
       } else {
         await wait(applied);
         tabEvidence.mainReloaded = true;

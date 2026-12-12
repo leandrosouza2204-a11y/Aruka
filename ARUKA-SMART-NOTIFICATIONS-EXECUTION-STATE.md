@@ -1,6 +1,15 @@
 # Aruka Smart Notifications — estado de execução
 
-## Qualificação final local — decisão de risco do PWA
+## G9 — aceitação condicionada e verificação final
+
+- A retomada partiu de `44001fb`, em `feat/aruka-smart-notifications`, com worktree limpo. Os checkpoints `f33fd80`, `1f12b16` e `44001fb` e as 58 migrations foram preservados. As referências locais `main` e `origin/main` apontam para `35cfe790`. A stack isolada segue saudável.
+- O operador aceitou condicionalmente o risco do upgrade automático em uma e duas abas, com a recuperação e o restante do QA final como condições. `PWA_SINGLE_CLIENT_UPGRADE = FAIL`, `PWA_MULTI_CLIENT_UPGRADE = FAIL_INTERMITTENT`, `PWA_ROOT_CAUSE = UNRESOLVED`.
+- O conceito da Central de `42ad0b6` e as preferências da Agenda continuam aprovados. O checkpoint de produto `2afe435d1bae26fd4a3af391f21a0bc5a9814727` compacta o acompanhamento nas duas telas e aplica os tokens Dark do painel de aluno. Renderização, toque, teclado, salvamento, confirmação, cancelamento, remoção, sincronização e navegação contextual passaram. Build Vite, ESLint dirigido e `git diff --check` passaram. As 18 capturas e seus hashes estão em `reports/smart-notifications/screenshots/g9-final/inventory.json`.
+- `PWA_RECOVERY_ASSISTED = PASS_LOCAL`. Dois ensaios dirigidos usaram o mesmo build de QA, entrada `index-DJTdPloB.js`. Na transição do baseline, a recuperação manual passou com a interface antiga. Entre builds do candidato, a nova orientação apareceu e a mesma recuperação passou. Cada reabertura preservou sessão, tema e deep link, ativou o controlador do candidato e carregou um documento. A validação física da atualização é obrigatória antes da ativação do scheduler.
+- `G9 = PASS_WITH_ACCEPTED_PWA_RISK`, `G10 = PREPARED_LOCAL`, `RC_LOCAL_QUALIFICATION = READY_WITH_ACCEPTED_PWA_RISK` e `MISSION_STATUS = AWAITING_RELEASE_AUTHORIZATION`. Próxima ação depende de autorização explícita da janela de publicação. `RELEASE_AUTHORIZATION = NOT_AUTHORIZED`, `REMOTE_QUALIFICATION = NOT_TESTED`, `PHYSICAL_VALIDATION = NOT_TESTED`, `WHATSAPP_INTEGRATION = DEFERRED` e `ADDITIONAL_RECURRING_COST = BRL_0`.
+- `WEB_PUSH_PROVIDER_SUBSCRIPTION = PASS_LOCAL`. `WEB_PUSH_PROVIDER_DELIVERY`, `WEB_PUSH_EDGE_RUNTIME` e `WEB_PUSH_PHYSICAL_DEVICE = NOT_TESTED`. Os hashes Git das 11 migrations da missão, os hashes do build, o working tree e o plano posterior estão consolidados no [inventário G9](reports/smart-notifications/g9-evidence.md). Conferir `git status --short --branch` e `git rev-parse HEAD` para o checkpoint documental deste encerramento.
+
+## Checkpoint anterior — decisão de risco do PWA
 
 - `MISSION_STATUS = CONTINUE_REQUIRED`, `REASON = OPERATOR_DECISION_PENDING`, `CURRENT_GATE = G9`. G0–G7 qualificadas no escopo local; `G6.R_VISUAL_APPROVAL = APPROVED` para o conceito de `42ad0b6`. G8 parcial, G9 parcial pelo upgrade automático e G10 pendente. `RC_LOCAL_QUALIFICATION = RISK_DECISION_REQUIRED`.
 - Retomada em `42ad0b6` na branch `feat/aruka-smart-notifications`, com worktree limpo. `main` e a referência local `origin/main` apontam para `35cfe790`. O Postgres isolado estava saudável com 57 migrations até `20261209184619`, e Auth, PostgREST e Storage ativos. Espaço em C: 16,14 GiB.
