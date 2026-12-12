@@ -27,3 +27,20 @@
 - `c1356dd` inclui a projeção de parcelas e 17 casos de paridade com Financeiro. Os testes com Postgres real incluem competência, pagamentos legados, centavos, intervalos, vencimento de fim de mês, renovação e isolamento entre dois profissionais. Pagamento e renovação tornaram o aviso inelegível antes da entrega, preservaram o histórico e cancelaram a entrega pendente.
 - A Central passou com 25 registros sintéticos, 23 inicialmente não lidos, duas páginas, filtro por categoria, leitura individual e em lote, adiamento, dispensa, preferências, link contextual, recuperação de erro, Escape, contenção e retorno de foco. Veja [evidências visuais](visual-refinement.md).
 - Testes e checagem local do Deno passaram. A [qualificação de Web Push](web-push-qualification.md) registra as etapas aprovadas, inconclusivas e pendentes. A definição das datas opcionais de treino e avaliação aguarda decisão sobre a [proposta de acompanhamento](monitoring-proposal.md).
+
+## Qualificação final posterior ao checkpoint 42ad0b6
+
+| Verificação | Resultado local |
+| --- | --- |
+| Acompanhamento Auth/PostgREST | PASS. Dois proprietários, cliente anônimo e perfil de aluno, limites de data, criação concorrente, edição com versão, remoção, histórico, fuso e exclusão de conta |
+| Scheduler e banco | PASS. 58 versões verificadas e ciclo completo em transação revertida. Preferência desativada suprimiu alertas. A geração interna permaneceu funcional com Web Push desativado, sem acrescentar fila de entrega |
+| Financeiro | PASS. 17 casos de paridade passaram na cadeia atual |
+| Central, Agenda e detalhes do aluno | PASS no Chrome. Botões, paginação, filtros, contador, estados, persistência, edição e deep link. [Evidências novas](qualification-visual.md) |
+| Testes Node | PASS. 31 testes dirigidos de notificações, PWA e navegação de alunos |
+| Testes Deno locais | PASS. Três testes de transporte e autenticação do worker |
+| Build Vite | PASS. Os ensaios compilaram o candidato com as credenciais sintéticas e confirmaram a montagem |
+| ESLint e diff | PASS. Lint integral e `git diff --check` |
+| PWA | PASS da recuperação assistida. FAIL do upgrade automático com uma aba em modo headless e gráfico. FAIL intermitente em duas abas no build final. [Resultados individuais](pwa-upgrade.md) |
+| Web Push | PASS de inscrição e revogação no Chrome gráfico e Push emulado. A entrega pelo provedor, Edge hospedado e dispositivos instalados permanecem NOT_TESTED. [Qualificação](web-push-qualification.md) |
+
+O primeiro teste de invalidar entregas usou uma inscrição que o próprio roteiro anterior havia revogado. Com inscrição específica, Auth/PostgREST confirmou que alteração e remoção tornam a entrega inelegível e cancelada, mantendo exatamente o histórico original. Um reset transitório de conexão foi isolado ao harness e a execução com conexões independentes passou.

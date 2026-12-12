@@ -1,12 +1,14 @@
 # Aruka Smart Notifications — estado de execução
 
-## Qualificação final local — preflight
+## Qualificação final local — decisão de risco do PWA
 
-- `MISSION_STATUS = CONTINUE_REQUIRED`, `CURRENT_GATE = G9 / P0 e G5`. O operador aprovou o conceito visual de `42ad0b6` (`G6.R_VISUAL_APPROVAL = APPROVED`) e a implementação dos dois agendamentos pontuais. A validação física continua pendente.
+- `MISSION_STATUS = CONTINUE_REQUIRED`, `REASON = OPERATOR_DECISION_PENDING`, `CURRENT_GATE = G9`. G0–G7 qualificadas no escopo local; `G6.R_VISUAL_APPROVAL = APPROVED` para o conceito de `42ad0b6`. G8 parcial, G9 parcial pelo upgrade automático e G10 pendente. `RC_LOCAL_QUALIFICATION = RISK_DECISION_REQUIRED`.
 - Retomada em `42ad0b6` na branch `feat/aruka-smart-notifications`, com worktree limpo. `main` e a referência local `origin/main` apontam para `35cfe790`. O Postgres isolado estava saudável com 57 migrations até `20261209184619`, e Auth, PostgREST e Storage ativos. Espaço em C: 16,14 GiB.
 - Preservar os rastreamentos aprovados e as reproduções anteriores de PWA. O primeiro ensaio dirigido usa `ServiceWorkerRegistration.update()` para eliminar o comando de atualização específico de DevTools. Nenhuma mudança de stack, recurso remoto ou custo recorrente foi realizada.
-- A CLI oficial aplicou somente `20261212153002_smart_monitoring_schedules.sql` na stack verificada, com 58 versões. As interfaces de acompanhamento e as unidades de antecedência foram implementadas. O ciclo SQL completo executou em transação revertida. O QA confirmou RLS e bloqueio de acesso anônimo e edição da versão. O job recorrente continua desagendado. A paridade financeira passou com 17 cenários.
-- Qualificação PWA pela API nativa: três ensaios em duas abas passaram. Um ensaio com uma aba reproduziu a espera após a confirmação. O candidato inclui recuperação assistida, com validação em andamento. O risco do upgrade automático mantém a qualificação local pendente.
+- O checkpoint `f33fd80` contém acompanhamento pontual e unidades da Agenda. A CLI oficial aplicou somente `20261212153002_smart_monitoring_schedules.sql` na stack verificada, com 58 versões. Auth/PostgREST, ciclo SQL em transação revertida, testes Node, Deno, Chrome e 17 casos de paridade financeira passaram. Job recorrente desagendado. As capturas finais estão em `reports/smart-notifications/qualification-visual.md`.
+- O checkpoint `1f12b16` contém a recuperação assistida. No build final, dois ensaios com duas abas reproduziram a espera e um passou. Os ensaios com uma aba falharam em Chrome headless e gráfico. Recuperação assistida, sessão, tema e deep link passaram. Inscrição Web Push sintética no Chrome gráfico e revogação confirmadas. Entrega pelo provedor, runtime hospedado e validação física permanecem `NOT_TESTED`.
+- A decisão de risco do PWA foi solicitada ao operador após duas tentativas dirigidas. Próxima ação: registrar essa decisão e usar a classificação individual em `reports/smart-notifications/pwa-upgrade.md`. Se a decisão exigir correção, investigar o estado de trabalho do controlador anterior em lugar de repetir a matriz. Sem decisão, o RC fica pendente. Se for necessário repetir a recuperação, executar `node tests/smart-notifications/browser-smoke.mjs --pwa-recovery --native-update --trace-label=assisted-recheck` no QA isolado.
+- `RELEASE_AUTHORIZATION = NOT_AUTHORIZED`, `REMOTE_QUALIFICATION = NOT_TESTED`, `PHYSICAL_VALIDATION = NOT_TESTED`, `WHATSAPP_INTEGRATION = DEFERRED` e `ADDITIONAL_RECURRING_COST = BRL_0`. O plano posterior está em `reports/smart-notifications/release-readiness.md`.
 
 ## Retomada de 12/12/2026
 

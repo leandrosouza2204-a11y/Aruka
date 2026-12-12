@@ -222,6 +222,36 @@ body[data-theme="dark"] .accessible-modal.smart-notifications-panel {
 .smart-monitoring-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .smart-monitoring-controls input { min-width: 0; max-width: 100%; min-height: 44px; font: inherit; }
 .smart-monitoring-controls .btn { min-height: 44px; }
+.aluno-details .smart-monitoring-controls {
+  --monitor-field: var(--lp-surface, #fff);
+  --monitor-border: var(--lp-border, #e2e8f0);
+  --monitor-text: var(--lp-text, #111827);
+  --monitor-accent: var(--lp-accent-text, #794b14);
+  --monitor-highlight: var(--lp-active, #f8eed8);
+}
+body[data-theme="dark"] .aluno-details .smart-monitoring-controls {
+  color-scheme: dark;
+  --monitor-field: var(--professional-bg);
+  --monitor-border: var(--professional-border);
+  --monitor-text: var(--professional-text);
+  --monitor-accent: var(--professional-accent);
+  --monitor-highlight: color-mix(in srgb, var(--professional-accent) 13%, var(--professional-bg));
+}
+.aluno-details .smart-monitoring-controls :is(input, .btn) {
+  padding: 5px 10px;
+  border: 1px solid var(--monitor-border);
+  border-radius: 8px;
+  background: var(--monitor-field);
+  color: var(--monitor-text);
+}
+.aluno-details .smart-monitoring-controls .btn-primary {
+  background: var(--monitor-highlight);
+  color: var(--monitor-accent);
+}
+.aluno-details .smart-monitoring-controls :is(input, .btn):focus-visible {
+  outline: 2px solid var(--monitor-accent);
+  outline-offset: 2px;
+}
 
 @media (max-width: 600px) {
   .smart-notifications-panel .accessible-modal-header { padding: 7px 10px; }
