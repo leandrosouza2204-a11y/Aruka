@@ -4,7 +4,7 @@ import { createServer, request } from 'node:http';
 import { join, resolve, sep, extname, dirname, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { createECDH, createHmac, randomUUID } from 'node:crypto';
+import { createECDH, createHash, createHmac, randomUUID } from 'node:crypto';
 import { createCdpClient, evaluateCdp, getCdpWebSocketUrl, startChromeQa, removeQaProfileDir } from '../../scripts/lib/browser-qa-runtime.mjs';
 import { stopOwnedProcessTree } from '../../scripts/lib/qa-process-cleanup.mjs';
 
@@ -15,6 +15,8 @@ const db = 'aruka-smart-notifications-qa-db';
 const dist = resolve('dist');
 let servedDist = dist;
 const checkUpgrade = process.argv.includes('--pwa-upgrade');
+const upgradeRequests = [];
+const digest = contents => createHash('sha256').update(contents).digest('hex');
 function docker(args, input) {
   const output = spawnSync('docker', args, { input, encoding: 'utf8', windowsHide: true, timeout: 20000 });
   assert.equal(output.status, 0, 'QA Docker operation failed');
@@ -51,6 +53,7 @@ if (checkUpgrade) {
 }
 
 let failNotifications = false;
+let passwordSignins = 0;
 const server = createServer((incoming, outgoing) => {
   if (incoming.headers.origin && incoming.headers.origin !== origin) return outgoing.writeHead(403).end();
   const url = new URL(incoming.url, origin);
@@ -61,6 +64,7 @@ const server = createServer((incoming, outgoing) => {
       return outgoing.writeHead(503, { 'Content-Type': 'application/json' }).end('{"message":"QA unavailable"}');
     }
     const port = api[1] === 'auth' ? 46425 : 46426;
+    if (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'password') passwordSignins++;
     const upstream = request({
       hostname: '127.0.0.1', port, path: incoming.url.slice(api[0].length),
       method: incoming.method, headers: { ...incoming.headers, host: '127.0.0.1:' + port },
@@ -76,7 +80,11 @@ const server = createServer((incoming, outgoing) => {
   const file = existsSync(path) && statSync(path).isFile() ? path : join(servedDist, 'index.html');
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
     '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-  outgoing.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(readFileSync(file));
+  const body = readFileSync(file);
+  if (checkUpgrade && (['/sw.js', '/index.html', '/dashboard', '/aruka-push.js'].includes(url.pathname) || path !== file && url.pathname.startsWith('/assets/'))) {
+    upgradeRequests.push({ build: servedDist === dist ? 'candidate' : 'baseline', path: url.pathname, file: basename(file), sha256: digest(body) });
+  }
+  outgoing.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body);
 });
 
 const credentials = { email: 'smart-ui-' + randomUUID() + '@example.invalid', password: randomUUID() + 'Aa9!' };
@@ -85,18 +93,61 @@ assert.equal(response.status, 200);
 const { user } = await response.json();
 assert.match(user.id, /^[a-f0-9-]{36}$/);
 const profileDir = mkdtempSync(join(tmpdir(), 'aruka-notification-chrome-'));
-let client, chrome;
+let client, secondTab, chrome;
 try {
   const pupilId = randomUUID();
   docker(['exec', '-i', db, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1'],
     "insert into public.perfis(user_id,nome,role,tipo_acesso,status) values ('" + user.id + "','Profissional QA','user','beta','ativo') on conflict (user_id) do update set tipo_acesso='beta',status='ativo';" +
     "insert into public.aceites_legais(user_id,politica_versao,termos_versao,politica_aceita,termos_aceitos,aceito_em) values ('" + user.id + "','1.0','1.0',true,true,now());" +
-    "insert into public.alunos(id,user_id,nome,whatsapp,inicio,plano) values ('" + pupilId + "','" + user.id + "','Pessoa sint?tica QA','','2026-12-09','QA');" +
-    "insert into public.smart_notifications(professional_id,event_key,category,event_type,title,body) select '" + user.id + "','visual:'||i,'agenda','qa','Lembrete sintético '||i,repeat('Descrição sintética da Agenda. ',5) from generate_series(1,23) i;");
+    "insert into public.alunos(id,user_id,nome,whatsapp,inicio,plano) values ('" + pupilId + "','" + user.id + "','Pessoa sintética QA','','2026-12-09','QA');" +
+    `insert into public.smart_notifications(professional_id,event_key,category,event_type,title,body,target_path,read_at,created_at)
+    select '${user.id}', 'visual:'||i, category,
+      case i when 25 then 'installment_due' when 23 then 'installment_overdue' when 21 then 'contract_renewed' else event_type end,
+      case i when 25 then 'Parcela próxima do vencimento' when 23 then 'Parcela vencida' when 21 then 'Contrato renovado' else title end,
+      case i when 1 then 'Na próxima semana, revise o plano com o aluno e confirme se os horários escolhidos continuam disponíveis. Confira o retorno sobre a última sessão e prepare as opções discutidas durante o atendimento. Depois de confirmar o novo plano, registre o que foi combinado, incluindo como o aluno prefere acompanhar seu progresso e quando vocês podem conversar novamente.'
+        when 25 then 'Confira a próxima parcela e o histórico de pagamentos.'
+        when 23 then 'Confira a parcela em aberto e o histórico de pagamentos.'
+        when 21 then 'O novo ciclo está disponível em Financeiro.' else body end,
+      case category when 'financeiro' then '/financeiro?alunoId=${pupilId}' when 'alunos' then '/alunos?alunoId=${pupilId}' end,
+      case when i in (21,22) then now() end, now() - (25-i) * interval '90 minutes'
+    from generate_series(1,25) i
+    join (values
+      (0,'agenda','confirmation_pending','Confirmação pendente','Confira o horário do próximo atendimento.'),
+      (1,'financeiro','contract_due','Contrato próximo do vencimento','Revise o contrato e combine os próximos passos.'),
+      (2,'alunos','checkin_due','Check-in programado','Confira o acompanhamento que você agendou.'),
+      (3,'financeiro','contract_expired','Contrato vencido','Confira as opções para continuar o acompanhamento.')
+    ) examples(n,category,event_type,title,body) on i % 4 = n;`);
   await new Promise((resolve, reject) => server.once('error', reject).listen(47430, '127.0.0.1', resolve));
   chrome = await startChromeQa({ cdpPort, profileDir });
   client = createCdpClient(await getCdpWebSocketUrl(cdpPort));
   await client.ready;
+  await client.send('Page.bringToFront');
+  if (checkUpgrade) {
+    await client.send('Page.enable');
+    await client.send('Log.enable');
+    await client.send('Network.enable');
+    await client.send('ServiceWorker.enable');
+    await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+      if (location.origin === 'null') return;
+      function log(value) {
+        const history = JSON.parse(sessionStorage.getItem('aruka-qa-update-events') || '[]');
+        sessionStorage.setItem('aruka-qa-update-events', JSON.stringify([...history, value]));
+      }
+      log({ event: 'document', path: location.pathname });
+      const confirm = window.confirm;
+      window.confirm = function (...args) {
+        const result = confirm.apply(this, args);
+        log({ event: 'confirm', result });
+        return result;
+      };
+      const postMessage = ServiceWorker.prototype.postMessage;
+      ServiceWorker.prototype.postMessage = function (data, ...args) {
+        if (data?.type === 'SKIP_WAITING') log({ event: 'SKIP_WAITING', state: this.state });
+        return postMessage.call(this, data, ...args);
+      };
+      navigator.serviceWorker.addEventListener('controllerchange', () => log({ event: 'controllerchange' }));
+    })()` });
+  }
   const evaluate = expression => evaluateCdp(client, expression);
   async function wait(expression) {
     for (let attempt = 0; attempt < 100; attempt++) {
@@ -111,18 +162,53 @@ try {
   await evaluate("(() => { const values = " + JSON.stringify(credentials) + "; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; for (const type of ['email','password']) { const input=document.querySelector('input[type='+type+']'); set.call(input,values[type]); input.dispatchEvent(new Event('input',{bubbles:true})); } document.querySelector('form').requestSubmit(); })()");
 
   if (checkUpgrade) {
+    const snapshot = async label => ({
+      label,
+      browser: await evaluate(`(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        const slots = Object.fromEntries(['active','waiting','installing'].map(key => [key, registration?.[key]?.state ?? null]));
+        const navigation = performance.getEntriesByType('navigation').at(-1);
+        const workerCaches = [];
+        for (const name of await caches.keys()) {
+          if (!name.startsWith('workbox-precache')) continue;
+          const cache = await caches.open(name);
+          const indexes = await Promise.all((await cache.keys()).filter(key => new URL(key.url).pathname === '/index.html').map(async key => {
+            const response = await cache.match(key);
+            return { revision: new URL(key.url).searchParams.get('__WB_REVISION__'), entry: (await response.text()).match(/src="([^"]+\.js)"/)?.[1] };
+          }));
+          workerCaches.push({ name, indexes });
+        }
+        return { slots, controlling: navigator.serviceWorker.controller?.state,
+          entry: document.querySelector('script[type=module][src]')?.getAttribute('src'),
+          mounted: Boolean(document.querySelector('.app-sidebar')),
+          navigationWorker: Boolean(navigation?.workerStart), workerCaches,
+          updateEvents: JSON.parse(sessionStorage.getItem('aruka-qa-update-events') || '[]') };
+      })()`).catch(error => ({ error: error.message })),
+    });
     await wait("location.pathname === '/dashboard'");
     await wait("navigator.serviceWorker.getRegistration().then(registration => Boolean(registration?.active))");
     if (!(await evaluate('Boolean(navigator.serviceWorker.controller)'))) await client.send('Page.reload');
     await wait("location.pathname === '/dashboard' && Boolean(navigator.serviceWorker.controller)");
     await wait("document.body.dataset.theme === 'dark' && Boolean(document.querySelector('.app-sidebar'))");
     const priorScript = await evaluate("document.querySelector('script[type=module][src]')?.getAttribute('src')");
+    secondTab = createCdpClient(await getCdpWebSocketUrl(cdpPort));
+    await secondTab.ready;
+    await secondTab.send('Page.navigate', { url: origin + '/dashboard' });
+    for (let attempt = 0; attempt < 60; attempt++) {
+      if (await evaluateCdp(secondTab, "Boolean(navigator.serviceWorker.controller && document.querySelector('.app-sidebar'))").catch(() => false)) break;
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    assert.equal(await evaluateCdp(secondTab, "document.querySelector('script[type=module][src]')?.getAttribute('src')"), priorScript);
+    await evaluateCdp(secondTab, "navigator.serviceWorker.addEventListener('controllerchange', () => sessionStorage.setItem('aruka-qa-controlled', 'yes'), { once: true })");
+    await client.send('Page.bringToFront');
+    const traces = [await snapshot('baseline')];
     servedDist = dist;
     await client.send('Page.enable');
     await client.send('ServiceWorker.enable');
     await client.send('ServiceWorker.updateRegistration', { scopeURL: origin + '/' });
     const button = "Array.from(document.querySelectorAll('.pwa-panel-primary')).find(button => /atualizar/i.test(button.textContent))";
     await wait('Boolean(' + button + ')');
+    traces.push(await snapshot('before-confirm'));
     await evaluate("void window.setTimeout(() => " + button + ".click(), 0)");
     let confirm;
     for (let attempt = 0; attempt < 60 && !confirm; attempt++) {
@@ -135,10 +221,44 @@ try {
     try {
       await wait(applied);
       console.log('PASS: PWA update automatically reloaded the current build with session and theme');
-    } catch {
-      await client.send('Page.navigate', { url: origin + '/dashboard' });
-      await wait(applied);
-      console.log('INCONCLUSIVE: automatic PWA reload; reopening verified new build, session and theme');
+      const newBundle = await evaluate("document.querySelector('script[type=module][src]')?.getAttribute('src')");
+      for (let attempt = 0; attempt < 40; attempt++) {
+        if (await evaluateCdp(secondTab, "sessionStorage.getItem('aruka-qa-controlled') === 'yes'").catch(() => false)) break;
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
+      assert.equal(await evaluateCdp(secondTab, "sessionStorage.getItem('aruka-qa-controlled')"), 'yes');
+      await secondTab.send('Network.enable');
+      await secondTab.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+      await secondTab.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
+      for (let attempt = 0; attempt < 40; attempt++) {
+        if (await evaluateCdp(secondTab, `document.querySelector('script[type=module][src]')?.getAttribute('src') === ${JSON.stringify(newBundle)} && Boolean(performance.getEntriesByType('navigation')[0]?.workerStart)`).catch(() => false)) break;
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
+      assert.equal(await evaluateCdp(secondTab, "document.querySelector('script[type=module][src]')?.getAttribute('src')"), newBundle);
+      assert.ok(await evaluateCdp(secondTab, "performance.getEntriesByType('navigation')[0]?.workerStart > 0"));
+      await secondTab.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+      await secondTab.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
+      for (let attempt = 0; attempt < 60; attempt++) {
+        if (await evaluateCdp(secondTab, "Boolean(document.querySelector('.smart-notifications-panel')) && document.body.dataset.theme === 'dark'").catch(() => false)) break;
+        await new Promise(resolve => setTimeout(resolve, 200));
+      }
+      assert.ok(await evaluateCdp(secondTab, "Boolean(document.querySelector('.smart-notifications-panel')) && document.body.dataset.theme === 'dark'"));
+      assert.equal(passwordSignins, 1);
+      const documents = events => events.filter(e => e.event === 'document').length;
+      assert.equal(documents((await snapshot('reload-check')).browser.updateEvents), documents(traces[0].browser.updateEvents) + 1);
+      console.log('PASS: other tab acquired the controller, reopened from precache offline and opened the notification deep link online');
+    } finally {
+      traces.push(await snapshot('after-confirm'));
+      const versions = [];
+      for (let event; (event = client.takeEvent('ServiceWorker.workerVersionUpdated'));) {
+        versions.push(...event.params.versions.map(({ versionId, status, runningStatus }) => ({ versionId, status, runningStatus })));
+      }
+      const browserErrors = [];
+      for (let event; (event = client.takeEvent('Log.entryAdded'));) {
+        if (event.params.entry.level === 'error' && event.params.entry.source === 'network') browserErrors.push({ text: event.params.entry.text, pathname: new URL(event.params.entry.url ?? origin, origin).pathname });
+      }
+      const directory = 'reports/smart-notifications';
+      writeFileSync(join(directory, 'pwa-upgrade-trace.json'), JSON.stringify({ traces, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
     }
   }
   await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
@@ -146,28 +266,59 @@ try {
   const open = "(() => { const trigger = document.querySelector('.smart-notifications-trigger'); trigger.focus(); trigger.click(); })()";
   await evaluate(open);
   await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+  await wait("document.activeElement?.classList.contains('accessible-modal-close')");
+  await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', modifiers: 8, windowsVirtualKeyCode: 9 });
+  await wait("document.activeElement?.textContent === 'Carregar mais'");
+  await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await wait("document.activeElement?.classList.contains('accessible-modal-close')");
   await evaluate("Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Carregar mais').click()");
-  await wait("document.querySelectorAll('.smart-notifications-list li').length === 23");
+  await wait("document.querySelectorAll('.smart-notifications-list li').length === 25");
+  const scrollInboxToTop = "document.querySelector('.smart-notifications-panel .accessible-modal-body').scrollTop = 0";
 
-  const evidence = 'reports/smart-notifications/screenshots';
+  const evidence = 'reports/smart-notifications/screenshots/refinement';
   mkdirSync(evidence, { recursive: true });
   const matrix = [];
+  async function capture(name) {
+    const shot = await client.send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(join(evidence, name + '.png'), Buffer.from(shot.data, 'base64'));
+  }
   for (const theme of ['light', 'dark']) {
     await evaluate("document.body.dataset.theme = " + JSON.stringify(theme));
     for (const width of [320, 360, 390, 768, 1024, 1280, 1366, 1440, 1920]) {
       await client.send('Emulation.setDeviceMetricsOverride', { width, height: 820, deviceScaleFactor: 1, mobile: width < 768 });
-      const measure = await evaluate("(() => { const p=document.querySelector('.smart-notifications-panel'), b=p.querySelector('.accessible-modal-body'); const r=p.getBoundingClientRect(); return {viewport:innerWidth,left:r.left,right:r.right,overflow:b.scrollWidth-b.clientWidth}; })()");
+      await evaluate(scrollInboxToTop);
+      const measure = await evaluate(`(() => {
+        const p=document.querySelector('.smart-notifications-panel'), b=p.querySelector('.accessible-modal-body');
+        const r=p.getBoundingClientRect(), area=b.getBoundingClientRect();
+        const toolbar=p.querySelector('.smart-notifications-tools').getBoundingClientRect();
+        const completeCards=[...b.querySelectorAll('li')].filter(item => {
+          const card=item.getBoundingClientRect(); return card.top>=toolbar.bottom && card.bottom<=area.bottom;
+        }).length;
+        return {viewport:innerWidth,left:r.left,right:r.right,overflow:b.scrollWidth-b.clientWidth,
+          backgroundLocked:getComputedStyle(document.documentElement).overflow==='hidden', completeCards};
+      })()`);
       assert.ok(measure.left >= 0 && measure.right <= measure.viewport + 1 && measure.overflow <= 1, JSON.stringify({ theme, width, ...measure }));
+      assert.equal(measure.backgroundLocked, true);
       matrix.push({ theme, width, ...measure });
-      if ([390, 1366].includes(width)) {
-        const shot = await client.send('Page.captureScreenshot', { format: 'png' });
-        writeFileSync(join(evidence, theme + '-' + width + '.png'), Buffer.from(shot.data, 'base64'));
-      }
+      if ([320, 390, 1366].includes(width)) await capture(theme + '-' + width);
     }
   }
   writeFileSync(join(evidence, 'matrix.json'), JSON.stringify(matrix, null, 2) + '\n');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 820, deviceScaleFactor: 1, mobile: true });
+  await evaluate("document.querySelector('.smart-notifications-list li:last-child').scrollIntoView({block:'center'})");
+  assert.ok(await evaluate("document.querySelector('.smart-notifications-list li:last-child p').textContent.endsWith('conversar novamente.')"));
+  await capture('long-description');
+  await evaluate(scrollInboxToTop);
   await evaluate("Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Preferências').click()");
   await wait("Boolean(document.querySelector('.smart-notifications-preferences'))");
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
+  for (const theme of ['light', 'dark']) {
+    await evaluate("document.body.dataset.theme = " + JSON.stringify(theme));
+    await capture('preferences-' + theme);
+  }
+  await wait("document.querySelector('.smart-notification-devices')?.textContent.includes('Nenhum dispositivo inscrito.')");
+  await evaluate("document.querySelector('.smart-notification-devices').scrollIntoView({block:'center'})");
+  await capture('preferences-channels-dark');
   await evaluate("document.querySelector('.smart-notifications-preferences').requestSubmit()");
   await wait("document.querySelector('.smart-notifications-preferences')?.textContent.includes('Preferências salvas.')");
   await evaluate("Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Salvar preferências').click()");
@@ -188,11 +339,37 @@ try {
   failNotifications = true;
   await evaluate(open);
   await wait("document.querySelector('.smart-notifications-panel')?.textContent.includes('Não foi possível carregar as notificações')");
+  await capture('error');
   failNotifications = false;
   await evaluate("Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Tentar novamente').click()");
   await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+  await evaluate("(() => { const select = document.querySelector('select[aria-label=Categoria]'); select.value = 'financeiro'; select.dispatchEvent(new Event('change', {bubbles:true})); })()");
+  await wait("document.querySelectorAll('.smart-notifications-list li').length > 0 && [...document.querySelectorAll('.smart-notifications-category')].every(el => el.textContent === 'Financeiro')");
+  const clickCardAction = (title, label) => evaluate(`(() => {
+    const row = Array.from(document.querySelectorAll('.smart-notifications-list li')).find(el => el.querySelector('h3').textContent === ${JSON.stringify(title)});
+    Array.from(row.querySelectorAll('button')).find(button => button.getAttribute('aria-label') === ${JSON.stringify(label)}).click();
+  })()`);
+  await clickCardAction('Parcela próxima do vencimento', 'Marcar como lida');
+  await wait("document.querySelector('.smart-notifications-badge')?.textContent === '22'");
+  await wait("document.querySelector('.smart-notifications-list li:first-child h3')?.textContent === 'Parcela próxima do vencimento' && !document.querySelector('.smart-notifications-list li:first-child .smart-notifications-unread')");
+  await clickCardAction('Parcela vencida', 'Adiar por 1 hora');
+  await wait("document.querySelector('.smart-notifications-badge')?.textContent === '21'");
+  await wait("document.querySelector('.smart-notifications-list li') && ![...document.querySelectorAll('.smart-notifications-list h3')].some(el => el.textContent === 'Parcela vencida')");
+  await evaluate("document.querySelector('.smart-notifications-filters button').click()");
+  await wait("document.querySelector('.smart-notifications-list li:nth-child(2) h3')?.textContent === 'Confirmação pendente'");
+  await clickCardAction('Confirmação pendente', 'Dispensar');
+  await wait("document.querySelector('.smart-notifications-badge')?.textContent === '20'");
+  await wait("document.querySelector('.smart-notifications-list li:nth-child(2) h3')?.textContent === 'Check-in programado'");
   await evaluate("Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Marcar todas como lidas').click()");
   await wait("!document.querySelector('.smart-notifications-badge')");
+  await evaluate("document.querySelector('.smart-notifications-filters button:nth-of-type(2)').click()");
+  await wait("document.querySelector('.smart-notifications-panel')?.textContent.includes('Nenhuma notificação neste filtro')");
+  await capture('empty-unread');
+  await evaluate("document.querySelector('.smart-notifications-filters button').click()");
+  await wait("document.querySelector('.smart-notifications-list li:first-child .smart-notifications-context')?.textContent.includes('Ver contrato')");
+  await evaluate("document.querySelector('.smart-notifications-list li:first-child .smart-notifications-context').click()");
+  await wait("location.pathname === '/financeiro' && new URLSearchParams(location.search).get('alunoId') === " + JSON.stringify(pupilId) + " && !document.querySelector('.smart-notifications-panel')");
+  assert.equal(await evaluate("getComputedStyle(document.documentElement).overflow === 'hidden'"), false);
 
   await wait("navigator.serviceWorker.getRegistrations().then(items => items.length === 1)");
   await wait("Notification.permission === 'default'");
@@ -234,8 +411,9 @@ try {
   await evaluate("navigator.serviceWorker.getRegistration().then(r => r.getNotifications()).then(items => items.forEach(item => item.close()))");
   console.log('PASS: synthetic Push event reached the existing Workbox service worker in Chrome');
 
-  console.log('PASS: browser inbox, total count, pagination, preferences, retry, keyboard focus and 18 layout measurements');
+  console.log('PASS: inbox, total count, pagination, filters, card actions, preferences, retry, contextual link, focus trap and 18 layout measurements');
 } finally {
+  secondTab?.close();
   client?.close();
   if (chrome) stopOwnedProcessTree(chrome.child);
   if (server.listening) server.close();

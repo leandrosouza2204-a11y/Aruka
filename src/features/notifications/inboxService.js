@@ -9,15 +9,15 @@ function visible(query, now) {
 export async function unreadNotificationCount(signal) {
   const now = new Date().toISOString();
   const { count, error } = await visible(notifications().select('id', { count: 'exact', head: true }), now)
-    .is('read_at', null).abortSignal(signal);
+    .is('read_at', null).is('resolved_at', null).abortSignal(signal);
   if (error) throw error;
   return count;
 }
 
 export async function listNotifications(filter, cursor, signal) {
   const now = new Date().toISOString();
-  let query = visible(notifications().select('id,category,title,body,target_path,created_at,read_at'), now);
-  if (filter === 'unread') query = query.is('read_at', null);
+  let query = visible(notifications().select('id,category,event_type,title,body,target_path,created_at,read_at,resolved_at'), now);
+  if (filter === 'unread') query = query.is('read_at', null).is('resolved_at', null);
   else if (filter !== 'all') query = query.eq('category', filter);
   if (cursor) {
     query = query.or('created_at.lt.' + cursor.created_at + ',and(created_at.eq.' + cursor.created_at + ',id.lt.' + cursor.id + ')');
@@ -39,12 +39,12 @@ export async function updateNotification(id, action) {
   if (error) throw error;
 }
 
-const fields = 'agenda_enabled,financeiro_enabled,alunos_enabled,push_enabled,quiet_start,quiet_end,confirmation_lead_minutes,reinforcement_lead_minutes,upcoming_lead_minutes,classification_enabled,contract_lead_days,contract_expired_enabled';
+const fields = 'agenda_enabled,financeiro_enabled,alunos_enabled,push_enabled,quiet_start,quiet_end,confirmation_lead_minutes,reinforcement_lead_minutes,upcoming_lead_minutes,classification_enabled,contract_lead_days,contract_expired_enabled,installment_overdue_enabled';
 export const defaultPreferences = {
   agenda_enabled: true, financeiro_enabled: true, alunos_enabled: true, push_enabled: false,
   quiet_start: '22:00', quiet_end: '07:00', confirmation_lead_minutes: 2880,
   reinforcement_lead_minutes: 1440, upcoming_lead_minutes: 120, classification_enabled: true,
-  contract_lead_days: [7, 3, 1], contract_expired_enabled: true,
+  contract_lead_days: [7, 3, 1], contract_expired_enabled: true, installment_overdue_enabled: true,
 };
 
 export async function loadPreferences(signal) {

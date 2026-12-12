@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { Bell, CalendarDays, CreditCard, Users } from 'lucide-react';
+import { ArrowRight, Bell, CalendarDays, Check, CheckCheck, Clock, CreditCard, Settings, Users, X } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AccessibleModal from '../../components/AccessibleModal';
 import { listNotifications, loadPreferences, savePreferences, unreadNotificationCount, updateNotification } from './inboxService.js';
@@ -9,6 +9,7 @@ import './notifications.css';
 
 const filters = { all: 'Todas', unread: 'Não lidas', agenda: 'Agenda', financeiro: 'Financeiro', alunos: 'Alunos' };
 const icons = { agenda: CalendarDays, financeiro: CreditCard, alunos: Users };
+const contextualLabels = { agenda: 'Ver atendimento', financeiro: 'Ver contrato', alunos: 'Ver aluno' };
 const formatDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
 const contextualPath = /^(?:\/agenda\?compromisso=|\/(?:financeiro|alunos)\?alunoId=)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
@@ -48,7 +49,7 @@ export default function NotificationButton({ className = '' }) {
       <Bell size={20} aria-hidden="true" />
       {count.value > 0 && <span className="smart-notifications-badge" aria-hidden="true">{count.value > 99 ? '99+' : count.value}</span>}
     </button>
-    {(open || openedByPush) && <NotificationCenter onClose={() => {
+    {(open || openedByPush) && <NotificationCenter unread={count.value} onClose={() => {
       setOpen(false);
       if (openedByPush) {
         const next = new URLSearchParams(params);
@@ -59,7 +60,7 @@ export default function NotificationButton({ className = '' }) {
   </>;
 }
 
-function NotificationCenter({ onClose }) {
+function NotificationCenter({ onClose, unread }) {
   const navigate = useNavigate();
   const [filter, setFilter] = useState('all');
   const [preferences, setPreferences] = useState(false);
@@ -109,33 +110,70 @@ function NotificationCenter({ onClose }) {
     }
   }
 
-  return <AccessibleModal isOpen onClose={onClose} title={preferences ? 'Preferências de notificações' : 'Notificações'}
+  function changeFilter(next) {
+    setFilter(next);
+    setActionError(false);
+  }
+
+  const title = <span className="smart-notifications-title">
+    {preferences ? <Settings size={19} aria-hidden="true" /> : <Bell size={19} aria-hidden="true" />}
+    {preferences ? 'Preferências de notificações' : 'Notificações'}
+    {!preferences && unread > 0 && <small>{unread} não lidas</small>}
+  </span>;
+
+  return <AccessibleModal isOpen onClose={onClose} title={title} className="smart-notifications-overlay"
     contentClassName="smart-notifications-panel" size="lg">
     {preferences ? <NotificationPreferences onBack={() => setPreferences(false)} /> : <>
       <div className="smart-notifications-tools">
-        <label>Mostrar <select value={filter} onChange={event => { setFilter(event.target.value); setActionError(false); }} disabled={busy}>
-          {Object.entries(filters).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select></label>
-        <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => act(null, 'read')}>Marcar todas como lidas</button>
-        <button type="button" className="btn btn-secondary" onClick={() => setPreferences(true)} disabled={busy}>Preferências</button>
+        <div className="smart-notifications-filters" role="group" aria-label="Filtros">
+          {['all', 'unread'].map(value => <button key={value} type="button" aria-pressed={filter === value}
+            disabled={busy} onClick={() => changeFilter(value)}>{filters[value]}</button>)}
+          <select aria-label="Categoria" value={filter === 'all' || filter === 'unread' ? '' : filter}
+            onChange={event => changeFilter(event.target.value || 'all')} disabled={busy}>
+            <option value="">Categoria</option>
+            {Object.keys(icons).map(value => <option key={value} value={value}>{filters[value]}</option>)}
+          </select>
+        </div>
+        <div className="smart-notifications-toolbar-actions">
+          <button type="button" className="smart-notifications-icon-action" title="Marcar todas como lidas"
+            aria-label="Marcar todas como lidas" disabled={busy || unread === 0} onClick={() => act(null, 'read')}>
+            <CheckCheck size={18} aria-hidden="true" /><span>Marcar todas como lidas</span>
+          </button>
+          <button type="button" className="smart-notifications-icon-action" title="Preferências"
+            aria-label="Preferências" onClick={() => setPreferences(true)} disabled={busy}>
+            <Settings size={18} aria-hidden="true" /><span>Preferências</span>
+          </button>
+        </div>
       </div>
       {actionError && <p role="alert">Não foi possível concluir a ação. Tente novamente.</p>}
       {page.key !== key ? <p role="status">Carregando notificações…</p> :
-        page.error ? <p role="alert">Não foi possível carregar as notificações. <button type="button" onClick={() => setRevision(value => value + 1)}>Tentar novamente</button></p> :
-          page.items.length === 0 ? <p>Nenhuma notificação neste filtro.</p> :
+        page.error ? <div className="smart-notifications-state" role="alert"><p>Não foi possível carregar as notificações.</p><button type="button" onClick={() => setRevision(value => value + 1)}>Tentar novamente</button></div> :
+          page.items.length === 0 ? <div className="smart-notifications-state"><Bell size={26} aria-hidden="true" /><p>Nenhuma notificação neste filtro.</p></div> :
             <ul className="smart-notifications-list">{page.items.map(item => {
               const Icon = icons[item.category] ?? Bell;
-              const destination = ['/financeiro', '/alunos'].includes(item.target_path) || contextualPath.test(item.target_path ?? '') ? item.target_path : null;
-              return <li key={item.id}>
-                <Icon size={20} aria-hidden="true" />
+              const allowedPath = ['/financeiro', '/alunos'].includes(item.target_path) || contextualPath.test(item.target_path ?? '');
+              const destination = allowedPath && !item.resolved_at ? item.target_path : null;
+              const unread = !item.read_at && !item.resolved_at;
+              const tone = item.category === 'financeiro' && /expired|overdue|closure/.test(item.event_type) ? 'alerta' :
+                item.category === 'financeiro' && /payment_received|renewed/.test(item.event_type) ? 'sucesso' : item.category;
+              return <li key={item.id} data-tone={tone} data-unread={unread}>
+                <span className="smart-notifications-category-icon"><Icon size={18} aria-hidden="true" /></span>
                 <div>
-                  <small>{filters[item.category]} · {item.read_at ? 'Lida' : 'Não lida'} · <time dateTime={item.created_at}>{formatDate.format(new Date(item.created_at))}</time></small>
+                  <div className="smart-notifications-card-meta">
+                    <span className="smart-notifications-category">{filters[item.category] ?? 'Sistema'}</span>
+                    <time dateTime={item.created_at}>{formatDate.format(new Date(item.created_at))}</time>
+                    {unread && <strong className="smart-notifications-unread">Não lida</strong>}
+                    {item.resolved_at && <strong>Situação atualizada</strong>}
+                  </div>
                   <h3>{item.title}</h3><p>{item.body}</p>
                   <div className="smart-notifications-actions">
-                    {destination && <button type="button" disabled={busy} onClick={() => act(item.id, 'read', destination)}>{item.category === 'agenda' ? 'Abrir atendimento' : 'Abrir ' + filters[item.category]}</button>}
-                    {!item.read_at && <button type="button" disabled={busy} onClick={() => act(item.id, 'read')}>Marcar como lida</button>}
-                    <button type="button" disabled={busy} onClick={() => act(item.id, 'snooze')}>Adiar por 1 hora</button>
-                    <button type="button" disabled={busy} onClick={() => act(item.id, 'dismiss')}>Dispensar</button>
+                    {destination && <button type="button" className="smart-notifications-context" disabled={busy}
+                      onClick={() => act(item.id, 'read', destination)}>{contextualLabels[item.category]} <ArrowRight size={16} aria-hidden="true" /></button>}
+                    <div role="group" aria-label="Ações da notificação">
+                      {unread && <NotificationAction icon={Check} label="Marcar como lida" disabled={busy} onClick={() => act(item.id, 'read')} />}
+                      {!item.resolved_at && <NotificationAction icon={Clock} label="Adiar por 1 hora" disabled={busy} onClick={() => act(item.id, 'snooze')} />}
+                      <NotificationAction icon={X} label="Dispensar" disabled={busy} onClick={() => act(item.id, 'dismiss')} />
+                    </div>
                   </div>
                 </div>
               </li>;
@@ -143,6 +181,12 @@ function NotificationCenter({ onClose }) {
       {page.key === key && page.next && <button type="button" className="btn btn-secondary" disabled={busy} onClick={loadMore}>Carregar mais</button>}
     </>}
   </AccessibleModal>;
+}
+
+function NotificationAction({ icon: Icon, label, ...props }) {
+  return <button type="button" className="smart-notifications-icon-action" aria-label={label} title={label} {...props}>
+    <Icon size={17} aria-hidden="true" />
+  </button>;
 }
 
 function NotificationPreferences({ onBack }) {
@@ -177,12 +221,9 @@ function NotificationPreferences({ onBack }) {
       onClick={() => { setStatus(''); setRevision(value => value + 1); }}>Tentar novamente</button></p> : <p role="status">Carregando preferências…</p>)}
     {values && <form className="smart-notifications-preferences" onSubmit={submit}>
       <fieldset disabled={status === 'saving'}>
-        <legend>Categorias</legend>
-        {[['agenda_enabled', 'Agenda'], ['financeiro_enabled', 'Financeiro'], ['alunos_enabled', 'Alunos']].map(([key, label]) =>
-          <label key={key}><input type="checkbox" checked={values[key]} onChange={event => set(key, event.target.checked)} /> {label}</label>)}
-      </fieldset>
-      <fieldset disabled={status === 'saving'}>
-        <legend>Antecedências da Agenda em minutos</legend>
+        <legend>Agenda</legend>
+        <label><input type="checkbox" checked={values.agenda_enabled} onChange={event => set('agenda_enabled', event.target.checked)} /> Notificações da Agenda</label>
+        <p>Antecedências em minutos</p>
         <p>Use 0 para desativar um lembrete. O reforço deve ocorrer mais perto do atendimento que a primeira confirmação.</p>
         {[['confirmation_lead_minutes', 'Primeira confirmação', 10080], ['reinforcement_lead_minutes', 'Reforço de confirmação', 10080],
           ['upcoming_lead_minutes', 'Próximo atendimento', 1440]].map(([key, label, max]) =>
@@ -190,7 +231,8 @@ function NotificationPreferences({ onBack }) {
         <label><input type="checkbox" checked={values.classification_enabled} onChange={event => set('classification_enabled', event.target.checked)} /> Classificação pendente</label>
       </fieldset>
       <fieldset disabled={status === 'saving'}>
-        <legend>Antecedências do contrato em dias</legend>
+        <legend>Financeiro</legend>
+        <label><input type="checkbox" checked={values.financeiro_enabled} onChange={event => set('financeiro_enabled', event.target.checked)} /> Notificações financeiras</label>
         <p>Use de 0 a 30 dias. Campos vazios ficam desativados.</p>
         {[0, 1, 2].map(index => <label key={index}>Aviso {index + 1}
           <input type="number" min="0" max="30" value={values.contract_lead_days[index] ?? ''} onChange={event => {
@@ -201,11 +243,21 @@ function NotificationPreferences({ onBack }) {
         </label>)}
         <label><input type="checkbox" checked={values.contract_expired_enabled} onChange={event =>
           set('contract_expired_enabled', event.target.checked)} /> Lembrar após o vencimento do contrato</label>
+        <label><input type="checkbox" checked={values.installment_overdue_enabled} onChange={event =>
+          set('installment_overdue_enabled', event.target.checked)} /> Lembrar parcelas vencidas</label>
       </fieldset>
       <fieldset disabled={status === 'saving'}>
-        <legend>Web Push</legend>
-        <label><input type="checkbox" checked={values.push_enabled} onChange={event => set('push_enabled', event.target.checked)} /> Receber em dispositivos inscritos</label>
-        <p>Horário de silêncio em São Paulo</p>
+        <legend>Acompanhamento</legend>
+        <label><input type="checkbox" checked={values.alunos_enabled} onChange={event => set('alunos_enabled', event.target.checked)} /> Notificações de acompanhamento</label>
+      </fieldset>
+      <fieldset disabled={status === 'saving'}>
+        <legend>Canais</legend>
+        <p>Os avisos das categorias habilitadas ficam na Central.</p>
+        <label><input type="checkbox" checked={values.push_enabled} onChange={event => set('push_enabled', event.target.checked)} /> Receber também por Web Push nos dispositivos inscritos</label>
+      </fieldset>
+      <fieldset disabled={status === 'saving'}>
+        <legend>Horário de silêncio</legend>
+        <p>Horário de São Paulo. Aplicado ao Web Push.</p>
         <label>Início <input type="time" required value={values.quiet_start.slice(0, 5)} onChange={event => set('quiet_start', event.target.value)} /></label>
         <label>Fim <input type="time" required value={values.quiet_end.slice(0, 5)} onChange={event => set('quiet_end', event.target.value)} /></label>
       </fieldset>

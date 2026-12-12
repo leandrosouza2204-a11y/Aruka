@@ -4,9 +4,12 @@ import { activatePushDevice, listPushDevices, pushAvailability, revokePushDevice
 const availabilityLabels = {
   unsupported: 'Web Push indisponível neste navegador.',
   unconfigured: 'Web Push ainda não está configurado neste ambiente.',
-  denied: 'Permissão bloqueada. Altere a permissão nas configurações do navegador.',
-  default: 'A permissão será solicitada ao ativar este dispositivo.',
-  granted: 'Permissão concedida pelo navegador.',
+};
+
+const permissionLabels = {
+  denied: 'Bloqueada. Altere a permissão nas configurações do navegador.',
+  default: 'Ainda não solicitada.',
+  granted: 'Concedida.',
 };
 
 export default function PushDeviceSettings() {
@@ -36,8 +39,10 @@ export default function PushDeviceSettings() {
     }
   }
 
-  return <div className="smart-notification-devices">
-    <p>{availabilityLabels[availability]}</p>
+  return <section className="smart-notification-devices" aria-labelledby="smart-push-device-title">
+    <h3 id="smart-push-device-title">Dispositivos</h3>
+    {availabilityLabels[availability] && <p>{availabilityLabels[availability]}</p>}
+    <p><strong>Permissão do navegador</strong> {permissionLabels[window.Notification?.permission] ?? 'Indisponível neste navegador.'}</p>
     {['default', 'granted'].includes(availability) && <button type="button" className="btn btn-secondary"
       disabled={status === 'busy'} onClick={() => change()}>
       {devices?.some(device => device.current_session) ? 'Verificar inscrição deste dispositivo' : 'Ativar neste dispositivo'}
@@ -50,5 +55,5 @@ export default function PushDeviceSettings() {
           {' '}<button type="button" disabled={status === 'busy'} onClick={() => change(device.id)}>Revogar</button>
         </li>)}</ul> : <p>Nenhum dispositivo inscrito.</p>}
     {status === 'changeError' && <p role="alert">Não foi possível atualizar a inscrição. Tente novamente.</p>}
-  </div>;
+  </section>;
 }

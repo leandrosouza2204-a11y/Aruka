@@ -1,0 +1,182 @@
+[
+  {
+    "theme": "light",
+    "width": 320,
+    "viewport": 320,
+    "left": 12,
+    "right": 308,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 3
+  },
+  {
+    "theme": "light",
+    "width": 360,
+    "viewport": 360,
+    "left": 12,
+    "right": 348,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "viewport": 390,
+    "left": 12,
+    "right": 378,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "viewport": 768,
+    "left": 12,
+    "right": 756,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "viewport": 1024,
+    "left": 152,
+    "right": 872,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 1280,
+    "viewport": 1280,
+    "left": 280,
+    "right": 1000,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "viewport": 1366,
+    "left": 323,
+    "right": 1043,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "viewport": 1440,
+    "left": 360,
+    "right": 1080,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "viewport": 1920,
+    "left": 600,
+    "right": 1320,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "viewport": 320,
+    "left": 12,
+    "right": 308,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 3
+  },
+  {
+    "theme": "dark",
+    "width": 360,
+    "viewport": 360,
+    "left": 12,
+    "right": 348,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "viewport": 390,
+    "left": 12,
+    "right": 378,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "viewport": 768,
+    "left": 12,
+    "right": 756,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "viewport": 1024,
+    "left": 152,
+    "right": 872,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 1280,
+    "viewport": 1280,
+    "left": 280,
+    "right": 1000,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "viewport": 1366,
+    "left": 323,
+    "right": 1043,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "viewport": 1440,
+    "left": 360,
+    "right": 1080,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "viewport": 1920,
+    "left": 600,
+    "right": 1320,
+    "overflow": 0,
+    "backgroundLocked": true,
+    "completeCards": 4
+  }
+]
