@@ -15,6 +15,7 @@ const db = 'aruka-smart-notifications-qa-db';
 const dist = resolve('dist');
 let servedDist = dist;
 const checkUpgrade = process.argv.includes('--pwa-upgrade');
+const traceWorker = checkUpgrade && process.argv.includes('--trace-worker');
 const upgradeRequests = [];
 const digest = contents => createHash('sha256').update(contents).digest('hex');
 function docker(args, input) {
@@ -80,7 +81,20 @@ const server = createServer((incoming, outgoing) => {
   const file = existsSync(path) && statSync(path).isFile() ? path : join(servedDist, 'index.html');
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
     '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-  const body = readFileSync(file);
+  let body = readFileSync(file);
+  if (traceWorker && servedDist === dist && url.pathname === '/aruka-push.js') {
+    body = Buffer.concat([body, Buffer.from(`
+      self.addEventListener('message', event => {
+        if (event.data?.type !== 'SKIP_WAITING') return;
+        const activation = self.skipWaiting().then(() => 'resolved', error => error.name);
+        event.waitUntil((async () => {
+          const cache = await caches.open('aruka-qa-worker-trace');
+          await cache.put('/__qa_message__', new Response('received'));
+          await cache.put('/__qa_skip_waiting__', new Response(await activation));
+        })());
+      });
+    `)]);
+  }
   if (checkUpgrade && (['/sw.js', '/index.html', '/dashboard', '/aruka-push.js'].includes(url.pathname) || path !== file && url.pathname.startsWith('/assets/'))) {
     upgradeRequests.push({ build: servedDist === dist ? 'candidate' : 'baseline', path: url.pathname, file: basename(file), sha256: digest(body) });
   }
@@ -94,6 +108,11 @@ const { user } = await response.json();
 assert.match(user.id, /^[a-f0-9-]{36}$/);
 const profileDir = mkdtempSync(join(tmpdir(), 'aruka-notification-chrome-'));
 let client, secondTab, chrome;
+async function closeChromeTab(targetUrl) {
+  const targetId = new URL(targetUrl).pathname.split('/').pop();
+  const closed = await fetch(`http://127.0.0.1:${cdpPort}/json/close/${targetId}`);
+  assert.ok(closed.ok, 'the Chrome tab closed');
+}
 try {
   const pupilId = randomUUID();
   docker(['exec', '-i', db, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1'],
@@ -119,7 +138,8 @@ try {
     ) examples(n,category,event_type,title,body) on i % 4 = n;`);
   await new Promise((resolve, reject) => server.once('error', reject).listen(47430, '127.0.0.1', resolve));
   chrome = await startChromeQa({ cdpPort, profileDir });
-  client = createCdpClient(await getCdpWebSocketUrl(cdpPort));
+  const mainTargetUrl = await getCdpWebSocketUrl(cdpPort);
+  client = createCdpClient(mainTargetUrl);
   await client.ready;
   await client.send('Page.bringToFront');
   if (checkUpgrade) {
@@ -178,9 +198,14 @@ try {
           }));
           workerCaches.push({ name, indexes });
         }
+        const debugCache = await caches.has('aruka-qa-worker-trace') && await caches.open('aruka-qa-worker-trace');
+        const workerDiagnostics = debugCache && {
+          message: await (await debugCache.match('/__qa_message__'))?.text(),
+          skipWaiting: await (await debugCache.match('/__qa_skip_waiting__'))?.text(),
+        };
         return { slots, controlling: navigator.serviceWorker.controller?.state,
           entry: document.querySelector('script[type=module][src]')?.getAttribute('src'),
-          mounted: Boolean(document.querySelector('.app-sidebar')),
+          mounted: Boolean(document.querySelector('.app-sidebar')), workerDiagnostics,
           navigationWorker: Boolean(navigation?.workerStart), workerCaches,
           updateEvents: JSON.parse(sessionStorage.getItem('aruka-qa-update-events') || '[]') };
       })()`).catch(error => ({ error: error.message })),
@@ -191,7 +216,8 @@ try {
     await wait("location.pathname === '/dashboard' && Boolean(navigator.serviceWorker.controller)");
     await wait("document.body.dataset.theme === 'dark' && Boolean(document.querySelector('.app-sidebar'))");
     const priorScript = await evaluate("document.querySelector('script[type=module][src]')?.getAttribute('src')");
-    secondTab = createCdpClient(await getCdpWebSocketUrl(cdpPort));
+    const secondTargetUrl = await getCdpWebSocketUrl(cdpPort);
+    secondTab = createCdpClient(secondTargetUrl);
     await secondTab.ready;
     await secondTab.send('Page.navigate', { url: origin + '/dashboard' });
     for (let attempt = 0; attempt < 60; attempt++) {
@@ -218,6 +244,7 @@ try {
     assert.equal(confirm?.type, 'confirm');
     await client.send('Page.handleJavaScriptDialog', { accept: true });
     const applied = "location.pathname === '/dashboard' && document.body.dataset.theme === 'dark' && navigator.serviceWorker.controller && document.querySelector('script[type=module][src]')?.getAttribute('src') !== " + JSON.stringify(priorScript);
+    const tabEvidence = { secondTabControllerChanged: false, newTabOfflinePrecache: false, newTabOnlineDeepLink: false };
     try {
       await wait(applied);
       console.log('PASS: PWA update automatically reloaded the current build with session and theme');
@@ -227,6 +254,13 @@ try {
         await new Promise(resolve => setTimeout(resolve, 150));
       }
       assert.equal(await evaluateCdp(secondTab, "sessionStorage.getItem('aruka-qa-controlled')"), 'yes');
+      tabEvidence.secondTabControllerChanged = true;
+      await closeChromeTab(secondTargetUrl);
+      secondTab.close();
+      const reopenedTargetUrl = await getCdpWebSocketUrl(cdpPort);
+      assert.notEqual(reopenedTargetUrl, secondTargetUrl);
+      secondTab = createCdpClient(reopenedTargetUrl);
+      await secondTab.ready;
       await secondTab.send('Network.enable');
       await secondTab.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
       await secondTab.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
@@ -236,6 +270,7 @@ try {
       }
       assert.equal(await evaluateCdp(secondTab, "document.querySelector('script[type=module][src]')?.getAttribute('src')"), newBundle);
       assert.ok(await evaluateCdp(secondTab, "performance.getEntriesByType('navigation')[0]?.workerStart > 0"));
+      tabEvidence.newTabOfflinePrecache = true;
       await secondTab.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
       await secondTab.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
       for (let attempt = 0; attempt < 60; attempt++) {
@@ -243,12 +278,35 @@ try {
         await new Promise(resolve => setTimeout(resolve, 200));
       }
       assert.ok(await evaluateCdp(secondTab, "Boolean(document.querySelector('.smart-notifications-panel')) && document.body.dataset.theme === 'dark'"));
+      tabEvidence.newTabOnlineDeepLink = true;
       assert.equal(passwordSignins, 1);
       const documents = events => events.filter(e => e.event === 'document').length;
       assert.equal(documents((await snapshot('reload-check')).browser.updateEvents), documents(traces[0].browser.updateEvents) + 1);
-      console.log('PASS: other tab acquired the controller, reopened from precache offline and opened the notification deep link online');
+      console.log('PASS: second tab acquired the controller; a new tab in the same profile loaded the precache offline and opened the notification deep link online');
+    } catch (error) {
+      if (traceWorker && !tabEvidence.secondTabControllerChanged) {
+        traces.push(await snapshot('automatic-timeout'));
+        const freshTarget = createCdpClient(await getCdpWebSocketUrl(cdpPort));
+        await freshTarget.ready;
+        try {
+          await closeChromeTab(secondTargetUrl);
+          await closeChromeTab(mainTargetUrl);
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          await freshTarget.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
+          for (let attempt = 0; attempt < 60; attempt++) {
+            tabEvidence.recoveredAfterClosingOldTabs = await evaluateCdp(freshTarget,
+              "Boolean(document.querySelector('.smart-notifications-panel')) && document.body.dataset.theme === 'dark'").catch(() => false);
+            if (tabEvidence.recoveredAfterClosingOldTabs) break;
+            await new Promise(resolve => setTimeout(resolve, 200));
+          }
+          if (tabEvidence.recoveredAfterClosingOldTabs) assert.equal(passwordSignins, 1);
+        } finally {
+          freshTarget.close();
+        }
+      }
+      throw error;
     } finally {
-      traces.push(await snapshot('after-confirm'));
+      if (!traces.some(trace => trace.label === 'automatic-timeout')) traces.push(await snapshot('after-confirm'));
       const versions = [];
       for (let event; (event = client.takeEvent('ServiceWorker.workerVersionUpdated'));) {
         versions.push(...event.params.versions.map(({ versionId, status, runningStatus }) => ({ versionId, status, runningStatus })));
@@ -258,7 +316,8 @@ try {
         if (event.params.entry.level === 'error' && event.params.entry.source === 'network') browserErrors.push({ text: event.params.entry.text, pathname: new URL(event.params.entry.url ?? origin, origin).pathname });
       }
       const directory = 'reports/smart-notifications';
-      writeFileSync(join(directory, 'pwa-upgrade-trace.json'), JSON.stringify({ traces, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
+      const traceName = traceWorker ? 'pwa-upgrade-worker-diagnostic.json' : 'pwa-upgrade-trace.json';
+      writeFileSync(join(directory, traceName), JSON.stringify({ traces, tabEvidence, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
     }
   }
   await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
@@ -276,9 +335,10 @@ try {
   const scrollInboxToTop = "document.querySelector('.smart-notifications-panel .accessible-modal-body').scrollTop = 0";
 
   const evidence = 'reports/smart-notifications/screenshots/refinement';
-  mkdirSync(evidence, { recursive: true });
   const matrix = [];
   async function capture(name) {
+    if (checkUpgrade) return;
+    mkdirSync(evidence, { recursive: true });
     const shot = await client.send('Page.captureScreenshot', { format: 'png' });
     writeFileSync(join(evidence, name + '.png'), Buffer.from(shot.data, 'base64'));
   }
@@ -303,7 +363,7 @@ try {
       if ([320, 390, 1366].includes(width)) await capture(theme + '-' + width);
     }
   }
-  writeFileSync(join(evidence, 'matrix.json'), JSON.stringify(matrix, null, 2) + '\n');
+  if (!checkUpgrade) writeFileSync(join(evidence, 'matrix.json'), JSON.stringify(matrix, null, 2) + '\n');
   await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 820, deviceScaleFactor: 1, mobile: true });
   await evaluate("document.querySelector('.smart-notifications-list li:last-child').scrollIntoView({block:'center'})");
   assert.ok(await evaluate("document.querySelector('.smart-notifications-list li:last-child p').textContent.endsWith('conversar novamente.')"));

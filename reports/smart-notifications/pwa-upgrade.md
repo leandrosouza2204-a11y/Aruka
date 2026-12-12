@@ -12,4 +12,14 @@ O rastreamento de sucesso em pwa-upgrade-trace.json registra as revisões, os bu
 
 O checkpoint da correção é `733968a`. O teste `node tests/smart-notifications/browser-smoke.mjs --pwa-upgrade` passou em 12/12/2026. Partiu de um perfil sintético limpo no baseline `35cfe790` e confirmou que as duas abas adquiriram o novo controlador após a confirmação. O rastreamento registrou uma recarga automática na aba principal, com a sessão e o tema Dark preservados e o bundle novo montado.
 
-A segunda aba foi reaberta no mesmo perfil com a rede emulada offline. O Chrome serviu o HTML pelo service worker e apontou para o bundle novo. Com a rede restaurada, a central abriu pelo deep link e as preferências responderam. O Push emulado chegou ao mesmo worker. A abertura limpa do candidato passou no ensaio independente da primeira etapa, registrado em `qa-vertical.md`.
+A abertura limpa do candidato passou em um ensaio separado, registrado em `qa-vertical.md`.
+
+## Falha intermitente após a confirmação
+
+Uma repetição posterior encontrou novamente o candidato no precache e o worker instalado, ainda em espera após `SKIP_WAITING`. O [rastreamento da recorrência](pwa-upgrade-intermittent-trace.json) confirma que a página permaneceu no bundle antigo. A hipótese de carregamento assíncrono foi verificada com `inlineWorkboxRuntime`, que realizou a importação síncrona dos listeners e [reproduziu a falha](pwa-upgrade-inline-trace.json). A configuração original foi mantida. [Opções de geração do Workbox](https://developer.chrome.com/docs/workbox/modules/workbox-build)
+
+O modo `--trace-worker`, limitado ao servidor sintético, confirmou que o candidato recebeu a mensagem. A promessa de `skipWaiting()` continuou pendente durante a janela de observação, com o controlador antigo ativo. O Chromium pode adiar a troca até o controlador anterior ficar ocioso. A condição específica de espera no Chrome ensaiado permanece em investigação. [Código de ativação do Chromium](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/content/browser/service_worker/service_worker_registration.cc)
+
+Após a falha, o ensaio fechou as duas abas antigas, abriu uma nova no mesmo perfil e recuperou a Central pelo deep link, com sessão e tema preservados. O teste confirmou um único login, sem limpar cache ou reinstalar. A reabertura online passou nesse cenário de recuperação. [Rastreamento do diagnóstico](pwa-upgrade-worker-diagnostic.json)
+
+Classificação atual do upgrade automático em duas abas: `FAIL` intermitente. A evidência de sucesso anterior, que inclui navegação offline pelo precache, foi preservada em [pwa-upgrade-trace.json](pwa-upgrade-trace.json).

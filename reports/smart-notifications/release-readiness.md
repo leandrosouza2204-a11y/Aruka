@@ -8,7 +8,7 @@ A publicação depende de autorização explícita. O trabalho desta fase usa ap
 | Anterior | Novo | Módulos atuais seguem a cadeia publicada. Scheduler exige operação separada |
 | Novo | Anterior | Central e preferências exibem erro recuperável. Os módulos existentes conservam suas rotas |
 | Novo | Novo | Central, Agenda, contratos, parcelas e check-ins disponíveis conforme a execução do scheduler |
-| PWA instalado em versão anterior | Novo | Atualização pelo fluxo de confirmação existente. QA passou de `35cfe790` para o candidato sintético em duas abas. Repetir entre os builds da publicação |
+| PWA instalado em versão anterior | Novo | O fluxo de confirmação apresentou falha intermitente em QA com duas abas. A qualificação depende da investigação e de novos ensaios entre os builds exatos |
 | Novo | Novo, scheduler desabilitado | Consulta e alterações de estado disponíveis sobre o histórico já gerado |
 | Novo | Novo, scheduler ativo | Lote recorrente de 100 por domínio. Web Push exige configuração e ativação específicas |
 
@@ -22,6 +22,6 @@ Para a verificação física, testar Chrome desktop e PWA instalado em Android e
 
 O checkpoint `c1356dd` projeta parcelas com as regras de Financeiro e revalida pagamento e renovação antes da entrega. A stack isolada registrou 57 migrations e [os hashes da missão](migrations.sha256). Treino e avaliação aguardam decisão sobre [as fontes de agendamento propostas](monitoring-proposal.md). O check-in explícito do profissional usa a agenda escolhida para o aluno. O canal WhatsApp permanece adiado.
 
-`733968a` corrigiu a atualização do PWA. A [regressão local](pwa-upgrade.md) passou com duas abas, recarga, sessão e tema preservados. Os demais resultados estão no [QA integrado](qa-vertical.md). A [aprovação visual](visual-refinement.md) e a decisão obrigatória de G5 estão pendentes, e G10 segue `PENDING`.
+`733968a` mantém o evento vivo até a solicitação de ativação e teve ensaios bem-sucedidos. Repetições posteriores da [regressão local](pwa-upgrade.md) reproduziram a falha após a confirmação. O upgrade automático do PWA, a [aprovação visual](visual-refinement.md) e a decisão obrigatória de G5 seguem pendentes. G10 segue `PENDING`. Os demais resultados estão no [QA integrado](qa-vertical.md).
 
 A Central pode ser ativada de forma independente após autorização e smoke de publicação. A [qualificação de Web Push](web-push-qualification.md) mantém a inscrição pelo provedor como `INCONCLUSIVE` e classifica envio pelo provedor, Edge hospedado e dispositivos físicos como `NOT_TESTED`. `PRODUCTION_ACTIVATION = NOT_AUTHORIZED` e `ADDITIONAL_RECURRING_COST = BRL_0`.
