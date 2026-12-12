@@ -207,10 +207,21 @@ body[data-theme="dark"] .accessible-modal.smart-notifications-panel {
 .smart-notifications-preferences input[type="checkbox"] { accent-color: var(--notice-accent); }
 .smart-notifications-preferences input[type="number"] { width: 6.5em; }
 .smart-notifications-preferences p { flex-basis: 100%; margin: 0; color: var(--notice-muted); }
+.smart-agenda-leads { flex-basis: 100%; display: grid; gap: 8px; }
+.smart-agenda-lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.smart-agenda-lead label { display: grid; min-width: 0; line-height: 1.4; }
+.smart-notifications-preferences .smart-agenda-lead input[type="number"] { width: 100%; }
+.smart-agenda-lead :is(input, select) { min-height: 38px; }
 .smart-notification-devices, .smart-notification-checkins { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--notice-border); }
 .smart-notification-devices h3, .smart-notification-checkins h3 { margin: 4px 0 8px; font-size: 15px; }
 .smart-notification-checkins form, .smart-notification-checkins label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .smart-notification-checkins input { min-width: 0; }
+.smart-monitoring-schedules { display: grid; gap: 12px; margin-block: 12px; }
+.smart-monitoring-schedules p { margin: 0; font-size: .9em; }
+.smart-monitoring-schedules .smart-monitoring-form { display: grid; gap: 6px; min-width: 0; }
+.smart-monitoring-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.smart-monitoring-controls input { min-width: 0; max-width: 100%; min-height: 44px; font: inherit; }
+.smart-monitoring-controls .btn { min-height: 44px; }
 
 @media (max-width: 600px) {
   .smart-notifications-panel .accessible-modal-header { padding: 7px 10px; }

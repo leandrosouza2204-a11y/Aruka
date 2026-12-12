@@ -1,5 +1,13 @@
 # Aruka Smart Notifications — estado de execução
 
+## Qualificação final local — preflight
+
+- `MISSION_STATUS = CONTINUE_REQUIRED`, `CURRENT_GATE = G9 / P0 e G5`. O operador aprovou o conceito visual de `42ad0b6` (`G6.R_VISUAL_APPROVAL = APPROVED`) e a implementação dos dois agendamentos pontuais. A validação física continua pendente.
+- Retomada em `42ad0b6` na branch `feat/aruka-smart-notifications`, com worktree limpo. `main` e a referência local `origin/main` apontam para `35cfe790`. O Postgres isolado estava saudável com 57 migrations até `20261209184619`, e Auth, PostgREST e Storage ativos. Espaço em C: 16,14 GiB.
+- Preservar os rastreamentos aprovados e as reproduções anteriores de PWA. O primeiro ensaio dirigido usa `ServiceWorkerRegistration.update()` para eliminar o comando de atualização específico de DevTools. Nenhuma mudança de stack, recurso remoto ou custo recorrente foi realizada.
+- A CLI oficial aplicou somente `20261212153002_smart_monitoring_schedules.sql` na stack verificada, com 58 versões. As interfaces de acompanhamento e as unidades de antecedência foram implementadas. O ciclo SQL completo executou em transação revertida. O QA confirmou RLS e bloqueio de acesso anônimo e edição da versão. O job recorrente continua desagendado. A paridade financeira passou com 17 cenários.
+- Qualificação PWA pela API nativa: três ensaios em duas abas passaram. Um ensaio com uma aba reproduziu a espera após a confirmação. O candidato inclui recuperação assistida, com validação em andamento. O risco do upgrade automático mantém a qualificação local pendente.
+
 ## Retomada de 12/12/2026
 
 - MISSION_STATUS = CONTINUE_REQUIRED. REASON = OPERATOR_DECISION_PENDING. CURRENT_GATE = G5. G0–G4 e G6–G7 = PASS no escopo local. G5 = PARTIAL, G6.R_VISUAL_APPROVAL = PENDING_OPERATOR, G8 = PARTIAL, G9 = PARTIAL e G10 = PENDING.

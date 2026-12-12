@@ -23,7 +23,10 @@ for (const [name, port, key] of [['aruka-smart-notifications-qa-auth', '46425', 
 }
 const sql = text => docker(['exec', '-i', container, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-At'], text);
 async function request(base, path, token, method = 'GET', body) {
-  const response = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(10000) });
+  const response = await fetch(base + path, {
+    method, headers: { 'Content-Type': 'application/json', Connection: 'close', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(10000),
+  }).catch(cause => { throw new Error(method + ' ' + path.split('?')[0] + ' could not reach isolated QA', { cause }); });
   const raw = await response.text();
   return { status: response.status, data: raw ? JSON.parse(raw) : null };
 }
@@ -267,6 +270,88 @@ try {
   sql("select private.smart_checkin_cycle(('" + day + " 09:00 America/Sao_Paulo')::timestamptz+interval '7 days',100);");
   assert.equal((await api(checkinNotices, a)).data.length, 1);
 
+  const monitoring = '/smart_monitoring_schedules';
+  const monitorDevice = await rpc('smart_push_register', a, { ...device, p_endpoint: device.p_endpoint + '-monitoring' });
+  assert.equal(monitorDevice.status, 200);
+  const tomorrow = new Date(Date.parse(day + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
+  const yesterday = new Date(Date.parse(day + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+  const workout = { aluno_id: pupil, kind: 'workout_review', scheduled_on: day };
+  const assessment = { ...workout, kind: 'physical_assessment' };
+  const pupilB = randomUUID();
+  sql(`insert into public.alunos(id,user_id,nome,whatsapp,inicio,plano)
+    values ('${pupilB}','${b.id}','Aluno B sintético','','2026-12-09','QA');`);
+  denied(await api(monitoring, b, 'POST', workout));
+  denied(await api(monitoring, student, 'POST', workout));
+  denied(await request(rest, monitoring, localToken()));
+  denied(await api(monitoring, a, 'POST', { ...workout, version: 42 }));
+  assert.equal((await api(monitoring, a, 'POST', { ...workout, scheduled_on: yesterday })).status, 400);
+  assert.equal((await api(monitoring, a, 'POST', { ...workout, scheduled_on: '2200-01-02' })).status, 400);
+  const creates = await Promise.all([api(monitoring, a, 'POST', workout), api(monitoring, a, 'POST', workout)]);
+  assert.deepEqual(creates.map(x => x.status).sort(), [201, 409]);
+  assert.equal((await api(monitoring, a, 'POST', assessment)).status, 201);
+  assert.deepEqual((await api(monitoring, b)).data, []);
+  assert.equal((await api(monitoring, b, 'POST', { ...workout, aluno_id: pupilB, scheduled_on: tomorrow })).status, 201);
+  assert.deepEqual((await api(monitoring + '?aluno_id=eq.' + pupilB, a)).data, []);
+  assert.deepEqual((await api(monitoring, student)).data, []);
+  const [reviewRow, assessmentRow] = (await api(monitoring + '?order=kind.desc', a)).data;
+  assert.equal(reviewRow.kind, workout.kind);
+  assert.equal(assessmentRow.kind, assessment.kind);
+  assert.equal(reviewRow.version, 1);
+  const reviewPath = monitoring + '?id=eq.' + reviewRow.id;
+  const assessmentPath = monitoring + '?id=eq.' + assessmentRow.id;
+  denied(await api(reviewPath, a, 'PATCH', { updated_at: '2020-01-01' }));
+  denied(await api(reviewPath, a, 'DELETE'));
+  assert.equal((await api(reviewPath, b, 'PATCH', { scheduled_on: null })).status, 204);
+  assert.equal((await api(reviewPath, a)).data[0].scheduled_on, day);
+  assert.equal((await api(preferenceRow, a, 'PATCH', { alunos_enabled: false })).status, 204);
+  const monitoringClock = at => "('" + day + ' ' + at + " America/Sao_Paulo')::timestamptz";
+  const monitoringCycle = at => 'select private.smart_monitoring_cycle(' + monitoringClock(at) + ',100);';
+  const allMonitoring = '/smart_notifications?event_type=in.(workout_review,physical_assessment)';
+  sql(monitoringCycle('09:00'));
+  assert.deepEqual((await api(allMonitoring, a)).data, []);
+  assert.equal((await api(preferenceRow, a, 'PATCH', { alunos_enabled: true, quiet_start: '00:00', quiet_end: '00:00' })).status, 204);
+  sql(monitoringCycle('08:59'));
+  assert.deepEqual((await api(allMonitoring, a)).data, []);
+  await Promise.all([1, 2].map(() => new Promise((resolve, reject) => {
+    const process = spawn('docker', args, { stdio: ['pipe', 'ignore', 'pipe'], windowsHide: true });
+    let errors = '';
+    process.stderr.on('data', chunk => { errors += chunk; });
+    process.once('error', reject);
+    process.once('close', code => code === 0 ? resolve() : reject(new Error(errors || 'Monitoring worker failed')));
+    process.stdin.end(monitoringCycle('09:00'));
+  })));
+  const notices = (await api(allMonitoring, a)).data;
+  assert.equal(notices.length, 2);
+  assert.ok(notices.every(item => item.resolved_at === null && item.target_path === '/alunos?alunoId=' + pupil));
+  assert.deepEqual((await api(allMonitoring, b)).data, []);
+  const pushFor = "d.professional_id='" + a.id + "' and n.event_type in ('workout_review','physical_assessment')";
+  const readiness = "select count(*) from private.smart_notification_deliveries d join public.smart_notifications n on n.id=d.notification_id where " +
+    pushFor + ' and private.smart_push_ready(d,' + monitoringClock('09:01') + ') is not null;';
+  assert.equal(sql(readiness), '2');
+  assert.equal((await api(reviewPath + '&version=eq.1', a, 'PATCH', { scheduled_on: tomorrow })).status, 204);
+  assert.equal((await api(reviewPath + '&version=eq.1', a, 'PATCH', { scheduled_on: null })).status, 204);
+  assert.equal((await api(reviewPath, a)).data[0].scheduled_on, tomorrow);
+  assert.equal((await api(reviewPath, a)).data[0].version, 2);
+  assert.equal((await api(assessmentPath, a)).data[0].scheduled_on, day);
+  assert.equal(sql(readiness), '1');
+  assert.equal((await api(assessmentPath, a, 'PATCH', { scheduled_on: null })).status, 204);
+  assert.equal((await api(assessmentPath, a)).data[0].version, 2);
+  assert.equal(sql(readiness), '0');
+  const history = (await api(allMonitoring, a)).data;
+  assert.deepEqual(history.map(item => item.id).sort(), notices.map(item => item.id).sort());
+  assert.ok(history.every(item => item.resolved_at));
+  assert.equal(sql("select count(*) from private.smart_notification_deliveries d join public.smart_notifications n on n.id=d.notification_id where " +
+    pushFor + " and d.state='cancelled';"), '2');
+  sql(monitoringCycle('23:59'));
+  assert.equal((await api(allMonitoring, a)).data.length, 2);
+  assert.equal((await api(preferenceRow, a, 'PATCH', { push_enabled: false })).status, 204);
+  sql("select private.smart_monitoring_cycle(('" + tomorrow + " 09:00 America/Sao_Paulo')::timestamptz,100);");
+  assert.equal((await api(allMonitoring, a)).data.length, 3);
+  assert.equal((await api(allMonitoring, b)).data.length, 1);
+  assert.equal(sql("select count(*) from private.smart_notification_deliveries d join public.smart_notifications n on n.id=d.notification_id where " +
+    pushFor + ';'), '2', 'new notice was created with Web Push disabled');
+  console.log('PASS: monitoring RLS, independent dates, Sao Paulo cutoff, concurrent idempotency, version conflict, stale delivery and history');
+
   const due = day.slice(0, 8) + '01';
   sql("update public.alunos set vencimento='" + due + "', acompanhamento_status='encerrado', acompanhamento_motivo='vencimento_sem_renovacao' where id='" + pupil + "';");
   const eventKey = 'encerramento_automatico:' + pupil + ':' + due;
@@ -284,6 +369,7 @@ try {
   assert.equal(count('private.smart_push_subscriptions', "professional_id='" + a.id + "'"), 0);
   assert.equal(count('private.smart_notification_deliveries', "professional_id='" + a.id + "'"), 0);
   assert.equal(count('private.smart_notification_jobs', "professional_id='" + a.id + "'"), 0);
+  assert.equal(count('public.smart_monitoring_schedules', "professional_id='" + a.id + "'"), 0);
   for (const actor of [b, student]) {
     assert.equal((await request('http://127.0.0.1:46425', '/admin/users/' + actor.id, localToken('service_role'), 'DELETE')).status, 200);
   }

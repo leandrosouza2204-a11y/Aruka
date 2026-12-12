@@ -47,3 +47,11 @@ A classificação pendente expira após sete dias. O adiamento interno de uma ho
 A Agenda gera notificação a partir da ocorrência canônica. O processador reserva trabalhos com SKIP LOCKED e protege a conclusão com token de lease. O scheduler SQL é global, a cada cinco minutos. No mesmo ciclo, contratos vigentes geram lembretes pela data canônica e encerramentos automáticos usam os eventos registrados pelo Aruka. A pessoa responsável pode cadastrar check-ins explícitos por aluno. Um contrato vencido não é uma cobrança em atraso.
 
 A central usa notificações persistidas e funciona sem transporte externo. O navegador só solicita permissão mediante ação na tela de preferências. O adaptador de push aceita apenas hosts públicos autorizados e cria payload genérico vinculado à inscrição. O service worker atual recebe o handler pelo importScripts do Workbox. O armazenamento da inscrição fica privado e a associação local é descartada ao mudar de sessão. Leitura, elegibilidade de envio e resultado técnico permanecem independentes.
+
+## Qualificação final local
+
+O operador aprovou o conceito visual da Central apresentado em `42ad0b6`. A primeira confirmação, o reforço e o próximo atendimento aceitam minutos, horas ou dias. O frontend valida a equivalência exata antes de persistir os minutos já usados pelo banco. Zero e a ordem do reforço mantêm as regras vigentes.
+
+Próxima revisão de treino e próxima avaliação física são datas pontuais escolhidas pelo profissional nos detalhes do aluno ou nas preferências. Cada tipo tem versão própria, janela de geração às 9h de São Paulo até o fim da data escolhida e deep link do aluno. O histórico e a situação real de treino e avaliação são independentes. [Contrato e implementação local](../../reports/smart-notifications/monitoring-proposal.md)
+
+O histórico de QA está consolidado nos relatórios da missão. A futura operação do WhatsApp permanece separada da confirmação de atendimento e dos canais em uso. [Contrato de extensão](../../reports/smart-notifications/whatsapp-adapter-contract.md)

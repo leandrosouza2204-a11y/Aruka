@@ -1,6 +1,6 @@
 # Revisão visual da Central de Notificações
 
-`G6.R_VISUAL_APPROVAL = PENDING_OPERATOR`. As capturas do candidato usam 25 registros sintéticos de Agenda, Financeiro e Acompanhamento, com itens lidos e não lidos. As capturas anteriores mostram mensagens de teste de Agenda com descrições mais longas. A contagem compara os cards integralmente visíveis nas imagens a 820 px de altura, com a lista na posição inicial.
+`G6.R_VISUAL_APPROVAL = APPROVED` para o conceito visual apresentado no checkpoint `42ad0b6`, conforme decisão do operador nesta retomada. Validação física pendente. As capturas do candidato usam 25 registros sintéticos de Agenda, Financeiro e Acompanhamento, com itens lidos e não lidos. As capturas anteriores mostram mensagens de teste de Agenda com descrições mais longas. A contagem compara os cards integralmente visíveis nas imagens a 820 px de altura, com a lista na posição inicial.
 
 | Tela | Anterior | Candidato | Cards completos |
 | --- | --- | --- | --- |

@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react';
 import { supabase } from '../../services/supabase.js';
+import StudentMonitoringSchedule from './StudentMonitoringSchedule.jsx';
 
 const asDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo', dateStyle: 'short' });
 
@@ -56,8 +57,8 @@ export default function StudentCheckinSettings() {
   }
 
   const disabled = feedback === 'saving';
-  return <section className="smart-notification-checkins" aria-label="Check-ins de acompanhamento">
-    <h3>Check-ins de acompanhamento</h3>
+  return <section className="smart-notification-checkins" aria-label="Acompanhamento por aluno">
+    <h3>Acompanhamento por aluno</h3>
     <form onSubmit={event => {
       event.preventDefault();
       if (query.trim() !== search) {
@@ -78,9 +79,10 @@ export default function StudentCheckinSettings() {
       {students.map(student => <option value={student.id} key={student.id}>{student.nome}</option>)}
     </select></label>}
     {students?.length === 0 && <p>Nenhum aluno encontrado.</p>}
+    {studentId && <StudentMonitoringSchedule key={studentId} studentId={studentId} />}
     {studentId && schedule && <form className="smart-notifications-preferences" onSubmit={save}>
       <fieldset disabled={disabled}>
-        <legend>Lembrete às 9h, horário de São Paulo</legend>
+        <legend>Check-in periódico às 9h</legend>
         <label>Início <input required type="date" value={schedule.start_on} onChange={event =>
           setSchedule({ ...schedule, start_on: event.target.value })} /></label>
         <label>Repetir a cada <input required type="number" min="1" max="90" value={schedule.every_days} onChange={event =>

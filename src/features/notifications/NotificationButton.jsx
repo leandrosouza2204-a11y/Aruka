@@ -3,6 +3,7 @@ import { ArrowRight, Bell, CalendarDays, Check, CheckCheck, Clock, CreditCard, S
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import AccessibleModal from '../../components/AccessibleModal';
 import { listNotifications, loadPreferences, savePreferences, unreadNotificationCount, updateNotification } from './inboxService.js';
+import { agendaLeadFields, agendaLeadUnits, formatAgendaLeads, parseAgendaLeads } from './agendaLeadEditor.js';
 import PushDeviceSettings from './PushDeviceSettings';
 import StudentCheckinSettings from './StudentCheckinSettings';
 import './notifications.css';
@@ -191,12 +192,17 @@ function NotificationAction({ icon: Icon, label, ...props }) {
 
 function NotificationPreferences({ onBack }) {
   const [values, setValues] = useState(null);
+  const [leads, setLeads] = useState(null);
   const [revision, setRevision] = useState(0);
   const [status, setStatus] = useState('');
   useEffect(() => {
     const ctrl = new AbortController();
     loadPreferences(ctrl.signal).then(
-      data => { if (!ctrl.signal.aborted) setValues(data); },
+      data => {
+        if (ctrl.signal.aborted) return;
+        setValues(data);
+        setLeads(formatAgendaLeads(data));
+      },
       () => { if (!ctrl.signal.aborted) setStatus('loadError'); },
     );
     return () => ctrl.abort();
@@ -207,13 +213,22 @@ function NotificationPreferences({ onBack }) {
   }
   async function submit(event) {
     event.preventDefault();
+    const leadMinutes = parseAgendaLeads(leads);
+    if (!leadMinutes) {
+      setStatus('invalidLeads');
+      return;
+    }
     setStatus('saving');
     try {
-      await savePreferences({ ...values, contract_lead_days: [...new Set(values.contract_lead_days.filter(Number.isInteger))] });
+      await savePreferences({ ...values, ...leadMinutes, contract_lead_days: [...new Set(values.contract_lead_days.filter(Number.isInteger))] });
       setStatus('saved');
     } catch {
       setStatus('saveError');
     }
+  }
+  function changeLead(key, patch) {
+    setLeads(previous => ({ ...previous, [key]: { ...previous[key], ...patch } }));
+    setStatus('');
   }
   return <>
     <button type="button" className="btn btn-secondary" onClick={onBack}>Voltar às notificações</button>
@@ -223,11 +238,21 @@ function NotificationPreferences({ onBack }) {
       <fieldset disabled={status === 'saving'}>
         <legend>Agenda</legend>
         <label><input type="checkbox" checked={values.agenda_enabled} onChange={event => set('agenda_enabled', event.target.checked)} /> Notificações da Agenda</label>
-        <p>Antecedências em minutos</p>
-        <p>Use 0 para desativar um lembrete. O reforço deve ocorrer mais perto do atendimento que a primeira confirmação.</p>
-        {[['confirmation_lead_minutes', 'Primeira confirmação', 10080], ['reinforcement_lead_minutes', 'Reforço de confirmação', 10080],
-          ['upcoming_lead_minutes', 'Próximo atendimento', 1440]].map(([key, label, max]) =>
-          <label key={key}>{label}<input type="number" required min="0" max={max} value={values[key]} onChange={event => set(key, event.target.value === '' ? '' : event.target.valueAsNumber)} /></label>)}
+        <p>Use 0 para desativar. Quando ambos estão ativos, o reforço deve ocorrer mais perto do atendimento.</p>
+        <div className="smart-agenda-leads">
+          {agendaLeadFields.map(([key, label, max]) => <div className="smart-agenda-lead" key={key} data-agenda-lead={key}>
+            <label>{label}
+              <input type="number" inputMode="decimal" required min="0" step="any"
+                max={max / agendaLeadUnits.find(([unit]) => unit === leads[key].unit)[2]} value={leads[key].amount}
+                onChange={event => changeLead(key, { amount: event.target.value })} />
+            </label>
+            <select aria-label={'Unidade de ' + label.toLowerCase()} value={leads[key].unit}
+              onChange={event => changeLead(key, { unit: event.target.value })}>
+              {agendaLeadUnits.map(([unit, name]) => <option key={unit} value={unit}>{name}</option>)}
+            </select>
+          </div>)}
+        </div>
+        {status === 'invalidLeads' && <p role="alert">Confira os limites, os minutos inteiros e a ordem das antecedências.</p>}
         <label><input type="checkbox" checked={values.classification_enabled} onChange={event => set('classification_enabled', event.target.checked)} /> Classificação pendente</label>
       </fieldset>
       <fieldset disabled={status === 'saving'}>
@@ -265,7 +290,7 @@ function NotificationPreferences({ onBack }) {
       {status === 'saveError' && <p role="alert">Não foi possível salvar. Confira os horários e as antecedências e tente novamente.</p>}
       <button type="submit" className="btn btn-primary" disabled={status === 'saving'}>{status === 'saving' ? 'Salvando…' : 'Salvar preferências'}</button>
     </form>}
-    <PushDeviceSettings />
     <StudentCheckinSettings />
+    <PushDeviceSettings />
   </>;
 }

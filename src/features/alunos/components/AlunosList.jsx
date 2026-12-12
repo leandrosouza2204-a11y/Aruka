@@ -32,6 +32,7 @@ import AlunosFilters from "./AlunosFilters";
 import AlunosHeader from "./AlunosHeader";
 import AlunosTable from "./AlunosTable";
 import StudentProgressionSnapshot from "./StudentProgressionSnapshot";
+import StudentMonitoringSchedule from "../../notifications/StudentMonitoringSchedule.jsx";
 
 const ALUNOS_MOBILE_QUERY = "(max-width: 768px)";
 
@@ -653,6 +654,11 @@ function AlunoDetalhesResponsivo({
             <InfoResponsivo label="Aviso 7 dias" valor={formatarData(aluno.aviso7)} styles={styles} />
             <InfoResponsivo label="Aviso 1 dia" valor={formatarData(aluno.aviso1)} styles={styles} />
           </div>
+        </section>
+
+        <section className="aluno-details-section" data-testid="student-monitoring-schedule">
+          <h3>Acompanhamento programado</h3>
+          <StudentMonitoringSchedule key={aluno.id} studentId={aluno.id} />
         </section>
 
         <section
