@@ -7,8 +7,8 @@ A publicação depende de autorização explícita. O trabalho desta fase usa ap
 | Anterior | Anterior | Referência existente |
 | Anterior | Novo | Módulos atuais seguem a cadeia publicada. Scheduler exige operação separada |
 | Novo | Anterior | Central e preferências exibem erro recuperável. Os módulos existentes conservam suas rotas |
-| Novo | Novo | Central, Agenda, contratos e check-ins disponíveis conforme a execução do scheduler |
-| PWA instalado em versão anterior | Novo | Atualização pelo fluxo de confirmação existente. Ensaiar atualização entre os builds exatos antes da liberação |
+| Novo | Novo | Central, Agenda, contratos, parcelas e check-ins disponíveis conforme a execução do scheduler |
+| PWA instalado em versão anterior | Novo | Atualização pelo fluxo de confirmação existente. QA passou de `35cfe790` para o candidato sintético em duas abas. Repetir entre os builds da publicação |
 | Novo | Novo, scheduler desabilitado | Consulta e alterações de estado disponíveis sobre o histórico já gerado |
 | Novo | Novo, scheduler ativo | Lote recorrente de 100 por domínio. Web Push exige configuração e ativação específicas |
 
@@ -20,6 +20,8 @@ A recuperação imediata é desagendar apenas `aruka-smart-notifications` ou vol
 
 Para a verificação física, testar Chrome desktop e PWA instalado em Android e iOS compatíveis. Confirmar permissão após clique, recebimento com aplicativo fechado, tela bloqueada genérica, abertura da central na janela correta, isolamento ao trocar de conta, sessão e tema preservados, atualização sem loop. Registrar sistema e versão do navegador, e separar evidência física de emulação.
 
-O envio pelo provedor de push e o runtime hospedado permanecem sem teste. Parcelas e pagamentos exigem uma projeção do mesmo cálculo usado em Financeiro com revalidação no servidor. Treino e avaliação dependem de datas futuras confiáveis. O check-in explícito do profissional tem fonte própria e não infere execução ou adesão. O canal WhatsApp permanece adiado e nenhum fluxo foi criado para ele.
+O checkpoint `c1356dd` projeta parcelas com as regras de Financeiro e revalida pagamento e renovação antes da entrega. A stack isolada registrou 57 migrations e [os hashes da missão](migrations.sha256). Treino e avaliação aguardam decisão sobre [as fontes de agendamento propostas](monitoring-proposal.md). O check-in explícito do profissional usa a agenda escolhida para o aluno. O canal WhatsApp permanece adiado.
 
-O ensaio local de atualização a partir de 35cfe790 reproduziu HTML antigo após a confirmação de atualização e deixou a página sem montar o aplicativo. A navegação direta com o bundle atual passou. O problema de atualização deve ser resolvido antes de aprovar o RC. A inscrição no provedor excedeu o prazo no perfil Chrome sintético, por isso Web Push real não foi qualificado.
+`733968a` corrigiu a atualização do PWA. A [regressão local](pwa-upgrade.md) passou com duas abas, recarga, sessão e tema preservados. Os demais resultados estão no [QA integrado](qa-vertical.md). A [aprovação visual](visual-refinement.md) e a decisão obrigatória de G5 estão pendentes, e G10 segue `PENDING`.
+
+A Central pode ser ativada de forma independente após autorização e smoke de publicação. A [qualificação de Web Push](web-push-qualification.md) mantém a inscrição pelo provedor como `INCONCLUSIVE` e classifica envio pelo provedor, Edge hospedado e dispositivos físicos como `NOT_TESTED`. `PRODUCTION_ACTIVATION = NOT_AUTHORIZED` e `ADDITIONAL_RECURRING_COST = BRL_0`.

@@ -9,7 +9,7 @@
           "installing": null
         },
         "controlling": "activated",
-        "entry": "/assets/index-QGAtAuZF.js",
+        "entry": "/assets/index-D59ThgUE.js",
         "mounted": true,
         "navigationWorker": true,
         "workerCaches": [
@@ -17,13 +17,22 @@
             "name": "workbox-precache-v2-http://127.0.0.1:47430/",
             "indexes": [
               {
-                "revision": "0d9f1ccbde65cd93167062c7ccdb1f0e",
-                "entry": "/assets/index-QGAtAuZF.js"
+                "revision": "c43768c8037d9116dee642a9637a81f0",
+                "entry": "/assets/index-D59ThgUE.js"
               }
             ]
           }
         ],
-        "updateEvents": []
+        "updateEvents": [
+          {
+            "event": "document",
+            "path": "/login"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          }
+        ]
       }
     },
     {
@@ -35,7 +44,7 @@
           "installing": null
         },
         "controlling": "activated",
-        "entry": "/assets/index-QGAtAuZF.js",
+        "entry": "/assets/index-D59ThgUE.js",
         "mounted": true,
         "navigationWorker": true,
         "workerCaches": [
@@ -43,17 +52,26 @@
             "name": "workbox-precache-v2-http://127.0.0.1:47430/",
             "indexes": [
               {
-                "revision": "0d9f1ccbde65cd93167062c7ccdb1f0e",
-                "entry": "/assets/index-QGAtAuZF.js"
+                "revision": "c43768c8037d9116dee642a9637a81f0",
+                "entry": "/assets/index-D59ThgUE.js"
               },
               {
-                "revision": "9899b3d645450b42d761a2bcbc88fbef",
-                "entry": "/assets/index-B_Dhi_fM.js"
+                "revision": "052d438a5311bbe017f611e9a38932be",
+                "entry": "/assets/index-D294co_q.js"
               }
             ]
           }
         ],
-        "updateEvents": []
+        "updateEvents": [
+          {
+            "event": "document",
+            "path": "/login"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          }
+        ]
       }
     },
     {
@@ -65,21 +83,29 @@
           "installing": null
         },
         "controlling": "activated",
-        "entry": "/assets/index-B_Dhi_fM.js",
-        "mounted": false,
+        "entry": "/assets/index-D294co_q.js",
+        "mounted": true,
         "navigationWorker": true,
         "workerCaches": [
           {
             "name": "workbox-precache-v2-http://127.0.0.1:47430/",
             "indexes": [
               {
-                "revision": "9899b3d645450b42d761a2bcbc88fbef",
-                "entry": "/assets/index-B_Dhi_fM.js"
+                "revision": "052d438a5311bbe017f611e9a38932be",
+                "entry": "/assets/index-D294co_q.js"
               }
             ]
           }
         ],
         "updateEvents": [
+          {
+            "event": "document",
+            "path": "/login"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
+          },
           {
             "event": "confirm",
             "result": true
@@ -90,6 +116,10 @@
           },
           {
             "event": "controllerchange"
+          },
+          {
+            "event": "document",
+            "path": "/dashboard"
           }
         ]
       }
@@ -100,25 +130,31 @@
       "build": "baseline",
       "path": "/sw.js",
       "file": "sw.js",
-      "sha256": "b17c6945c68b256bfbd0fb5c49764f71c7683e6140fe84738e5583993e1cd859"
+      "sha256": "41c6e901c3d437c0c00dc300e30f9049fa3299955a108de15ab066bdff67ca33"
     },
     {
       "build": "baseline",
       "path": "/index.html",
       "file": "index.html",
-      "sha256": "fac2e2cfb12974a5c6294952ed8a4867be18acc970074582214bf6ccec19fa12"
+      "sha256": "b0bca63f22f4eb91580c4856ef6fabd23bdf5853b21f82ea8c93a14ef103a0f1"
     },
     {
       "build": "baseline",
       "path": "/sw.js",
       "file": "sw.js",
-      "sha256": "b17c6945c68b256bfbd0fb5c49764f71c7683e6140fe84738e5583993e1cd859"
+      "sha256": "41c6e901c3d437c0c00dc300e30f9049fa3299955a108de15ab066bdff67ca33"
+    },
+    {
+      "build": "baseline",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "41c6e901c3d437c0c00dc300e30f9049fa3299955a108de15ab066bdff67ca33"
     },
     {
       "build": "candidate",
       "path": "/sw.js",
       "file": "sw.js",
-      "sha256": "7b7cabf3cb1ee62df5bdafb4e0f42d6f1fbad863af81ef1f0b083a1c56efbc86"
+      "sha256": "3e2f4c942579e75e3d2e4ccd910ffbe0b210b849c64ed359dd47274ae9e8fd0f"
     },
     {
       "build": "candidate",
@@ -130,7 +166,31 @@
       "build": "candidate",
       "path": "/index.html",
       "file": "index.html",
-      "sha256": "e820beb0876fb474513311f9d5f5695e27010703aa1469f7046df1a8b2886480"
+      "sha256": "277dd4130cff83121b56751e05d6fb863e40aa1b5fc3fce64d8e21d69710999e"
+    },
+    {
+      "build": "candidate",
+      "path": "/aruka-push.js",
+      "file": "aruka-push.js",
+      "sha256": "7caf7c82cf7a3c3f77db60b7cb5fe1e59a338bcedc7bdfec87cc51239cc453f2"
+    },
+    {
+      "build": "candidate",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "3e2f4c942579e75e3d2e4ccd910ffbe0b210b849c64ed359dd47274ae9e8fd0f"
+    },
+    {
+      "build": "candidate",
+      "path": "/aruka-push.js",
+      "file": "aruka-push.js",
+      "sha256": "7caf7c82cf7a3c3f77db60b7cb5fe1e59a338bcedc7bdfec87cc51239cc453f2"
+    },
+    {
+      "build": "candidate",
+      "path": "/sw.js",
+      "file": "sw.js",
+      "sha256": "3e2f4c942579e75e3d2e4ccd910ffbe0b210b849c64ed359dd47274ae9e8fd0f"
     },
     {
       "build": "candidate",
@@ -216,66 +276,6 @@
       "runningStatus": "running"
     },
     {
-      "versionId": "3",
-      "status": "new",
-      "runningStatus": "stopped"
-    },
-    {
-      "versionId": "3",
-      "status": "new",
-      "runningStatus": "stopped"
-    },
-    {
-      "versionId": "3",
-      "status": "new",
-      "runningStatus": "starting"
-    },
-    {
-      "versionId": "3",
-      "status": "new",
-      "runningStatus": "starting"
-    },
-    {
-      "versionId": "3",
-      "status": "installing",
-      "runningStatus": "starting"
-    },
-    {
-      "versionId": "3",
-      "status": "installing",
-      "runningStatus": "running"
-    },
-    {
-      "versionId": "4",
-      "status": "new",
-      "runningStatus": "stopped"
-    },
-    {
-      "versionId": "4",
-      "status": "new",
-      "runningStatus": "stopped"
-    },
-    {
-      "versionId": "4",
-      "status": "new",
-      "runningStatus": "starting"
-    },
-    {
-      "versionId": "4",
-      "status": "new",
-      "runningStatus": "starting"
-    },
-    {
-      "versionId": "4",
-      "status": "installing",
-      "runningStatus": "starting"
-    },
-    {
-      "versionId": "4",
-      "status": "installing",
-      "runningStatus": "running"
-    },
-    {
       "versionId": "2",
       "status": "installed",
       "runningStatus": "running"
@@ -291,18 +291,63 @@
       "runningStatus": "running"
     },
     {
-      "versionId": "4",
-      "status": "installed",
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "3",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "3",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "3",
+      "status": "installing",
       "runningStatus": "running"
     },
     {
       "versionId": "4",
-      "status": "activating",
-      "runningStatus": "running"
+      "status": "new",
+      "runningStatus": "stopped"
     },
     {
       "versionId": "4",
-      "status": "activated",
+      "status": "new",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "4",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "4",
+      "status": "new",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "4",
+      "status": "installing",
+      "runningStatus": "starting"
+    },
+    {
+      "versionId": "4",
+      "status": "installing",
       "runningStatus": "running"
     },
     {
@@ -321,7 +366,27 @@
       "runningStatus": "running"
     },
     {
-      "versionId": "3",
+      "versionId": "4",
+      "status": "installed",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "4",
       "status": "activated",
       "runningStatus": "running"
     },
@@ -361,17 +426,17 @@
       "runningStatus": "running"
     },
     {
-      "versionId": "3",
+      "versionId": "4",
       "status": "activated",
       "runningStatus": "stopping"
     },
     {
-      "versionId": "3",
+      "versionId": "4",
       "status": "activated",
       "runningStatus": "stopped"
     },
     {
-      "versionId": "3",
+      "versionId": "4",
       "status": "redundant",
       "runningStatus": "stopped"
     },
@@ -387,6 +452,16 @@
     },
     {
       "versionId": "5",
+      "status": "activating",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
       "status": "activated",
       "runningStatus": "running"
     },
@@ -399,6 +474,51 @@
       "versionId": "5",
       "status": "activated",
       "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "5",
+      "status": "activated",
+      "runningStatus": "running"
+    },
+    {
+      "versionId": "0",
+      "status": "activated",
+      "runningStatus": "stopping"
+    },
+    {
+      "versionId": "1",
+      "status": "activated",
+      "runningStatus": "stopping"
+    },
+    {
+      "versionId": "2",
+      "status": "activated",
+      "runningStatus": "stopping"
+    },
+    {
+      "versionId": "2",
+      "status": "activated",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "0",
+      "status": "activated",
+      "runningStatus": "stopped"
+    },
+    {
+      "versionId": "1",
+      "status": "activated",
+      "runningStatus": "stopped"
     }
   ],
   "browserErrors": [

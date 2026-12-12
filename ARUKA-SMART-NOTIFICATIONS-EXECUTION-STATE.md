@@ -1,6 +1,16 @@
 # Aruka Smart Notifications — estado de execução
 
-## Estado atual consolidado — fluxo funcional e QA local
+## Retomada de 12/12/2026
+
+- MISSION_STATUS = CONTINUE_REQUIRED. REASON = OPERATOR_DECISION_PENDING. CURRENT_GATE = G5. G0–G4 e G6–G7 = PASS no escopo local. G5 = PARTIAL, G6.R_VISUAL_APPROVAL = PENDING_OPERATOR, G8 = PARTIAL, G9 = PARTIAL e G10 = PENDING.
+- Worktree `.dashboard-qa/smart-notifications`, branch `feat/aruka-smart-notifications`. Checkpoints da retomada: `733968a` (PWA), `c1356dd` (parcelas), `bf35a18` (transporte e qualificação de push) e `7ef1446` (refinamento visual e teste de navegador). O novo ensaio de `35cfe790` para o candidato passou com duas abas, recarga única, sessão e tema preservados, reabertura offline a partir do precache e deep link online. O listener recebeu um Push emulado em Chrome.
+- Stack sintética `aruka-smart-notifications-qa` ativa e saudável, com Postgres, Auth e PostgREST em 127.0.0.1:46422, :46425 e :46426. A cadeia local chegou a 57 versões com `20261209184619`, checkpoint `c1356dd`. Os 17 casos de paridade com Financeiro e a regressão Auth/PostgREST passaram. Pagamento e renovação invalidaram a entrega antes do envio e preservaram o histórico. Job temporário do scheduler desagendado. Espaço livre medido em C: 17,82 GiB.
+- Evidência visual de G6.R submetida ao operador em `reports/smart-notifications/visual-refinement.md`, com antes/depois, Light/Dark e 18 medições sem excesso horizontal. A Central passou em abertura limpa, upgrade, paginação, contador, filtros, leitura em lote e individual, adiamento, dispensa, ação contextual, preferências, erro, recuperação e foco. Build Vite, ESLint integral e dirigido, testes Node e `git diff --check` passaram.
+- `reports/smart-notifications/web-push-qualification.md` distingue persistência, criptografia e service worker verificados localmente. A inscrição pelo provedor segue INCONCLUSIVE. Entrega real, Edge hospedado e dispositivo físico seguem NOT_TESTED. DNS e TLS com endereço fixado foram verificados no Deno local. O prazo do transporte passou a abranger a espera por DNS e o HTTPS.
+- A proposta `reports/smart-notifications/monitoring-proposal.md` foi submetida para aprovação. Próxima ação após decisão: implementar datas pontuais de próxima revisão de treino e próxima reavaliação e repetir o QA integrado dessas fontes. A aprovação visual e a qualificação externa continuam exigindo suas evidências. Confirmar `git status --short` e `git log -6 --oneline` ao retomar. O commit que contém este estado consolida o QA da retomada.
+- ADDITIONAL_RECURRING_COST = BRL_0. PRODUCTION_ACTIVATION = NOT_AUTHORIZED. WHATSAPP_INTEGRATION = DEFERRED.
+
+## Checkpoint anterior — fluxo funcional e QA local
 
 - MISSION_STATUS = CONTINUE_REQUIRED. REASON = SESSION_BOUNDARY. CURRENT_GATE = G5. G0, G1, G2, G3, G4, G6 e G7 = PASS no escopo local. G5 parcial, G8 em validação, G9 parcial, G10 pendente. PRODUCTION_ACTIVATION = NOT_AUTHORIZED. WHATSAPP_INTEGRATION = DEFERRED.
 - Checkpoints preservados b578a5c e 5dfddd4. Novos checkpoints 60a05a2 (persistência e Agenda), bb6bb07 (scheduler, contratos, check-ins e links) e af2e240 (central, preferências e transporte). O commit que contém esta seção registra o estado atual. Confirmar HEAD e status reais com Git ao retomar.
