@@ -1,6 +1,6 @@
 ﻿# Aruka Smart Notifications
 
-O Aruka permanece para gerenciamento próprio. O MFit segue em uso para treinos e avaliações. A versão qualificada em G10.R mantém Agenda, Financeiro e check-in periódico e pausa os dois lembretes pontuais de treino e avaliação física. A Vercel Hobby permanece sob risco contratual aceito pelo operador, com elegibilidade sem verificação. A migração para Cloudflare foi arquivada e a comercialização permanece adiada por tempo indeterminado. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Qualificação G10.R](../../reports/smart-notifications/g10r-scope-qualification.md)
+O Aruka permanece para gerenciamento próprio. O MFit segue em uso para treinos e avaliações. A versão publicada mantém Agenda, Financeiro e check-in periódico e pausa os lembretes pontuais de treino e avaliação física. O PWA passou na validação funcional em desktop e Android. O scheduler e o Web Push aguardam a correção física do seletor de horário de silêncio. A Vercel Hobby permanece sob risco contratual aceito pelo operador, com elegibilidade sem verificação. A migração para Cloudflare foi arquivada e a comercialização permanece adiada por tempo indeterminado. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Publicação e smoke](../../reports/smart-notifications/production-rollout.md)
 
 ## Princípios de arquitetura propostos
 

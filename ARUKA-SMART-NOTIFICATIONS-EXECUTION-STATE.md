@@ -1,6 +1,6 @@
 # Aruka Smart Notifications — estado de execução
 
-## 13/12/2026 — G10.R concluído, publicação em preparação
+## 13/12/2026 — G14 funcional aprovado, G14.R em correção
 
 O operador manteve o Aruka para gerenciamento próprio, adiou a comercialização por tempo indeterminado e conservou o MFit para treinos e avaliações. `ARUKA_PRODUCT_STRATEGY = PERSONAL_MANAGEMENT` · `COMMERCIAL_PRODUCT_STRATEGY = DEFERRED_INDEFINITELY` · `WORKOUT_MODULE_EVOLUTION = DEFERRED` · `MFIT_WORKOUT_AND_ASSESSMENT_USAGE = RETAINED`.
 
@@ -10,10 +10,10 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | --- | --- |
 | `MISSION` | `ARUKA_SMART_NOTIFICATIONS` |
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
-| `CURRENT_GATE` | `G11.3` |
-| `LAST_COMPLETED_GATE` | `G10.R` · adequação e QA dirigido aprovados. G9 permanece `PASS_WITH_ACCEPTED_PWA_RISK` |
-| `NEXT_PENDING_GATE` | `G11.3` · validar o CI com o inventário completo |
-| `STOP_REASON` | Aplicação em produção aguarda aprovação do CI |
+| `CURRENT_GATE` | `G14.R` |
+| `LAST_COMPLETED_GATE` | `G13.3` · smoke autenticado aprovado. `G14_FUNCTIONAL_VALIDATION = PASS` |
+| `NEXT_PENDING_GATE` | `G14.R` · PR, CI, deploy, smoke e confirmação física Android |
+| `STOP_REASON` | `G14_VISUAL_VALIDATION = CORRECTION_REQUIRED` |
 | `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build |
 | `G10.5` | `PASS` · backup protegido de schema e catálogo verificado |
 | `G10.6` | `PASS` · dry-run original confirmou 11 migrations e a simulação incremental confirmou o catálogo de 12 |
@@ -21,31 +21,35 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `RELEASE_AUTHORIZATION` | `AUTHORIZED` no escopo e na ordem do roteiro de publicação |
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_RESIDUAL_RISKS` no escopo local. Migration incremental autorizada para aplicação após CI |
 | `PRODUCT_RC` | `b6a1a51c5541e5e3dd65c1f2e8a0223260c38833` |
+| `G14R_HOTFIX_RC` | `9c2141a00abad8210736d78e32d2fd6e633bff86` |
 | `QUALIFICATION_CHECKPOINT` | Checkpoint documental desta requalificação. G9 preservado em `b2cc1fe141f85551d865632a1a20c46a519879a3`, candidato anterior `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
-| `CURRENT_HEAD` | Commit de atualização do contrato do CI. Qualificação local em `697cc6d` e preflight anterior em `81abe0c` |
-| `BRANCH` | `feat/aruka-smart-notifications` |
+| `CURRENT_HEAD` | Checkpoint corretivo no worktree dedicado, baseado em `45ce047`. Checkpoint anterior da missão preservado em `597fd95` |
+| `BRANCH` | `fix/smart-notifications-time-picker`, worktree dedicado. Branch original `feat/aruka-smart-notifications` preservada |
 | `WORKTREE_STATUS` | Limpo na entrada e após os checkpoints. Conferir com `git status --short --branch` |
-| `PR_NUMBER` | [#190](https://github.com/leandrosouza2204-a11y/Aruka/pull/190) em rascunho, base `main` |
-| `CI_STATUS` | Duas listas históricas corrigidas após `49128475257` e `49129017085`. `49129626696` chegou à aplicação local e encontrou BOM em um SQL qualificado com a CLI antiga. Cópias efêmeras agora removem somente esse marcador. Os blobs autorizados seguem intactos |
-| `MERGE_SHA` | `NONE` |
-| `DEPLOYMENT_ID` | Baseline ativo `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` na Vercel e `8397935441` no GitHub |
-| `DEPLOYMENT_STATUS` | `BASELINE_READY` em `35cfe790d6015c6bffb693a2a37edb37f0e3d032`. RC aguardando publicação |
-| `REMOTE_MIGRATION_COUNT` | 46 em produção, 58 esperadas após a aplicação integral do candidato. QA isolado com 59, incluindo a baseline exclusiva |
-| `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED` · 12 autorizadas, incluindo confirmação específica de `20261213151914`. Aplicação pendente |
-| `REMOTE_SCHEMA_STATUS` | `BASELINE_READ_ONLY_VERIFIED`. Objetos da missão ausentes |
-| `REMOTE_SECURITY_STATUS` | `NOT_TESTED` para o schema da missão |
+| `PR_NUMBER` | [#190](https://github.com/leandrosouza2204-a11y/Aruka/pull/190) · `MERGED` |
+| `CI_STATUS` | PR `49130120083` · `PASS` no head `ff8aac7`. CI pós-merge `49131869271` · `PASS` em `45ce047` |
+| `MERGE_SHA` | `45ce0473727d4ecf789a936d57d5cc84b59e2008` |
+| `DEPLOYMENT_ID` | Vercel `dpl_i31JFnRT5BWrJMinpYtSofm9bVhG` e GitHub `8515320365`. Baseline para recuperação `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` |
+| `DEPLOYMENT_STATUS` | `READY` no domínio oficial, bundle `/assets/index-BMuXWG0o.js` |
+| `REMOTE_MIGRATION_COUNT` | 58 em produção, até `20261213151914`. QA tem 59 com a baseline exclusiva |
+| `REMOTE_MIGRATION_STATUS` | `PASS` · 12 aplicadas e catálogo integral conferido |
+| `REMOTE_SCHEMA_STATUS` | `PASS` · oito tabelas, 29 funções e configuração pontual padrão falso |
+| `REMOTE_SECURITY_STATUS` | `PASS` · RLS, grants, anonimato, Auth/PostgREST sintéticos, integridade e advisors |
 | `BACKUP_STATUS` | `CREATED_AND_INTEGRITY_VERIFIED` às 01h14 de 13/12/2026, São Paulo. Schemas `public` e `private`, catálogo com 46 versões e manifesto em pasta local restrita |
 | `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
 | `DRY_RUN_STATUS` | `PASS` · 12 previstas, 12 listadas, zero fora do inventário. O operador autorizou posteriormente a 12ª migration |
-| `PRODUCTION_SMOKE` | `NOT_TESTED` para o RC |
+| `PRODUCTION_SMOKE` | `PASS` em navegador com conta sintética · sessão, rotas, Central, preferências, check-in, tema, contexto e worker |
 | `PWA_SINGLE_CLIENT_UPGRADE` | `FAIL` no QA local |
 | `PWA_MULTI_CLIENT_UPGRADE` | `FAIL_INTERMITTENT` no QA local |
 | `PWA_ROOT_CAUSE` | `UNRESOLVED` |
 | `PWA_RECOVERY_LOCAL` | `PASS_LOCAL` em dois ensaios |
-| `PWA_RECOVERY_PHYSICAL` | `NOT_TESTED` |
-| `PWA_SESSION_PHYSICAL` | `NOT_TESTED` |
-| `PWA_THEME_PHYSICAL` | `NOT_TESTED` |
-| `PWA_DEEP_LINK_PHYSICAL` | `NOT_TESTED` |
+| `PWA_PHYSICAL_DESKTOP` | `PASS` · 14/14 verificações por relato do operador |
+| `PWA_PHYSICAL_ANDROID` | `PASS` funcional · evidência descrita pelo operador como gravação física e confirmação complementar |
+| `PWA_RECOVERY_PHYSICAL` | Reabertura normal `PASS` em desktop e Android. Recuperação de travamento não foi necessária |
+| `PWA_SESSION_PHYSICAL` | `PASS` em desktop e Android |
+| `PWA_THEME_PHYSICAL` | `PASS` em desktop e Android |
+| `PWA_DEEP_LINK_PHYSICAL` | `PASS` em desktop e Android |
+| `G14.R` | `IN_PROGRESS` · 26 medições e 12 novas capturas aprovadas no QA. Validação Android do hotfix pendente |
 | `SQL_SCHEDULER_STATUS` | `INACTIVE` |
 | `SCHEDULER_MODE` | `DISABLED` |
 | `SCHEDULER_JOB_COUNT` | 0 jobs da missão |
@@ -56,13 +60,13 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `ANDROID_WEB_PUSH` | `NOT_TESTED` |
 | `IOS_WEB_PUSH` | `NOT_TESTED` |
 | `WEB_PUSH_TRANSPORT_STATUS` | `DISABLED`. Inscrição local `PASS_LOCAL`. Entrega real `NOT_TESTED` |
-| `CLEANUP_STATUS` | `NOT_STARTED` |
-| `MAIN_SYNC_STATUS` | `BASELINE_SYNC_VERIFIED` em `35cfe790`, antes da publicação da missão |
+| `CLEANUP_STATUS` | Contas e fixtures do smoke removidas e conferidas. Cleanup final aguarda ativação e observação |
+| `MAIN_SYNC_STATUS` | `REMOTE_MERGED` em `45ce047`. Sincronização final do checkout local pendente |
 | `ADDITIONAL_RECURRING_COST` | `BRL_0` |
 | `WHATSAPP_INTEGRATION` | `DEFERRED` · `WHATSAPP_BUSINESS_API = DEFERRED` |
-| `EVIDENCE_REFERENCES` | [G10.R](reports/smart-notifications/g10r-scope-qualification.md) · [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes G10.R](reports/smart-notifications/migrations.g10r.git.sha256) |
-| `OPERATOR_ACTION_REQUIRED` | A autorização da migration e a disponibilidade após o CI foram fornecidas. Próxima intervenção prevista no PWA físico após smoke |
-| `NEXT_EXACT_ACTION` | Acompanhar `validation` no PR #190. Com aprovação, confirmar backup, vínculo, baseline e dry-run e aplicar as 12 migrations. Qualificar o banco antes do merge |
+| `EVIDENCE_REFERENCES` | [G14.R](reports/smart-notifications/g14r-quiet-hours.md) · [Publicação](reports/smart-notifications/production-rollout.md) · [G10.R](reports/smart-notifications/g10r-scope-qualification.md) · [Preflight](reports/smart-notifications/publication-preflight.md) |
+| `OPERATOR_ACTION_REQUIRED` | Após o hotfix publicado e o smoke, validar somente o seletor no Android, em Light e Dark |
+| `NEXT_EXACT_ACTION` | Publicar o candidato por PR e CI, verificar o deploy e o smoke, e solicitar a validação Android. Ativar o scheduler em modo SQL após G14.R físico aprovado |
 
 ## G9 — aceitação condicionada e verificação final
 

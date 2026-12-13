@@ -207,6 +207,47 @@ body[data-theme="dark"] .accessible-modal.smart-notifications-panel {
 .smart-notifications-preferences input[type="checkbox"] { accent-color: var(--notice-accent); }
 .smart-notifications-preferences input[type="number"] { width: 6.5em; }
 .smart-notifications-preferences p { flex-basis: 100%; margin: 0; color: var(--notice-muted); }
+.smart-notifications-overlay:has(.smart-quiet-time-editor) {
+  inset-block-start: var(--quiet-visual-top, 0px);
+  inset-block-end: auto;
+  block-size: var(--quiet-visual-height, 100dvh);
+}
+.smart-notifications-overlay:has(.smart-quiet-time-editor) .smart-notifications-panel {
+  max-height: min(790px, calc(var(--quiet-visual-height, 100dvh) - 26px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+}
+.smart-quiet-times, .smart-quiet-time-inputs, .smart-quiet-time-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.smart-quiet-times { flex-basis: 100%; min-width: 0; max-width: 30rem; }
+.smart-quiet-times > .btn, .smart-quiet-time-actions > .btn { min-inline-size: 44px; }
+.smart-quiet-times > .btn { justify-content: space-between; }
+.smart-quiet-times > .btn[aria-expanded="true"] {
+  border-color: var(--notice-accent);
+  background: var(--notice-accent-bg) !important;
+}
+.smart-quiet-time-value { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.smart-quiet-time-value svg { flex: none; }
+.smart-quiet-time-editor {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+  min-inline-size: 0;
+  padding: 8px;
+  border: 1px solid var(--notice-border);
+  border-radius: 10px;
+  background: var(--notice-panel);
+  scroll-margin-block: 4px;
+}
+.smart-quiet-time-inputs label { display: grid; gap: 3px; min-inline-size: 0; }
+.smart-notifications-preferences .smart-quiet-time-inputs input {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.smart-quiet-time-inputs input[aria-invalid="true"] { border-color: var(--notice-alert); }
 .smart-agenda-leads { flex-basis: 100%; display: grid; gap: 8px; }
 .smart-agenda-lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
 .smart-agenda-lead label { display: grid; min-width: 0; line-height: 1.4; }

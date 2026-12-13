@@ -1,0 +1,1594 @@
+{
+  "candidateBuild": {
+    "indexSha256": "aef0c1e14fe87b6cdcf4c94e74078f5377b7a28d1582b7ec3afa618964a5d0a8",
+    "entry": "/assets/index-DiQCHHRa.js",
+    "entrySha256": "c3f01d92c96fe8172a42604bfe69c92381d102a5251d18f137b1b454449278b6",
+    "serviceWorkerSha256": "208f136e1cbc5a699273b90222dfd084f4a76e3b6080c2ca070e2f5bc4ff9d5f"
+  },
+  "evidence": [
+    {
+      "width": 320,
+      "theme": "light",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 320,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 106,
+        "right": 320,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 636.78125,
+        "right": 286,
+        "bottom": 799.78125,
+        "width": 252,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 667.78125,
+          "right": 156,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 667.78125,
+          "right": 277,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 746.78125,
+          "right": 156,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 746.78125,
+          "right": 277,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "start-light-320.png",
+      "sha256": "1a26cd03074eaa4df69b4235d5cea00f3e904f2c68ea604ec858e3c36937f1b0"
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 320,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 106,
+        "right": 320,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 636.78125,
+        "right": 286,
+        "bottom": 799.78125,
+        "width": 252,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 667.78125,
+          "right": 156,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 667.78125,
+          "right": 277,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 746.78125,
+          "right": 156,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 746.78125,
+          "right": 277,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "end-light-320.png",
+      "sha256": "57f7fb905bbf6ce423970a42f77820669317c74700ce1677d97fe79e3946df06"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 320,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 106,
+        "right": 320,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 636.78125,
+        "right": 286,
+        "bottom": 799.78125,
+        "width": 252,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 667.78125,
+          "right": 156,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 667.78125,
+          "right": 277,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 746.78125,
+          "right": 156,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 746.78125,
+          "right": 277,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "start-dark-320.png",
+      "sha256": "3242acc72f31d3d3036cdbcfe12307ac1ecea16018c442403d6f510f13b3b151"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 320,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 106,
+        "right": 320,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 636.78125,
+        "right": 286,
+        "bottom": 799.78125,
+        "width": 252,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 667.78125,
+          "right": 156,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 667.78125,
+          "right": 277,
+          "bottom": 711.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 746.78125,
+          "right": 156,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 746.78125,
+          "right": 277,
+          "bottom": 790.78125,
+          "width": 113,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "end-dark-320.png",
+      "sha256": "23a9c3969a1fba1834509b384477a69d2a4c45e4864dd7ed204f08eb4996c225"
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 80,
+        "right": 360,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 591.78125,
+        "right": 326,
+        "bottom": 754.78125,
+        "width": 292,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 622.78125,
+          "right": 176,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 622.78125,
+          "right": 317,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 701.78125,
+          "right": 176,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 701.78125,
+          "right": 317,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 80,
+        "right": 360,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 591.78125,
+        "right": 326,
+        "bottom": 754.78125,
+        "width": 292,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 622.78125,
+          "right": 176,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 622.78125,
+          "right": 317,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 701.78125,
+          "right": 176,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 701.78125,
+          "right": 317,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 80,
+        "right": 360,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 591.78125,
+        "right": 326,
+        "bottom": 754.78125,
+        "width": 292,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 622.78125,
+          "right": 176,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 622.78125,
+          "right": 317,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 701.78125,
+          "right": 176,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 701.78125,
+          "right": 317,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 80,
+        "right": 360,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 591.78125,
+        "right": 326,
+        "bottom": 754.78125,
+        "width": 292,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 622.78125,
+          "right": 176,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 622.78125,
+          "right": 317,
+          "bottom": 666.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 701.78125,
+          "right": 176,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        },
+        {
+          "left": 184,
+          "top": 701.78125,
+          "right": 317,
+          "bottom": 745.78125,
+          "width": 133,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 390,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 390,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 586.78125,
+        "right": 356,
+        "bottom": 749.78125,
+        "width": 322,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 617.78125,
+          "right": 191,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 617.78125,
+          "right": 347,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 696.78125,
+          "right": 191,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 696.78125,
+          "right": 347,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "start-light-390.png",
+      "sha256": "9e3fa7da55dd43e184f1fdbb2e6b4940e18bfde7ffb603766bc53698e239ed30"
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 390,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 390,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 586.78125,
+        "right": 356,
+        "bottom": 749.78125,
+        "width": 322,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 617.78125,
+          "right": 191,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 617.78125,
+          "right": 347,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 696.78125,
+          "right": 191,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 696.78125,
+          "right": 347,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "end-light-390.png",
+      "sha256": "a1a7ee55f3f93db3f140cc7ab19197640b0fd9749169dcbb467abce8e82ef304"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 390,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 390,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 586.78125,
+        "right": 356,
+        "bottom": 749.78125,
+        "width": 322,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 617.78125,
+          "right": 191,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 617.78125,
+          "right": 347,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 696.78125,
+          "right": 191,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 696.78125,
+          "right": 347,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "start-dark-390.png",
+      "sha256": "8e591e04b3b568c844d373bb29632aa04459b87a7f5ac5a17848563ef834a996"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 390,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 390,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 586.78125,
+        "right": 356,
+        "bottom": 749.78125,
+        "width": 322,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 617.78125,
+          "right": 191,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 617.78125,
+          "right": 347,
+          "bottom": 661.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 696.78125,
+          "right": 191,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 696.78125,
+          "right": 347,
+          "bottom": 740.78125,
+          "width": 148,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "end-dark-390.png",
+      "sha256": "46c9e40ae92ea7ae98049135d9a18ee07b03926a2be0a368e10160b6ae8e1a45"
+    },
+    {
+      "width": 412,
+      "theme": "light",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 412,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 412,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 567.78125,
+        "right": 378,
+        "bottom": 730.78125,
+        "width": 344,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 598.78125,
+          "right": 202,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 598.78125,
+          "right": 369,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 677.78125,
+          "right": 202,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 677.78125,
+          "right": 369,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 412,
+      "theme": "light",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 412,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 412,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 567.78125,
+        "right": 378,
+        "bottom": 730.78125,
+        "width": 344,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 598.78125,
+          "right": 202,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 598.78125,
+          "right": 369,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 677.78125,
+          "right": 202,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 677.78125,
+          "right": 369,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 412,
+      "theme": "dark",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 412,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 412,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 567.78125,
+        "right": 378,
+        "bottom": 730.78125,
+        "width": 344,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 598.78125,
+          "right": 202,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 598.78125,
+          "right": 369,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 677.78125,
+          "right": 202,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 677.78125,
+          "right": 369,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 412,
+      "theme": "dark",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 412,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 75,
+        "right": 412,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 34,
+        "top": 567.78125,
+        "right": 378,
+        "bottom": 730.78125,
+        "width": 344,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 598.78125,
+          "right": 202,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 598.78125,
+          "right": 369,
+          "bottom": 642.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 677.78125,
+          "right": 202,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        },
+        {
+          "left": 210,
+          "top": 677.78125,
+          "right": 369,
+          "bottom": 721.78125,
+          "width": 159,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 768,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 768,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 40,
+        "top": 472.78125,
+        "right": 520,
+        "bottom": 635.78125,
+        "width": 480,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 49,
+          "top": 503.78125,
+          "right": 276,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 503.78125,
+          "right": 511,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 49,
+          "top": 582.78125,
+          "right": 276,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 582.78125,
+          "right": 511,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 768,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 768,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 40,
+        "top": 472.78125,
+        "right": 520,
+        "bottom": 635.78125,
+        "width": 480,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 49,
+          "top": 503.78125,
+          "right": 276,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 503.78125,
+          "right": 511,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 49,
+          "top": 582.78125,
+          "right": 276,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 582.78125,
+          "right": 511,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 768,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 768,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 40,
+        "top": 472.78125,
+        "right": 520,
+        "bottom": 635.78125,
+        "width": 480,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 49,
+          "top": 503.78125,
+          "right": 276,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 503.78125,
+          "right": 511,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 49,
+          "top": 582.78125,
+          "right": 276,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 582.78125,
+          "right": 511,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 768,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 768,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 40,
+        "top": 472.78125,
+        "right": 520,
+        "bottom": 635.78125,
+        "width": 480,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 49,
+          "top": 503.78125,
+          "right": 276,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 503.78125,
+          "right": 511,
+          "bottom": 547.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 49,
+          "top": 582.78125,
+          "right": 276,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 284,
+          "top": 582.78125,
+          "right": 511,
+          "bottom": 626.78125,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 1366,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 1366,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 351,
+        "top": 520.171875,
+        "right": 831,
+        "bottom": 687.171875,
+        "width": 480,
+        "height": 167
+      },
+      "controls": [
+        {
+          "left": 360,
+          "top": 553.171875,
+          "right": 587,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 553.171875,
+          "right": 822,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 360,
+          "top": 634.171875,
+          "right": 587,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 634.171875,
+          "right": 822,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "start-light-1366.png",
+      "sha256": "bda64958eb6a22fc541e90ec7a62008953214585b45d57213a4999a8c2f683c6"
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 1366,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 1366,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 351,
+        "top": 520.171875,
+        "right": 831,
+        "bottom": 687.171875,
+        "width": 480,
+        "height": 167
+      },
+      "controls": [
+        {
+          "left": 360,
+          "top": 553.171875,
+          "right": 587,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 553.171875,
+          "right": 822,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 360,
+          "top": 634.171875,
+          "right": 587,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 634.171875,
+          "right": 822,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "end-light-1366.png",
+      "sha256": "6c007a76408273b81a2638d13206cfeccdc74c7005ddcb5ddae98cf74a4db01d"
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "field": "start",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 1366,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 1366,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 351,
+        "top": 520.171875,
+        "right": 831,
+        "bottom": 687.171875,
+        "width": 480,
+        "height": 167
+      },
+      "controls": [
+        {
+          "left": 360,
+          "top": 553.171875,
+          "right": 587,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 553.171875,
+          "right": 822,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 360,
+          "top": 634.171875,
+          "right": 587,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 634.171875,
+          "right": 822,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "start-dark-1366.png",
+      "sha256": "25aad2a9870eaea87543aae9696991d99084b5016043036431f6a9f1c846e2c0"
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "field": "end",
+      "height": 820,
+      "keyboard": false,
+      "viewport": {
+        "width": 1366,
+        "height": 820
+      },
+      "area": {
+        "left": 0,
+        "top": 85,
+        "right": 1366,
+        "bottom": 804
+      },
+      "editor": {
+        "left": 351,
+        "top": 520.171875,
+        "right": 831,
+        "bottom": 687.171875,
+        "width": 480,
+        "height": 167
+      },
+      "controls": [
+        {
+          "left": 360,
+          "top": 553.171875,
+          "right": 587,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 553.171875,
+          "right": 822,
+          "bottom": 597.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 360,
+          "top": 634.171875,
+          "right": 587,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        },
+        {
+          "left": 595,
+          "top": 634.171875,
+          "right": 822,
+          "bottom": 678.171875,
+          "width": 227,
+          "height": 44
+        }
+      ],
+      "overflow": 0,
+      "filename": "end-dark-1366.png",
+      "sha256": "2267f949c46cd2767686f747ed04edbdef7c68f1f1dc83894e7d482c1912ae43"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "field": "start",
+      "height": 300,
+      "keyboard": false,
+      "viewport": {
+        "width": 320,
+        "height": 300
+      },
+      "area": {
+        "left": 0,
+        "top": 104,
+        "right": 320,
+        "bottom": 286
+      },
+      "editor": {
+        "left": 34,
+        "top": 118.78125,
+        "right": 286,
+        "bottom": 281.78125,
+        "width": 252,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 149.78125,
+          "right": 156,
+          "bottom": 193.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 149.78125,
+          "right": 277,
+          "bottom": 193.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 228.78125,
+          "right": 156,
+          "bottom": 272.78125,
+          "width": 113,
+          "height": 44
+        },
+        {
+          "left": 164,
+          "top": 228.78125,
+          "right": 277,
+          "bottom": 272.78125,
+          "width": 113,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "field": "end",
+      "height": 300,
+      "keyboard": true,
+      "viewport": {
+        "width": 390,
+        "height": 300
+      },
+      "area": {
+        "left": 0,
+        "top": 113,
+        "right": 390,
+        "bottom": 326
+      },
+      "editor": {
+        "left": 34,
+        "top": 158.78125,
+        "right": 356,
+        "bottom": 321.78125,
+        "width": 322,
+        "height": 163
+      },
+      "controls": [
+        {
+          "left": 43,
+          "top": 189.78125,
+          "right": 191,
+          "bottom": 233.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 189.78125,
+          "right": 347,
+          "bottom": 233.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 43,
+          "top": 268.78125,
+          "right": 191,
+          "bottom": 312.78125,
+          "width": 148,
+          "height": 44
+        },
+        {
+          "left": 199,
+          "top": 268.78125,
+          "right": 347,
+          "bottom": 312.78125,
+          "width": 148,
+          "height": 44
+        }
+      ],
+      "overflow": 0
+    }
+  ]
+}
