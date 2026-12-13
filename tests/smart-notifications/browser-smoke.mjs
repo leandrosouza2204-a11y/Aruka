@@ -23,6 +23,7 @@ const nativeUpdate = process.argv.includes('--native-update');
 const singleClient = process.argv.includes('--single-client');
 const verifyInterfaces = process.argv.includes('--final-interfaces');
 const g9Visual = process.argv.includes('--g9-visual');
+const scopeVisual = process.argv.includes('--scope-visual');
 const headed = process.argv.includes('--headed');
 const traceLabel = process.argv.find(arg => arg.startsWith('--trace-label='))?.split('=')[1];
 const expectedIndex = process.argv.find(arg => arg.startsWith('--candidate-index-sha256='))?.split('=')[1];
@@ -143,6 +144,98 @@ async function closeChromeTab(targetUrl) {
   const targetId = new URL(targetUrl).pathname.split('/').pop();
   const closed = await fetch(`http://127.0.0.1:${cdpPort}/json/close/${targetId}`);
   assert.ok(closed.ok, 'the Chrome tab closed');
+}
+
+async function verifyScopeVisual({ client, evaluate, wait, pupilId, userId }) {
+  const directory = 'reports/smart-notifications/screenshots/g10r';
+  mkdirSync(directory, { recursive: true });
+  const captures = [];
+  const panel = '.smart-notifications-panel';
+  const checkins = '.smart-notification-checkins';
+  const details = '.aluno-details';
+  const absentControls = "!document.querySelector('[data-monitoring-kind], [data-testid=student-monitoring-schedule]')";
+
+  async function capture(scenario, container, focus = container, touchTarget) {
+    for (const width of [320, 390, 1366]) {
+      await client.send('Emulation.setDeviceMetricsOverride', { width, height: 820, deviceScaleFactor: 1, mobile: width < 768 });
+      if (scenario === 'detalhes-aluno') {
+        await wait(width < 768
+          ? "Boolean(document.querySelector('.aluno-details-sheet .aluno-details'))"
+          : "Boolean(document.querySelector('.aluno-details')) && !document.querySelector('.aluno-details-sheet')");
+      }
+      for (const theme of ['light', 'dark']) {
+        await evaluate('document.body.dataset.theme = ' + JSON.stringify(theme));
+        const metrics = await evaluate(`(() => {
+          const root = document.querySelector(${JSON.stringify(container)});
+          const item = document.querySelector(${JSON.stringify(focus)});
+          const target = ${touchTarget ? 'document.querySelector(' + JSON.stringify(touchTarget) + ')' : 'null'};
+          item.scrollIntoView({ block: 'start' });
+          const bounds = root.getBoundingClientRect();
+          const scroller = root.querySelector('.accessible-modal-body') ?? root;
+          return {
+            width: innerWidth, left: bounds.left, right: bounds.right,
+            overflow: Math.max(scroller.scrollWidth - scroller.clientWidth, item.scrollWidth - item.clientWidth),
+            targetHeight: target?.getBoundingClientRect().height ?? null,
+            scopeClear: ${absentControls}
+          };
+        })()`);
+        assert.equal(metrics.width, width);
+        assert.ok(metrics.left >= -1 && metrics.right <= width + 1 && metrics.overflow <= 1, JSON.stringify({ scenario, width, theme, metrics }));
+        assert.equal(metrics.scopeClear, true);
+        if (touchTarget) assert.ok(metrics.targetHeight >= 40, JSON.stringify({ scenario, width, theme, metrics }));
+        const filename = `${scenario}-${theme}-${width}.png`;
+        const screenshot = Buffer.from((await client.send('Page.captureScreenshot', { format: 'png' })).data, 'base64');
+        writeFileSync(join(directory, filename), screenshot);
+        captures.push({ scenario, theme, filename, sha256: digest(screenshot), ...metrics });
+      }
+    }
+  }
+
+  await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
+  await evaluate("document.querySelector('.smart-notifications-trigger').click()");
+  await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+  await capture('central', panel);
+  await evaluate("document.querySelector('button[aria-label=Preferências]').click()");
+  await wait("document.querySelector('.smart-notification-devices h3')?.textContent === 'Dispositivos'");
+  for (const label of ['Agenda', 'Financeiro', 'Acompanhamento', 'Horário de silêncio']) {
+    await wait("Array.from(document.querySelectorAll('.smart-notifications-preferences legend')).some(item => item.textContent === " + JSON.stringify(label) + ")");
+  }
+  await capture('preferencias', panel, panel + ' form.smart-notifications-preferences');
+  await wait("document.querySelector('.smart-notification-checkins select')?.options.length === 2");
+  await evaluate(`(() => {
+    const form = document.querySelector('${checkins} form');
+    const input = form.querySelector('input');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'Pessoa');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    form.requestSubmit();
+  })()`);
+  await wait("document.querySelector('.smart-notification-checkins select')?.options.length === 2");
+  await evaluate(`(() => {
+    const select = document.querySelector('${checkins} select');
+    select.value = ${JSON.stringify(pupilId)};
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await wait("document.querySelector('.smart-notification-checkins legend')?.textContent === 'Check-in periódico às 9h'");
+  await evaluate("document.querySelector('.smart-notification-checkins select').focus()");
+  await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await wait("document.activeElement?.matches('.smart-notification-checkins input[type=date]')");
+  await evaluate(`(() => {
+    const frequency = document.querySelector('${checkins} input[type=number]');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(frequency, '14');
+    frequency.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  await evaluate("document.querySelector('.smart-notification-checkins .smart-notifications-preferences').requestSubmit()");
+  await wait("document.querySelector('.smart-notification-checkins [role=status]')?.textContent === 'Agenda de check-in salva.'");
+  assert.equal(docker(['exec', db, 'psql', '-U', 'postgres', '-d', 'postgres', '-Atc',
+    "select every_days, enabled, start_on is not null from public.smart_checkin_schedules where professional_id='" + userId + "' and aluno_id='" + pupilId + "'"]), '14|t|t');
+  await capture('acompanhamento', panel, checkins, checkins + ' button.btn-primary');
+
+  await client.send('Page.navigate', { url: origin + '/alunos?alunoId=' + pupilId });
+  await wait("Boolean(document.querySelector('.aluno-details [data-testid=aluno-details-observacoes]'))");
+  assert.equal(await evaluate("new URLSearchParams(location.search).get('alunoId')"), pupilId);
+  await capture('detalhes-aluno', details, details + ' [data-testid=aluno-details-observacoes]');
+  writeFileSync(join(directory, 'inventory.json'), JSON.stringify({ candidateBuild, captures }, null, 2) + '\n');
+  console.log('PASS: scope UI, check-in persistence and student deep link; ' + captures.length + ' new Light/Dark captures');
 }
 
 async function verifyG9Visual({ client, evaluate, wait, pupilId }) {
@@ -582,7 +675,9 @@ try {
       writeFileSync(join(directory, traceName), JSON.stringify({ candidateBuild, nativeUpdate, testRecovery, recoveryFromBaseline, traces, tabEvidence, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
     }
   }
-  if (g9Visual) {
+  if (scopeVisual) {
+    await verifyScopeVisual({ client, evaluate, wait, pupilId, userId: user.id });
+  } else if (g9Visual) {
     await verifyG9Visual({ client, evaluate, wait, pupilId });
   } else if (!testRecovery && !upgradeOnly) {
     await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
@@ -686,22 +781,8 @@ try {
     await wait("Boolean(document.querySelector('.smart-notification-checkins input[type=date]'))");
     await evaluate("document.querySelector('.smart-notification-checkins .smart-notifications-preferences').requestSubmit()");
     await wait("document.querySelector('.smart-notification-checkins')?.textContent.includes('Agenda de check-in salva.')");
-    let monitoringDate;
     if (verifyInterfaces) {
-      await wait("document.querySelectorAll('.smart-monitoring-form').length === 2");
-      monitoringDate = await evaluate(`(() => {
-        const input = document.querySelector('[data-monitoring-kind=workout_review] input');
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, input.min);
-        input.dispatchEvent(new Event('input', {bubbles: true}));
-        return input.min;
-      })()`);
-      await evaluate("document.querySelector('[data-monitoring-kind=workout_review]').requestSubmit()");
-      await wait("document.querySelector('[data-monitoring-kind=workout_review]')?.textContent.includes('Data programada.')");
-      await captureUpdatedInterface('monitoring-preferences', `(() => {
-        const box = document.querySelector('.smart-monitoring-schedules');
-        box?.scrollIntoView({block:'center'});
-        return box?.scrollWidth === box?.clientWidth;
-      })()`);
+      assert.equal(await evaluate("Boolean(document.querySelector('[data-monitoring-kind]'))"), false);
     }
     await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     await wait("!document.querySelector('.smart-notifications-panel')");
@@ -748,18 +829,9 @@ try {
 
     if (verifyInterfaces) {
       await client.send('Page.navigate', { url: origin + '/alunos?alunoId=' + pupilId });
-      await wait("document.querySelector('[data-monitoring-kind=workout_review] input')?.value === " + JSON.stringify(monitoringDate));
-      await wait("document.querySelector('[data-monitoring-kind=physical_assessment] input')?.value === ''");
-      await captureUpdatedInterface('monitoring-student', `(() => {
-        const box = document.querySelector('[data-testid=student-monitoring-schedule]');
-        box?.scrollIntoView({block:'center'});
-        return box?.getClientRects().length > 0 && box.scrollWidth === box.clientWidth;
-      })()`);
-      await evaluate("document.querySelector('[data-monitoring-kind=workout_review] button[type=button]').click()");
-      await wait("Boolean(document.querySelector('[data-testid=monitoring-remove-confirmation-confirm]'))");
-      await evaluate("document.querySelector('[data-testid=monitoring-remove-confirmation-confirm]').click()");
-      await wait("document.querySelector('[data-monitoring-kind=workout_review]')?.textContent.includes('Data removida.')");
-      console.log('PASS: notification preferences and student details share the monitoring schedule; agenda units persist exact minutes');
+      await wait("Boolean(document.querySelector('.aluno-details [data-testid=aluno-details-observacoes]'))");
+      assert.equal(await evaluate("Boolean(document.querySelector('[data-testid=student-monitoring-schedule]'))"), false);
+      console.log('PASS: check-in preferences, student details and exact Agenda reminder minutes');
     }
 
     await wait("navigator.serviceWorker.getRegistrations().then(items => items.length === 1)");

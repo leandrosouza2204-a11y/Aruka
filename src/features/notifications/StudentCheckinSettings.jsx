@@ -1,6 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
 import { supabase } from '../../services/supabase.js';
-import StudentMonitoringSchedule from './StudentMonitoringSchedule.jsx';
 
 const asDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo', dateStyle: 'short' });
 
@@ -79,7 +78,6 @@ export default function StudentCheckinSettings() {
       {students.map(student => <option value={student.id} key={student.id}>{student.nome}</option>)}
     </select></label>}
     {students?.length === 0 && <p>Nenhum aluno encontrado.</p>}
-    {studentId && <StudentMonitoringSchedule key={studentId} studentId={studentId} />}
     {studentId && schedule && <form className="smart-notifications-preferences" onSubmit={save}>
       <fieldset disabled={disabled}>
         <legend>Check-in periódico às 9h</legend>
