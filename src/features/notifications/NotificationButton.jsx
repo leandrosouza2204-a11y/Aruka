@@ -6,6 +6,7 @@ import { listNotifications, loadPreferences, savePreferences, unreadNotification
 import { agendaLeadFields, agendaLeadUnits, formatAgendaLeads, parseAgendaLeads } from './agendaLeadEditor.js';
 import PushDeviceSettings from './PushDeviceSettings';
 import StudentCheckinSettings from './StudentCheckinSettings';
+import QuietHoursPicker from './QuietHoursPicker.jsx';
 import './notifications.css';
 
 const filters = { all: 'Todas', unread: 'Não lidas', agenda: 'Agenda', financeiro: 'Financeiro', alunos: 'Alunos' };
@@ -192,6 +193,7 @@ function NotificationAction({ icon: Icon, label, ...props }) {
 
 function NotificationPreferences({ onBack }) {
   const [values, setValues] = useState(null);
+  const [quietField, setQuietField] = useState(null);
   const [leads, setLeads] = useState(null);
   const [revision, setRevision] = useState(0);
   const [status, setStatus] = useState('');
@@ -213,6 +215,7 @@ function NotificationPreferences({ onBack }) {
   }
   async function submit(event) {
     event.preventDefault();
+    if (quietField) return;
     const leadMinutes = parseAgendaLeads(leads);
     if (!leadMinutes) {
       setStatus('invalidLeads');
@@ -283,12 +286,11 @@ function NotificationPreferences({ onBack }) {
       <fieldset disabled={status === 'saving'}>
         <legend>Horário de silêncio</legend>
         <p>Horário de São Paulo. Aplicado ao Web Push.</p>
-        <label>Início <input type="time" required value={values.quiet_start.slice(0, 5)} onChange={event => set('quiet_start', event.target.value)} /></label>
-        <label>Fim <input type="time" required value={values.quiet_end.slice(0, 5)} onChange={event => set('quiet_end', event.target.value)} /></label>
+        <QuietHoursPicker values={values} editing={quietField} onEdit={setQuietField} onChange={set} />
       </fieldset>
       {status === 'saved' && <p role="status">Preferências salvas.</p>}
       {status === 'saveError' && <p role="alert">Não foi possível salvar. Confira os horários e as antecedências e tente novamente.</p>}
-      <button type="submit" className="btn btn-primary" disabled={status === 'saving'}>{status === 'saving' ? 'Salvando…' : 'Salvar preferências'}</button>
+      <button type="submit" className="btn btn-primary" disabled={status === 'saving' || Boolean(quietField)}>{status === 'saving' ? 'Salvando…' : 'Salvar preferências'}</button>
     </form>}
     <StudentCheckinSettings />
     <PushDeviceSettings />

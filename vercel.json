@@ -4,7 +4,8 @@
   },
   "git": {
     "deploymentEnabled": {
-      "feat/aruka-smart-notifications": false
+      "feat/aruka-smart-notifications": false,
+      "fix/smart-notifications-time-picker": false
     }
   },
   "rewrites": [
