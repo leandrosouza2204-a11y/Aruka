@@ -19,14 +19,14 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `G10.6` | `PASS` · dry-run original confirmou 11 migrations e a simulação incremental confirmou o catálogo de 12 |
 | `G10.R` | `PASS` no QA dirigido. Revisão de treino e avaliação física pausadas. Check-in periódico, Agenda e Financeiro preservados |
 | `RELEASE_AUTHORIZATION` | `AUTHORIZED` no escopo e na ordem do roteiro de publicação |
-| `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_RESIDUAL_RISKS` no escopo local. Migration incremental aguarda autorização de aplicação |
+| `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_RESIDUAL_RISKS` no escopo local. Migration incremental autorizada para aplicação após CI |
 | `PRODUCT_RC` | `b6a1a51c5541e5e3dd65c1f2e8a0223260c38833` |
 | `QUALIFICATION_CHECKPOINT` | Checkpoint documental desta requalificação. G9 preservado em `b2cc1fe141f85551d865632a1a20c46a519879a3`, candidato anterior `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
 | `CURRENT_HEAD` | Commit de atualização do contrato do CI. Qualificação local em `697cc6d` e preflight anterior em `81abe0c` |
 | `BRANCH` | `feat/aruka-smart-notifications` |
 | `WORKTREE_STATUS` | Limpo na entrada e após os checkpoints. Conferir com `git status --short --branch` |
 | `PR_NUMBER` | [#190](https://github.com/leandrosouza2204-a11y/Aruka/pull/190) em rascunho, base `main` |
-| `CI_STATUS` | Primeira execução `49128475257` rejeitou o inventário histórico de 46 arquivos. Contrato atualizado para 58 arquivos exatos e nova execução pendente |
+| `CI_STATUS` | `49128475257` rejeitou a lista antiga na validação estática. `49129017085` aprovou a validação estática e encontrou a mesma lista antiga no preflight do bootstrap. Consumidores do catálogo alinhados e nova execução pendente |
 | `MERGE_SHA` | `NONE` |
 | `DEPLOYMENT_ID` | Baseline ativo `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` na Vercel e `8397935441` no GitHub |
 | `DEPLOYMENT_STATUS` | `BASELINE_READY` em `35cfe790d6015c6bffb693a2a37edb37f0e3d032`. RC aguardando publicação |

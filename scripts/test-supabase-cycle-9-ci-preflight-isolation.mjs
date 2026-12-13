@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { EXPECTED_EXECUTABLE_MIGRATIONS } from "./lib/supabase-local-environment.mjs";
 
 const root = process.cwd();
 const tempRoot = join(tmpdir(), `aruka-ci-preflight-${Date.now()}`);
@@ -20,21 +21,11 @@ function copyFixture() {
   cpSync(join(root, "package.json"), join(tempRoot, "package.json"));
   cpSync(join(root, "supabase/config.toml"), join(tempRoot, "supabase/config.toml"));
   cpSync(join(root, referenceBaselinePath), join(tempRoot, referenceBaselinePath));
-  for (const file of [
-    "20260728030000_workout_delivery_integration_v1.sql",
-    "20260730090000_student_identity_contract.sql",
-    "20260731190000_reconcile_security_policies_and_grants.sql",
-    "20260801143335_reconcile_alunos_required_fields.sql",
-    "20260801173000_revoke_aoe_idempotency_anon_execute.sql",
-    "20260801180000_harden_workout_templates_updated_at.sql",
-    "20260811090000_student_tenure_contract_model.sql",
-    "20260815120000_allow_zero_value_contract_renewal.sql",
-    "20260816120000_preserve_acompanhamento_motivo_on_renewal.sql",
-    "20260819090000_student_access_lifecycle.sql",
-    "20260821120000_subscription_lifecycle_policy.sql",
-    "20260822120000_workout_execution_history_foundation.sql",
-  ]) {
-    cpSync(join(root, "supabase/migrations", file), join(tempRoot, "supabase/migrations", file));
+  const inventory = "scripts/lib/supabase-local-environment.mjs";
+  mkdirSync(join(tempRoot, "scripts/lib"), { recursive: true });
+  cpSync(join(root, inventory), join(tempRoot, inventory));
+  for (const file of EXPECTED_EXECUTABLE_MIGRATIONS) {
+    cpSync(join(root, file), join(tempRoot, file));
   }
   cpSync(join(root, "supabase/migrations/cutover-manifest.json"), join(tempRoot, "supabase/migrations/cutover-manifest.json"));
   writeConfigProjectId("aruka_ci_test_1");
@@ -140,17 +131,17 @@ try {
   if (positiveReport.project_id !== "aruka_ci_test_1") throw new Error("positive report project_id mismatch");
   if (positiveReport.temp_project_ref_present !== false) throw new Error("positive preflight required a temp project-ref");
   if (positiveReport.baseline_sha256 !== expectedSha || positiveReport.baseline_sha_preserved !== true) throw new Error("positive baseline SHA was not preserved");
-  if (positiveReport.executable_migration_count !== 11) throw new Error("positive executable migration count mismatch");
+  if (positiveReport.executable_migration_count !== EXPECTED_EXECUTABLE_MIGRATIONS.length) throw new Error("positive executable migration count mismatch");
   if (positiveReport.reference_only_baseline_count !== 1) throw new Error("positive reference baseline count mismatch");
-  if (positiveReport.total_database_change_artifact_count !== 12) throw new Error("positive total artifact count mismatch");
+  if (positiveReport.total_database_change_artifact_count !== EXPECTED_EXECUTABLE_MIGRATIONS.length + 1) throw new Error("positive total artifact count mismatch");
   if (positiveReport.remote_access_performed !== false || positiveReport.edge_functions_deployed !== false) throw new Error("positive report must record no remote access and no Edge Function deploy");
 
   expectReject("ci_without_local_only", () => {}, "CI preflight requires SUPABASE_CI_LOCAL_ONLY=true", { SUPABASE_CI_LOCAL_ONLY: "false" });
   expectReject("missing_ci_project_id", () => writeConfigProjectId(""), "CI SUPABASE_PROJECT_ID is missing", { SUPABASE_PROJECT_ID: "" });
-  expectReject("protected_project_id", () => writeConfigProjectId(protectedRef), "Protected HML project ref is forbidden in isolated CI", { SUPABASE_PROJECT_ID: protectedRef });
+  expectReject("protected_project_id", () => writeConfigProjectId(protectedRef), "Legacy HML project ref is forbidden in isolated CI", { SUPABASE_PROJECT_ID: protectedRef });
   expectReject("bad_project_id_pattern", () => writeConfigProjectId("bad_project"), "CI SUPABASE_PROJECT_ID must match", { SUPABASE_PROJECT_ID: "bad_project" });
   expectReject("config_mismatch", () => writeConfigProjectId("aruka_ci_other"), "Config project_id does not match SUPABASE_PROJECT_ID");
-  expectReject("protected_temp_project_ref", () => writeTempProjectRef(protectedRef), "Protected HML project ref is forbidden in isolated CI");
+  expectReject("protected_temp_project_ref", () => writeTempProjectRef(protectedRef), "Legacy HML project ref is forbidden in isolated CI");
   expectReject("docker_server_down", () => {}, "Docker Server unavailable", { ARUKA_FAKE_DOCKER_SERVER_DOWN: "true" });
   expectReject("bad_docker_context", () => {}, "Docker context is not allowed for isolated CI", { ARUKA_FAKE_DOCKER_CONTEXT: "desktop-linux" });
   expectReject("baseline_missing", () => rmSync(join(tempRoot, referenceBaselinePath), { force: true }), "Missing official reference baseline");

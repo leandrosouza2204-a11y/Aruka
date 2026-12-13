@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { createHash } from "node:crypto";
+import { EXPECTED_EXECUTABLE_MIGRATIONS } from "./lib/supabase-local-environment.mjs";
 
 const args = process.argv.slice(2);
 const rootArg = args.find((arg) => arg.startsWith("--root="));
@@ -14,54 +15,7 @@ const errors = [];
 const expectedSha = "67B35BF73A2C9662DA02C3E88D404B5018E4B1E982DB8F24A23E91AA4B1DCC5B";
 const baseline = "supabase/reference-baselines/20260716090000_baseline_aruka_v1.sql";
 const executableBaseline = "supabase/migrations/20260716090000_baseline_aruka_v1.sql";
-const expectedExecutableMigrations = [
-  "supabase/migrations/20260728030000_workout_delivery_integration_v1.sql",
-  "supabase/migrations/20260730090000_student_identity_contract.sql",
-  "supabase/migrations/20260731190000_reconcile_security_policies_and_grants.sql",
-  "supabase/migrations/20260801143335_reconcile_alunos_required_fields.sql",
-  "supabase/migrations/20260801173000_revoke_aoe_idempotency_anon_execute.sql",
-  "supabase/migrations/20260801180000_harden_workout_templates_updated_at.sql",
-  "supabase/migrations/20260811090000_student_tenure_contract_model.sql",
-  "supabase/migrations/20260815120000_allow_zero_value_contract_renewal.sql",
-  "supabase/migrations/20260816120000_preserve_acompanhamento_motivo_on_renewal.sql",
-  "supabase/migrations/20260819090000_student_access_lifecycle.sql",
-  "supabase/migrations/20260821120000_subscription_lifecycle_policy.sql",
-  "supabase/migrations/20260822120000_workout_execution_history_foundation.sql",
-  "supabase/migrations/20260824120000_workout_execution_session_local_date.sql",
-  "supabase/migrations/20260829120000_student_pending_invite_claim.sql",
-  "supabase/migrations/20260829173000_student_pending_invite_claim_permissions.sql",
-  "supabase/migrations/20260830203000_pending_student_claim_allows_default_profile.sql",
-  "supabase/migrations/20260831090000_fix_pending_student_claim_return.sql",
-  "supabase/migrations/20260905120000_exercise_library_media_v1.sql",
-  "supabase/migrations/20260906020000_exercise_video_upload_storage_v1.sql",
-  "supabase/migrations/20260907090000_workout_exercise_library_integration_v1.sql",
-  "supabase/migrations/20260907120000_student_exercise_media_experience_v1.sql",
-  "supabase/migrations/20260907150000_exercise_official_catalog_v1.sql",
-  "supabase/migrations/20260908110000_smart_management_foundation.sql",
-  "supabase/migrations/20260908120000_smart_management_locations_transfers.sql",
-  "supabase/migrations/20260909110000_smart_management_services_pricing_v1.sql",
-  "supabase/migrations/20260914130000_cycle12_execution_tracking_and_safety.sql",
-  "supabase/migrations/20260914131000_cycle12_execution_commands.sql",
-  "supabase/migrations/20260914132000_cycle12_completion_and_grants.sql",
-  "supabase/migrations/20260914185833_cycle12_canonical_execution_reads.sql",
-  "supabase/migrations/20260915014848_cycle12_student_home_v2.sql",
-  "supabase/migrations/20260915140229_cycle12_student_training_library_v2.sql",
-  "supabase/migrations/20260915201101_cycle12_workout_player_v2.sql",
-  "supabase/migrations/20260919120000_cycle12_set_tracking_player_payload.sql",
-  "supabase/migrations/20260919231657_cycle12_rest_timer_server_clock.sql",
-  "supabase/migrations/20260920104727_cycle12_workout_completion_feedback.sql",
-  "supabase/migrations/20260920144904_cycle12_student_evolution_v2.sql",
-  "supabase/migrations/20260921010053_cycle12_profile_secondary_flows.sql",
-  "supabase/migrations/20260926174027_cycle12_schema_rls_hardening.sql",
-  "supabase/migrations/20261003163830_cycle12_controlled_rollout_foundation.sql",
-  "supabase/migrations/20261004133801_cycle12_forward_schema_security_reconciliation.sql",
-  "supabase/migrations/20261011232512_harden_privileged_function_execution.sql",
-  "supabase/migrations/20261021001403_professional_agenda.sql",
-  "supabase/migrations/20261021153551_agenda_least_privilege_grants.sql",
-  "supabase/migrations/20261109002142_agenda_introduction_confirmation.sql",
-  "supabase/migrations/20261130233609_post_release_financial_renewal.sql",
-  "supabase/migrations/20261206151840_agenda_professional_evolution.sql",
-];
+const expectedExecutableMigrations = EXPECTED_EXECUTABLE_MIGRATIONS;
 const forbiddenProjectRef = "xrmqdkpx" + "nfvusmenadnf";
 const APPROVED_REDACTED_DB_URL =
   "postgresql://[REDACTED_USER]:[REDACTED_PASSWORD]@[LOCAL_HOST]:[LOCAL_PORT]/[LOCAL_DATABASE]";
