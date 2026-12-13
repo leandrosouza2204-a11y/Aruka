@@ -1,0 +1,296 @@
+﻿.smart-notifications-trigger {
+  position: absolute;
+  bottom: 5px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.smart-notifications-trigger:hover { background: rgb(255 255 255 / 12%); }
+.smart-notifications-trigger:focus-visible { outline: 2px solid var(--professional-accent, #a16207); }
+.smart-notifications-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #e8b85a;
+  color: #221600;
+  border-radius: 12px;
+  padding: 1px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.app-sidebar-header:has(.smart-notifications-trigger) { padding-bottom: 45px !important; }
+@media (min-width: 1025px) {
+  body.professional-sidebar-collapsed .app-sidebar-header:has(.smart-notifications-trigger) { min-height: 134px !important; }
+  body.professional-sidebar-collapsed .smart-notifications-trigger { right: 6px; }
+}
+
+@media (max-width: 767px) {
+  .app-sidebar-header:has(.smart-notifications-trigger) { padding-bottom: 8px !important; }
+  .smart-notifications-trigger { right: 0; top: 0; bottom: auto; width: 44px; height: 44px; }
+}
+html:has(.smart-notifications-overlay) { overflow: hidden; scrollbar-width: none; }
+.accessible-modal-overlay.smart-notifications-overlay {
+  align-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.accessible-modal.smart-notifications-panel {
+  --notice-panel: var(--lp-surface, #fff);
+  --notice-background: var(--lp-background, #f8fafc);
+  --notice-border: var(--lp-border, #e2e8f0);
+  --notice-text: var(--lp-text, #111827);
+  --notice-muted: var(--lp-text-secondary, #475569);
+  --notice-accent: var(--lp-accent-text, #794b14);
+  --notice-accent-bg: var(--lp-active, #f8eed8);
+  --notice-info: #155b8a;
+  --notice-success: #087654;
+  --notice-alert: var(--lp-danger, #aa3036);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  max-height: min(790px, calc(100dvh - 26px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+  background: var(--notice-panel);
+  border-color: var(--notice-border);
+  color: var(--notice-text);
+}
+body[data-theme="dark"] .accessible-modal.smart-notifications-panel {
+  color-scheme: dark;
+  --notice-panel: var(--professional-surface);
+  --notice-background: var(--professional-bg);
+  --notice-border: var(--professional-border);
+  --notice-text: var(--professional-text);
+  --notice-muted: var(--professional-muted);
+  --notice-accent: var(--professional-accent);
+  --notice-accent-bg: color-mix(in srgb, var(--professional-accent) 13%, var(--professional-bg));
+  --notice-info: #58bdec;
+  --notice-success: #48d6a5;
+  --notice-alert: #ff9393;
+}
+.smart-notifications-panel .accessible-modal-header {
+  flex: none;
+  align-items: center;
+  padding: 12px 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--notice-border);
+}
+.smart-notifications-panel .accessible-modal-title-block { min-width: 0; }
+.smart-notifications-panel .accessible-modal-title-block h2 { font-size: clamp(18px, 3vw, 22px); color: var(--notice-text); }
+.smart-notifications-title { display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: center; }
+.smart-notifications-title svg { color: var(--notice-accent); flex: none; }
+.smart-notifications-title small { color: var(--notice-accent); font-size: 12px; font-weight: 650; }
+.smart-notifications-panel .accessible-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 16px;
+}
+.smart-notifications-panel:has(.smart-notifications-preferences) .accessible-modal-body { padding-top: 12px; }
+.smart-notifications-panel .accessible-modal-close { min-width: 44px; min-height: 44px; }
+.smart-notifications-tools, .smart-notifications-actions, .smart-notifications-filters, .smart-notifications-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.smart-notifications-tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  background: var(--notice-panel);
+  border-bottom: 1px solid var(--notice-border);
+  padding: 5px 0;
+}
+.smart-notifications-panel :is(button, input, select):focus-visible { outline: 2px solid var(--notice-accent); outline-offset: 2px; }
+.smart-notifications-panel :is(.smart-notifications-tools button, .smart-notifications-tools select,
+  .smart-notifications-actions button, .smart-notifications-state button, .btn, .accessible-modal-close) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--notice-border);
+  border-radius: 9px;
+  background: var(--notice-background) !important;
+  color: var(--notice-text) !important;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.smart-notifications-panel :is(button[aria-pressed="true"], .smart-notifications-context, .btn-primary) {
+  background: var(--notice-accent-bg) !important;
+  color: var(--notice-accent) !important;
+}
+.smart-notifications-panel .smart-notifications-icon-action { min-width: 44px; border-color: transparent; }
+.smart-notifications-panel .smart-notifications-icon-action:hover:enabled { border-color: var(--notice-border); }
+.smart-notifications-panel button:disabled { opacity: .52; cursor: default; }
+.smart-notifications-panel :is(.smart-notifications-preferences, .smart-notification-checkins) :is(select, input:not([type="checkbox"])) {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--notice-text);
+  background: var(--notice-background);
+  border: 1px solid var(--notice-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.smart-notifications-list { display: grid; gap: 8px; list-style: none; margin: 14px 0; padding: 0; }
+.smart-notifications-list li {
+  --notice-category: var(--notice-muted);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--notice-border);
+  border-radius: 12px;
+  background: var(--notice-panel);
+}
+.smart-notifications-list li[data-unread="true"] {
+  border-inline-start: 3px solid var(--notice-category);
+  background: color-mix(in srgb, var(--notice-category) 4%, var(--notice-panel));
+}
+.smart-notifications-list li[data-tone="agenda"], .smart-notifications-list li[data-tone="financeiro"] { --notice-category: var(--notice-accent); }
+.smart-notifications-list li[data-tone="alunos"] { --notice-category: var(--notice-info); }
+.smart-notifications-list li[data-tone="sucesso"] { --notice-category: var(--notice-success); }
+.smart-notifications-list li[data-tone="alerta"] { --notice-category: var(--notice-alert); }
+.smart-notifications-category-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--notice-category) 11%, var(--notice-panel));
+  color: var(--notice-category);
+}
+.smart-notifications-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  color: var(--notice-muted);
+  font-size: 12px;
+}
+.smart-notifications-category, .smart-notifications-unread { color: var(--notice-category); font-weight: 700; }
+.smart-notifications-unread::before { content: '•'; margin-inline-end: 4px; }
+.smart-notifications-list h3 { margin: 3px 0; color: var(--notice-text); font-size: 15px; }
+.smart-notifications-list p { margin: 3px 0; color: var(--notice-muted); font-size: 13px; line-height: 1.45; }
+.smart-notifications-actions { justify-content: space-between; margin-block-start: 4px; }
+.smart-notifications-actions > div { display: flex; flex-wrap: wrap; margin-inline-start: auto; }
+.smart-notifications-state { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 28px 12px; color: var(--notice-muted); }
+.smart-notifications-state p { margin: 0; }
+.smart-notifications-preferences { display: grid; gap: 12px; margin-top: 12px; }
+.smart-notifications-preferences fieldset {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border: 1px solid var(--notice-border);
+  border-radius: 10px;
+  padding: 10px;
+}
+.smart-notifications-preferences legend { padding-inline: 5px; color: var(--notice-text); font-weight: 700; }
+.smart-notifications-preferences label { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.smart-notifications-preferences input[type="checkbox"] { accent-color: var(--notice-accent); }
+.smart-notifications-preferences input[type="number"] { width: 6.5em; }
+.smart-notifications-preferences p { flex-basis: 100%; margin: 0; color: var(--notice-muted); }
+.smart-agenda-leads { flex-basis: 100%; display: grid; gap: 8px; }
+.smart-agenda-lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.smart-agenda-lead label { display: grid; min-width: 0; line-height: 1.4; }
+.smart-notifications-preferences .smart-agenda-lead input[type="number"] { width: 100%; }
+.smart-agenda-lead :is(input, select) { min-height: 38px; }
+.smart-notification-devices, .smart-notification-checkins { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--notice-border); }
+.smart-notification-devices h3, .smart-notification-checkins h3 { margin: 4px 0 8px; font-size: 15px; }
+.smart-notification-checkins form, .smart-notification-checkins label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.smart-notification-checkins input { min-width: 0; }
+.smart-monitoring-schedules { display: grid; gap: 8px; margin-block: 8px; }
+.smart-monitoring-schedules p { margin: 0; font-size: .9em; }
+.smart-monitoring-schedules .smart-monitoring-form {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-block: 6px;
+  border-block-start: 1px solid var(--notice-border, var(--monitor-border));
+}
+.smart-monitoring-schedules .smart-monitoring-form label { font-weight: 650; }
+.smart-monitoring-controls, .smart-monitoring-actions { display: flex; align-items: center; gap: 6px; }
+.smart-monitoring-controls { flex-wrap: wrap; }
+.smart-monitoring-controls input {
+  inline-size: min(9rem, 100%);
+  min-inline-size: 0;
+  min-block-size: 44px;
+  font: inherit;
+}
+:is(.smart-notifications-panel, .aluno-details) .smart-monitoring-controls .smart-monitoring-action {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  flex: none;
+}
+.smart-monitoring-status { color: var(--notice-muted, var(--monitor-muted)); }
+.aluno-details .smart-monitoring-action:disabled { opacity: .52; cursor: default; }
+.aluno-details .smart-monitoring-schedules {
+  --monitor-field: var(--lp-surface, #fff);
+  --monitor-border: var(--lp-border, #e2e8f0);
+  --monitor-text: var(--lp-text, #111827);
+  --monitor-muted: var(--lp-muted, #475569);
+  --monitor-accent: var(--lp-accent-text, #794b14);
+  --monitor-highlight: var(--lp-active, #f8eed8);
+}
+body[data-theme="dark"] .aluno-details .smart-monitoring-schedules {
+  color-scheme: dark;
+  --monitor-field: var(--professional-bg);
+  --monitor-border: var(--professional-border);
+  --monitor-text: var(--professional-text);
+  --monitor-muted: var(--professional-muted);
+  --monitor-accent: var(--professional-accent);
+  --monitor-highlight: color-mix(in srgb, var(--professional-accent) 13%, var(--professional-bg));
+}
+.aluno-details .smart-monitoring-controls :is(input, .btn) {
+  padding: 5px 10px;
+  border: 1px solid var(--monitor-border);
+  border-radius: 8px;
+  background: var(--monitor-field);
+  color: var(--monitor-text);
+}
+.aluno-details .smart-monitoring-controls .btn-primary {
+  background: var(--monitor-highlight);
+  color: var(--monitor-accent);
+}
+.aluno-details .smart-monitoring-controls :is(input, .btn):focus-visible {
+  outline: 2px solid var(--monitor-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .smart-notifications-panel .accessible-modal-header { padding: 7px 10px; }
+  .smart-notifications-panel .accessible-modal-body { padding-inline: 10px; }
+  .smart-notifications-toolbar-actions .smart-notifications-icon-action span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .smart-notifications-list { gap: 6px; margin: 9px 0; }
+  .smart-notifications-list li { padding: 8px; gap: 7px; }
+  .smart-notifications-category-icon { width: 29px; height: 29px; }
+}

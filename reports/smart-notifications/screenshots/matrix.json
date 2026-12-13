@@ -1,0 +1,146 @@
+[
+  {
+    "theme": "light",
+    "width": 320,
+    "viewport": 320,
+    "left": 12,
+    "right": 308,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 360,
+    "viewport": 360,
+    "left": 12,
+    "right": 348,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "viewport": 390,
+    "left": 12,
+    "right": 378,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "viewport": 768,
+    "left": 12,
+    "right": 741,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "viewport": 1024,
+    "left": 144.5,
+    "right": 864.5,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 1280,
+    "viewport": 1280,
+    "left": 272.5,
+    "right": 992.5,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "viewport": 1366,
+    "left": 315.5,
+    "right": 1035.5,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "viewport": 1440,
+    "left": 352.5,
+    "right": 1072.5,
+    "overflow": 0
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "viewport": 1920,
+    "left": 592.5,
+    "right": 1312.5,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "viewport": 320,
+    "left": 12,
+    "right": 308,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 360,
+    "viewport": 360,
+    "left": 12,
+    "right": 348,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "viewport": 390,
+    "left": 12,
+    "right": 378,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "viewport": 768,
+    "left": 12,
+    "right": 741,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "viewport": 1024,
+    "left": 144.5,
+    "right": 864.5,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1280,
+    "viewport": 1280,
+    "left": 272.5,
+    "right": 992.5,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "viewport": 1366,
+    "left": 315.5,
+    "right": 1035.5,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "viewport": 1440,
+    "left": 352.5,
+    "right": 1072.5,
+    "overflow": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "viewport": 1920,
+    "left": 592.5,
+    "right": 1312.5,
+    "overflow": 0
+  }
+]

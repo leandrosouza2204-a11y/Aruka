@@ -12,54 +12,8 @@ $LegacyHmlRef = ("xrmqdkpx" + "nfvusmenadnf")
 $ExpectedSha = "67B35BF73A2C9662DA02C3E88D404B5018E4B1E982DB8F24A23E91AA4B1DCC5B"
 $ReferenceBaselinePath = "supabase/reference-baselines/20260716090000_baseline_aruka_v1.sql"
 $ExecutableBaselinePath = "supabase/migrations/20260716090000_baseline_aruka_v1.sql"
-$ExpectedActiveMigrations = @(
-  "20260728030000_workout_delivery_integration_v1.sql",
-  "20260730090000_student_identity_contract.sql",
-  "20260731190000_reconcile_security_policies_and_grants.sql",
-  "20260801143335_reconcile_alunos_required_fields.sql",
-  "20260801173000_revoke_aoe_idempotency_anon_execute.sql",
-  "20260801180000_harden_workout_templates_updated_at.sql",
-  "20260811090000_student_tenure_contract_model.sql",
-  "20260815120000_allow_zero_value_contract_renewal.sql",
-  "20260816120000_preserve_acompanhamento_motivo_on_renewal.sql",
-  "20260819090000_student_access_lifecycle.sql",
-  "20260821120000_subscription_lifecycle_policy.sql",
-  "20260822120000_workout_execution_history_foundation.sql",
-  "20260824120000_workout_execution_session_local_date.sql",
-  "20260829120000_student_pending_invite_claim.sql",
-  "20260829173000_student_pending_invite_claim_permissions.sql",
-  "20260830203000_pending_student_claim_allows_default_profile.sql",
-  "20260831090000_fix_pending_student_claim_return.sql",
-  "20260905120000_exercise_library_media_v1.sql",
-  "20260906020000_exercise_video_upload_storage_v1.sql",
-  "20260907090000_workout_exercise_library_integration_v1.sql",
-  "20260907120000_student_exercise_media_experience_v1.sql",
-  "20260907150000_exercise_official_catalog_v1.sql",
-  "20260908110000_smart_management_foundation.sql",
-  "20260908120000_smart_management_locations_transfers.sql",
-  "20260909110000_smart_management_services_pricing_v1.sql",
-  "20260914130000_cycle12_execution_tracking_and_safety.sql",
-  "20260914131000_cycle12_execution_commands.sql",
-  "20260914132000_cycle12_completion_and_grants.sql",
-  "20260914185833_cycle12_canonical_execution_reads.sql",
-  "20260915014848_cycle12_student_home_v2.sql"
-  "20260915140229_cycle12_student_training_library_v2.sql",
-  "20260915201101_cycle12_workout_player_v2.sql"
-  "20260919120000_cycle12_set_tracking_player_payload.sql",
-  "20260919231657_cycle12_rest_timer_server_clock.sql"
-  "20260920104727_cycle12_workout_completion_feedback.sql"
-  "20260920144904_cycle12_student_evolution_v2.sql"
-  "20260921010053_cycle12_profile_secondary_flows.sql"
-  "20260926174027_cycle12_schema_rls_hardening.sql"
-  "20261003163830_cycle12_controlled_rollout_foundation.sql"
-  "20261004133801_cycle12_forward_schema_security_reconciliation.sql"
-  "20261011232512_harden_privileged_function_execution.sql"
-  "20261021001403_professional_agenda.sql"
-  "20261021153551_agenda_least_privilege_grants.sql"
-  "20261109002142_agenda_introduction_confirmation.sql"
-  "20261130233609_post_release_financial_renewal.sql"
-  "20261206151840_agenda_professional_evolution.sql"
-)
+$ExpectedActiveMigrations = @(node --input-type=module -e "import { EXPECTED_EXECUTABLE_MIGRATIONS } from './scripts/lib/supabase-local-environment.mjs'; for (const file of EXPECTED_EXECUTABLE_MIGRATIONS) console.log(file.split('/').pop());")
+if ($LASTEXITCODE -ne 0 -or $ExpectedActiveMigrations.Count -eq 0) { throw "Unable to load the canonical migration inventory." }
 $IsCi = $env:CI -eq "true"
 $IsCiLocalOnly = $env:SUPABASE_CI_LOCAL_ONLY -eq "true"
 $IsIsolatedCi = $IsCi -and $IsCiLocalOnly

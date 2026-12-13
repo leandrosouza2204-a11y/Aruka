@@ -38,6 +38,16 @@ body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page,
   color: var(--professional-bg) !important;
 }
 
+body[data-theme="dark"] .aluno-details-sheet .aluno-details-actions .table-button-primary {
+  background: var(--professional-accent);
+  border-color: var(--professional-accent);
+  color: var(--professional-bg);
+}
+
+body[data-theme="dark"] :is(.alunos-page, .aluno-details-sheet) .aluno-details-observacoes p {
+  color: var(--professional-muted);
+}
+
 body[data-theme="dark"] :is(.alunos-page, .treinos-page, .exercise-library-page, .avaliacoes-page, .financeiro-page, .planos-page) :is(.app-button-secondary, .app-button-neutral, .table-button-secondary) {
   background: #192434 !important;
   border-color: var(--professional-border) !important;

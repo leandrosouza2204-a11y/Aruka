@@ -2,6 +2,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LogOut, KeyRound, CircleUserRound, ShieldCheck, Moon, FileText, Sun, Smartphone, ChevronsLeft, ChevronsRight } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { clearPushBinding } from "../features/notifications/pushDevice";
+import NotificationButton from "../features/notifications/NotificationButton";
 import { visibleNavigationGroups, navigationItemIsActive } from "./professionalNavigation";
 import { usePwaInstall } from "../features/pwa/PwaInstallContext";
 import { encerrarSessao } from "../services/logoutService";
@@ -39,28 +41,46 @@ function Sidebar() {
   }, [recolhida]);
 
   useEffect(() => {
-    let ativo = true;
+    let active = true;
+    let revision = 0;
+    let currentUserId;
 
     async function buscarUsuario() {
+      const attempt = ++revision;
       try {
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!active || attempt !== revision) return;
+        if (currentUserId !== user?.id) {
+          currentUserId = user?.id;
+          setPerfil(null);
+          setUsuario(user);
+        }
+        void clearPushBinding(user?.id).catch(() => {});
         const perfilAtual = user ? await buscarPerfilUsuario() : null;
-
-        if (ativo) {
+        if (active && attempt === revision) {
           setUsuario(user);
           setPerfil(perfilAtual);
         }
       } catch {
-        if (ativo) setPerfil(null);
+        if (active && attempt === revision) setPerfil(null);
       }
     }
 
-    buscarUsuario();
+    const { data: auth } = supabase.auth.onAuthStateChange((event, session) => {
+      const id = session?.user?.id;
+      if (event === "INITIAL_SESSION" || id === currentUserId) return;
+      revision += 1;
+      currentUserId = id;
+      setUsuario(null);
+      setPerfil(null);
+      // Supabase holds its Auth lock during callbacks.
+      window.setTimeout(() => { if (active) void buscarUsuario(); }, 0);
+    });
+    void buscarUsuario();
 
     return () => {
-      ativo = false;
+      active = false;
+      auth.subscription.unsubscribe();
     };
   }, []);
 
@@ -231,6 +251,7 @@ function Sidebar() {
             <BrandLogo variant="full" size="sidebar" tone={isDark ? "white" : "primary"} />
           </div>
         </div>
+        {usuarioProfissional && <NotificationButton key={usuario?.id} />}
       </div>
 
       <nav className="app-sidebar-nav app-sidebar-primary-nav" style={styles.nav} aria-label="Navegação profissional">

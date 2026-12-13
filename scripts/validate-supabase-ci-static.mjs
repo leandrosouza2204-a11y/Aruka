@@ -73,13 +73,13 @@ try {
   const localRuntimeText = readFileSync(join(root, localRuntimeValidator), "utf8");
   for (const [name, value] of [
     ["ExpectedTables", String(EXPECTED_LOCAL_PUBLIC_TABLES)],
-    ["ExpectedFunctions", "79"],
-    ["ExpectedTriggers", "19"],
-    ["ExpectedIndexes", "105"],
-    ["ExpectedPolicies", "89"],
-    ["ExpectedPublicPolicies", "81"],
+    ["ExpectedFunctions", "84"],
+    ["ExpectedTriggers", "25"],
+    ["ExpectedIndexes", "117"],
+    ["ExpectedPolicies", "96"],
+    ["ExpectedPublicPolicies", "88"],
     ["ExpectedStoragePolicies", "8"],
-    ["ExpectedPublicRlsEnabledTables", "39"],
+    ["ExpectedPublicRlsEnabledTables", String(EXPECTED_LOCAL_PUBLIC_TABLES)],
   ]) {
     if (!new RegExp(`\\$${name}\\s*=\\s*${value}\\b`).test(localRuntimeText)) {
       errors.push(`${localRuntimeValidator} must validate current local runtime ${name}=${value}`);

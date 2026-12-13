@@ -1,0 +1,514 @@
+{
+  "candidateBuild": {
+    "indexSha256": "3338a5c4b5418a01eaf10242e28c7075ccb6d6ec2168a111e83bd1cdfef26b79",
+    "entry": "/assets/index-DJTdPloB.js",
+    "entrySha256": "9365f1e77235151bc09259caf590704a2a38f45f28cfeeb743ba8aebcd2b30a9",
+    "serviceWorkerSha256": "3bea13630b669d14e3ea3e4e9525e29a33d46fc43a88b0b9a422435c9eb43739"
+  },
+  "captures": [
+    {
+      "scenario": "central",
+      "theme": "light",
+      "width": 320,
+      "filename": "central-light-320.png",
+      "sha256": "f48785fac5f95ce1ea4c4fafaf0a41864d985071f0206b7b4f646a882d90c002",
+      "titleLinked": true,
+      "unreadBadge": "23",
+      "semanticTones": [
+        "agenda",
+        "alerta",
+        "alunos",
+        "financeiro",
+        "sucesso"
+      ],
+      "compactFilters": true,
+      "labeledActions": true,
+      "horizontalOverflow": 0,
+      "lockedScrolling": true
+    },
+    {
+      "scenario": "central",
+      "theme": "dark",
+      "width": 320,
+      "filename": "central-dark-320.png",
+      "sha256": "9a923864fc29d4229675ad5bcf4e9b73d91029fb03bc5961a1e8aa20829e0f16",
+      "titleLinked": true,
+      "unreadBadge": "23",
+      "semanticTones": [
+        "agenda",
+        "alerta",
+        "alunos",
+        "financeiro",
+        "sucesso"
+      ],
+      "compactFilters": true,
+      "labeledActions": true,
+      "horizontalOverflow": 0,
+      "lockedScrolling": true
+    },
+    {
+      "scenario": "central",
+      "theme": "light",
+      "width": 390,
+      "filename": "central-light-390.png",
+      "sha256": "0f2fe1c7e50b1b983f3762a0cd7e9951282a903e24a13df8b6cc680d579110bd",
+      "titleLinked": true,
+      "unreadBadge": "23",
+      "semanticTones": [
+        "agenda",
+        "alerta",
+        "alunos",
+        "financeiro",
+        "sucesso"
+      ],
+      "compactFilters": true,
+      "labeledActions": true,
+      "horizontalOverflow": 0,
+      "lockedScrolling": true
+    },
+    {
+      "scenario": "central",
+      "theme": "dark",
+      "width": 390,
+      "filename": "central-dark-390.png",
+      "sha256": "6ffbdb1e0ea329cbf4458c5272e6e91144090403e781b02bb679ebe86f2d15d7",
+      "titleLinked": true,
+      "unreadBadge": "23",
+      "semanticTones": [
+        "agenda",
+        "alerta",
+        "alunos",
+        "financeiro",
+        "sucesso"
+      ],
+      "compactFilters": true,
+      "labeledActions": true,
+      "horizontalOverflow": 0,
+      "lockedScrolling": true
+    },
+    {
+      "scenario": "central",
+      "theme": "light",
+      "width": 1366,
+      "filename": "central-light-1366.png",
+      "sha256": "6908c536c416169a8694061317ade6864ac6e21279d391cb704d43c73b40c41f",
+      "titleLinked": true,
+      "unreadBadge": "23",
+      "semanticTones": [
+        "agenda",
+        "alerta",
+        "alunos",
+        "financeiro",
+        "sucesso"
+      ],
+      "compactFilters": true,
+      "labeledActions": true,
+      "horizontalOverflow": 0,
+      "lockedScrolling": true
+    },
+    {
+      "scenario": "central",
+      "theme": "dark",
+      "width": 1366,
+      "filename": "central-dark-1366.png",
+      "sha256": "fae761f004697a3f60a4eb547464ebfaebd774df8574a4f95f37109d7c626f15",
+      "titleLinked": true,
+      "unreadBadge": "23",
+      "semanticTones": [
+        "agenda",
+        "alerta",
+        "alunos",
+        "financeiro",
+        "sucesso"
+      ],
+      "compactFilters": true,
+      "labeledActions": true,
+      "horizontalOverflow": 0,
+      "lockedScrolling": true
+    },
+    {
+      "scenario": "monitoring-preferences",
+      "theme": "light",
+      "width": 320,
+      "filename": "monitoring-preferences-light-320.png",
+      "sha256": "7713a9f593ff7bb0758928cfb2e7b0e08d86829e3d3375dc47bd055af2448baa",
+      "height": 252,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true
+    },
+    {
+      "scenario": "monitoring-preferences",
+      "theme": "dark",
+      "width": 320,
+      "filename": "monitoring-preferences-dark-320.png",
+      "sha256": "aaf03a905a962c6eda87e5b484089491e8edabe8e96f5d9dd8f53459ab54175e",
+      "height": 252,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true
+    },
+    {
+      "scenario": "monitoring-preferences",
+      "theme": "light",
+      "width": 390,
+      "filename": "monitoring-preferences-light-390.png",
+      "sha256": "46f65c570cf0a9e3a80d52704ef3fe7f088c51c49a4193cf8f990a13cc42184e",
+      "height": 235,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true
+    },
+    {
+      "scenario": "monitoring-preferences",
+      "theme": "dark",
+      "width": 390,
+      "filename": "monitoring-preferences-dark-390.png",
+      "sha256": "126ce1ea981cf2d110a8332cee4eb234791ef4540dc2d68285cdc970f54ea49b",
+      "height": 235,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true
+    },
+    {
+      "scenario": "monitoring-preferences",
+      "theme": "light",
+      "width": 1366,
+      "filename": "monitoring-preferences-light-1366.png",
+      "sha256": "b6d595148da5311c3c2632f5fc1f37a2064f822bfcffca14fd11d0d027b7f209",
+      "height": 248,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true
+    },
+    {
+      "scenario": "monitoring-preferences",
+      "theme": "dark",
+      "width": 1366,
+      "filename": "monitoring-preferences-dark-1366.png",
+      "sha256": "7ca56b3ef1f017b03738f446608b57bbc5006e846fdcd4086fd62f5b2c934c54",
+      "height": 248,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true
+    },
+    {
+      "scenario": "monitoring-student",
+      "theme": "light",
+      "width": 320,
+      "filename": "monitoring-student-light-320.png",
+      "sha256": "2789bf3bf232a1612c318160df0d1383e603cbf0548f49281a31ec6afae008aa",
+      "height": 235,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true,
+      "edit": "rgb(37, 99, 235)",
+      "observations": "rgb(17, 24, 39)",
+      "accentToken": "rgb(232, 184, 90)",
+      "mutedToken": "rgb(166, 181, 200)"
+    },
+    {
+      "scenario": "monitoring-student",
+      "theme": "dark",
+      "width": 320,
+      "filename": "monitoring-student-dark-320.png",
+      "sha256": "954a2e922e7b1fbbf15516066318b66269c6b063fa14bc6fcc5c6b431fe2c5a4",
+      "height": 235,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true,
+      "edit": "rgb(232, 184, 90)",
+      "observations": "rgb(166, 181, 200)",
+      "accentToken": "rgb(232, 184, 90)",
+      "mutedToken": "rgb(166, 181, 200)"
+    },
+    {
+      "scenario": "monitoring-student",
+      "theme": "light",
+      "width": 390,
+      "filename": "monitoring-student-light-390.png",
+      "sha256": "88e5beb666020845a4e6705dc3afb4ee64040006b8c197fc5c6a9326abd30eab",
+      "height": 235,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true,
+      "edit": "rgb(232, 184, 90)",
+      "observations": "rgb(17, 24, 39)",
+      "accentToken": "rgb(232, 184, 90)",
+      "mutedToken": "rgb(166, 181, 200)"
+    },
+    {
+      "scenario": "monitoring-student",
+      "theme": "dark",
+      "width": 390,
+      "filename": "monitoring-student-dark-390.png",
+      "sha256": "41c111155344f4ba3b844ce1b6cdfb0cf7f70aaf8b24c804cc93b84aab47acc2",
+      "height": 235,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true,
+      "edit": "rgb(232, 184, 90)",
+      "observations": "rgb(166, 181, 200)",
+      "accentToken": "rgb(232, 184, 90)",
+      "mutedToken": "rgb(166, 181, 200)"
+    },
+    {
+      "scenario": "monitoring-student",
+      "theme": "light",
+      "width": 1366,
+      "filename": "monitoring-student-light-1366.png",
+      "sha256": "944938915403e980c6fdbb1c3cf218966cd87c2eb13dea1dffa71ac611529bbc",
+      "height": 228,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true,
+      "edit": "rgb(198, 155, 73)",
+      "observations": "rgb(17, 24, 39)",
+      "accentToken": "rgb(232, 184, 90)",
+      "mutedToken": "rgb(166, 181, 200)"
+    },
+    {
+      "scenario": "monitoring-student",
+      "theme": "dark",
+      "width": 1366,
+      "filename": "monitoring-student-dark-1366.png",
+      "sha256": "ad1c0781bdb6655e76e7b7fcd49822c755168528bc799ed72969c25968b2f3a3",
+      "height": 228,
+      "horizontalOverflow": 0,
+      "actions": [
+        {
+          "label": "Salvar data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        },
+        {
+          "label": "Remover data: próxima revisão de treino",
+          "width": 44,
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "label": "Salvar data: próxima avaliação física",
+          "width": 44,
+          "height": 44,
+          "disabled": true
+        }
+      ],
+      "actionsOnDateLine": true,
+      "edit": "rgb(232, 184, 90)",
+      "observations": "rgb(166, 181, 200)",
+      "accentToken": "rgb(232, 184, 90)",
+      "mutedToken": "rgb(166, 181, 200)"
+    }
+  ]
+}

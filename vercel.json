@@ -2,6 +2,11 @@
   "github": {
     "silent": true
   },
+  "git": {
+    "deploymentEnabled": {
+      "feat/aruka-smart-notifications": false
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
