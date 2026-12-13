@@ -1,6 +1,6 @@
 ﻿# Aruka Smart Notifications
 
-O candidato local está qualificado com risco de PWA aceito condicionalmente. A missão aguarda autorização de publicação. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Qualificação G9](../../reports/smart-notifications/g9-evidence.md)
+O candidato local está qualificado com risco de PWA aceito condicionalmente. A publicação está autorizada e o preflight aguarda a comprovação do uso atual e da margem das cotas. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Preflight de publicação](../../reports/smart-notifications/publication-preflight.md) · [Qualificação G9](../../reports/smart-notifications/g9-evidence.md)
 
 ## Princípios de arquitetura propostos
 

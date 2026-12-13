@@ -1,5 +1,61 @@
 # Aruka Smart Notifications — estado de execução
 
+## 13/12/2026 — publicação autorizada, G10 em andamento
+
+| Campo | Estado |
+| --- | --- |
+| `MISSION` | `ARUKA_SMART_NOTIFICATIONS` |
+| `MISSION_STATUS` | `CONTINUE_REQUIRED` |
+| `CURRENT_GATE` | `G10` |
+| `LAST_COMPLETED_GATE` | `G9` · `PASS_WITH_ACCEPTED_PWA_RISK` |
+| `NEXT_PENDING_GATE` | `G10.4` · uso e folga atuais |
+| `STOP_REASON` | `OPERATOR_USAGE_EVIDENCE_REQUIRED` |
+| `RELEASE_AUTHORIZATION` | `AUTHORIZED` no escopo e na ordem do roteiro de publicação |
+| `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
+| `PRODUCT_RC` | `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
+| `QUALIFICATION_CHECKPOINT` | `b2cc1fe141f85551d865632a1a20c46a519879a3` |
+| `CURRENT_HEAD` | Commit local que introduz esta seção. Confirmar com `git rev-parse HEAD` |
+| `BRANCH` | `feat/aruka-smart-notifications` |
+| `WORKTREE_STATUS` | Limpo na entrada. Esta retomada altera somente a documentação do worktree da missão |
+| `PR_NUMBER` | `NONE` |
+| `CI_STATUS` | `NOT_STARTED` |
+| `MERGE_SHA` | `NONE` |
+| `DEPLOYMENT_ID` | Baseline ativo `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` na Vercel e `8397935441` no GitHub |
+| `DEPLOYMENT_STATUS` | `BASELINE_READY` em `35cfe790d6015c6bffb693a2a37edb37f0e3d032`. RC aguardando publicação |
+| `REMOTE_MIGRATION_COUNT` | 46 registradas em produção. 57 esperadas após as 11 autorizadas. QA isolado com 58 |
+| `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED`. As 11 migrations da missão estão pendentes |
+| `REMOTE_SCHEMA_STATUS` | `BASELINE_READ_ONLY_VERIFIED`. Objetos da missão ausentes |
+| `REMOTE_SECURITY_STATUS` | `NOT_TESTED` para o schema da missão |
+| `BACKUP_STATUS` | `NOT_CREATED`. Escopo e recuperação documentados no preflight |
+| `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
+| `DRY_RUN_STATUS` | `NOT_RUN`. Inventário estático de 11 arquivos conferido |
+| `PRODUCTION_SMOKE` | `NOT_TESTED` para o RC |
+| `PWA_SINGLE_CLIENT_UPGRADE` | `FAIL` no QA local |
+| `PWA_MULTI_CLIENT_UPGRADE` | `FAIL_INTERMITTENT` no QA local |
+| `PWA_ROOT_CAUSE` | `UNRESOLVED` |
+| `PWA_RECOVERY_LOCAL` | `PASS_LOCAL` em dois ensaios |
+| `PWA_RECOVERY_PHYSICAL` | `NOT_TESTED` |
+| `PWA_SESSION_PHYSICAL` | `NOT_TESTED` |
+| `PWA_THEME_PHYSICAL` | `NOT_TESTED` |
+| `PWA_DEEP_LINK_PHYSICAL` | `NOT_TESTED` |
+| `SQL_SCHEDULER_STATUS` | `INACTIVE` |
+| `SCHEDULER_MODE` | `DISABLED` |
+| `SCHEDULER_JOB_COUNT` | 0 jobs da missão |
+| `HOSTED_EDGE_STATUS` | `NOT_DEPLOYED` para `smart-notifications-push` |
+| `VAPID_CONFIGURATION_STATUS` | `NOT_CONFIGURED_FOR_MISSION` |
+| `VAULT_CONFIGURATION_STATUS` | `NOT_CONFIGURED_FOR_MISSION`. Ambas as entradas esperadas ausentes |
+| `DESKTOP_WEB_PUSH` | `NOT_TESTED` para entrega hospedada e validação física |
+| `ANDROID_WEB_PUSH` | `NOT_TESTED` |
+| `IOS_WEB_PUSH` | `NOT_TESTED` |
+| `WEB_PUSH_TRANSPORT_STATUS` | `DISABLED`. Inscrição local `PASS_LOCAL`. Entrega real `NOT_TESTED` |
+| `CLEANUP_STATUS` | `NOT_STARTED` |
+| `MAIN_SYNC_STATUS` | `BASELINE_SYNC_VERIFIED` em `35cfe790`, antes da publicação da missão |
+| `ADDITIONAL_RECURRING_COST` | `BRL_0` |
+| `WHATSAPP_INTEGRATION` | `DEFERRED` |
+| `EVIDENCE_REFERENCES` | [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes das migrations](reports/smart-notifications/migrations.git.sha256) |
+| `OPERATOR_ACTION_REQUIRED` | Fornecer período, uso agregado e cotas dos painéis da organização Supabase e do time Vercel |
+| `NEXT_EXACT_ACTION` | Conferir as leituras atuais dos dois painéis e registrar a margem por métrica. Com G10.4 aprovado, criar e verificar o backup protegido do G10.5 antes do dry-run oficial do G10.6 |
+
 ## G9 — aceitação condicionada e verificação final
 
 - A retomada partiu de `44001fb`, em `feat/aruka-smart-notifications`, com worktree limpo. Os checkpoints `f33fd80`, `1f12b16` e `44001fb` e as 58 migrations foram preservados. As referências locais `main` e `origin/main` apontam para `35cfe790`. A stack isolada segue saudável.
