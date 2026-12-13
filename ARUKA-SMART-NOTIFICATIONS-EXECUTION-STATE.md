@@ -10,10 +10,10 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | --- | --- |
 | `MISSION` | `ARUKA_SMART_NOTIFICATIONS` |
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
-| `CURRENT_GATE` | `G11.1` |
+| `CURRENT_GATE` | `G11.3` |
 | `LAST_COMPLETED_GATE` | `G10.R` · adequação e QA dirigido aprovados. G9 permanece `PASS_WITH_ACCEPTED_PWA_RISK` |
-| `NEXT_PENDING_GATE` | `G11.1` · publicar branch e abrir o PR para CI |
-| `STOP_REASON` | Aplicação remota aguarda autorização específica da 12ª migration e disponibilidade do operador na janela |
+| `NEXT_PENDING_GATE` | `G11.3` · validar o CI com o inventário completo |
+| `STOP_REASON` | Aplicação em produção aguarda aprovação do CI |
 | `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build |
 | `G10.5` | `PASS` · backup protegido de schema e catálogo verificado |
 | `G10.6` | `PASS` · dry-run original confirmou 11 migrations e a simulação incremental confirmou o catálogo de 12 |
@@ -22,21 +22,21 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_RESIDUAL_RISKS` no escopo local. Migration incremental aguarda autorização de aplicação |
 | `PRODUCT_RC` | `b6a1a51c5541e5e3dd65c1f2e8a0223260c38833` |
 | `QUALIFICATION_CHECKPOINT` | Checkpoint documental desta requalificação. G9 preservado em `b2cc1fe141f85551d865632a1a20c46a519879a3`, candidato anterior `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
-| `CURRENT_HEAD` | Commit documental desta atualização. Preflight anterior preservado em `81abe0c` |
+| `CURRENT_HEAD` | Commit de atualização do contrato do CI. Qualificação local em `697cc6d` e preflight anterior em `81abe0c` |
 | `BRANCH` | `feat/aruka-smart-notifications` |
 | `WORKTREE_STATUS` | Limpo na entrada e após os checkpoints. Conferir com `git status --short --branch` |
-| `PR_NUMBER` | `NONE` |
-| `CI_STATUS` | `NOT_STARTED` |
+| `PR_NUMBER` | [#190](https://github.com/leandrosouza2204-a11y/Aruka/pull/190) em rascunho, base `main` |
+| `CI_STATUS` | Primeira execução `49128475257` rejeitou o inventário histórico de 46 arquivos. Contrato atualizado para 58 arquivos exatos e nova execução pendente |
 | `MERGE_SHA` | `NONE` |
 | `DEPLOYMENT_ID` | Baseline ativo `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` na Vercel e `8397935441` no GitHub |
 | `DEPLOYMENT_STATUS` | `BASELINE_READY` em `35cfe790d6015c6bffb693a2a37edb37f0e3d032`. RC aguardando publicação |
 | `REMOTE_MIGRATION_COUNT` | 46 em produção, 58 esperadas após a aplicação integral do candidato. QA isolado com 59, incluindo a baseline exclusiva |
-| `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED` · 11 autorizadas e uma adicional pendente de autorização de aplicação |
+| `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED` · 12 autorizadas, incluindo confirmação específica de `20261213151914`. Aplicação pendente |
 | `REMOTE_SCHEMA_STATUS` | `BASELINE_READ_ONLY_VERIFIED`. Objetos da missão ausentes |
 | `REMOTE_SECURITY_STATUS` | `NOT_TESTED` para o schema da missão |
 | `BACKUP_STATUS` | `CREATED_AND_INTEGRITY_VERIFIED` às 01h14 de 13/12/2026, São Paulo. Schemas `public` e `private`, catálogo com 46 versões e manifesto em pasta local restrita |
 | `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
-| `DRY_RUN_STATUS` | `PASS` · 12 previstas, 12 listadas, zero fora do inventário do candidato, uma pendente de autorização de aplicação |
+| `DRY_RUN_STATUS` | `PASS` · 12 previstas, 12 listadas, zero fora do inventário. O operador autorizou posteriormente a 12ª migration |
 | `PRODUCTION_SMOKE` | `NOT_TESTED` para o RC |
 | `PWA_SINGLE_CLIENT_UPGRADE` | `FAIL` no QA local |
 | `PWA_MULTI_CLIENT_UPGRADE` | `FAIL_INTERMITTENT` no QA local |
@@ -61,8 +61,8 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `ADDITIONAL_RECURRING_COST` | `BRL_0` |
 | `WHATSAPP_INTEGRATION` | `DEFERRED` · `WHATSAPP_BUSINESS_API = DEFERRED` |
 | `EVIDENCE_REFERENCES` | [G10.R](reports/smart-notifications/g10r-scope-qualification.md) · [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes G10.R](reports/smart-notifications/migrations.g10r.git.sha256) |
-| `OPERATOR_ACTION_REQUIRED` | Autorizar expressamente a aplicação de `20261213151914_smart_monitoring_pause_point_reminders.sql` em `vrizeuhuhvtvbrmtvdik` e confirmar disponibilidade após CI |
-| `NEXT_EXACT_ACTION` | Criar um único PR para o SHA requalificado e acompanhar o check obrigatório `validation`. Reter a aplicação do lote até a autorização adicional e a janela controlada |
+| `OPERATOR_ACTION_REQUIRED` | A autorização da migration e a disponibilidade após o CI foram fornecidas. Próxima intervenção prevista no PWA físico após smoke |
+| `NEXT_EXACT_ACTION` | Acompanhar `validation` no PR #190. Com aprovação, confirmar backup, vínculo, baseline e dry-run e aplicar as 12 migrations. Qualificar o banco antes do merge |
 
 ## G9 — aceitação condicionada e verificação final
 

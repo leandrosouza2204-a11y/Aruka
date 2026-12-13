@@ -6,14 +6,14 @@ $ReportDir = Join-Path $Root "reports/supabase-local-bootstrap"
 $ConfigText = Get-Content -Raw "supabase/config.toml"
 $ManifestPath = Join-Path $Root "supabase/baseline-candidate/manifest.json"
 $Manifest = Get-Content -Raw $ManifestPath | ConvertFrom-Json
-$ExpectedTables = 39
-$ExpectedFunctions = 79
-$ExpectedTriggers = 19
-$ExpectedIndexes = 105
-$ExpectedPolicies = 89
-$ExpectedPublicPolicies = 81
+$ExpectedTables = 43
+$ExpectedFunctions = 84
+$ExpectedTriggers = 25
+$ExpectedIndexes = 117
+$ExpectedPolicies = 96
+$ExpectedPublicPolicies = 88
 $ExpectedStoragePolicies = 8
-$ExpectedPublicRlsEnabledTables = 39
+$ExpectedPublicRlsEnabledTables = 43
 $ExpectedExecutableMigrationVersions = @(
   "20260728030000",
   "20260730090000",
@@ -61,6 +61,18 @@ $ExpectedExecutableMigrationVersions = @(
   "20261109002142"
   "20261130233609"
   "20261206151840"
+  "20261209130522"
+  "20261209151438"
+  "20261209151440"
+  "20261209152527"
+  "20261209152957"
+  "20261209153505"
+  "20261209154454"
+  "20261209154608"
+  "20261209155301"
+  "20261209184619"
+  "20261212153002"
+  "20261213151914"
 )
 $BaselineSqlPath = Join-Path $Root (Join-Path "supabase/baseline-candidate" $Manifest.main_file)
 $BaselineSql = Get-Content -Raw $BaselineSqlPath

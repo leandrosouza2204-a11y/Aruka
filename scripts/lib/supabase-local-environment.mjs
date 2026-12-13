@@ -54,6 +54,18 @@ export const EXPECTED_EXECUTABLE_MIGRATIONS = [
   "supabase/migrations/20261109002142_agenda_introduction_confirmation.sql",
   "supabase/migrations/20261130233609_post_release_financial_renewal.sql",
   "supabase/migrations/20261206151840_agenda_professional_evolution.sql",
+  "supabase/migrations/20261209130522_smart_notifications_foundation.sql",
+  "supabase/migrations/20261209151438_smart_notification_delivery.sql",
+  "supabase/migrations/20261209151440_smart_notification_agenda_engine.sql",
+  "supabase/migrations/20261209152527_smart_notification_push_worker.sql",
+  "supabase/migrations/20261209152957_smart_notification_contract_events.sql",
+  "supabase/migrations/20261209153505_smart_notification_checkins.sql",
+  "supabase/migrations/20261209154454_smart_notification_automatic_closure.sql",
+  "supabase/migrations/20261209154608_smart_notification_contextual_links.sql",
+  "supabase/migrations/20261209155301_smart_notification_contract_preferences.sql",
+  "supabase/migrations/20261209184619_smart_notification_installment_projection.sql",
+  "supabase/migrations/20261212153002_smart_monitoring_schedules.sql",
+  "supabase/migrations/20261213151914_smart_monitoring_pause_point_reminders.sql",
 ];
 export const EXPECTED_EPHEMERAL_MIGRATION_HISTORY = [
   EXECUTABLE_BASELINE_PATH,
