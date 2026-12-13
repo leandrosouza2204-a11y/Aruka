@@ -5,8 +5,8 @@
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
 | `RELEASE_AUTHORIZATION` | `AUTHORIZED` |
-| `REMOTE_QUALIFICATION` | `NOT_TESTED` |
-| `PHYSICAL_VALIDATION` | `NOT_TESTED` |
+| `REMOTE_QUALIFICATION` | `PASS` |
+| `PHYSICAL_VALIDATION` | Desktop e Android com `PASS` funcional. Seletor Android em correção visual |
 | `SUPABASE_QUOTA_HEADROOM` | `PASS` |
 | `VERCEL_TECHNICAL_CAPACITY` | `PASS` no escopo das métricas comprovadas |
 | `VERCEL_COMMERCIAL_ELIGIBILITY` | `UNVERIFIED` |
@@ -15,9 +15,9 @@
 | `BACKUP_STATUS` | `CREATED_AND_INTEGRITY_VERIFIED` |
 | `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
 | `DRY_RUN_STATUS` | `PASS` · 11 autorizadas e uma adicional listadas na ordem esperada |
-| `NEXT_PENDING_GATE` | `G11.1` · publicação da branch e CI. Aplicação da migration adicional aguarda autorização específica |
+| `NEXT_PENDING_GATE` | `G14.R` · correção e validação física do seletor de horário no Android |
 
-Em 13/12/2026, o operador forneceu evidência visual do Supabase Free com 9 de 500.000 invocações no ciclo de 04/12/2026 a 04/01/2027 e do Vercel Hobby com cerca de 503 MB de 100 GB de transferência em 30 dias. No modo SQL, a Central gera zero invocações Edge. O cenário de uma invocação por ciclo de cinco minutos projetaria 8.937 no período de 31 dias, incluindo as nove já observadas. O backup continua íntegro e o banco segue com 46 versões. A produção requer a autorização específica da migration adicional antes de aplicar o lote de G10.R. [Preflight, backup e dry-run](publication-preflight.md) · [Requalificação G10.R](g10r-scope-qualification.md)
+Em 13/12/2026, o operador forneceu evidência visual do Supabase Free com 9 de 500.000 invocações no ciclo de 04/12/2026 a 04/01/2027 e do Vercel Hobby com cerca de 503 MB de 100 GB de transferência em 30 dias. No modo SQL, a Central gera zero invocações Edge. O cenário de uma invocação por ciclo de cinco minutos projetaria 8.937 no período de 31 dias, incluindo as nove já observadas. O backup continua íntegro e a produção tem 58 versões. O deploy, o smoke e os testes funcionais do PWA em desktop e Android passaram. O scheduler aguarda a validação física do seletor corrigido. [Publicação e smoke](production-rollout.md) · [Preflight e backup](publication-preflight.md)
 
 | Frontend | Banco | Comportamento esperado |
 | --- | --- | --- |
