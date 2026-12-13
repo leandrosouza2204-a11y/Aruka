@@ -1,21 +1,23 @@
 # Aruka Smart Notifications — estado de execução
 
-## 13/12/2026 — publicação autorizada, G10 em andamento
+## 13/12/2026 — G10 concluído, publicação retida na entrada de G11
 
 | Campo | Estado |
 | --- | --- |
 | `MISSION` | `ARUKA_SMART_NOTIFICATIONS` |
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
-| `CURRENT_GATE` | `G10` |
-| `LAST_COMPLETED_GATE` | `G9` · `PASS_WITH_ACCEPTED_PWA_RISK` |
-| `NEXT_PENDING_GATE` | `G10.5` · backup protegido |
-| `STOP_REASON` | `NONE` durante a preparação. Publicação condicionada à elegibilidade comercial na Vercel |
+| `CURRENT_GATE` | `G11.1` |
+| `LAST_COMPLETED_GATE` | `G10` · preflight técnico, backup e dry-run concluídos. G9 permanece `PASS_WITH_ACCEPTED_PWA_RISK` |
+| `NEXT_PENDING_GATE` | `G11.1` · preparar PR após comprovação da elegibilidade comercial |
+| `STOP_REASON` | `HOSTING_COMMERCIAL_ELIGIBILITY_UNVERIFIED` |
 | `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build. `VERCEL_COMMERCIAL_ELIGIBILITY = UNRESOLVED` |
+| `G10.5` | `PASS` · backup protegido de schema e catálogo verificado |
+| `G10.6` | `PASS` · dry-run oficial listou exatamente as 11 migrations autorizadas |
 | `RELEASE_AUTHORIZATION` | `AUTHORIZED` no escopo e na ordem do roteiro de publicação |
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
 | `PRODUCT_RC` | `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
 | `QUALIFICATION_CHECKPOINT` | `b2cc1fe141f85551d865632a1a20c46a519879a3` |
-| `CURRENT_HEAD` | Commit local que introduz esta seção. Confirmar com `git rev-parse HEAD` |
+| `CURRENT_HEAD` | Commit local desta atualização do G10.5 e G10.6. Checkpoints anteriores `699340b` (preflight) e `af6e55b` (cotas e build) |
 | `BRANCH` | `feat/aruka-smart-notifications` |
 | `WORKTREE_STATUS` | Limpo na entrada. Esta retomada altera somente a documentação do worktree da missão |
 | `PR_NUMBER` | `NONE` |
@@ -27,9 +29,9 @@
 | `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED`. As 11 migrations da missão estão pendentes |
 | `REMOTE_SCHEMA_STATUS` | `BASELINE_READ_ONLY_VERIFIED`. Objetos da missão ausentes |
 | `REMOTE_SECURITY_STATUS` | `NOT_TESTED` para o schema da missão |
-| `BACKUP_STATUS` | `NOT_CREATED`. Escopo e recuperação documentados no preflight |
+| `BACKUP_STATUS` | `CREATED_AND_INTEGRITY_VERIFIED` às 01h14 de 13/12/2026, São Paulo. Schemas `public` e `private`, catálogo com 46 versões e manifesto em pasta local restrita |
 | `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
-| `DRY_RUN_STATUS` | `NOT_RUN`. Inventário estático de 11 arquivos conferido |
+| `DRY_RUN_STATUS` | `PASS`. 11 previstas, 11 listadas, 0 inesperadas. Ordem, conteúdo e SHA-256 conferidos. Após o ensaio, produção confirmou 46 migrations, zero jobs da missão e zero entradas de Vault da missão |
 | `PRODUCTION_SMOKE` | `NOT_TESTED` para o RC |
 | `PWA_SINGLE_CLIENT_UPGRADE` | `FAIL` no QA local |
 | `PWA_MULTI_CLIENT_UPGRADE` | `FAIL_INTERMITTENT` no QA local |
@@ -55,7 +57,7 @@
 | `WHATSAPP_INTEGRATION` | `DEFERRED` |
 | `EVIDENCE_REFERENCES` | [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes das migrations](reports/smart-notifications/migrations.git.sha256) |
 | `OPERATOR_ACTION_REQUIRED` | Para liberar a publicação, comprovar autorização da Vercel que cubra o uso comercial do projeto atual no escopo de custo aprovado |
-| `NEXT_EXACT_ACTION` | Criar e verificar o backup protegido no destino vinculado `vrizeuhuhvtvbrmtvdik`, depois executar o dry-run oficial e verificar as 11 versões autorizadas |
+| `NEXT_EXACT_ACTION` | Verificar eventual autorização escrita da Vercel para uso comercial do projeto no escopo de R$ 0,00 adicional. Com a elegibilidade comprovada, retomar G11.1 com verificação do Preview e criar um único PR. Revalidar os pré-requisitos da janela antes de gravar em produção |
 
 ## G9 — aceitação condicionada e verificação final
 

@@ -19,7 +19,7 @@
 
 O catálogo remoto do Supabase e a contagem direta em `supabase_migrations.schema_migrations` retornaram 46 versões. A comparação com `35cfe790:supabase/migrations` encontrou as mesmas 46 versões, de `20260728030000` a `20261206151840`, sem versões exclusivas em nenhum lado. A diferença em relação às 47 do roteiro é documental. A versão `20260716090000_baseline_aruka_v1` vem de `supabase/reference-baselines` e é registrada pela [inicialização isolada de QA](../../tests/smart-notifications/start-isolated-qa.ps1).
 
-O candidato tem 57 arquivos em `supabase/migrations`. O delta estático é de 11, todos com SHA-256 dos blobs igual ao [inventário autorizado](migrations.git.sha256). O dry-run da CLI ainda está pendente.
+O candidato tem 57 migrations em `supabase/migrations`. O delta é de 11, todos com SHA-256 dos blobs igual ao [inventário autorizado](migrations.git.sha256). O dry-run oficial confirmou esse conjunto.
 
 | Versão | Commit de origem |
 | --- | --- |
@@ -74,11 +74,25 @@ Fontes oficiais [Uso no Supabase](https://supabase.com/docs/guides/platform/mana
 
 **Condição contratual da hospedagem.** `VERCEL_COMMERCIAL_ELIGIBILITY = UNRESOLVED`. O operador informou uso profissional/comercial do Aruka. Os termos restringem Hobby a uso pessoal ou não comercial. A política exige Pro ou Enterprise para uso comercial. A revisão dos documentos oficiais, do plano ativo e dos registros do projeto não encontrou exceção aplicável ao time. A publicação depende de comprovação da elegibilidade no escopo de custo aprovado. Backup e dry-run seguem independentes dessa dependência. [Termos de Serviço, seção 4](https://vercel.com/legal/terms#4-hobby-plan) · [Política de uso da Vercel](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage).
 
-## G10.5 — escopo preparado para backup e recuperação
+## G10.5 — backup protegido e verificado
 
 - O lote cria oito tabelas da missão, funções e RPCs, com índices, RLS, policies, triggers e grants próprios. Os `ALTER TABLE` recaem sobre tabelas criadas pelo lote. Agenda, contratos, parcelas, acompanhamento, alunos, perfis e `auth.users` são dependências de leitura ou integridade referencial. A revisão dos comandos de nível superior encontrou zero DML sobre dados históricos, zero chamadas de agendamento e zero disparos de transporte no lote.
-- Com G10.4 aprovado, conferir o ref antes de vincular a CLI no worktree da missão. Usar ferramenta oficial gratuita para guardar o schema de `public` e `private`, incluindo ACLs e dependências, e preservar o catálogo de versões de `supabase_migrations` e a referência ao deployment anterior. O escopo proporcional cobre as estruturas que o lote modifica e o histórico de migrations. As tabelas de negócio e as linhas de Auth ficam fora da exportação.
-- Guardar os arquivos em pasta de acesso restrito fora do repositório. Registrar origem, horário, escopo, tamanho e SHA-256. Verificar que o arquivo abre, contém as estruturas esperadas e preserva os metadados necessários à recuperação, sem copiar conteúdo do backup para as evidências do Git.
+- A CLI Supabase 2.120.0, vinculada ao projeto `aruka` (`vrizeuhuhvtvbrmtvdik`), executou `db dump --linked --schema public,private`. O arquivo de schema foi gravado em 13/12/2026 às 01h11min54s (São Paulo). A verificação às 01h14min14s confirmou leitura UTF-8, SHA-256, ACL restrita, 39 declarações de tabelas em `public`, 92 de funções (oito em `private`), 19 triggers, 81 policies, 220 grants e referências ao schema gerenciado de Auth. O backup é de schema e metadados, sem linhas de negócio ou de Auth.
+- `migration list --linked` confirmou as 46 versões de produção na ordem da baseline. O manifesto associa o backup ao deployment Vercel `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF`, deployment GitHub `8397935441` e commit `35cfe790`. A pasta `%LOCALAPPDATA%\ArukaReleaseBackups\smart-notifications-20261213-011117` está fora do repositório, com acesso do usuário local e de SYSTEM.
 - Em falha, conservar o deployment anterior e o scheduler inativo antes do merge. Após publicação, o procedimento prevê retorno ao deployment confirmado e desativação exclusiva do job da missão, se ele já estiver ativo. A cadeia aditiva e o histórico permanecem no banco. Uma reversão de schema exige avaliação do delta e ensaio com fixtures sintéticas em QA. Restauração de produção exige autorização específica. [Procedimento de recuperação](release-readiness.md).
 
-`BACKUP_CREATED = NO` · `BACKUP_INTEGRITY_VERIFIED = NO` · `RESTORE_PROCEDURE_PREPARED = YES` · `RESTORE_REHEARSAL = NOT_TESTED`.
+| Artefato no diretório protegido | Tamanho (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `public-private.schema.sql` | 380.646 | `468DC886639F57332073686CEA74610A90DBE5C020E7E4F1BEC968EC3F228EA0` |
+| `remote-migration-catalog.csv` | 3.350 | `69D92D5999BEF841C854A89DBCA67DEB7D46F6A7F991FDED17953BA3C9AB9D2D` |
+| `manifest.json` | 2.083 | `37E6F7D558746E9A26AB42CACA34AAFD217577FF8162EE664123D5288B180D2D` |
+
+`BACKUP_CREATED = YES` · `BACKUP_INTEGRITY_VERIFIED = YES` · `RESTORE_PROCEDURE_PREPARED = YES` · `RESTORE_REHEARSAL = NOT_TESTED`.
+
+## G10.6 — dry-run oficial
+
+Após verificar o backup, conferi novamente o SHA-256 de cada blob do RC e seu conteúdo no worktree, tolerando somente a conversão local de fins de linha. A CLI 2.120.0 executou `db push --linked --dry-run --skip-vault` no vínculo confirmado. A saída listou exatamente as 11 migrations autorizadas, na ordem do inventário, incluindo `20261212153002`. A verificação da lista foi registrada às 01h15 de 13/12/2026 (São Paulo) no arquivo protegido `dry-run.verified.json`, SHA-256 `098B8970D45927310882B596FEE07A7A711A3B2A14A2952396C3F26D79B61BA0`.
+
+`DRY_RUN_EXPECTED_MIGRATIONS = 11` · `DRY_RUN_ACTUAL_MIGRATIONS = 11` · `DRY_RUN_UNEXPECTED_MIGRATIONS = 0`. A consulta posterior confirmou 46 versões registradas, última `20261206151840`, schema da Central ausente, zero jobs da missão e zero entradas de Vault da missão. A expectativa pós-aplicação permanece 57 em produção. O catálogo de QA preservado contém 58.
+
+G11.1 aguarda a comprovação de elegibilidade comercial da hospedagem. Nenhum push de branch, PR, CI, merge ou novo deployment foi iniciado.

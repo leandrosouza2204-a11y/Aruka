@@ -10,8 +10,12 @@
 | `SUPABASE_QUOTA_HEADROOM` | `PASS` |
 | `VERCEL_TECHNICAL_CAPACITY` | `PASS_WITH_BUILD_CHECK` |
 | `VERCEL_COMMERCIAL_ELIGIBILITY` | `UNRESOLVED` |
+| `BACKUP_STATUS` | `CREATED_AND_INTEGRITY_VERIFIED` |
+| `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
+| `DRY_RUN_STATUS` | `PASS` · 11 autorizadas, 0 inesperadas |
+| `NEXT_PENDING_GATE` | `G11.1` após comprovação da elegibilidade na Vercel |
 
-Em 13/12/2026, o operador forneceu evidência visual do Supabase Free com 9 de 500.000 invocações no ciclo de 04/12/2026 a 04/01/2027 e do Vercel Hobby com cerca de 503 MB de 100 GB de transferência em 30 dias. No modo SQL, a Central gera zero invocações Edge. O cenário de uma invocação por ciclo de cinco minutos projetaria 8.937 no período de 31 dias, incluindo as nove já observadas. A preparação de backup e dry-run segue. A publicação depende da comprovação da elegibilidade comercial. [Margens, checagem de build e condição contratual](publication-preflight.md)
+Em 13/12/2026, o operador forneceu evidência visual do Supabase Free com 9 de 500.000 invocações no ciclo de 04/12/2026 a 04/01/2027 e do Vercel Hobby com cerca de 503 MB de 100 GB de transferência em 30 dias. No modo SQL, a Central gera zero invocações Edge. O cenário de uma invocação por ciclo de cinco minutos projetaria 8.937 no período de 31 dias, incluindo as nove já observadas. O backup proporcional do schema e catálogo foi verificado. O dry-run oficial confirmou o lote aprovado e o banco segue com 46 versões registradas. A publicação depende da comprovação da elegibilidade comercial. [Preflight, backup e dry-run](publication-preflight.md)
 
 | Frontend | Banco | Comportamento esperado |
 | --- | --- | --- |
@@ -44,7 +48,7 @@ A documentação operacional do Aruka registra deploy automático a partir da `m
 | M | Com o smoke e a validação física aprovados, ativar o scheduler somente SQL. |
 | N | Confirmar geração interna, contador, leitura, histórico, isolamento e que o Web Push segue desligado. |
 | O | Em etapa independente, qualificar Edge hospedado, VAPID, inscrição revogável e entrega sintética em desktop e Android autorizados. |
-| P | Ativar o transporte de forma controlada somente após a aprovação dos testes reais e a autorização específica. |
+| P | Ativar o transporte de forma controlada após a aprovação dos testes reais, no escopo da autorização já registrada. |
 | Q | Registrar evidências, revogar inscrições e segredos temporários, retirar jobs de teste e conferir `main` limpa e sincronizada. |
 
 ## Ativação em duas etapas
@@ -53,7 +57,7 @@ A documentação operacional do Aruka registra deploy automático a partir da `m
 
 **Etapa B.** O transporte entra em operação após qualificação do Edge hospedado, configuração de VAPID, inscrição, entrega sintética e validação física. A promoção para Web Push usa `supabase/operations/smart_notifications_enable_push.sql` com o mesmo nome de job. O retorno imediato ao modo interno é reaplicar `supabase/operations/smart_notifications_schedule.sql`, preservando tabelas e histórico. Se for preciso parar também a geração interna, desagendar somente esse job.
 
-Para Web Push, publicar a Edge Function somente após qualificação no runtime de destino. Configurar VAPID no servidor, com somente a chave pública no bundle, e as duas entradas de Vault previstas em `supabase/operations/smart_notifications_enable_push.sql`. Confirmar que os logs não contêm endpoints ou chaves. Executar o smoke com equipamento autorizado e volume baixo antes de habilitar o transporte. O mesmo nome de job é usado para que não existam dois ciclos concorrentes.
+Para Web Push, qualificar a Edge Function no runtime hospedado com o transporte ainda desativado. Configurar VAPID no servidor, com somente a chave pública no bundle, e as duas entradas de Vault previstas em `supabase/operations/smart_notifications_enable_push.sql`. Confirmar que os logs não contêm endpoints ou chaves. Executar o smoke com equipamento autorizado e volume baixo antes de habilitar o transporte. O mesmo nome de job é usado para que não existam dois ciclos concorrentes.
 
 A recuperação imediata é desagendar apenas `aruka-smart-notifications` ou voltar o job para a operação somente SQL. Manter tabelas aditivas e histórico, voltar o bundle caso necessário e conferir a atualização do PWA. Se for necessária reversão de schema, preparar uma migration corretiva e ensaiar restauração em QA isolado antes de aplicar. A restauração de produção não foi ensaiada nesta fase.
 
