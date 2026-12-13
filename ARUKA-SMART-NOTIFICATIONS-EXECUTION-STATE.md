@@ -8,8 +8,9 @@
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
 | `CURRENT_GATE` | `G10` |
 | `LAST_COMPLETED_GATE` | `G9` · `PASS_WITH_ACCEPTED_PWA_RISK` |
-| `NEXT_PENDING_GATE` | `G10.4` · uso e folga atuais |
-| `STOP_REASON` | `OPERATOR_USAGE_EVIDENCE_REQUIRED` |
+| `NEXT_PENDING_GATE` | `G10.5` · backup protegido |
+| `STOP_REASON` | `NONE` durante a preparação. Publicação condicionada à elegibilidade comercial na Vercel |
+| `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build. `VERCEL_COMMERCIAL_ELIGIBILITY = UNRESOLVED` |
 | `RELEASE_AUTHORIZATION` | `AUTHORIZED` no escopo e na ordem do roteiro de publicação |
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
 | `PRODUCT_RC` | `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
@@ -53,8 +54,8 @@
 | `ADDITIONAL_RECURRING_COST` | `BRL_0` |
 | `WHATSAPP_INTEGRATION` | `DEFERRED` |
 | `EVIDENCE_REFERENCES` | [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes das migrations](reports/smart-notifications/migrations.git.sha256) |
-| `OPERATOR_ACTION_REQUIRED` | Fornecer período, uso agregado e cotas dos painéis da organização Supabase e do time Vercel |
-| `NEXT_EXACT_ACTION` | Conferir as leituras atuais dos dois painéis e registrar a margem por métrica. Com G10.4 aprovado, criar e verificar o backup protegido do G10.5 antes do dry-run oficial do G10.6 |
+| `OPERATOR_ACTION_REQUIRED` | Para liberar a publicação, comprovar autorização da Vercel que cubra o uso comercial do projeto atual no escopo de custo aprovado |
+| `NEXT_EXACT_ACTION` | Criar e verificar o backup protegido no destino vinculado `vrizeuhuhvtvbrmtvdik`, depois executar o dry-run oficial e verificar as 11 versões autorizadas |
 
 ## G9 — aceitação condicionada e verificação final
 

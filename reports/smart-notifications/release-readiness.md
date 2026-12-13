@@ -3,12 +3,15 @@
 | Critério | Estado |
 | --- | --- |
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
-| `MISSION_STATUS` | `AWAITING_RELEASE_AUTHORIZATION` |
-| `RELEASE_AUTHORIZATION` | `NOT_AUTHORIZED` |
+| `MISSION_STATUS` | `CONTINUE_REQUIRED` |
+| `RELEASE_AUTHORIZATION` | `AUTHORIZED` |
 | `REMOTE_QUALIFICATION` | `NOT_TESTED` |
 | `PHYSICAL_VALIDATION` | `NOT_TESTED` |
+| `SUPABASE_QUOTA_HEADROOM` | `PASS` |
+| `VERCEL_TECHNICAL_CAPACITY` | `PASS_WITH_BUILD_CHECK` |
+| `VERCEL_COMMERCIAL_ELIGIBILITY` | `UNRESOLVED` |
 
-Revalidar na janela autorizada as cotas Free da organização. As evidências anteriores registram 6 de 500.000 invocações no período informado. Um ciclo de cinco minutos corresponde a 8.928 ciclos em 31 dias. Uma invocação em cada ciclo representaria 1,79% da cota observada, antes do uso de outras funções. A central interna roda em SQL e o transporte só é acionado se houver entrega elegível.
+Em 13/12/2026, o operador forneceu evidência visual do Supabase Free com 9 de 500.000 invocações no ciclo de 04/12/2026 a 04/01/2027 e do Vercel Hobby com cerca de 503 MB de 100 GB de transferência em 30 dias. No modo SQL, a Central gera zero invocações Edge. O cenário de uma invocação por ciclo de cinco minutos projetaria 8.937 no período de 31 dias, incluindo as nove já observadas. A preparação de backup e dry-run segue. A publicação depende da comprovação da elegibilidade comercial. [Margens, checagem de build e condição contratual](publication-preflight.md)
 
 | Frontend | Banco | Comportamento esperado |
 | --- | --- | --- |
@@ -26,9 +29,9 @@ A documentação operacional do Aruka registra deploy automático a partir da `m
 
 | Passo | Operação posterior |
 | --- | --- |
-| A | Obter autorização explícita do operador para a janela, o destino e as operações previstas. |
+| A | Registrar a autorização explícita, já concedida para esta missão. Confirmar a disponibilidade do operador na janela de alteração de produção. |
 | B | Fazer preflight remoto somente leitura. Conferir o commit publicado, `main`, histórico do banco, gatilho de deployment, URLs e estado do scheduler. |
-| C | Conferir limites e folga do plano Free na organização e no projeto. |
+| C | Confirmar cotas, consumo, disponibilidade técnica para builds e a condição contratual da hospedagem. |
 | D | Fazer backup proporcional de schema e dados afetados e preparar o procedimento de recuperação. |
 | E | Executar o dry-run exato da lista de migrations e comparar seus hashes e ordem com o candidato. |
 | F | Fazer push da branch de trabalho, PR e CI. Confirmar que o preview, se houver, usa o ambiente permitido. |

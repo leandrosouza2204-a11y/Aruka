@@ -13,7 +13,7 @@
 | Jobs e extensão | `pg_cron`, `pg_net` e `supabase_vault` presentes. Um job ativo preexistente, `processar-encerramentos-automaticos-dry-run-diario`. Zero jobs `aruka-smart-notifications` e zero tabelas da missão no destino |
 | Edge e Vault | As duas funções hospedadas são `processar-encerramentos-automaticos` e `student-access-invite`. `smart-notifications-push` e as duas entradas de Vault correspondentes estão ausentes. O runtime do transporte aguarda teste hospedado |
 | QA isolado | Stack saudável, 58 versões registradas e 15,18 GiB livres em C: na checagem. As evidências de G9 continuam válidas para o candidato |
-| Ferramentas | GitHub CLI autenticado. Vercel CLI 54.9.1 autenticado. Supabase CLI 2.120.0 autenticado para a API de gestão. A ajuda dessa versão inclui `db dump --linked` e `db push --linked --dry-run`. O vínculo de banco para a CLI no worktree da missão será configurado no G10.5 |
+| Ferramentas | GitHub CLI e Vercel CLI 54.9.1 autenticados. Supabase CLI oficial 2.120.0 recuperado do cache local. Ajuda de `link`, `db dump`, `migration list` e `db push` conferida. Vínculo local no worktree da missão confirmado em `vrizeuhuhvtvbrmtvdik` |
 
 ### Histórico e inventário das migrations
 
@@ -37,25 +37,42 @@ O candidato tem 57 arquivos em `supabase/migrations`. O delta estático é de 11
 
 ## G10.4 — uso, cotas e custo
 
-**`FREE_PLAN_VERIFICATION = PASS` para os planos. `CURRENT_USAGE = PARTIAL` e `AVAILABLE_HEADROOM = UNVERIFIED` para o consumo agregado do período atual. `ADDITIONAL_RECURRING_COST = BRL_0`.**
+**Supabase.** `SUPABASE_FREE_PLAN = PASS` · `SUPABASE_CURRENT_USAGE = VERIFIED_OPERATOR_EVIDENCE` · `SUPABASE_QUOTA_HEADROOM = PASS` · `SUPABASE_ADDITIONAL_COST = BRL_0`. Evidência visual fornecida pelo operador em 13/12/2026. Painel **All projects**, ciclo de 04/12/2026 a 04/01/2027. Segundo o operador, o painel indicava as cotas Free dentro dos limites. Os valores vêm dessa evidência.
 
-| Métrica | Referência atual | Evidência disponível |
+| Métrica | Uso / cota | Folga |
 | --- | --- | --- |
-| Banco Supabase | 500 MB por projeto no Free | `pg_database_size` retornou 18.500.755 bytes para produção. Falta a leitura do painel |
-| Storage | 1 GB no Free | Metadados de 8 objetos totalizaram 2.113.714 bytes em produção. Falta o total da organização |
-| Edge e invocações | 500.000 invocações em Free e duração máxima de 150 s por worker | Duas funções preexistentes. Total atual de invocações pendente |
-| Egress Supabase | 5 GB sem cache e 5 GB com cache | Totais atuais da organização pendentes |
-| Cron | Recomendação do Supabase de até 8 jobs simultâneos, com até 10 minutos por execução | Um job ativo no catálogo. Tempo e carga do job da missão serão medidos após ativação controlada |
-| Logs Supabase | Retenção de um dia no Free, 1 GB de ingestão e 100 GB de consulta | Consumo atual pendente |
-| Hospedagem e builds Vercel | Hobby inclui 100 GB de Fast Data Transfer, 10 GB de Fast Origin Transfer e até 100 deployments por dia. Build de até 45 minutos | API listou zero deployments do time nas 24 horas até 13/12 às 00h36 (São Paulo), sem paginação restante. `vercel usage` retornou `Costs not found (404)`. Faltam as leituras de uso do painel, incluindo transferência e builds no período aplicável |
+| Database Size | 0,034 / 0,5 GB | 0,466 GB |
+| Log Ingestion | 0,011 / 1 GB | 0,989 GB |
+| Egress | 0,012 / 5 GB | 4,988 GB |
+| Storage Size | 0,002 / 1 GB | 0,998 GB |
+| Monthly Active Users | 9 / 50.000 | 49.991 |
+| Edge Function Invocations | 9 / 500.000 | 499.991 |
+| Cached Egress | 0 / 5 GB | 5 GB |
+| Monthly Active Third-Party Users | 0 / 50.000 | 50.000 |
+| Realtime Concurrent Peak Connections | 0 / 200 | 200 |
+| Realtime Messages | 0 / 2.000.000 | 2.000.000 |
+| Log Query | 0 / 100 GB | 100 GB |
+
+A consulta operacional anterior mediu 18.500.755 bytes com `pg_database_size` e 2.113.714 bytes em metadados de oito objetos em produção. O catálogo mostrou um job ativo. O Supabase recomenda até oito jobs simultâneos e até dez minutos por execução de Cron. O worker Edge Free tem limite de 150 s. A carga e a duração dos jobs da missão serão medidas na ativação controlada.
+
+**Vercel.** Evidência visual fornecida pelo operador em 13/12/2026, plano Hobby, **All Projects**, últimos 30 dias. O painel indicava margem nas cotas exibidas. `VERCEL_NETWORK_HEADROOM = PASS` · `VERCEL_CDN_HEADROOM = PASS` · `VERCEL_ADDITIONAL_COST = BRL_0`.
+
+| Métrica | Uso / cota | Folga |
+| --- | --- | --- |
+| Fast Data Transfer | aprox. 503 MB / 100 GB | aprox. 99,5 GB |
+| Fast Origin Transfer | 0 B / 10 GB | 10 GB |
+| CDN Requests | 10.633 / 1.000.000 | 989.367 |
+| CDN Request CPU Duration | 2 s / 1 h | 59 min 58 s |
+| Private Data Transfer e PrivateLink Data Transfer | 0 B em cada | Cota não informada |
+| Microfrontends Routing e ISR Reads | 0 em cada | Cota não informada |
+
+**Conferência dirigida de build.** `VERCEL_BUILD_HEADROOM = PASS_TARGETED_CHECK` · `VERCEL_TECHNICAL_CAPACITY = PASS_WITH_BUILD_CHECK`. A API oficial listou 39 deployments em 30 dias, nenhum em andamento e zero nas últimas 24 horas até 01h09 de 13/12 em São Paulo, confirmando a evidência anterior. O baseline ficou `READY` 23,444 s após `buildingAt`. Com o limite de 45 min por deployment, 39 deployments correspondem a até 1.755 min considerando um build por deployment, uma referência ante os 6.000 min documentados para Hobby. As taxas observadas estão abaixo dos limites de 100 deployments por dia e um build concorrente. O endpoint mede deployments e estado. A captura e a API consultada não medem os minutos efetivamente consumidos.
 
 Fontes oficiais [Uso no Supabase](https://supabase.com/docs/guides/platform/manage-your-usage) · [Preços do Supabase](https://supabase.com/pricing) · [Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress) · [Limites de Edge](https://supabase.com/docs/guides/functions/limits) · [Cron](https://supabase.com/docs/guides/cron) · [Changelog do Supabase](https://supabase.com/changelog) · [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Limites da Vercel](https://vercel.com/docs/limits).
 
-**`PROJECTED_USAGE`.** O ciclo de 5 minutos prevê 288 execuções por dia e 8.928 em 31 dias. No modo SQL, essas execuções geram zero invocações de Edge. Uma invocação em cada ciclo equivaleria a 8.928 invocações, cerca de 1,79% da cota de 500.000, antes de considerar consumo existente, falhas, retries, entregas e dispositivos. A qualificação hospedada deve medir o consumo efetivo por lote com entrega elegível.
+**`PROJECTED_USAGE`.** Em intervalos de cinco minutos, o scheduler tem 12 execuções por hora, 288 ao dia e 8.928 em 31 dias. O modo SQL gera zero invocações Edge. A projeção de uma por ciclo soma 8.928 invocações, ou 8.937 com as nove já observadas, cerca de 1,79% da cota. Retries, lotes, dispositivos, egress, logs, crescimento do banco e duração dos jobs ficam sujeitos à medição operacional. Mantêm-se os limites de processamento, idempotência, retenção, revalidação e intervalo aprovados.
 
-**Condição contratual da hospedagem.** A Vercel restringe o plano Hobby a uso pessoal e não comercial. A conformidade do uso do Aruka permanece sem verificação. [Política de uso da Vercel](https://vercel.com/docs/limits/fair-use-guidelines).
-
-**Evidência pendente.** Registrar período, valores e cotas na organização Supabase (**Billing → Usage → All projects**) e no time Vercel `leandrosouzafitness` (**Usage**). No Supabase, incluir banco, Storage, egress com e sem cache, invocações Edge e logs. Na Vercel, incluir builds, transferência e avisos de limite que aparecerem. Os números históricos de G0 ficam preservados para o período em que foram coletados. [Painel Supabase](https://supabase.com/dashboard/org/ztjgxtihdeeajbpfxlra/usage) · [Painel do time Vercel](https://vercel.com/leandrosouzafitness).
+**Condição contratual da hospedagem.** `VERCEL_COMMERCIAL_ELIGIBILITY = UNRESOLVED`. O operador informou uso profissional/comercial do Aruka. Os termos restringem Hobby a uso pessoal ou não comercial. A política exige Pro ou Enterprise para uso comercial. A revisão dos documentos oficiais, do plano ativo e dos registros do projeto não encontrou exceção aplicável ao time. A publicação depende de comprovação da elegibilidade no escopo de custo aprovado. Backup e dry-run seguem independentes dessa dependência. [Termos de Serviço, seção 4](https://vercel.com/legal/terms#4-hobby-plan) · [Política de uso da Vercel](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage).
 
 ## G10.5 — escopo preparado para backup e recuperação
 
