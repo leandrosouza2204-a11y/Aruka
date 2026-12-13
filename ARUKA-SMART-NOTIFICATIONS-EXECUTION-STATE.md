@@ -26,7 +26,7 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `BRANCH` | `feat/aruka-smart-notifications` |
 | `WORKTREE_STATUS` | Limpo na entrada e após os checkpoints. Conferir com `git status --short --branch` |
 | `PR_NUMBER` | [#190](https://github.com/leandrosouza2204-a11y/Aruka/pull/190) em rascunho, base `main` |
-| `CI_STATUS` | `49128475257` rejeitou a lista antiga na validação estática. `49129017085` aprovou a validação estática e encontrou a mesma lista antiga no preflight do bootstrap. Consumidores do catálogo alinhados e nova execução pendente |
+| `CI_STATUS` | Duas listas históricas corrigidas após `49128475257` e `49129017085`. `49129626696` chegou à aplicação local e encontrou BOM em um SQL qualificado com a CLI antiga. Cópias efêmeras agora removem somente esse marcador. Os blobs autorizados seguem intactos |
 | `MERGE_SHA` | `NONE` |
 | `DEPLOYMENT_ID` | Baseline ativo `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` na Vercel e `8397935441` no GitHub |
 | `DEPLOYMENT_STATUS` | `BASELINE_READY` em `35cfe790d6015c6bffb693a2a37edb37f0e3d032`. RC aguardando publicação |

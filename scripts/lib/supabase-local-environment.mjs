@@ -126,7 +126,12 @@ export function createEphemeralSupabaseWorkdir(root = process.cwd(), label = "su
   if (existsSync(join(root, "supabase/seed.sql"))) cpSync(join(root, "supabase/seed.sql"), join(tempSupabase, "seed.sql"));
   cpSync(join(root, REFERENCE_BASELINE_PATH), join(tempRoot, REFERENCE_BASELINE_PATH));
   cpSync(join(root, REFERENCE_BASELINE_PATH), join(tempRoot, EXECUTABLE_BASELINE_PATH));
-  for (const migration of EXPECTED_EXECUTABLE_MIGRATIONS) cpSync(join(root, migration), join(tempRoot, migration));
+  for (const migration of EXPECTED_EXECUTABLE_MIGRATIONS) {
+    // The pinned CI CLI treats a leading UTF-8 BOM as part of the first SQL token.
+    const bytes = readFileSync(join(root, migration));
+    const hasBom = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
+    writeFileSync(join(tempRoot, migration), hasBom ? bytes.subarray(3) : bytes);
+  }
 
   const cleanup = () => {
     const resolved = join(tempRoot);
