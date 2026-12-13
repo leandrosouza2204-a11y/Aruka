@@ -1,6 +1,6 @@
 ﻿# Aruka Smart Notifications
 
-O candidato local está qualificado com risco de PWA aceito condicionalmente. A preparação de cotas, backup e dry-run foi concluída. A publicação autorizada aguarda a comprovação da elegibilidade comercial na hospedagem atual. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Preflight de publicação](../../reports/smart-notifications/publication-preflight.md) · [Qualificação G9](../../reports/smart-notifications/g9-evidence.md)
+O Aruka permanece para gerenciamento próprio. O MFit segue em uso para treinos e avaliações. A versão qualificada em G10.R mantém Agenda, Financeiro e check-in periódico e pausa os dois lembretes pontuais de treino e avaliação física. A Vercel Hobby permanece sob risco contratual aceito pelo operador, com elegibilidade sem verificação. A migração para Cloudflare foi arquivada e a comercialização permanece adiada por tempo indeterminado. [Estado de execução](../../ARUKA-SMART-NOTIFICATIONS-EXECUTION-STATE.md) · [Qualificação G10.R](../../reports/smart-notifications/g10r-scope-qualification.md)
 
 ## Princípios de arquitetura propostos
 

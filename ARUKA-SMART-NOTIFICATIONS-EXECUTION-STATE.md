@@ -1,37 +1,42 @@
 # Aruka Smart Notifications — estado de execução
 
-## 13/12/2026 — G10 concluído, publicação retida na entrada de G11
+## 13/12/2026 — G10.R concluído, publicação em preparação
+
+O operador manteve o Aruka para gerenciamento próprio, adiou a comercialização por tempo indeterminado e conservou o MFit para treinos e avaliações. `ARUKA_PRODUCT_STRATEGY = PERSONAL_MANAGEMENT` · `COMMERCIAL_PRODUCT_STRATEGY = DEFERRED_INDEFINITELY` · `WORKOUT_MODULE_EVOLUTION = DEFERRED` · `MFIT_WORKOUT_AND_ASSESSMENT_USAGE = RETAINED`.
+
+`VERCEL_HOSTING = RETAINED` · `VERCEL_PLAN = HOBBY` · `VERCEL_TECHNICAL_CAPACITY = PASS` · `VERCEL_COMMERCIAL_ELIGIBILITY = UNVERIFIED` · `VERCEL_CONTRACTUAL_RISK = ACCEPTED_BY_OPERATOR` · `INTERNAL_RELEASE_HOLD = REMOVED_BY_OPERATOR` · `CLOUDFLARE_MIGRATION = ARCHIVED`. A aceitação é do operador. A elegibilidade contratual segue sem comprovação.
 
 | Campo | Estado |
 | --- | --- |
 | `MISSION` | `ARUKA_SMART_NOTIFICATIONS` |
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
 | `CURRENT_GATE` | `G11.1` |
-| `LAST_COMPLETED_GATE` | `G10` · preflight técnico, backup e dry-run concluídos. G9 permanece `PASS_WITH_ACCEPTED_PWA_RISK` |
-| `NEXT_PENDING_GATE` | `G11.1` · preparar PR após comprovação da elegibilidade comercial |
-| `STOP_REASON` | `HOSTING_COMMERCIAL_ELIGIBILITY_UNVERIFIED` |
-| `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build. `VERCEL_COMMERCIAL_ELIGIBILITY = UNRESOLVED` |
+| `LAST_COMPLETED_GATE` | `G10.R` · adequação e QA dirigido aprovados. G9 permanece `PASS_WITH_ACCEPTED_PWA_RISK` |
+| `NEXT_PENDING_GATE` | `G11.1` · publicar branch e abrir o PR para CI |
+| `STOP_REASON` | Aplicação remota aguarda autorização específica da 12ª migration e disponibilidade do operador na janela |
+| `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build |
 | `G10.5` | `PASS` · backup protegido de schema e catálogo verificado |
-| `G10.6` | `PASS` · dry-run oficial listou exatamente as 11 migrations autorizadas |
+| `G10.6` | `PASS` · dry-run original confirmou 11 migrations e a simulação incremental confirmou o catálogo de 12 |
+| `G10.R` | `PASS` no QA dirigido. Revisão de treino e avaliação física pausadas. Check-in periódico, Agenda e Financeiro preservados |
 | `RELEASE_AUTHORIZATION` | `AUTHORIZED` no escopo e na ordem do roteiro de publicação |
-| `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_PWA_RISK` |
-| `PRODUCT_RC` | `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
-| `QUALIFICATION_CHECKPOINT` | `b2cc1fe141f85551d865632a1a20c46a519879a3` |
-| `CURRENT_HEAD` | Commit local desta atualização do G10.5 e G10.6. Checkpoints anteriores `699340b` (preflight) e `af6e55b` (cotas e build) |
+| `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_RESIDUAL_RISKS` no escopo local. Migration incremental aguarda autorização de aplicação |
+| `PRODUCT_RC` | `b6a1a51c5541e5e3dd65c1f2e8a0223260c38833` |
+| `QUALIFICATION_CHECKPOINT` | Checkpoint documental desta requalificação. G9 preservado em `b2cc1fe141f85551d865632a1a20c46a519879a3`, candidato anterior `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
+| `CURRENT_HEAD` | Commit documental desta atualização. Preflight anterior preservado em `81abe0c` |
 | `BRANCH` | `feat/aruka-smart-notifications` |
-| `WORKTREE_STATUS` | Limpo na entrada. Esta retomada altera somente a documentação do worktree da missão |
+| `WORKTREE_STATUS` | Limpo na entrada e após os checkpoints. Conferir com `git status --short --branch` |
 | `PR_NUMBER` | `NONE` |
 | `CI_STATUS` | `NOT_STARTED` |
 | `MERGE_SHA` | `NONE` |
 | `DEPLOYMENT_ID` | Baseline ativo `dpl_uxa2uhYBijpQ9PknxLyjE2TFa3xF` na Vercel e `8397935441` no GitHub |
 | `DEPLOYMENT_STATUS` | `BASELINE_READY` em `35cfe790d6015c6bffb693a2a37edb37f0e3d032`. RC aguardando publicação |
-| `REMOTE_MIGRATION_COUNT` | 46 registradas em produção. 57 esperadas após as 11 autorizadas. QA isolado com 58 |
-| `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED`. As 11 migrations da missão estão pendentes |
+| `REMOTE_MIGRATION_COUNT` | 46 em produção, 58 esperadas após a aplicação integral do candidato. QA isolado com 59, incluindo a baseline exclusiva |
+| `REMOTE_MIGRATION_STATUS` | `BASELINE_VERIFIED` · 11 autorizadas e uma adicional pendente de autorização de aplicação |
 | `REMOTE_SCHEMA_STATUS` | `BASELINE_READ_ONLY_VERIFIED`. Objetos da missão ausentes |
 | `REMOTE_SECURITY_STATUS` | `NOT_TESTED` para o schema da missão |
 | `BACKUP_STATUS` | `CREATED_AND_INTEGRITY_VERIFIED` às 01h14 de 13/12/2026, São Paulo. Schemas `public` e `private`, catálogo com 46 versões e manifesto em pasta local restrita |
 | `RESTORE_REHEARSAL_STATUS` | `NOT_TESTED` |
-| `DRY_RUN_STATUS` | `PASS`. 11 previstas, 11 listadas, 0 inesperadas. Ordem, conteúdo e SHA-256 conferidos. Após o ensaio, produção confirmou 46 migrations, zero jobs da missão e zero entradas de Vault da missão |
+| `DRY_RUN_STATUS` | `PASS` · 12 previstas, 12 listadas, zero fora do inventário do candidato, uma pendente de autorização de aplicação |
 | `PRODUCTION_SMOKE` | `NOT_TESTED` para o RC |
 | `PWA_SINGLE_CLIENT_UPGRADE` | `FAIL` no QA local |
 | `PWA_MULTI_CLIENT_UPGRADE` | `FAIL_INTERMITTENT` no QA local |
@@ -54,10 +59,10 @@
 | `CLEANUP_STATUS` | `NOT_STARTED` |
 | `MAIN_SYNC_STATUS` | `BASELINE_SYNC_VERIFIED` em `35cfe790`, antes da publicação da missão |
 | `ADDITIONAL_RECURRING_COST` | `BRL_0` |
-| `WHATSAPP_INTEGRATION` | `DEFERRED` |
-| `EVIDENCE_REFERENCES` | [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes das migrations](reports/smart-notifications/migrations.git.sha256) |
-| `OPERATOR_ACTION_REQUIRED` | Para liberar a publicação, comprovar autorização da Vercel que cubra o uso comercial do projeto atual no escopo de custo aprovado |
-| `NEXT_EXACT_ACTION` | Verificar eventual autorização escrita da Vercel para uso comercial do projeto no escopo de R$ 0,00 adicional. Com a elegibilidade comprovada, retomar G11.1 com verificação do Preview e criar um único PR. Revalidar os pré-requisitos da janela antes de gravar em produção |
+| `WHATSAPP_INTEGRATION` | `DEFERRED` · `WHATSAPP_BUSINESS_API = DEFERRED` |
+| `EVIDENCE_REFERENCES` | [G10.R](reports/smart-notifications/g10r-scope-qualification.md) · [Preflight de publicação](reports/smart-notifications/publication-preflight.md) · [Inventário G9](reports/smart-notifications/g9-evidence.md) · [Hashes G10.R](reports/smart-notifications/migrations.g10r.git.sha256) |
+| `OPERATOR_ACTION_REQUIRED` | Autorizar expressamente a aplicação de `20261213151914_smart_monitoring_pause_point_reminders.sql` em `vrizeuhuhvtvbrmtvdik` e confirmar disponibilidade após CI |
+| `NEXT_EXACT_ACTION` | Criar um único PR para o SHA requalificado e acompanhar o check obrigatório `validation`. Reter a aplicação do lote até a autorização adicional e a janela controlada |
 
 ## G9 — aceitação condicionada e verificação final
 
