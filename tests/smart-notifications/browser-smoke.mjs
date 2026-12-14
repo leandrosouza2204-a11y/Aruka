@@ -148,65 +148,72 @@ async function closeChromeTab(targetUrl) {
 }
 
 async function verifyQuietHours({ client, evaluate, wait, pupilId, userId }) {
-  const directory = 'reports/smart-notifications/screenshots/g14r';
-  const editor = '.smart-quiet-time-editor';
+  const directory = 'reports/smart-notifications/screenshots/g14r1';
+  const root = '.smart-quiet-times';
+  const saveButton = '.smart-notifications-preferences button[type=submit]';
   const evidence = [];
   const click = selector => evaluate('document.querySelector(' + JSON.stringify(selector) + ').click()');
-  const trigger = field => '[data-quiet-field=quiet_' + field + ']';
-  const editorButton = kind => editor + ' .btn-' + kind;
-  const key = (key, windowsVirtualKeyCode) => client.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode });
+  const control = (label, part) => root + ' select[aria-label="' + part + ' de ' + label + '"]';
+  const currentTimes = `[...document.querySelectorAll('${root} select')].map(control => control.value).join(':')`;
+  const change = (selector, value, type = 'HTMLSelectElement', event = 'change') => evaluate(`(() => {
+    const field = document.querySelector(${JSON.stringify(selector)});
+    Object.getOwnPropertyDescriptor(${type}.prototype, 'value').set.call(field, ${JSON.stringify(value)});
+    field.dispatchEvent(new Event(${JSON.stringify(event)}, { bubbles: true }));
+  })()`);
+  const visit = path => client.send('Page.navigate', { url: origin + path });
   const sql = query => docker(['exec', db, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atc', query]);
-  const prefs = " from public.smart_notification_preferences where professional_id='" + userId + "'";
+  const stored = () => sql(`select quiet_start, quiet_end from public.smart_notification_preferences where professional_id='${userId}'`);
   sql(`insert into public.smart_notification_preferences(professional_id,quiet_start,quiet_end)
     values ('${userId}','22:00','08:00');`);
-  const stored = () => sql('select quiet_start, quiet_end' + prefs);
 
   async function openPreferences() {
     await wait("document.querySelector('.smart-notifications-badge')?.textContent === '23'");
     await click('.smart-notifications-trigger');
     await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
     await click('button[aria-label=Preferências]');
-    await wait("Boolean(document.querySelector('[data-quiet-field=quiet_start]'))");
+    await wait(`document.querySelectorAll('${root} select').length === 4`);
   }
 
-  async function open(field) {
-    await click(trigger(field));
-    await wait(`document.activeElement?.matches('${editor} input:first-of-type')
-      && document.querySelector('${trigger(field)}').getAttribute('aria-expanded') === 'true'`);
-  }
-
-  async function draft(hour, minute) {
-    await evaluate(`(() => {
-      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
-      document.querySelectorAll('${editor} input').forEach((input, index) => {
-        set.call(input, ${JSON.stringify([hour, minute])}[index]);
-        input.dispatchEvent(new Event('input',{bubbles:true}));
-      });
-    })()`);
-  }
-
-  async function measure(width, theme, field, height = 820, keyboard = false) {
-    const metrics = await evaluate(`(() => {
-      const root = document.querySelector('${editor}');
-      const viewport = window.visualViewport;
-      const modalBody = root.closest('.accessible-modal-body').getBoundingClientRect();
-      const rect = el => { const {left,top,right,bottom,width,height} = el.getBoundingClientRect(); return {left,top,right,bottom,width,height}; };
-      const area = {left:viewport.offsetLeft,top:Math.max(viewport.offsetTop, modalBody.top),
-        right:viewport.offsetLeft + viewport.width,bottom:Math.min(viewport.offsetTop + viewport.height, modalBody.bottom)};
-      return {viewport: {width:viewport.width,height:viewport.height}, area, editor:rect(root),
-        controls:[...root.querySelectorAll('input,button')].map(rect),
-        overflow:root.scrollWidth-root.clientWidth};
-    })()`);
-    assert.ok(metrics.overflow <= 1);
-    const fits = rect => rect.left >= metrics.area.left - 1 && rect.right <= metrics.area.right + 1 &&
-      rect.top >= metrics.area.top - 1 && rect.bottom <= metrics.area.bottom + 1;
-    assert.ok(fits(metrics.editor), JSON.stringify({ width, theme, field, height, keyboard, ...metrics }));
-    for (const box of metrics.controls) {
-      assert.ok(box.width >= 44 && box.height >= 44 && fits(box), JSON.stringify({ width, height, field, box, area: metrics.area }));
+  async function desktopKey(key, windowsVirtualKeyCode) {
+    for (const type of ['keyDown', 'keyUp']) {
+      await client.send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode });
     }
-    const record = { width, theme, field, height, keyboard, ...metrics };
-    if (!keyboard && height === 820 && [320, 390, 1366].includes(width)) {
-      const filename = `${field}-${theme}-${width}.png`;
+  }
+
+  async function measure(width, height, theme) {
+    await evaluate(`document.querySelector('${root}').scrollIntoView({block:'center'})`);
+    const metrics = await evaluate(`(() => {
+      const root = document.querySelector('${root}');
+      const body = root.closest('.accessible-modal-body');
+      const box = element => {
+        const {left,top,right,bottom,width,height} = element.getBoundingClientRect();
+        return {left,top,right,bottom,width,height};
+      };
+      const panel = box(body);
+      const viewport = window.visualViewport;
+      const selects = [...root.querySelectorAll('select')];
+      return {
+        viewport: {width:viewport.width,height:viewport.height},
+        area: {left:Math.max(viewport.offsetLeft, panel.left), top:Math.max(viewport.offsetTop, panel.top),
+          right:Math.min(viewport.offsetLeft + viewport.width, panel.right),
+          bottom:Math.min(viewport.offsetTop + viewport.height, panel.bottom)},
+        controls: selects.map(select => ({label:select.getAttribute('aria-label'), ...box(select)})),
+        save: box(document.querySelector('${saveButton}')),
+        overflow: Math.max(root.scrollWidth-root.clientWidth, body.scrollWidth-body.clientWidth),
+      };
+    })()`);
+    const fits = box => box.left >= metrics.area.left - 1 && box.right <= metrics.area.right + 1
+      && box.top >= metrics.area.top - 1 && box.bottom <= metrics.area.bottom + 1;
+    const record = { width, height, theme, ...metrics };
+    assert.ok(metrics.overflow <= 1 && fits(metrics.save), JSON.stringify(record));
+    assert.ok(metrics.controls.every(box => box.width >= 44 && box.height >= 44 && fits(box)), JSON.stringify(record));
+    const [startHour, startMinute, endHour, endMinute] = metrics.controls;
+    assert.ok(startHour.right <= startMinute.left && endHour.right <= endMinute.left, 'hours and minutes are side by side');
+    assert.equal(startHour.top, startMinute.top);
+    assert.equal(endHour.top, endMinute.top);
+    assert.ok(startHour.bottom <= endHour.top && startMinute.bottom <= endMinute.top, 'groups do not overlap');
+    if ([320, 390, 1366].includes(width)) {
+      const filename = `quiet-hours-${theme}-${width}.png`;
       const bytes = Buffer.from((await client.send('Page.captureScreenshot', { format: 'png' })).data, 'base64');
       writeFileSync(join(directory, filename), bytes);
       Object.assign(record, { filename, sha256: digest(bytes) });
@@ -216,76 +223,103 @@ async function verifyQuietHours({ client, evaluate, wait, pupilId, userId }) {
 
   mkdirSync(directory, { recursive: true });
   await openPreferences();
-  assert.equal(await evaluate("document.querySelectorAll('.smart-quiet-times input[type=time]').length"), 0);
-  for (const width of [320, 360, 390, 412, 768, 1366]) {
-    await client.send('Emulation.setDeviceMetricsOverride', { width, height: 820, deviceScaleFactor: 1, mobile: width < 768 });
+  assert.equal(await evaluate(currentTimes), '22:00:08:00');
+  assert.equal(await evaluate(`document.querySelectorAll('${root} input').length`), 0);
+  const values = count => Array.from({ length: count }, (_, number) => String(number).padStart(2, '0'));
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('${root} select')].map(select =>
+    [...select.options].filter(option => !option.disabled).map(option => option.value))`),
+  [values(24), values(60), values(24), values(60)]);
+  for (const [width, height] of [[320, 568], [360, 640], [390, 720], [412, 820], [768, 820], [1366, 820]]) {
+    await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
     for (const theme of ['light', 'dark']) {
       await evaluate('document.body.dataset.theme=' + JSON.stringify(theme));
-      for (const [field, hour] of [['start', '22'], ['end', '08']]) {
-        await open(field);
-        await wait(`document.activeElement?.value === '${hour}' && document.querySelector('${editor} input:last-of-type')?.inputMode === 'numeric'`);
-        await measure(width, theme, field);
-        await click(editorButton('secondary'));
-      }
+      await measure(width, height, theme);
     }
   }
 
-  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 300, deviceScaleFactor: 1, mobile: true });
-  await open('start');
-  await measure(320, 'dark', 'start', 300);
-  await key('ArrowUp', 38);
-  await wait("document.activeElement?.value === '23'");
-  await key('Escape', 27);
-  await wait(`document.activeElement?.matches('${trigger('start')}') && !document.querySelector('${editor}')`);
-  assert.match(await evaluate(`document.activeElement.getAttribute('aria-label')`), /22:00/);
+  const startHour = control('início', 'Hora');
+  const startMinute = control('início', 'Minutos');
+  const endHour = control('fim', 'Hora');
+  const endMinute = control('fim', 'Minutos');
+  const nativePicker = await client.send('Runtime.evaluate', {
+    expression: `(() => {
+      const select = document.querySelector(${JSON.stringify(startHour)});
+      select.focus();
+      select.showPicker();
+      return select.matches(':open');
+    })()`,
+    returnByValue: true,
+    userGesture: true,
+  });
+  assert.equal(nativePicker.result.value, true, 'Chrome opened its native select list');
+  await desktopKey('Escape', 27);
+  await wait(`!document.querySelector(${JSON.stringify(startHour)})?.matches(':open') && ${currentTimes} === '22:00:08:00'`);
+  await evaluate(`document.querySelector(${JSON.stringify(startHour)}).focus()`);
+  await desktopKey('Tab', 9);
+  await wait(`document.activeElement?.matches(${JSON.stringify(startMinute)})`);
+  await desktopKey('Tab', 9);
+  await wait(`document.activeElement?.matches(${JSON.stringify(endHour)})`);
+  assert.equal(await evaluate(currentTimes), '22:00:08:00', 'focus and exit without selecting preserve selections');
+  await desktopKey('ArrowDown', 40);
+  await wait(`document.activeElement?.matches(${JSON.stringify(endHour)}) && ${currentTimes} === '22:00:09:00'`);
+  assert.ok(await evaluate("getComputedStyle(document.activeElement).outlineStyle !== 'none'"));
+  await change(startHour, '00');
+  await wait(`${currentTimes} === '00:00:09:00'`);
+  await change(endMinute, '59');
+  await wait(`${currentTimes} === '00:00:09:59'`);
+  await change(endHour, '23');
+  await wait(`${currentTimes} === '00:00:23:59'`);
+  assert.equal(stored(), '22:00:00|08:00:00', 'choosing times updates only the form');
+  await click('.smart-notifications-panel .accessible-modal-close');
+  await wait("!document.querySelector('.smart-notifications-panel')");
+  await openPreferences();
+  assert.equal(await evaluate(currentTimes), '22:00:08:00', 'closing preferences discards unsaved choices');
 
-  await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
-  await open('end');
-  await evaluate(`(() => {
-    const original = window.visualViewport;
-    const viewport = Object.assign(new EventTarget(), { height: 300, width: 390, offsetTop: 40, offsetLeft: 0, scale: 1 });
-    Object.defineProperty(window, 'visualViewport', { value: viewport, configurable: true });
-    document.querySelector('${editor} input').blur();
-    window.restoreQuietViewport = () => { delete window.visualViewport; return original.height; };
-  })()`);
-  // Reopening attaches the same viewport listener used for the Android keyboard.
-  await click(editorButton('secondary'));
-  await open('end');
-  await wait("document.querySelector('.smart-notifications-overlay').style.getPropertyValue('--quiet-visual-height') === '300px'");
-  await measure(390, 'dark', 'end', 300, true);
-  await click(editorButton('secondary'));
-  await evaluate('window.restoreQuietViewport()');
-
-  await open('start');
-  await draft('24', '00');
-  assert.equal(await evaluate(`document.querySelector('${editorButton('primary')}').disabled`), true);
-  await draft('00', '00');
-  await key('Enter', 13);
-  await wait(`document.activeElement?.matches('${trigger('start')}') && document.activeElement.getAttribute('aria-label').endsWith('00:00')`);
-  await open('end');
-  await draft('23', '59');
-  await click(editorButton('primary'));
-  await wait(`document.querySelector('${trigger('end')}').getAttribute('aria-label').endsWith('23:59')`);
-  assert.equal(stored(), '22:00:00|08:00:00', 'Definir updates only the preference draft');
-  await open('start');
-  await draft('22', '07');
-  await click(editorButton('primary'));
-  await open('end');
-  await draft('08', '00');
-  await click(editorButton('primary'));
-  await evaluate("document.querySelector('.smart-notifications-preferences').requestSubmit()");
-  await wait("document.querySelector('.smart-notifications-preferences')?.textContent.includes('Preferências salvas.')");
+  await change(startMinute, '07');
+  await wait(`${currentTimes} === '22:07:08:00'`);
+  await click(saveButton);
+  await wait("document.querySelector('.smart-notifications-preferences [role=status]')?.textContent === 'Preferências salvas.'");
   assert.equal(stored(), '22:07:00|08:00:00');
   await client.send('Page.reload');
   await openPreferences();
-  assert.match(await evaluate(`document.querySelector('${trigger('start')}').getAttribute('aria-label')`), /22:07/);
-  assert.match(await evaluate(`document.querySelector('${trigger('end')}').getAttribute('aria-label')`), /08:00/);
+  assert.equal(await evaluate(currentTimes), '22:07:08:00');
+  assert.equal(passwordSignins, 1);
   await wait("document.querySelector('.smart-notification-checkins select')?.options.length === 2");
-  await evaluate(`(() => { const select = document.querySelector('.smart-notification-checkins select');
-    select.value = ${JSON.stringify(pupilId)}; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await change('.smart-notification-checkins select', pupilId);
   await wait("document.querySelector('.smart-notification-checkins legend')?.textContent === 'Check-in periódico às 9h'");
+
+  await visit('/agenda');
+  await wait("Boolean(document.querySelector('.agenda-new-button'))");
+  await click('.agenda-new-button');
+  const form = '#agenda-form';
+  const title = 'G14.R.1 Agenda sintética';
+  const picker = (part, label) => `${form} select[aria-label="${part} de ${label}"]`;
+  const agendaTime = `[...document.querySelectorAll('${form} .agenda-time-picker select')].map(control => control.value).join(':')`;
+  const appointment = ` from public.agenda_compromissos where profissional_id='${userId}' and titulo='${title}'`;
+  const agendaStored = () => sql(`select to_char(inicio at time zone 'America/Sao_Paulo', 'HH24:MI'),
+    to_char(fim at time zone 'America/Sao_Paulo', 'HH24:MI')` + appointment);
+  await wait(`${agendaTime} === '09:00:10:00'`);
+  await change(`${form} input[placeholder^="Ex.:"]`, title, 'HTMLInputElement', 'input');
+  await change(`${form} select:has(option[value=pessoal])`, 'pessoal');
+  await change(picker('Minutos', 'início'), '13');
+  await wait(`${agendaTime} === '09:13:10:13'`);
+  await click('button[form=agenda-form][type=submit]');
+  await wait(`!document.querySelector('${form}')`);
+  assert.equal(agendaStored(), '09:13|10:13');
+  const appointmentId = sql('select id' + appointment);
+  assert.match(appointmentId, /^[a-f0-9-]{36}$/);
+  await visit('/agenda?compromisso=' + appointmentId);
+  await wait("Boolean(document.querySelector('.agenda-details-modal'))");
+  await evaluate("Array.from(document.querySelectorAll('.agenda-details-modal button')).find(button => button.textContent.trim() === 'Editar ou remarcar').click()");
+  await wait(`${agendaTime} === '09:13:10:13'`);
+  await change(picker('Minutos', 'término'), '29');
+  await wait(`${agendaTime} === '09:13:10:29'`);
+  await click('button[form=agenda-form][type=submit]');
+  await wait(`!document.querySelector('${form}')`);
+  assert.equal(agendaStored(), '09:13|10:29');
+
   writeFileSync(join(directory, 'inventory.json'), JSON.stringify({ candidateBuild, evidence }, null, 2) + '\n');
-  console.log('PASS: quiet-hours draft, keyboard, boundaries, save, reload, check-in and ' + evidence.length + ' viewport checks');
+  console.log('PASS: quiet-hours options, keyboard, draft, discard, save, reload, session, check-in, Agenda create/edit and ' + evidence.length + ' viewport checks');
 }
 
 async function verifyScopeVisual({ client, evaluate, wait, pupilId, userId }) {

@@ -18,9 +18,9 @@ body[data-theme="light"] .agenda-page .agenda-calendar-day:has([aria-current="da
 body[data-theme="light"] .agenda-page .agenda-calendar-day-heading[aria-current="date"] { background:var(--lp-hover); }
 body[data-theme="light"] .agenda-page .agenda-calendar-day-heading[aria-current="date"] strong { color:var(--lp-accent-text); }
 body[data-theme="light"] :is(.agenda-form-modal,.agenda-details-modal) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
-body[data-theme="light"] :is(.agenda-form-modal,.agenda-details-modal) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
+body[data-theme="light"] :is(.agenda-form-modal,.agenda-details-modal,.smart-quiet-times) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--lp-surface)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
 body[data-theme="light"] :is(.agenda-form-modal,.agenda-details-modal) .app-button-primary { background:var(--lp-action)!important; border-color:var(--lp-action)!important; color:var(--lp-text)!important; }
-body[data-theme="light"] :is(.agenda-page,.agenda-form-modal,.agenda-details-modal) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
+body[data-theme="light"] :is(.agenda-page,.agenda-form-modal,.agenda-details-modal,.smart-quiet-times) :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--lp-focus)!important; outline-offset:2px; }
 body[data-theme="light"] :is(.agenda-form-modal,.agenda-details-modal) [aria-invalid="true"] { border-color:var(--lp-danger)!important; }
 body[data-theme="light"] :is(.agenda-form-modal,.agenda-details-modal) :is(.app-button-secondary,.app-button-neutral,.accessible-modal-close) { background:var(--lp-surface-secondary)!important; border-color:var(--lp-border)!important; color:var(--lp-text)!important; }
 body[data-theme="light"] .agenda-form-modal :is(fieldset,.agenda-student-picker) { border-color:var(--lp-border); }

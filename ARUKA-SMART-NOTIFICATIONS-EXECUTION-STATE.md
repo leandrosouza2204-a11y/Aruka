@@ -1,6 +1,6 @@
 # Aruka Smart Notifications — estado de execução
 
-## 13/12/2026 — G14 funcional aprovado, G14.R em correção
+## 14/12/2026 — G14.R.1, padronização com a Agenda
 
 O operador manteve o Aruka para gerenciamento próprio, adiou a comercialização por tempo indeterminado e conservou o MFit para treinos e avaliações. `ARUKA_PRODUCT_STRATEGY = PERSONAL_MANAGEMENT` · `COMMERCIAL_PRODUCT_STRATEGY = DEFERRED_INDEFINITELY` · `WORKOUT_MODULE_EVOLUTION = DEFERRED` · `MFIT_WORKOUT_AND_ASSESSMENT_USAGE = RETAINED`.
 
@@ -10,10 +10,10 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | --- | --- |
 | `MISSION` | `ARUKA_SMART_NOTIFICATIONS` |
 | `MISSION_STATUS` | `CONTINUE_REQUIRED` |
-| `CURRENT_GATE` | `G14.R` |
+| `CURRENT_GATE` | `G14.R.1` |
 | `LAST_COMPLETED_GATE` | `G13.3` · smoke autenticado aprovado. `G14_FUNCTIONAL_VALIDATION = PASS` |
-| `NEXT_PENDING_GATE` | `G14.R` · PR, CI, deploy, smoke e confirmação física Android |
-| `STOP_REASON` | `G14_VISUAL_VALIDATION = CORRECTION_REQUIRED` |
+| `NEXT_PENDING_GATE` | `G14.R.1` · PR, CI, publicação e validação física final |
+| `STOP_REASON` | `NONE` · execução em andamento |
 | `G10.4` | Capacidade técnica aprovada no escopo das métricas verificadas, com conferência dirigida de build |
 | `G10.5` | `PASS` · backup protegido de schema e catálogo verificado |
 | `G10.6` | `PASS` · dry-run original confirmou 11 migrations e a simulação incremental confirmou o catálogo de 12 |
@@ -22,9 +22,14 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `RC_LOCAL_QUALIFICATION` | `READY_WITH_ACCEPTED_RESIDUAL_RISKS` no escopo local. Migration incremental autorizada para aplicação após CI |
 | `PRODUCT_RC` | `b6a1a51c5541e5e3dd65c1f2e8a0223260c38833` |
 | `G14R_HOTFIX_RC` | `9c2141a00abad8210736d78e32d2fd6e633bff86` |
+| `G14R_PR` | [#191](https://github.com/leandrosouza2204-a11y/Aruka/pull/191) · `MERGED` em 13/12/2026 às 19h44, São Paulo |
+| `G14R_CI` | [PR 49150088467](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/49150088467) · `PASS` em `e93efb4bbcfaac98d70d203e6b9c10f728932931`. [Main 49174315204](https://github.com/leandrosouza2204-a11y/Aruka/actions/runs/49174315204) · `PASS` em `e23d0cd239cca9beb2ac2ad50b79cd3dcecce539` |
+| `G14R_MERGE_SHA` | `e23d0cd239cca9beb2ac2ad50b79cd3dcecce539` |
+| `G14R_DEPLOYMENT` | `dpl_8uVprh2YRatz4eR96nzkrbBXbUrZ` · `READY` · [domínio oficial](https://www.aruka.com.br/) serve `/assets/index-D5bGPSyq.js` |
+| `G14R_PRODUCTION_SMOKE` | `PASS` · navegador emulado com conta sintética, autenticação, dois campos, visibilidade em Light e Dark, Cancelar, Definir, Salvar, persistência, sessão e check-in |
 | `QUALIFICATION_CHECKPOINT` | Checkpoint documental desta requalificação. G9 preservado em `b2cc1fe141f85551d865632a1a20c46a519879a3`, candidato anterior `2afe435d1bae26fd4a3af391f21a0bc5a9814727` |
-| `CURRENT_HEAD` | Checkpoint corretivo no worktree dedicado, baseado em `45ce047`. Checkpoint anterior da missão preservado em `597fd95` |
-| `BRANCH` | `fix/smart-notifications-time-picker`, worktree dedicado. Branch original `feat/aruka-smart-notifications` preservada |
+| `CURRENT_HEAD` | Worktree G14.R.1 baseado em `e23d0cd`. Checkpoints anteriores preservados em `07cc887` e `597fd95` |
+| `BRANCH` | `fix/smart-notifications-time-picker-consistency`, worktree `.dashboard-qa/smart-notifications-time-picker-consistency` |
 | `WORKTREE_STATUS` | Limpo na entrada e após os checkpoints. Conferir com `git status --short --branch` |
 | `PR_NUMBER` | [#190](https://github.com/leandrosouza2204-a11y/Aruka/pull/190) · `MERGED` |
 | `CI_STATUS` | PR `49130120083` · `PASS` no head `ff8aac7`. CI pós-merge `49131869271` · `PASS` em `45ce047` |
@@ -49,7 +54,12 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `PWA_SESSION_PHYSICAL` | `PASS` em desktop e Android |
 | `PWA_THEME_PHYSICAL` | `PASS` em desktop e Android |
 | `PWA_DEEP_LINK_PHYSICAL` | `PASS` em desktop e Android |
-| `G14.R` | `IN_PROGRESS` · 26 medições e 12 novas capturas aprovadas no QA. Validação Android do hotfix pendente |
+| `G14.R` | `PUBLISHED_AWAITING_FINAL_ACCEPTANCE` · 26 medições e 12 capturas verificadas. Smoke de produção aprovado |
+| `G14R_VISUAL_CORRECTION` | `PASS` · operador confirmou nas gravações de Android e Chrome Desktop |
+| `G14R_CANCELLATION` | `PASS` · operador confirmou Cancelar sem alteração |
+| `G14R_DESIGN_REFINEMENT` | `REQUESTED_BY_OPERATOR` · adotar os seletores de hora e minuto da Agenda |
+| `G14R_FINAL_ACCEPTANCE` | `PENDING` · persistência e sessão físicas aguardam G14.R.1 |
+| `G14.R.1` | `IN_PROGRESS` · QA dirigido aprovado, seis capturas e 12 medições. Publicação e aceitação física pendentes |
 | `SQL_SCHEDULER_STATUS` | `INACTIVE` |
 | `SCHEDULER_MODE` | `DISABLED` |
 | `SCHEDULER_JOB_COUNT` | 0 jobs da missão |
@@ -60,13 +70,13 @@ O operador manteve o Aruka para gerenciamento próprio, adiou a comercializaçã
 | `ANDROID_WEB_PUSH` | `NOT_TESTED` |
 | `IOS_WEB_PUSH` | `NOT_TESTED` |
 | `WEB_PUSH_TRANSPORT_STATUS` | `DISABLED`. Inscrição local `PASS_LOCAL`. Entrega real `NOT_TESTED` |
-| `CLEANUP_STATUS` | Contas e fixtures do smoke removidas e conferidas. Cleanup final aguarda ativação e observação |
-| `MAIN_SYNC_STATUS` | `REMOTE_MERGED` em `45ce047`. Sincronização final do checkout local pendente |
+| `CLEANUP_STATUS` | Contas e fixtures dos smokes removidas. Consulta após G14.R confirmou zero contas sintéticas do hotfix. Cleanup final aguarda ativação e observação |
+| `MAIN_SYNC_STATUS` | `REMOTE_MERGED` em `e23d0cd`. Sincronização final do checkout local pendente |
 | `ADDITIONAL_RECURRING_COST` | `BRL_0` |
 | `WHATSAPP_INTEGRATION` | `DEFERRED` · `WHATSAPP_BUSINESS_API = DEFERRED` |
-| `EVIDENCE_REFERENCES` | [G14.R](reports/smart-notifications/g14r-quiet-hours.md) · [Publicação](reports/smart-notifications/production-rollout.md) · [G10.R](reports/smart-notifications/g10r-scope-qualification.md) · [Preflight](reports/smart-notifications/publication-preflight.md) |
-| `OPERATOR_ACTION_REQUIRED` | Após o hotfix publicado e o smoke, validar somente o seletor no Android, em Light e Dark |
-| `NEXT_EXACT_ACTION` | Publicar o candidato por PR e CI, verificar o deploy e o smoke, e solicitar a validação Android. Ativar o scheduler em modo SQL após G14.R físico aprovado |
+| `EVIDENCE_REFERENCES` | [G14.R.1](reports/smart-notifications/g14r1-quiet-hours.md) · [G14.R](reports/smart-notifications/g14r-quiet-hours.md) · [Publicação](reports/smart-notifications/production-rollout.md) · [Preflight](reports/smart-notifications/publication-preflight.md) |
+| `OPERATOR_ACTION_REQUIRED` | Após publicação, validar no PWA Android as listas nativas de Início e Fim em Light e Dark, salvamento, persistência e sessão após atualizar |
+| `NEXT_EXACT_ACTION` | Publicar o candidato validado por PR e CI, verificar o deploy e o smoke autenticado e solicitar a validação Android antes de ativar o scheduler SQL |
 
 ## G9 — aceitação condicionada e verificação final
 

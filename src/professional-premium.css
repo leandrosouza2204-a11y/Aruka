@@ -66,12 +66,12 @@ body[data-theme="dark"] :is(.aluno-form-modal, .exercise-library-modal, .finance
 body[data-theme="dark"] :is(.aluno-form-modal, .exercise-library-modal, .financeiro-modal, .agenda-form-modal) :is(h2, h3, label, legend) {
   color: var(--professional-text) !important;
 }
-body[data-theme="dark"] :is(.aluno-form-modal, .exercise-library-modal, .financeiro-modal, .agenda-form-modal) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+body[data-theme="dark"] :is(.aluno-form-modal, .exercise-library-modal, .financeiro-modal, .agenda-form-modal, .smart-quiet-times) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
   background: #192434 !important;
   border-color: var(--professional-border) !important;
   color: var(--professional-text) !important;
 }
-body[data-theme="dark"] :is(.aluno-form-modal, .exercise-library-modal, .financeiro-modal, .agenda-form-modal) :is(input, select, textarea, button):focus-visible {
+body[data-theme="dark"] :is(.aluno-form-modal, .exercise-library-modal, .financeiro-modal, .agenda-form-modal, .smart-quiet-times) :is(input, select, textarea, button):focus-visible {
   outline: 2px solid var(--professional-accent);
   outline-offset: 2px;
 }
