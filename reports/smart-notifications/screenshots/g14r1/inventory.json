@@ -1,0 +1,766 @@
+{
+  "candidateBuild": {
+    "indexSha256": "28ba7a8e80b04138aaa63f0145a86801385bdd696e80e2c6ac68a95c66cb1524",
+    "entry": "/assets/index-C6GdRfDH.js",
+    "entrySha256": "4e7f68aceee52491bb8a24493ba3b004bc8ae7d68dd2712ce328d8dbcff6be31",
+    "serviceWorkerSha256": "dd45ec63389e09506c4e770ec2b70460f5b4b2ddbfeae0da2835b6f34cab7c93"
+  },
+  "evidence": [
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "light",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "area": {
+        "left": 13,
+        "top": 104,
+        "right": 307,
+        "bottom": 554
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 280.78125,
+          "right": 150.546875,
+          "bottom": 324.78125,
+          "width": 116.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 169.4375,
+          "top": 280.78125,
+          "right": 286,
+          "bottom": 324.78125,
+          "width": 116.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 349.78125,
+          "right": 150.546875,
+          "bottom": 393.78125,
+          "width": 116.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 169.4375,
+          "top": 349.78125,
+          "right": 286,
+          "bottom": 393.78125,
+          "width": 116.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 416.78125,
+        "right": 297,
+        "bottom": 460.78125,
+        "width": 274,
+        "height": 44
+      },
+      "overflow": 0,
+      "filename": "quiet-hours-light-320.png",
+      "sha256": "18d7bb29f132857c497efeaa9a70c1591d92f248bda5f5f0a4d80aa1631a3bc5"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "theme": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "area": {
+        "left": 13,
+        "top": 104,
+        "right": 307,
+        "bottom": 554
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 280.78125,
+          "right": 150.546875,
+          "bottom": 324.78125,
+          "width": 116.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 169.4375,
+          "top": 280.78125,
+          "right": 286,
+          "bottom": 324.78125,
+          "width": 116.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 349.78125,
+          "right": 150.546875,
+          "bottom": 393.78125,
+          "width": 116.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 169.4375,
+          "top": 349.78125,
+          "right": 286,
+          "bottom": 393.78125,
+          "width": 116.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 416.78125,
+        "right": 297,
+        "bottom": 460.78125,
+        "width": 274,
+        "height": 44
+      },
+      "overflow": 0,
+      "filename": "quiet-hours-dark-320.png",
+      "sha256": "124d4d68fcd3e6ba60b5ad84eb16ee6ba0a50806e8f5b09c9eb3f6731818ce3f"
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "theme": "light",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "area": {
+        "left": 13,
+        "top": 78,
+        "right": 347,
+        "bottom": 626
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 303.78125,
+          "right": 170.546875,
+          "bottom": 347.78125,
+          "width": 136.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 189.4375,
+          "top": 303.78125,
+          "right": 326,
+          "bottom": 347.78125,
+          "width": 136.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 372.78125,
+          "right": 170.546875,
+          "bottom": 416.78125,
+          "width": 136.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 189.4375,
+          "top": 372.78125,
+          "right": 326,
+          "bottom": 416.78125,
+          "width": 136.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 439.78125,
+        "right": 337,
+        "bottom": 483.78125,
+        "width": 314,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "theme": "dark",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "area": {
+        "left": 13,
+        "top": 78,
+        "right": 347,
+        "bottom": 626
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 303.78125,
+          "right": 170.546875,
+          "bottom": 347.78125,
+          "width": 136.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 189.4375,
+          "top": 303.78125,
+          "right": 326,
+          "bottom": 347.78125,
+          "width": 136.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 372.78125,
+          "right": 170.546875,
+          "bottom": 416.78125,
+          "width": 136.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 189.4375,
+          "top": 372.78125,
+          "right": 326,
+          "bottom": 416.78125,
+          "width": 136.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 439.78125,
+        "right": 337,
+        "bottom": 483.78125,
+        "width": 314,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 720,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 720
+      },
+      "area": {
+        "left": 13,
+        "top": 73,
+        "right": 377,
+        "bottom": 706
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 341.78125,
+          "right": 185.546875,
+          "bottom": 385.78125,
+          "width": 151.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 204.4375,
+          "top": 341.78125,
+          "right": 356,
+          "bottom": 385.78125,
+          "width": 151.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 410.78125,
+          "right": 185.546875,
+          "bottom": 454.78125,
+          "width": 151.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 204.4375,
+          "top": 410.78125,
+          "right": 356,
+          "bottom": 454.78125,
+          "width": 151.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 477.78125,
+        "right": 367,
+        "bottom": 521.78125,
+        "width": 344,
+        "height": 44
+      },
+      "overflow": 0,
+      "filename": "quiet-hours-light-390.png",
+      "sha256": "67c411917a849f644b47a04ac198bfdcdf503b4d55be07d47f11bb8584aac192"
+    },
+    {
+      "width": 390,
+      "height": 720,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 720
+      },
+      "area": {
+        "left": 13,
+        "top": 73,
+        "right": 377,
+        "bottom": 706
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 341.78125,
+          "right": 185.546875,
+          "bottom": 385.78125,
+          "width": 151.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 204.4375,
+          "top": 341.78125,
+          "right": 356,
+          "bottom": 385.78125,
+          "width": 151.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 410.78125,
+          "right": 185.546875,
+          "bottom": 454.78125,
+          "width": 151.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 204.4375,
+          "top": 410.78125,
+          "right": 356,
+          "bottom": 454.78125,
+          "width": 151.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 477.78125,
+        "right": 367,
+        "bottom": 521.78125,
+        "width": 344,
+        "height": 44
+      },
+      "overflow": 0,
+      "filename": "quiet-hours-dark-390.png",
+      "sha256": "18432d9f241701209f9be7c3d418367341c828e2c923a64d5a148b92cecce319"
+    },
+    {
+      "width": 412,
+      "height": 820,
+      "theme": "light",
+      "viewport": {
+        "width": 412,
+        "height": 820
+      },
+      "area": {
+        "left": 13,
+        "top": 75,
+        "right": 399,
+        "bottom": 804
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 391.78125,
+          "right": 196.546875,
+          "bottom": 435.78125,
+          "width": 162.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 215.4375,
+          "top": 391.78125,
+          "right": 378,
+          "bottom": 435.78125,
+          "width": 162.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 460.78125,
+          "right": 196.546875,
+          "bottom": 504.78125,
+          "width": 162.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 215.4375,
+          "top": 460.78125,
+          "right": 378,
+          "bottom": 504.78125,
+          "width": 162.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 527.78125,
+        "right": 389,
+        "bottom": 571.78125,
+        "width": 366,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 412,
+      "height": 820,
+      "theme": "dark",
+      "viewport": {
+        "width": 412,
+        "height": 820
+      },
+      "area": {
+        "left": 13,
+        "top": 75,
+        "right": 399,
+        "bottom": 804
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 34,
+          "top": 391.78125,
+          "right": 196.546875,
+          "bottom": 435.78125,
+          "width": 162.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 215.4375,
+          "top": 391.78125,
+          "right": 378,
+          "bottom": 435.78125,
+          "width": 162.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 34,
+          "top": 460.78125,
+          "right": 196.546875,
+          "bottom": 504.78125,
+          "width": 162.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 215.4375,
+          "top": 460.78125,
+          "right": 378,
+          "bottom": 504.78125,
+          "width": 162.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 23,
+        "top": 527.78125,
+        "right": 389,
+        "bottom": 571.78125,
+        "width": 366,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 820,
+      "theme": "light",
+      "viewport": {
+        "width": 768,
+        "height": 820
+      },
+      "area": {
+        "left": 13,
+        "top": 85,
+        "right": 755,
+        "bottom": 804
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 40,
+          "top": 396.78125,
+          "right": 270.546875,
+          "bottom": 440.78125,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 289.4375,
+          "top": 396.78125,
+          "right": 520,
+          "bottom": 440.78125,
+          "width": 230.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 40,
+          "top": 465.78125,
+          "right": 270.546875,
+          "bottom": 509.78125,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 289.4375,
+          "top": 465.78125,
+          "right": 520,
+          "bottom": 509.78125,
+          "width": 230.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 29,
+        "top": 532.78125,
+        "right": 724,
+        "bottom": 576.78125,
+        "width": 695,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 820,
+      "theme": "dark",
+      "viewport": {
+        "width": 768,
+        "height": 820
+      },
+      "area": {
+        "left": 13,
+        "top": 85,
+        "right": 755,
+        "bottom": 804
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 40,
+          "top": 396.78125,
+          "right": 270.546875,
+          "bottom": 440.78125,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 289.4375,
+          "top": 396.78125,
+          "right": 520,
+          "bottom": 440.78125,
+          "width": 230.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 40,
+          "top": 465.78125,
+          "right": 270.546875,
+          "bottom": 509.78125,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 289.4375,
+          "top": 465.78125,
+          "right": 520,
+          "bottom": 509.78125,
+          "width": 230.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 29,
+        "top": 532.78125,
+        "right": 724,
+        "bottom": 576.78125,
+        "width": 695,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1366,
+      "height": 820,
+      "theme": "light",
+      "viewport": {
+        "width": 1366,
+        "height": 820
+      },
+      "area": {
+        "left": 324,
+        "top": 85,
+        "right": 1042,
+        "bottom": 804
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 351,
+          "top": 396.171875,
+          "right": 581.546875,
+          "bottom": 440.171875,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 600.4375,
+          "top": 396.171875,
+          "right": 831,
+          "bottom": 440.171875,
+          "width": 230.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 351,
+          "top": 465.171875,
+          "right": 581.546875,
+          "bottom": 509.171875,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 600.4375,
+          "top": 465.171875,
+          "right": 831,
+          "bottom": 509.171875,
+          "width": 230.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 340,
+        "top": 532.171875,
+        "right": 1011,
+        "bottom": 576.171875,
+        "width": 671,
+        "height": 44
+      },
+      "overflow": 0,
+      "filename": "quiet-hours-light-1366.png",
+      "sha256": "4ff6515c029fe49a150baaf1bc2c0f1c0be6266b727ea05894db4466b2560043"
+    },
+    {
+      "width": 1366,
+      "height": 820,
+      "theme": "dark",
+      "viewport": {
+        "width": 1366,
+        "height": 820
+      },
+      "area": {
+        "left": 324,
+        "top": 85,
+        "right": 1042,
+        "bottom": 804
+      },
+      "controls": [
+        {
+          "label": "Hora de início",
+          "left": 351,
+          "top": 396.171875,
+          "right": 581.546875,
+          "bottom": 440.171875,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de início",
+          "left": 600.4375,
+          "top": 396.171875,
+          "right": 831,
+          "bottom": 440.171875,
+          "width": 230.5625,
+          "height": 44
+        },
+        {
+          "label": "Hora de fim",
+          "left": 351,
+          "top": 465.171875,
+          "right": 581.546875,
+          "bottom": 509.171875,
+          "width": 230.546875,
+          "height": 44
+        },
+        {
+          "label": "Minutos de fim",
+          "left": 600.4375,
+          "top": 465.171875,
+          "right": 831,
+          "bottom": 509.171875,
+          "width": 230.5625,
+          "height": 44
+        }
+      ],
+      "save": {
+        "left": 340,
+        "top": 532.171875,
+        "right": 1011,
+        "bottom": 576.171875,
+        "width": 671,
+        "height": 44
+      },
+      "overflow": 0,
+      "filename": "quiet-hours-dark-1366.png",
+      "sha256": "88e8508252d18ff58258b8f9fd20507f987ea80e6422a92e1114e91aa03ffcfd"
+    }
+  ]
+}
