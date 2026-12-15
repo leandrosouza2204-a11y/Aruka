@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import BrandLogo from "../components/BrandLogo";
 import FooterLegal from "../components/FooterLegal";
+import { writeLastActivity } from "../hooks/useAutoLogout";
 import { useTheme } from "../theme/useTheme";
 import { criarPerfilPadrao } from "../services/perfisService";
 import { supabase, supabaseConfigurado } from "../services/supabase";
@@ -49,6 +50,7 @@ function Login() {
       return;
     }
 
+    writeLastActivity();
     const studentAccess = await claimPendingStudentInvite({ optional: true });
     if (!studentAccess) await criarPerfilPadrao();
     const destinoPosLogin = await resolverDestinoPosLogin();
@@ -115,6 +117,7 @@ function Login() {
     }
 
     if (data.session) {
+      writeLastActivity();
       await criarPerfilPadrao();
       const destinoPosLogin = await resolverDestinoPosLogin();
       navigate(destinoPosLogin, { replace: true });

@@ -30,7 +30,7 @@ function readLastActivity() {
   return Number.isFinite(value) && value > 0 ? value : null;
 }
 
-function writeLastActivity(timestamp = Date.now()) {
+export function writeLastActivity(timestamp = Date.now()) {
   localStorage.setItem(SESSION_CONFIG.LAST_ACTIVITY_KEY, String(timestamp));
   localStorage.removeItem(SESSION_CONFIG.LEGACY_LAST_ACTIVITY_KEY);
 }

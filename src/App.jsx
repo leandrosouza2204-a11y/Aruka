@@ -3,6 +3,7 @@ import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import SubscriptionRoute from "./auth/SubscriptionRoute";
 import ProfessionalRoute from "./auth/ProfessionalRoute";
+import ResumeSession from "./auth/ResumeSession";
 import AdminRoute from "./auth/AdminRoute";
 import LegalRoute from "./auth/LegalRoute";
 import InviteAccessRoute from "./auth/InviteAccessRoute";
@@ -11,6 +12,7 @@ import { isExpiredRecoveryUrlError } from "./auth/recoveryUrlError";
 import LoadingFallback from "./components/LoadingFallback";
 import MobileBottomNavigation from "./components/MobileBottomNavigation";
 import PwaExperienceManager from "./features/pwa/PwaExperienceManager";
+import { isStandaloneMode } from "./features/pwa/utils/pwaInstallState";
 import StudentExperienceErrorBoundary from "./features/studentExperienceV2/guards/StudentExperienceErrorBoundary.jsx";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -53,7 +55,14 @@ function App() {
       <ScrollToTop />
       <Suspense fallback={<LoadingFallback texto="Carregando página..." variant="route" />}>
         <Routes>
-          <Route path="/login" element={<Login />} />
+          <Route
+            path="/login"
+            element={
+              <ResumeSession>
+                <Login />
+              </ResumeSession>
+            }
+          />
           <Route path="/politica-privacidade" element={<PoliticaPrivacidade />} />
           <Route path="/termos-de-uso" element={<TermosUso />} />
           <Route
@@ -351,7 +360,15 @@ function ScrollToTop() {
 }
 
 function LandingPageOrRecoveryError() {
-  return isExpiredRecoveryUrlError(window.location.hash) ? <InvalidRecoveryLink /> : <LandingPage />;
+  if (isExpiredRecoveryUrlError(window.location.hash)) return <InvalidRecoveryLink />;
+  if (isStandaloneMode()) {
+    return (
+      <ResumeSession>
+        <LandingPage />
+      </ResumeSession>
+    );
+  }
+  return <LandingPage />;
 }
 
 function AppMobileNav({ children }) {
