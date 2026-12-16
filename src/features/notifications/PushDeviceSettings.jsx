@@ -22,11 +22,17 @@ const enrollmentErrorMessages = {
   'server-registration': 'O servidor não conseguiu registrar a inscrição deste dispositivo.',
 };
 
+function yesNo(value) {
+  if (value === null) return 'não verificado';
+  return value ? 'sim' : 'não';
+}
+
 export default function PushDeviceSettings() {
   const [availability, setAvailability] = useState(pushAvailability);
   const [devices, setDevices] = useState(null);
   const [status, setStatus] = useState('');
   const [changeError, setChangeError] = useState('');
+  const [diagnostic, setDiagnostic] = useState(null);
   const [revision, setRevision] = useState(0);
 
   useEffect(() => {
@@ -39,6 +45,7 @@ export default function PushDeviceSettings() {
 
   async function change(id) {
     setChangeError('');
+    setDiagnostic(null);
     setStatus('busy');
     try {
       if (id) await revokePushDevice(id);
@@ -50,6 +57,7 @@ export default function PushDeviceSettings() {
       setStatus('');
       setChangeError((error instanceof PushEnrollmentError && enrollmentErrorMessages[error.stage]) ||
         'Não foi possível atualizar a inscrição. Tente novamente.');
+      if (error instanceof PushEnrollmentError) setDiagnostic(error.diagnostic);
     }
   }
 
@@ -69,5 +77,12 @@ export default function PushDeviceSettings() {
           {' '}<button type="button" disabled={status === 'busy'} onClick={() => change(device.id)}>Revogar</button>
         </li>)}</ul> : <p>Nenhum dispositivo inscrito.</p>}
     {changeError && <p role="alert">{changeError}</p>}
+    {diagnostic && <details open className="smart-notification-push-diagnostic">
+      <summary>Diagnóstico da inscrição</summary>
+      <p>Operação <code>{diagnostic.operation}</code> · {diagnostic.exception}</p>
+      <p>{diagnostic.reason}</p>
+      <p>Service worker {diagnostic.workerState} · Assinatura anterior {yesNo(diagnostic.hadSubscription)} · Chave compatível {yesNo(diagnostic.compatibleKey)}</p>
+      <p>Remoção {diagnostic.removal} · Criação {diagnostic.creation} · Dados completos {yesNo(diagnostic.payloadComplete)}</p>
+    </details>}
   </section>;
 }

@@ -8,7 +8,8 @@
       "fix/smart-notifications-time-picker": false,
       "fix/smart-notifications-time-picker-consistency": false,
       "fix/smart-notifications-session-resume": false,
-      "fix/aruka-push-context-and-enrollment": false
+      "fix/aruka-push-context-and-enrollment": false,
+      "fix/aruka-android-push-diagnostic": false
     }
   },
   "rewrites": [
