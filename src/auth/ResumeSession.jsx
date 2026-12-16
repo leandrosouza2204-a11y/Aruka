@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import LoadingFallback from "../components/LoadingFallback";
 import { supabase } from "../services/supabase";
-import { resolverDestinoPosLogin } from "./loginRouting";
+import { resolverDestinoPosLogin, restoreNotificationDestination } from "./loginRouting";
 
 export default function ResumeSession({ children }) {
+  const { state } = useLocation();
   const [loading, setLoading] = useState(true);
   const [destination, setDestination] = useState(null);
 
@@ -30,5 +31,7 @@ export default function ResumeSession({ children }) {
   }, []);
 
   if (loading) return <LoadingFallback texto="Carregando sessão..." variant="route" />;
-  return destination ? <Navigate to={destination} replace /> : children;
+  return destination
+    ? <Navigate to={restoreNotificationDestination(destination, state?.from)} replace />
+    : children;
 }

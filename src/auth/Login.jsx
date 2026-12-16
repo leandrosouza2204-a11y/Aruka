@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import BrandLogo from "../components/BrandLogo";
 import FooterLegal from "../components/FooterLegal";
@@ -8,12 +8,13 @@ import { useTheme } from "../theme/useTheme";
 import { criarPerfilPadrao } from "../services/perfisService";
 import { supabase, supabaseConfigurado } from "../services/supabase";
 import { claimPendingStudentInvite } from "../services/studentInviteLinkingService";
-import { resolverDestinoPosLogin } from "./loginRouting";
+import { resolverDestinoPosLogin, restoreNotificationDestination } from "./loginRouting";
 import { passwordRecoveryRedirectTo } from "./passwordRecoveryRedirect";
 import { loginErrorMessage } from "./loginErrorMessage";
 
 function Login() {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { isDark } = useTheme();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -54,7 +55,7 @@ function Login() {
     const studentAccess = await claimPendingStudentInvite({ optional: true });
     if (!studentAccess) await criarPerfilPadrao();
     const destinoPosLogin = await resolverDestinoPosLogin();
-    navigate(destinoPosLogin, { replace: true });
+    navigate(restoreNotificationDestination(destinoPosLogin, state?.from), { replace: true });
   }
 
   async function recuperarSenha(e) {
