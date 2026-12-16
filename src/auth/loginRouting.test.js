@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { PROFESSIONAL_DEFAULT_ROUTE, STUDENT_DEFAULT_ROUTE, STUDENT_V2_DEFAULT_ROUTE, resolverDestinoPosLogin } from "./loginRouting.js";
+import { PROFESSIONAL_DEFAULT_ROUTE, STUDENT_DEFAULT_ROUTE, STUDENT_V2_DEFAULT_ROUTE, resolverDestinoPosLogin, restoreNotificationDestination } from "./loginRouting.js";
 
 test("ROUTE-01: canonical decision sends an eligible student to V2", async () => {
   assert.equal(await resolverDestinoPosLogin(async () => ({ experience: "v2" }), async () => null), STUDENT_V2_DEFAULT_ROUTE);
@@ -72,4 +72,18 @@ test("exports retain canonical route contract", () => {
   assert.equal(STUDENT_DEFAULT_ROUTE, "/minha-area");
   assert.equal(STUDENT_V2_DEFAULT_ROUTE, "/minha-area/inicio");
   assert.equal(PROFESSIONAL_DEFAULT_ROUTE, "/dashboard");
+});
+
+test("professional reauthentication restores only the canonical notification destination", () => {
+  const notification = { pathname: "/dashboard", search: "?notificacoes=1" };
+  assert.equal(restoreNotificationDestination(PROFESSIONAL_DEFAULT_ROUTE, notification), "/dashboard?notificacoes=1");
+  assert.equal(restoreNotificationDestination(STUDENT_V2_DEFAULT_ROUTE, notification), STUDENT_V2_DEFAULT_ROUTE);
+  for (const untrusted of [
+    undefined,
+    "https://example.invalid/dashboard?notificacoes=1",
+    { ...notification, pathname: "//example.invalid/dashboard" },
+    { ...notification, search: "?notificacoes=1&next=//example.invalid" },
+  ]) {
+    assert.equal(restoreNotificationDestination(PROFESSIONAL_DEFAULT_ROUTE, untrusted), PROFESSIONAL_DEFAULT_ROUTE);
+  }
 });

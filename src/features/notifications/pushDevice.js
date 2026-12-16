@@ -3,6 +3,13 @@
 const cacheName = 'aruka-push-device-v1';
 const bindingPath = '/__aruka_push_binding__';
 
+export class PushEnrollmentError extends Error {
+  constructor(stage, cause) {
+    super('Web Push enrollment failed', { cause });
+    this.stage = stage;
+  }
+}
+
 export function pushAvailability() {
   if (!window.isSecureContext || !('Notification' in window) ||
       !('PushManager' in window) || !('serviceWorker' in navigator) || !('caches' in window)) return 'unsupported';
@@ -47,34 +54,57 @@ export async function revokePushDevice(id) {
 export async function activatePushDevice() {
   const available = pushAvailability();
   if (!['default', 'granted'].includes(available)) return available;
-  const permission = available === 'granted' ? 'granted' : await Notification.requestPermission();
-  if (permission !== 'granted') return permission;
 
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError || !user) throw authError ?? new Error('Session required');
-  await clearPushBinding(user.id);
-  const registration = await navigator.serviceWorker.getRegistration();
-  if (!registration?.active) throw new Error('Service worker inactive');
-  const publicKey = import.meta.env.VITE_WEB_PUSH_VAPID_PUBLIC_KEY;
-  const bytes = Uint8Array.from(atob(publicKey.replaceAll('-', '+').replaceAll('_', '/')), value => value.charCodeAt(0));
-  let subscription = await registration.pushManager.getSubscription();
-  if (subscription) {
-    const bound = await binding();
-    const oldKey = new Uint8Array(subscription.options.applicationServerKey ?? []);
-    if (bound?.owner !== user.id || oldKey.length !== bytes.length || oldKey.some((value, index) => value !== bytes[index])) {
-      if (!(await subscription.unsubscribe())) throw new Error('Could not replace subscription');
-      subscription = null;
+  let stage = 'permission';
+  try {
+    const permission = available === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (permission !== 'granted') return permission;
+
+    stage = 'session';
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) throw authError ?? new Error('Session required');
+
+    stage = 'device-storage';
+    await clearPushBinding(user.id);
+
+    stage = 'service-worker';
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration?.active) throw new Error('Service worker inactive');
+
+    stage = 'configuration';
+    const publicKey = import.meta.env.VITE_WEB_PUSH_VAPID_PUBLIC_KEY;
+    const bytes = Uint8Array.from(atob(publicKey.replaceAll('-', '+').replaceAll('_', '/')), value => value.charCodeAt(0));
+
+    stage = 'browser-subscription';
+    let subscription = await registration.pushManager.getSubscription();
+    if (subscription) {
+      stage = 'device-storage';
+      const bound = await binding();
+      stage = 'browser-subscription';
+      const oldKey = new Uint8Array(subscription.options.applicationServerKey ?? []);
+      if (bound?.owner !== user.id || oldKey.length !== bytes.length || oldKey.some((value, index) => value !== bytes[index])) {
+        if (!(await subscription.unsubscribe())) throw new Error('Could not replace subscription');
+        subscription = null;
+      }
     }
+    subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+    const { endpoint, keys } = subscription.toJSON();
+
+    stage = 'server-registration';
+    const { data: id, error } = await supabase.rpc('smart_push_register', { p_endpoint: endpoint, p_p256dh: keys?.p256dh, p_auth: keys?.auth });
+    if (error) throw error;
+
+    stage = 'session';
+    const { data: { user: verified } } = await supabase.auth.getUser();
+    if (verified?.id !== user.id) {
+      await subscription.unsubscribe();
+      throw new Error('Account changed');
+    }
+
+    stage = 'device-storage';
+    await (await caches.open(cacheName)).put(bindingPath, new Response(JSON.stringify({ id, owner: user.id })));
+    return 'activated';
+  } catch (error) {
+    throw new PushEnrollmentError(stage, error);
   }
-  subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
-  const { endpoint, keys } = subscription.toJSON();
-  const { data: id, error } = await supabase.rpc('smart_push_register', { p_endpoint: endpoint, p_p256dh: keys?.p256dh, p_auth: keys?.auth });
-  if (error) throw error;
-  const { data: { user: verified } } = await supabase.auth.getUser();
-  if (verified?.id !== user.id) {
-    await subscription.unsubscribe();
-    throw new Error('Account changed');
-  }
-  await (await caches.open(cacheName)).put(bindingPath, new Response(JSON.stringify({ id, owner: user.id })));
-  return 'activated';
 }

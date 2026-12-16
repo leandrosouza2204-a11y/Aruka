@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { activatePushDevice, listPushDevices, pushAvailability, revokePushDevice } from './pushDevice.js';
+import { activatePushDevice, listPushDevices, PushEnrollmentError, pushAvailability, revokePushDevice } from './pushDevice.js';
 
 const availabilityLabels = {
   unsupported: 'Web Push indisponível neste navegador.',
@@ -12,10 +12,21 @@ const permissionLabels = {
   granted: 'Concedida.',
 };
 
+const enrollmentErrorMessages = {
+  permission: 'Não foi possível consultar ou solicitar a permissão de notificações.',
+  session: 'Não foi possível confirmar a sessão para inscrever este dispositivo.',
+  'device-storage': 'Não foi possível atualizar os dados de inscrição neste dispositivo.',
+  'service-worker': 'O serviço de notificações do aplicativo está indisponível neste dispositivo.',
+  configuration: 'Não foi possível verificar a configuração de Web Push.',
+  'browser-subscription': 'Não foi possível criar ou recuperar a inscrição no navegador.',
+  'server-registration': 'O servidor não conseguiu registrar a inscrição deste dispositivo.',
+};
+
 export default function PushDeviceSettings() {
   const [availability, setAvailability] = useState(pushAvailability);
   const [devices, setDevices] = useState(null);
   const [status, setStatus] = useState('');
+  const [changeError, setChangeError] = useState('');
   const [revision, setRevision] = useState(0);
 
   useEffect(() => {
@@ -27,15 +38,18 @@ export default function PushDeviceSettings() {
   }, [revision]);
 
   async function change(id) {
+    setChangeError('');
     setStatus('busy');
     try {
       if (id) await revokePushDevice(id);
       else await activatePushDevice();
       setAvailability(pushAvailability());
       setRevision(value => value + 1);
-    } catch {
+    } catch (error) {
       setAvailability(pushAvailability());
-      setStatus('changeError');
+      setStatus('');
+      setChangeError((error instanceof PushEnrollmentError && enrollmentErrorMessages[error.stage]) ||
+        'Não foi possível atualizar a inscrição. Tente novamente.');
     }
   }
 
@@ -54,6 +68,6 @@ export default function PushDeviceSettings() {
           {device.current_session ? 'Inscrição desta sessão' : 'Outro dispositivo'} · {new Date(device.created_at).toLocaleDateString('pt-BR')}
           {' '}<button type="button" disabled={status === 'busy'} onClick={() => change(device.id)}>Revogar</button>
         </li>)}</ul> : <p>Nenhum dispositivo inscrito.</p>}
-    {status === 'changeError' && <p role="alert">Não foi possível atualizar a inscrição. Tente novamente.</p>}
+    {changeError && <p role="alert">{changeError}</p>}
   </section>;
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { isNotificationDestination, NOTIFICATION_LOGIN_ORIGIN } from "../auth/loginRouting";
 import { SESSION_CONFIG } from "../config/sessionConfig";
 import { completeLogout } from "../services/logoutContract.js";
 import { supabase } from "../services/supabase";
@@ -43,6 +44,7 @@ export function markSessionLoggedOut() {
 
 export function useAutoLogout({ user, enabled = true } = {}) {
   const navigate = useNavigate();
+  const returnToNotifications = isNotificationDestination(useLocation());
   const [showWarning, setShowWarning] = useState(false);
   const [remainingSeconds, setRemainingSeconds] = useState(
     Math.ceil(SESSION_CONFIG.WARNING_BEFORE_LOGOUT / 1000)
@@ -78,7 +80,10 @@ export function useAutoLogout({ user, enabled = true } = {}) {
           signOut: () => supabase.auth.signOut(),
           markLoggedOut: broadcast ? markSessionLoggedOut : () => {},
         });
-        navigate("/login", { replace: true });
+        navigate("/login", {
+          replace: true,
+          state: returnToNotifications ? { from: NOTIFICATION_LOGIN_ORIGIN } : undefined,
+        });
       } catch {
         loggingOutRef.current = false;
         setRemainingSeconds(0);
@@ -87,7 +92,7 @@ export function useAutoLogout({ user, enabled = true } = {}) {
         showWarningRef.current = true;
       }
     },
-    [clearTimers, navigate]
+    [clearTimers, navigate, returnToNotifications]
   );
 
   const startCountdown = useCallback(
