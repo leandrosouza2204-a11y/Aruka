@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { activatePushDevice, listPushDevices, PushEnrollmentError, pushAvailability, revokePushDevice } from './pushDevice.js';
 
 const availabilityLabels = {
@@ -22,17 +22,13 @@ const enrollmentErrorMessages = {
   'server-registration': 'O servidor não conseguiu registrar a inscrição deste dispositivo.',
 };
 
-function yesNo(value) {
-  if (value === null) return 'não verificado';
-  return value ? 'sim' : 'não';
-}
-
 export default function PushDeviceSettings() {
   const [availability, setAvailability] = useState(pushAvailability);
   const [devices, setDevices] = useState(null);
   const [status, setStatus] = useState('');
   const [changeError, setChangeError] = useState('');
-  const [diagnostic, setDiagnostic] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const changing = useRef(false);
   const [revision, setRevision] = useState(0);
 
   useEffect(() => {
@@ -44,9 +40,10 @@ export default function PushDeviceSettings() {
   }, [revision]);
 
   async function change(id) {
+    if (changing.current) return;
+    changing.current = true;
     setChangeError('');
-    setDiagnostic(null);
-    setStatus('busy');
+    setBusy(true);
     try {
       if (id) await revokePushDevice(id);
       else await activatePushDevice();
@@ -54,10 +51,11 @@ export default function PushDeviceSettings() {
       setRevision(value => value + 1);
     } catch (error) {
       setAvailability(pushAvailability());
-      setStatus('');
       setChangeError((error instanceof PushEnrollmentError && enrollmentErrorMessages[error.stage]) ||
         'Não foi possível atualizar a inscrição. Tente novamente.');
-      if (error instanceof PushEnrollmentError) setDiagnostic(error.diagnostic);
+    } finally {
+      changing.current = false;
+      setBusy(false);
     }
   }
 
@@ -66,7 +64,7 @@ export default function PushDeviceSettings() {
     {availabilityLabels[availability] && <p>{availabilityLabels[availability]}</p>}
     <p><strong>Permissão do navegador</strong> {permissionLabels[window.Notification?.permission] ?? 'Indisponível neste navegador.'}</p>
     {['default', 'granted'].includes(availability) && <button type="button" className="btn btn-secondary"
-      disabled={status === 'busy'} onClick={() => change()}>
+      disabled={busy} onClick={() => change()}>
       {devices?.some(device => device.current_session) ? 'Verificar inscrição deste dispositivo' : 'Ativar neste dispositivo'}
     </button>}
     {status === 'loadError' ? <p role="alert">Não foi possível consultar os dispositivos. <button type="button"
@@ -74,15 +72,8 @@ export default function PushDeviceSettings() {
       devices === null ? <p role="status">Carregando dispositivos…</p> :
         devices.length ? <ul>{devices.map(device => <li key={device.id}>
           {device.current_session ? 'Inscrição desta sessão' : 'Outro dispositivo'} · {new Date(device.created_at).toLocaleDateString('pt-BR')}
-          {' '}<button type="button" disabled={status === 'busy'} onClick={() => change(device.id)}>Revogar</button>
+          {' '}<button type="button" disabled={busy} onClick={() => change(device.id)}>Revogar</button>
         </li>)}</ul> : <p>Nenhum dispositivo inscrito.</p>}
     {changeError && <p role="alert">{changeError}</p>}
-    {diagnostic && <details open className="smart-notification-push-diagnostic">
-      <summary>Diagnóstico da inscrição</summary>
-      <p>Operação <code>{diagnostic.operation}</code> · {diagnostic.exception}</p>
-      <p>{diagnostic.reason}</p>
-      <p>Service worker {diagnostic.workerState} · Assinatura anterior {yesNo(diagnostic.hadSubscription)} · Chave compatível {yesNo(diagnostic.compatibleKey)}</p>
-      <p>Remoção {diagnostic.removal} · Criação {diagnostic.creation} · Dados completos {yesNo(diagnostic.payloadComplete)}</p>
-    </details>}
   </section>;
 }
