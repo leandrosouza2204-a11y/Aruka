@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { send, type Delivery } from "./transport.ts";
+import { send, PushTransportError, type Delivery } from "./transport.ts";
 
 export async function handlePushRequest(request: Request) {
   if (request.method !== "POST") return new Response(null, { status: 405 });
@@ -34,8 +34,11 @@ export async function handlePushRequest(request: Request) {
         let status: number | null = null;
         try {
           status = await send(delivery, { subject, publicKey, privateKey });
-        } catch {
+        } catch (error) {
           // A timeout can be ambiguous. The database owns retry policy and lease recovery.
+          console.warn("Web Push transport failed", error instanceof PushTransportError
+            ? { stage: error.stage, timedOut: error.timedOut }
+            : { stage: "unknown" });
         }
         await rpc("smart_push_finish", { p_id: delivery.id, p_lease_token: delivery.lease_token, p_status: status });
       }));
