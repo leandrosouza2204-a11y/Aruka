@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, RefreshCcw, X } from "lucide-react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import {
@@ -41,10 +41,25 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
   const [operationalDialogOpen, setOperationalDialogOpen] = useState(false);
   const installActionRef = useRef(null);
   const updateTimerRef = useRef(null);
+  const updateDeadlineRef = useRef(0);
   const updateRequestedRef = useRef(false);
   const reloadScheduledRef = useRef(false);
 
-  useEffect(() => () => window.clearTimeout(updateTimerRef.current), []);
+  const scheduleUpdateFallback = useCallback(() => {
+    window.clearTimeout(updateTimerRef.current);
+    if (!updateRequestedRef.current) return;
+    updateTimerRef.current = window.setTimeout(() => {
+      updateRequestedRef.current = false;
+      setUpdateStatus("waiting");
+    }, Math.max(0, updateDeadlineRef.current - Date.now()));
+  }, []);
+
+  // Activity suspends effects while the PWA is hidden. Keep the original
+  // update deadline so a pending update can still recover on foregrounding.
+  useEffect(() => {
+    scheduleUpdateFallback();
+    return () => window.clearTimeout(updateTimerRef.current);
+  }, [scheduleUpdateFallback]);
 
   useEffect(() => {
     const syncDialogs = () => setOperationalDialogOpen(Boolean(
@@ -212,11 +227,8 @@ function PwaExperienceManager({ role, activeWorkout = false, children = null }) 
     }
     setUpdateStatus("updating");
     updateRequestedRef.current = true;
-    window.clearTimeout(updateTimerRef.current);
-    updateTimerRef.current = window.setTimeout(() => {
-      updateRequestedRef.current = false;
-      setUpdateStatus("waiting");
-    }, 15000);
+    updateDeadlineRef.current = Date.now() + 15000;
+    scheduleUpdateFallback();
     try {
       await updateServiceWorker(true);
     } catch {

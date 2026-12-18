@@ -18,6 +18,7 @@ import ProtectedRoute from "/src/auth/ProtectedRoute.jsx";
 import ResumeSession from "/src/auth/ResumeSession.jsx";
 import InviteAccessRoute from "/src/auth/InviteAccessRoute.jsx";
 import PasswordRecoveryRoute from "/src/auth/PasswordRecoveryRoute.jsx";
+import PwaExperienceManager from "/src/features/pwa/PwaExperienceManager.jsx";
 import {writeLastActivity} from "/src/services/sessionActivity.js";
 import {supabase} from "/src/services/supabase.js";
 const params = new URLSearchParams(location.search);
@@ -44,7 +45,8 @@ for(const type of ["visibilitychange","freeze","resume","pageshow","pagehide"]){
 function Protected(){
  useLayoutEffect(()=>{qa.layoutQueries++},[]);
  useEffect(()=>{qa.queries++},[]);
- return <><button id="protected" onClick={()=>qa.mutations++}>Protected data</button>{createPortal(<span id="portal">Cached sensitive content</span>,document.body)}</>;
+ const content=<><button id="protected" onClick={()=>qa.mutations++}>Protected data</button>{createPortal(<span id="portal">Cached sensitive content</span>,document.body)}</>;
+ return params.has("pwa") ? <PwaExperienceManager role="professional">{content}</PwaExperienceManager> : content;
 }
 function RouteProbe(){
  const location=useLocation();
@@ -79,11 +81,13 @@ export const supabase = {auth:{
 const plugin = {
  name:"background-idle-qa",enforce:"pre",
  resolveId(source) {
+  if(source==="virtual:pwa-register/react")return "\0qa-register-sw";
   if (/\/services\/supabase(?:\.js)?$/.test(source)) return "\0qa-supabase";
   if (/\/services\/perfisService(?:\.js)?$/.test(source)) return "\0qa-profile";
   if (source==="/qa-background.jsx") return root+"/qa-background.jsx";
  },
  load(id){
+  if(id==="\0qa-register-sw")return 'export function useRegisterSW(){return {needRefresh:[true],updateServiceWorker:async()=>{}}}';
   if(id==="\0qa-supabase") return mock;
   if(id==="\0qa-profile") return 'export async function buscarPerfilUsuario(){qa.profileQueries++;return {role:"profissional",tipoAcesso:"profissional"}}';
   if(id===root+"/qa-background.jsx")return harness;
@@ -203,6 +207,12 @@ try{
  await open("noSession=1");await wait("document.getElementById('login')");assert.equal(await read("qa.queries+qa.layoutQueries"),0);assert.equal(await read("qa.logouts.length"),0);results.push("missing or invalid Auth session");
  await open();await wait("qa.visible('protected')");await read("qa.signOutEvent()");
  await wait("document.getElementById('login')");assert.equal(await read("qa.logouts.length"),0);results.push("Auth revocation event");
+ await open("age=0&pwa=1");await wait("document.querySelector('.pwa-panel-primary')?.textContent==='Atualizar'");
+ await read("window.confirm=()=>true;document.querySelector('.pwa-panel-primary').click()");
+ await wait("document.querySelector('.pwa-panel-primary')?.disabled");await hidden();await wait("!qa.visible('protected')");
+ await read("(()=>{const realNow=Date.now;Date.now=()=>realNow()+16000})()");await visible();
+ await wait("document.querySelector('.pwa-panel-primary')?.textContent==='Tentar ativar novamente' && !document.querySelector('.pwa-panel-primary').disabled");
+ assert.equal(await read("qa.logouts.length"),0);results.push("pending PWA update fallback survives hiding without forced reload");
  console.log(JSON.stringify({chrome:"headed",isolatedSupabaseMock:true,results},null,2));
 }catch(error){
  console.error("Completed cases:",JSON.stringify(results));
