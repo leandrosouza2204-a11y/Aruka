@@ -21,11 +21,15 @@ import PasswordRecoveryRoute from "/src/auth/PasswordRecoveryRoute.jsx";
 import {writeLastActivity} from "/src/services/sessionActivity.js";
 import {supabase} from "/src/services/supabase.js";
 const params = new URLSearchParams(location.search);
-if(params.has("age")) writeLastActivity(Date.now()-Number(params.get("age")));
-if(params.has("invalid")) localStorage.setItem("aruka_last_activity",params.get("invalid"));
-if(params.has("missing")) localStorage.removeItem("aruka_last_activity");
+// Seed each test once. Chromium may restore a frozen target by reloading its document.
+if(params.has("run") && sessionStorage.getItem("qa-seeded-run")!==params.get("run")){
+ if(params.has("age")) writeLastActivity(Date.now()-Number(params.get("age")));
+ if(params.has("invalid")) localStorage.setItem("aruka_last_activity",params.get("invalid"));
+ if(params.has("missing")) localStorage.removeItem("aruka_last_activity");
+ sessionStorage.setItem("qa-seeded-run",params.get("run"));
+}
 window.qa = {
- logouts:[], queries:0, layoutQueries:0, mutations:0, profileQueries:0, inputs:[], lifecycle:[], failure:params.has("fail"),
+ run:params.get("run"), instance:crypto.randomUUID(), logouts:[], queries:0, layoutQueries:0, mutations:0, profileQueries:0, inputs:[], lifecycle:[], failure:params.has("fail"),
  setAge(ms){writeLastActivity(Date.now()-ms)},
  refresh(){supabase.auth.emit("TOKEN_REFRESHED",{user:{id:"synthetic"}})},
  signOutEvent(){supabase.auth.emit("SIGNED_OUT",null)},
@@ -97,6 +101,7 @@ const server=await createServer({root,configFile:false,plugins:[plugin,react()],
 const profile=mkdtempSync(join(tmpdir(),"aruka-qa-background-idle-"));
 let chrome,cdp,other;
 const results=[];
+let run=0;
 const read=(expr,client=cdp)=>evaluateCdp(client,expr);
 async function wait(expr,client=cdp,timeout=20000){
  const start=Date.now();
@@ -105,8 +110,9 @@ async function wait(expr,client=cdp,timeout=20000){
  throw Error("wait timeout "+expr+" "+JSON.stringify(state));
 }
 async function open(query="age=0"){
- await cdp.send("Page.bringToFront");await cdp.send("Page.navigate",{url:origin+"/qa-background.html?"+query});
- await wait("window.qa && document.visibilityState==='visible' && !!qa.route");
+ const next=String(++run);
+ await cdp.send("Page.bringToFront");await cdp.send("Page.navigate",{url:origin+"/qa-background.html?"+query+"&run="+next});
+ await wait("window.qa?.run==="+JSON.stringify(next)+" && document.visibilityState==='visible' && !!qa.route");
 }
 async function hidden(){
  await other.send("Page.bringToFront"); await wait("document.visibilityState==='hidden'");
@@ -144,6 +150,13 @@ try{
  assert.equal(await read("qa.logouts.length"),0);assert.equal(await read("localStorage.getItem('aruka_last_activity')"),fresh,JSON.stringify(await read("qa.inputs")));
  results.push("return before timeout; marker unchanged by focus or refresh");
  await open("age=1798500");await wait("document.querySelector('.session-timeout-modal')");await assertLogout();results.push("visible timer expiry");
+ await open("age=1750000");await wait("document.querySelector('.session-timeout-modal')");
+ await read("[...document.querySelectorAll('button')].find(b=>b.textContent==='Continuar sessão').click()");
+ await wait("!document.querySelector('.session-timeout-modal') && qa.visible('protected')");
+ assert.equal(await read("qa.logouts.length"),0);assert.ok(await read("Date.now()-Number(localStorage.getItem('aruka_last_activity'))<10000"));results.push("explicit warning continuation before deadline");
+ await open("age=1750000");await wait("document.querySelector('.session-timeout-modal')");
+ await read("[...document.querySelectorAll('button')].find(b=>b.textContent==='Sair agora').click()");
+ await assertLogout();results.push("explicit global logout from warning");
  await open("age=1798000");await wait("document.querySelector('.session-timeout-modal')");await hidden();await sleep(2500);assert.equal(await read("qa.logouts.length"),0);await visible();await assertLogout();results.push("hidden timer expiry");
  for(const suffix of ["age=1860000","invalid=bad","invalid=Infinity","invalid=99999999999999","missing=1"]){
   await open(suffix);await assertLogout();assert.equal(await read("qa.queries+qa.layoutQueries"),0);results.push("initial protected route fails closed: "+suffix);
@@ -161,11 +174,20 @@ try{
   await wait("qa.visible('protected')");assert.equal(await read("qa.logouts.length"),0);results.push("verified link opens password form: "+route);
  }
  await open();await wait("qa.visible('protected')");
+ const previousDocument=await read("qa.instance");
  await read("history.replaceState(null,'','/qa-background.html');qa.setAge(31*60000)");
- await cdp.send("Page.reload");await wait("qa.route==='/login' && Boolean(document.getElementById('login'))");
+ await cdp.send("Page.reload");await wait("qa.instance!=="+JSON.stringify(previousDocument)+" && qa.route==='/login' && Boolean(document.getElementById('login'))");
  assert.equal(await read("qa.queries+qa.layoutQueries"),0);results.push("persistent browser reload after expiry");
+ await open();await wait("qa.visible('protected')");
+ await read("history.replaceState(null,'','/qa-background.html')");
+ const history=await cdp.send("Page.getNavigationHistory");const entry=history.entries[history.currentIndex].id;
+ await cdp.send("Page.navigate",{url:origin+"/qa-other.html"});await wait("location.pathname==='/qa-other.html'");
+ await read("localStorage.setItem('aruka_last_activity',String(Date.now()-31*60000))",other);
+ await cdp.send("Page.navigateToHistoryEntry",{entryId:entry});await wait("window.qa?.route==='/login' && Boolean(document.getElementById('login'))");
+ assert.equal(await read("qa.logouts.length"),1);assert.equal(await read("qa.mutations"),0);results.push("history restoration after expiry");
  await open();await wait("qa.visible('protected')");await hidden();await wait("!qa.visible('protected')");await read("qa.setAge(31*60000)");
  assert.ok(await read("Date.now()-Number(localStorage.getItem('aruka_last_activity'))>=31*60000"));
+ await read("history.replaceState(null,'','/qa-background.html?run='+qa.run)");
  await cdp.send("Page.setWebLifecycleState",{state:"frozen"});await sleep(300);
  await cdp.send("Page.setWebLifecycleState",{state:"active"});await visible();await assertLogout();results.push("suspension and resume with expired marker");
  await open("age=1860000&fail=1");await wait("document.querySelector('.session-timeout-error')");
