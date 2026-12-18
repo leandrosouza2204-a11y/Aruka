@@ -1,36 +1,14 @@
-import { useEffect, useState } from "react";
-import { supabase } from "../services/supabase";
+import AutoLogoutProvider from "../components/AutoLogoutProvider";
+import { useAuthLinkSession } from "./useAuthLinkSession";
 
 function InviteAccessRoute({ children }) {
-  const [status, setStatus] = useState("loading");
+  const { loading, user } = useAuthLinkSession();
 
-  useEffect(() => {
-    let active = true;
-
-    async function bootstrapInviteSession() {
-      const session = await loadCurrentSession();
-      if (!active) return;
-      setStatus(session ? "authenticated" : "invalid");
-    }
-
-    bootstrapInviteSession();
-
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
-      setStatus(session?.user ? "authenticated" : "invalid");
-    });
-
-    return () => {
-      active = false;
-      listener.subscription.unsubscribe();
-    };
-  }, []);
-
-  if (status === "loading") {
+  if (loading) {
     return <div style={stateScreen}>Carregando convite...</div>;
   }
 
-  if (status === "invalid") {
+  if (!user) {
     return (
       <main style={stateScreen}>
         <section style={messageBox}>
@@ -43,22 +21,7 @@ function InviteAccessRoute({ children }) {
     );
   }
 
-  return children;
-}
-
-async function loadCurrentSession() {
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (session?.user) return session;
-
-  const code = new URLSearchParams(window.location.search).get("code");
-  if (!code) return null;
-
-  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) return null;
-  return data.session || null;
+  return <AutoLogoutProvider key={user.id} user={user}>{children}</AutoLogoutProvider>;
 }
 
 const stateScreen = {

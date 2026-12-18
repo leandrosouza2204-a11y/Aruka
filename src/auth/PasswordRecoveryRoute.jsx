@@ -1,42 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { supabase } from "../services/supabase";
+import AutoLogoutProvider from "../components/AutoLogoutProvider";
+import { useAuthLinkSession } from "./useAuthLinkSession";
 import { clearAuthErrorHash, isExpiredRecoveryUrlError } from "./recoveryUrlError";
 
 function PasswordRecoveryRoute({ children }) {
-  const [status, setStatus] = useState("loading");
+  const { loading, user } = useAuthLinkSession();
 
-  useEffect(() => {
-    let active = true;
-
-    async function bootstrapRecoverySession() {
-      const session = await loadCurrentSession();
-      if (!active) return;
-      setStatus(session ? "authenticated" : "invalid");
-    }
-
-    bootstrapRecoverySession();
-
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
-      setStatus(session?.user ? "authenticated" : "invalid");
-    });
-
-    return () => {
-      active = false;
-      listener.subscription.unsubscribe();
-    };
-  }, []);
-
-  if (status === "loading") {
+  if (loading) {
     return <div style={stateScreen}>Carregando recuperação...</div>;
   }
 
-  if (status === "invalid") {
+  if (!user) {
     return <InvalidRecoveryLink />;
   }
 
-  return children;
+  return <AutoLogoutProvider key={user.id} user={user}>{children}</AutoLogoutProvider>;
 }
 
 export function InvalidRecoveryLink() {
@@ -57,25 +36,6 @@ export function InvalidRecoveryLink() {
         </section>
       </main>
     );
-}
-
-async function loadCurrentSession() {
-  try {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
-    if (session?.user) return session;
-
-    const code = new URLSearchParams(window.location.search).get("code");
-    if (!code) return null;
-
-    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    if (error) return null;
-    return data.session || null;
-  } catch {
-    return null;
-  }
 }
 
 const stateScreen = {

@@ -10,16 +10,23 @@ function ProtectedRoute({ children }) {
 
   useEffect(() => {
     let ativo = true;
+    let authEventReceived = false;
 
     supabase.auth.getSession().then(({ data }) => {
-      if (!ativo) return;
+      if (!ativo || authEventReceived) return;
 
       setUsuario(data.session?.user || null);
+      setCarregando(false);
+    }).catch(() => {
+      if (!ativo || authEventReceived) return;
+      setUsuario(null);
       setCarregando(false);
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
       (_event, session) => {
+        if (!ativo) return;
+        authEventReceived = true;
         setUsuario(session?.user || null);
         setCarregando(false);
       }
@@ -39,7 +46,7 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  return <AutoLogoutProvider user={usuario}>{children}</AutoLogoutProvider>;
+  return <AutoLogoutProvider key={usuario.id} user={usuario}>{children}</AutoLogoutProvider>;
 }
 
 const carregandoTela = {
