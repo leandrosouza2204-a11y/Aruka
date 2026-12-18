@@ -1,17 +1,19 @@
-import { useLocation } from "react-router-dom";
+import { Activity } from "react";
 import { useAutoLogout } from "../hooks/useAutoLogout";
 import SessionTimeoutModal from "./SessionTimeoutModal";
 
 function AutoLogoutProvider({ children, user }) {
-  const location = useLocation();
-  const enabled = Boolean(user) && location.pathname !== "/login";
-  const { showWarning, remainingSeconds, logoutError, continueSession, logoutNow } =
-    useAutoLogout({ user, enabled });
+  const { accessBlocked, suspended, showWarning, remainingSeconds, logoutError, continueSession, logoutNow } =
+    useAutoLogout({ user });
+
+  if (accessBlocked) {
+    return <SessionTimeoutModal locked errorMessage={logoutError} onLogout={() => logoutNow()} />;
+  }
 
   return (
-    <>
+    <Activity mode={suspended ? "hidden" : "visible"}>
       {children}
-      {showWarning && enabled && (
+      {showWarning && (
         <SessionTimeoutModal
           remainingSeconds={remainingSeconds}
           errorMessage={logoutError}
@@ -19,7 +21,7 @@ function AutoLogoutProvider({ children, user }) {
           onLogout={() => logoutNow()}
         />
       )}
-    </>
+    </Activity>
   );
 }
 

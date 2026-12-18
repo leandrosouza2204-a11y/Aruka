@@ -25,6 +25,7 @@ const verifyInterfaces = process.argv.includes('--final-interfaces');
 const g9Visual = process.argv.includes('--g9-visual');
 const scopeVisual = process.argv.includes('--scope-visual');
 const quietHours = process.argv.includes('--quiet-hours');
+const backgroundIdle = process.argv.includes('--background-idle');
 const headed = process.argv.includes('--headed');
 const traceLabel = process.argv.find(arg => arg.startsWith('--trace-label='))?.split('=')[1];
 const expectedIndex = process.argv.find(arg => arg.startsWith('--candidate-index-sha256='))?.split('=')[1];
@@ -51,6 +52,8 @@ function localToken(role) {
   return body + '.' + createHmac('sha256', secret).update(body).digest('base64url');
 }
 const browserEnv = { ...process.env, VITE_SUPABASE_URL: origin, VITE_SUPABASE_ANON_KEY: localToken('anon') };
+const qaVapid = backgroundIdle ? createECDH('prime256v1').generateKeys() : null;
+if (qaVapid) browserEnv.VITE_WEB_PUSH_VAPID_PUBLIC_KEY = qaVapid.toString('base64url');
 const vite = new URL('./bin/vite.js', import.meta.resolve('vite/package.json'));
 const { fileURLToPath } = await import('node:url');
 if (!expectedIndex) {
@@ -88,11 +91,15 @@ if (checkUpgrade) {
 
 let failNotifications = false;
 let passwordSignins = 0;
+let protectedRequests = 0;
+let logoutCalls = 0;
 const server = createServer((incoming, outgoing) => {
   if (incoming.headers.origin && incoming.headers.origin !== origin) return outgoing.writeHead(403).end();
   const url = new URL(incoming.url, origin);
   const api = /^\/(auth|rest)\/v1(?=\/|$)/.exec(url.pathname);
   if (api) {
+    if (api[1] === 'rest') protectedRequests++;
+    if (url.pathname === '/auth/v1/logout') logoutCalls++;
     if (failNotifications && url.pathname.endsWith('/smart_notifications')) {
       incoming.resume();
       return outgoing.writeHead(503, { 'Content-Type': 'application/json' }).end('{"message":"QA unavailable"}');
@@ -137,7 +144,8 @@ const server = createServer((incoming, outgoing) => {
 const credentials = { email: 'smart-ui-' + randomUUID() + '@example.invalid', password: randomUUID() + 'Aa9!' };
 const response = await fetch(authOrigin + '/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(credentials) });
 assert.equal(response.status, 200);
-const { user } = await response.json();
+const signupSession = await response.json();
+const { user } = signupSession;
 assert.match(user.id, /^[a-f0-9-]{36}$/);
 const profileDir = mkdtempSync(join(tmpdir(), 'aruka-notification-chrome-'));
 let client, secondTab, chrome;
@@ -851,7 +859,100 @@ try {
       writeFileSync(join(directory, traceName), JSON.stringify({ candidateBuild, nativeUpdate, testRecovery, recoveryFromBaseline, traces, tabEvidence, requests: upgradeRequests, versions, browserErrors }, null, 2) + '\n');
     }
   }
-  if (quietHours) {
+  if (backgroundIdle) {
+    await wait("location.pathname === '/dashboard' && Boolean(document.querySelector('.smart-notifications-trigger'))");
+    await client.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
+    await wait("document.querySelectorAll('.smart-notifications-list li').length === 20");
+    const sql = query => docker(['exec', db, 'psql', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-Atc', query]);
+    const counts = () => sql(`select (select count(*) from auth.sessions where user_id='${user.id}') || ':' || (select count(*) from private.smart_push_subscriptions where professional_id='${user.id}')`);
+    const chunk = readFileSync(join(dist, 'index.html'), 'utf8');
+    assert.ok(chunk.includes(candidateEntry));
+    const assetNames = (await import('node:fs')).readdirSync(join(dist, 'assets'));
+    const supabaseEntry = assetNames.find(name => /^supabase-.*\.js$/.test(name));
+    assert.ok(supabaseEntry);
+    await evaluate(`import('/assets/${supabaseEntry}').then(module => {window.qaAuth = Object.values(module).find(value => value?.auth && value?.rpc);return Boolean(window.qaAuth)})`).then(assert.ok);
+    const endpoint = 'https://fcm.googleapis.com/wp/' + randomUUID();
+    const push = { p_endpoint: endpoint, p_p256dh: 'B' + 'A'.repeat(86), p_auth: 'A'.repeat(22) };
+    await client.send('Browser.grantPermissions', { origin, permissions: ['notifications'] });
+    await wait("navigator.serviceWorker.getRegistration().then(registration => Boolean(registration?.active))");
+    await evaluate(`(() => {
+      const fixture = ${JSON.stringify(push)};
+      window.qaNative = { active: null, subscribed: 0, unsubscribed: 0 };
+      const subscription = {
+        options: { applicationServerKey: new Uint8Array(${JSON.stringify([...qaVapid])}).buffer },
+        toJSON: () => ({ endpoint: fixture.p_endpoint, keys: { p256dh: fixture.p_p256dh, auth: fixture.p_auth } }),
+        unsubscribe: async () => { qaNative.active = null; qaNative.unsubscribed++; return true; },
+      };
+      PushManager.prototype.getSubscription = async () => qaNative.active;
+      PushManager.prototype.subscribe = async () => { qaNative.subscribed++; qaNative.active = subscription; return subscription; };
+    })()`);
+    async function activate() {
+      await evaluate("document.querySelector('button[aria-label=Preferências]').click()");
+      await wait("Boolean(document.querySelector('.smart-notification-devices .btn-secondary:not([disabled])'))");
+      await evaluate("document.querySelector('.smart-notification-devices .btn-secondary').click()");
+      await wait("document.querySelector('.smart-notification-devices')?.textContent.includes('Inscrição desta sessão')");
+    }
+    await activate();
+    assert.equal(await evaluate('qaNative.subscribed'), 1);
+    const another = await fetch('http://127.0.0.1:46426/rpc/smart_push_register', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + signupSession.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...push, p_endpoint: 'https://fcm.googleapis.com/wp/' + randomUUID() }),
+    });
+    assert.equal(another.status, 200);
+    assert.equal(counts(), '2:2');
+    const otherTarget = await getCdpWebSocketUrl(cdpPort);
+    secondTab = createCdpClient(otherTarget);
+    await secondTab.ready;
+    await secondTab.send('Page.bringToFront');
+    await wait("document.visibilityState === 'hidden'");
+    await evaluate("localStorage.setItem('aruka_last_activity',String(Date.now()-8*3600000))");
+    assert.equal(await evaluate("qaAuth.auth.refreshSession().then(result => !result.error && Boolean(result.data.session))"), true);
+    await new Promise(resolve => setTimeout(resolve, 600));
+    assert.equal(counts(), '2:2');
+    assert.equal(logoutCalls, 0);
+    const beforeResume = protectedRequests;
+    await client.send('Page.bringToFront');
+    await wait("location.pathname === '/login' && Boolean(document.querySelector('input[type=password]'))");
+    assert.equal(protectedRequests, beforeResume, 'no protected request after returning expired');
+    assert.equal(counts(), '0:0');
+    assert.equal(logoutCalls, 1);
+    assert.equal(await evaluate('qaNative.unsubscribed'), 0);
+    assert.equal(await evaluate("caches.open('aruka-push-device-v1').then(cache => cache.match('/__aruka_push_binding__')).then(Boolean)"), true);
+    await evaluate("(() => { const values = " + JSON.stringify(credentials) + "; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; for (const type of ['email','password']) { const input=document.querySelector('input[type='+type+']'); set.call(input,values[type]); input.dispatchEvent(new Event('input',{bubbles:true})); } document.querySelector('form').requestSubmit(); })()");
+    await wait("location.pathname === '/dashboard' && location.search === '?notificacoes=1' && document.querySelectorAll('.smart-notifications-list li').length === 20");
+    assert.equal(passwordSignins, 2);
+    assert.equal(counts(), '1:0');
+    await activate();
+    assert.equal(await evaluate('qaNative.subscribed'), 1);
+    assert.equal(await evaluate('qaNative.unsubscribed'), 0);
+    assert.equal(await evaluate(`qaAuth.rpc('smart_push_register',${JSON.stringify(push)}).then(result => !result.error)`), true);
+    assert.equal(counts(), '1:1');
+    await evaluate("document.querySelector('.smart-notification-devices li button').click()");
+    await wait("document.querySelector('.smart-notification-devices')?.textContent.includes('Nenhum dispositivo inscrito')");
+    assert.equal(counts(), '1:1', 'revoked row retained for history');
+    assert.equal(await evaluate('qaNative.unsubscribed'), 1);
+    sql(`delete from auth.sessions where user_id='${user.id}'`);
+    assert.equal(await evaluate("qaAuth.auth.refreshSession().then(result => Boolean(result.error))"), true);
+    await wait("location.pathname === '/login' && Boolean(document.querySelector('input[type=password]'))");
+    assert.equal(counts(), '0:0');
+    const generated = await fetch(authOrigin + '/admin/generate_link', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + localToken('service_role'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'recovery', email: credentials.email, redirect_to: origin + '/redefinir-senha' }),
+    });
+    assert.equal(generated.status, 200);
+    const link = new URL((await generated.json()).action_link);
+    assert.equal(link.origin, authOrigin);
+    assert.equal(link.pathname, '/verify');
+    const verified = await fetch(link, { redirect: 'manual' });
+    assert.ok([302, 303].includes(verified.status));
+    const fragment = new URL(verified.headers.get('location')).hash;
+    assert.ok(new URLSearchParams(fragment.slice(1)).has('access_token'));
+    await evaluate("localStorage.setItem('aruka_last_activity',String(Date.now()-31*60000))");
+    await client.send('Page.navigate', { url: origin + '/redefinir-senha' + fragment });
+    await wait("location.pathname === '/redefinir-senha' && document.querySelectorAll('input[type=password]').length === 2 && !location.hash");
+    assert.ok(await evaluate("Date.now()-Number(localStorage.getItem('aruka_last_activity'))<60000"));
+    console.log('PASS: real isolated password auth, two sessions and registrations, hidden refresh at eight-hour marker, global logout at visible return, zero protected requests before login, contextual Central restored, same simulated native subscription reused through real UI/RPC without duplicates, individual revocation, administrative revocation, verified recovery link with stale activity marker');
+  } else if (quietHours) {
     await verifyQuietHours({ client, evaluate, wait, pupilId, userId: user.id });
   } else if (scopeVisual) {
     await verifyScopeVisual({ client, evaluate, wait, pupilId, userId: user.id });

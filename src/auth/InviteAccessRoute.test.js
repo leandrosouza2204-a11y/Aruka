@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const routeSource = readFileSync(new URL("./InviteAccessRoute.jsx", import.meta.url), "utf8");
+const linkSessionSource = readFileSync(new URL("./useAuthLinkSession.js", import.meta.url), "utf8");
 const appSource = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
 const clientSource = readFileSync(new URL("../services/supabase.js", import.meta.url), "utf8");
 const passwordFormSource = readFileSync(new URL("../components/DefinirSenhaForm.jsx", import.meta.url), "utf8");
@@ -14,22 +15,23 @@ test("invite redirect lands on create-password route without generic login guard
 });
 
 test("create-password route waits for invite session bootstrap before deciding", () => {
-  assert.match(routeSource, /const \[status, setStatus\] = useState\("loading"\)/);
-  assert.match(routeSource, /supabase\.auth\.getSession\(\)/);
-  assert.match(routeSource, /supabase\.auth\.onAuthStateChange/);
-  assert.match(routeSource, /exchangeCodeForSession\(code\)/);
+  assert.match(linkSessionSource, /const \[loading, setLoading\] = useState\(true\)/);
+  assert.match(linkSessionSource, /supabase\.auth\.getSession\(\)/);
+  assert.match(linkSessionSource, /supabase\.auth\.onAuthStateChange/);
+  assert.match(linkSessionSource, /exchangeCodeForSession\(code\)/);
   assert.match(routeSource, /Carregando convite/);
   assert.doesNotMatch(routeSource, /Navigate|navigate\("\/login"|replaceState/);
 });
 
 test("create-password route accepts password recovery sessions", () => {
-  assert.match(routeSource, /onAuthStateChange/);
-  assert.match(routeSource, /session\?\.user \? "authenticated" : "invalid"/);
-  assert.doesNotMatch(routeSource, /PASSWORD_RECOVERY[\s\S]{0,120}invalid/);
+  assert.match(linkSessionSource, /onAuthStateChange/);
+  assert.match(linkSessionSource, /setUser\(session\?\.user \|\| null\)/);
+  assert.match(routeSource, /<AutoLogoutProvider key=\{user.id\} user=\{user\}>/);
+  assert.doesNotMatch(linkSessionSource, /PASSWORD_RECOVERY[\s\S]{0,120}invalid/);
 });
 
 test("direct unauthenticated create-password access shows safe expired invite state", () => {
-  assert.match(routeSource, /status === "invalid"/);
+  assert.match(routeSource, /if \(!user\)/);
   assert.match(routeSource, /Convite invalido ou expirado/);
   assert.match(routeSource, /Solicite um novo convite ao seu treinador/);
   const invalidStateCopy = [
