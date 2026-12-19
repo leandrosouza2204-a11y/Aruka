@@ -222,6 +222,9 @@ body[data-theme="dark"] .accessible-modal.smart-notifications-panel {
 .smart-agenda-lead :is(input, select) { min-height: 38px; }
 .smart-notification-devices, .smart-notification-checkins { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--notice-border); }
 .smart-notification-devices h3, .smart-notification-checkins h3 { margin: 4px 0 8px; font-size: 15px; }
+.smart-push-diagnostic { margin-top: 10px; overflow-wrap: anywhere; min-width: 0; }
+.smart-push-diagnostic details { margin-top: 8px; }
+.smart-push-diagnostic textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font-size: 12px; }
 .smart-notification-checkins form, .smart-notification-checkins label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .smart-notification-checkins input { min-width: 0; }
 .smart-monitoring-schedules { display: grid; gap: 8px; margin-block: 8px; }
