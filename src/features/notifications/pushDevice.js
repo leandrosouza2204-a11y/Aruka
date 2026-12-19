@@ -83,15 +83,29 @@ export async function activatePushDevice() {
       stage = 'browser-subscription';
       const oldKey = new Uint8Array(subscription.options.applicationServerKey ?? []);
       if (bound?.owner !== user.id || oldKey.length !== bytes.length || oldKey.some((value, index) => value !== bytes[index])) {
-        if (!(await subscription.unsubscribe())) throw new Error('Could not replace subscription');
+        const removed = await subscription.unsubscribe();
+        // A subscription can be deactivated concurrently before unsubscribe resolves.
+        // Only continue when the browser confirms that no subscription remains.
+        if (!removed && await registration.pushManager.getSubscription()) {
+          throw new Error('Could not replace subscription');
+        }
         subscription = null;
       }
     }
     subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
     const { endpoint, keys } = subscription.toJSON();
 
+    stage = 'session';
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !session?.access_token) throw sessionError ?? new Error('Session required');
+    const { data: { user: registrationUser }, error: verificationError } = await supabase.auth.getUser(session.access_token);
+    if (verificationError || registrationUser?.id !== user.id) throw verificationError ?? new Error('Account changed');
+
+    // Use the token verified for this enrollment. The SDK's current session
+    // can change while an asynchronous native operation or RPC is in flight.
     stage = 'server-registration';
-    const { data: id, error } = await supabase.rpc('smart_push_register', { p_endpoint: endpoint, p_p256dh: keys?.p256dh, p_auth: keys?.auth });
+    const { data: id, error } = await supabase.rpc('smart_push_register', { p_endpoint: endpoint, p_p256dh: keys?.p256dh, p_auth: keys?.auth })
+      .setHeader('Authorization', `Bearer ${session.access_token}`);
     if (error) throw error;
 
     stage = 'session';
