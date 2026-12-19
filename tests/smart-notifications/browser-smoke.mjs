@@ -26,6 +26,7 @@ const g9Visual = process.argv.includes('--g9-visual');
 const scopeVisual = process.argv.includes('--scope-visual');
 const quietHours = process.argv.includes('--quiet-hours');
 const backgroundIdle = process.argv.includes('--background-idle');
+const enrollmentDiagnostic = process.argv.includes('--enrollment-diagnostic');
 const headed = process.argv.includes('--headed');
 const traceLabel = process.argv.find(arg => arg.startsWith('--trace-label='))?.split('=')[1];
 const expectedIndex = process.argv.find(arg => arg.startsWith('--candidate-index-sha256='))?.split('=')[1];
@@ -875,6 +876,30 @@ try {
     const push = { p_endpoint: endpoint, p_p256dh: 'B' + 'A'.repeat(86), p_auth: 'A'.repeat(22) };
     await client.send('Browser.grantPermissions', { origin, permissions: ['notifications'] });
     await wait("navigator.serviceWorker.getRegistration().then(registration => Boolean(registration?.active))");
+    if (enrollmentDiagnostic && process.argv.includes('--provider-probe')) {
+      // The fresh profile uses the browser's real PushManager for this single
+      // provider probe. No subscription payload is logged or sent to our API.
+      const probe = await evaluate(`(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (await registration.pushManager.getSubscription()) return { result: 'unexpected-existing-subscription' };
+        const started = performance.now();
+        const attempt = registration.pushManager.subscribe({
+          userVisibleOnly: true, applicationServerKey: new Uint8Array(${JSON.stringify([...qaVapid])}),
+        }).then(async subscription => {
+          const removed = await subscription.unsubscribe();
+          const remaining = await registration.pushManager.getSubscription();
+          return { result: 'subscribed', removed, remaining: Boolean(remaining) };
+        }).catch(error => ({
+          result: 'rejected', name: ['AbortError', 'NotAllowedError', 'InvalidStateError', 'NotSupportedError', 'NetworkError'].includes(error?.name) ? error.name : 'unknown',
+          category: /push service error/i.test(error?.message) ? 'push-service-error' : /network|connect/i.test(error?.message) ? 'network' : 'unclassified',
+        }));
+        const result = await Promise.race([attempt, new Promise(resolve => setTimeout(() => resolve({ result: 'timeout' }), 15000))]);
+        return { ...result, durationMs: Math.round(performance.now() - started) };
+      })()`);
+      assert.notEqual(probe.result, 'unexpected-existing-subscription');
+      if (probe.result === 'subscribed') assert.equal(probe.remaining, false);
+      console.log('NATIVE PROVIDER PROBE ' + JSON.stringify(probe));
+    }
     await evaluate(`(() => {
       const fixture = ${JSON.stringify(push)};
       window.qaNative = { active: null, subscribed: 0, unsubscribed: 0 };
@@ -884,16 +909,67 @@ try {
         unsubscribe: async () => { qaNative.active = null; qaNative.unsubscribed++; return true; },
       };
       PushManager.prototype.getSubscription = async () => qaNative.active;
-      PushManager.prototype.subscribe = async () => { qaNative.subscribed++; qaNative.active = subscription; return subscription; };
+      PushManager.prototype.subscribe = async () => {
+        qaNative.subscribed++;
+        if (qaNative.fail) throw new DOMException('Registration failed - push service error QA-SECRET', 'AbortError');
+        qaNative.active = subscription; return subscription;
+      };
     })()`);
     async function activate() {
-      await evaluate("document.querySelector('button[aria-label=Preferências]').click()");
+      await evaluate("if (!document.querySelector('.smart-notification-devices')) document.querySelector('button[aria-label=Preferências]').click()");
       await wait("Boolean(document.querySelector('.smart-notification-devices .btn-secondary:not([disabled])'))");
       await evaluate("document.querySelector('.smart-notification-devices .btn-secondary').click()");
       await wait("document.querySelector('.smart-notification-devices')?.textContent.includes('Inscrição desta sessão')");
     }
+    if (enrollmentDiagnostic) {
+      await evaluate("document.querySelector('button[aria-label=Preferências]').click()");
+      await wait("Boolean(document.querySelector('.smart-notification-devices .btn-secondary:not([disabled])'))");
+      await evaluate(`(() => {
+        window.qaNative.fail = true;
+        window.qaClipboard = '';
+        Object.defineProperty(navigator.clipboard, 'writeText', { configurable: true, value: async text => { window.qaClipboard = text; } });
+        const button = document.querySelector('.smart-notification-devices .btn-secondary');
+        button.click(); button.click();
+      })()`);
+      await wait("Boolean(document.querySelector('.smart-push-diagnostic textarea'))");
+      const failed = await evaluate("JSON.parse(document.querySelector('.smart-push-diagnostic textarea').value)");
+      assert.equal(failed.failure.operation, 'subscribe');
+      assert.equal(failed.failure.name, 'AbortError');
+      assert.equal(failed.failure.category, 'push-service-error');
+      assert.equal(failed.rpcDispatchAttempted, false);
+      const diagnosticAsset = assetNames.find(name => name.endsWith('.js') &&
+        readFileSync(join(dist, 'assets', name), 'utf8').includes('aruka-push-enrollment-v1'));
+      assert.ok(diagnosticAsset);
+      assert.equal(failed.bundle, diagnosticAsset);
+      assert.equal(await evaluate('qaNative.subscribed'), 1);
+      assert.equal(counts(), '2:0');
+      assert.ok(!JSON.stringify(failed).includes('QA-SECRET'));
+      assert.equal(failed.steps.at(-1).operation, 'ui.update');
+      await evaluate("document.querySelector('.smart-push-diagnostic button').click()");
+      await wait("document.querySelector('.smart-push-diagnostic')?.textContent.includes('Diagnóstico copiado')");
+      assert.deepEqual(await evaluate('JSON.parse(qaClipboard)'), failed);
+      // Exercise expiry through the real component timer without waiting 15 minutes.
+      await evaluate(`(() => {
+        window.qaSetTimeout = window.setTimeout;
+        window.setTimeout = (handler, delay, ...args) => qaSetTimeout(handler, delay > 870000 && delay <= 900000 ? 10 : delay, ...args);
+        qaNative.fail = false;
+        document.querySelector('.smart-notification-devices > .btn-secondary').click();
+      })()`);
+      await wait("document.querySelector('.smart-notification-devices')?.textContent.includes('Inscrição desta sessão')");
+      await wait("!document.querySelector('.smart-push-diagnostic')");
+      await evaluate("window.setTimeout = window.qaSetTimeout");
+      assert.equal(counts(), '2:1');
+      console.log('PASS: failure stage, single activation, sanitized copy, build identification, real RPC success, bounded report expiry');
+    }
     await activate();
-    assert.equal(await evaluate('qaNative.subscribed'), 1);
+    assert.equal(await evaluate('qaNative.subscribed'), enrollmentDiagnostic ? 2 : 1);
+    if (enrollmentDiagnostic) {
+      await wait("Boolean(document.querySelector('.smart-push-diagnostic textarea'))");
+      const successful = await evaluate("JSON.parse(document.querySelector('.smart-push-diagnostic textarea').value)");
+      assert.equal(successful.result, 'activated');
+      assert.equal(successful.rpcDispatchAttempted, true);
+      assert.notEqual(successful.correlationId.length, 0);
+    }
     const another = await fetch('http://127.0.0.1:46426/rpc/smart_push_register', {
       method: 'POST', headers: { Authorization: 'Bearer ' + signupSession.access_token, 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...push, p_endpoint: 'https://fcm.googleapis.com/wp/' + randomUUID() }),
@@ -913,6 +989,7 @@ try {
     const beforeResume = protectedRequests;
     await client.send('Page.bringToFront');
     await wait("location.pathname === '/login' && Boolean(document.querySelector('input[type=password]'))");
+    if (enrollmentDiagnostic) assert.equal(await evaluate("Boolean(document.querySelector('.smart-push-diagnostic'))"), false);
     assert.equal(protectedRequests, beforeResume, 'no protected request after returning expired');
     assert.equal(counts(), '0:0');
     assert.equal(logoutCalls, 1);
@@ -923,7 +1000,7 @@ try {
     assert.equal(passwordSignins, 2);
     assert.equal(counts(), '1:0');
     await activate();
-    assert.equal(await evaluate('qaNative.subscribed'), 1);
+    assert.equal(await evaluate('qaNative.subscribed'), enrollmentDiagnostic ? 2 : 1);
     assert.equal(await evaluate('qaNative.unsubscribed'), 0);
     assert.equal(await evaluate(`qaAuth.rpc('smart_push_register',${JSON.stringify(push)}).then(result => !result.error)`), true);
     assert.equal(counts(), '1:1');
