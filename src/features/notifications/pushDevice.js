@@ -23,8 +23,10 @@ async function binding() {
   return response ? await response.json() : null;
 }
 
-export async function listPushDevices() {
-  const { data, error } = await supabase.rpc('smart_push_devices');
+export async function listPushDevices(accessToken) {
+  const request = supabase.rpc('smart_push_devices');
+  if (accessToken) request.setHeader('Authorization', `Bearer ${accessToken}`);
+  const { data, error } = await request;
   if (error) throw error;
   return data;
 }

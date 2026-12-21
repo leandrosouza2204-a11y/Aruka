@@ -25,7 +25,8 @@ const verifyInterfaces = process.argv.includes('--final-interfaces');
 const g9Visual = process.argv.includes('--g9-visual');
 const scopeVisual = process.argv.includes('--scope-visual');
 const quietHours = process.argv.includes('--quiet-hours');
-const backgroundIdle = process.argv.includes('--background-idle');
+const receiptDiagnostic = process.argv.includes('--receipt-diagnostic');
+const backgroundIdle = process.argv.includes('--background-idle') || receiptDiagnostic;
 const enrollmentDiagnostic = process.argv.includes('--enrollment-diagnostic');
 const headed = process.argv.includes('--headed');
 const traceLabel = process.argv.find(arg => arg.startsWith('--trace-label='))?.split('=')[1];
@@ -963,6 +964,63 @@ try {
     }
     await activate();
     assert.equal(await evaluate('qaNative.subscribed'), enrollmentDiagnostic ? 2 : 1);
+    if (receiptDiagnostic) {
+      await client.send('ServiceWorker.enable');
+      let registration;
+      for (let attempt = 0; attempt < 60 && !registration; attempt++) {
+        const event = client.takeEvent('ServiceWorker.workerRegistrationUpdated');
+        registration = event?.params.registrations.find(item => item.scopeURL === origin + '/');
+        if (!registration) await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      assert.ok(registration?.registrationId);
+      const scope = await evaluate("caches.open('aruka-push-device-v1').then(c=>c.match('/__aruka_push_binding__')).then(r=>r.json()).then(b=>b.id)");
+      const receiptId = randomUUID();
+      await client.send('ServiceWorker.deliverPushMessage', { origin, registrationId: registration.registrationId,
+        data: JSON.stringify({ delivery: receiptId, subscription: scope, body: 'PRIVATE-RECEIPT-QA' }) });
+      await wait(`navigator.serviceWorker.getRegistration().then(r=>r.getNotifications()).then(n=>n.some(i=>i.tag===${JSON.stringify('aruka:' + receiptId)}))`);
+      const readReceipt = async () => {
+        await wait("Boolean(document.querySelector('.smart-push-receipt-diagnostic > button:not([disabled])'))");
+        await evaluate("document.querySelector('.smart-push-receipt-diagnostic > button').click()");
+        await wait("Boolean(document.querySelector('textarea[aria-label=\"Diagnóstico de recebimento\"]'))");
+        return evaluate("JSON.parse(document.querySelector('textarea[aria-label=\"Diagnóstico de recebimento\"]').value)");
+      };
+      let report;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        report = await readReceipt();
+        if (report.records.some(r => r.correlationId === receiptId && r.steps.some(s => s.stage === 'notification.show.success'))) break;
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      assert.equal(report.storageStatus, 'available');
+      assert.ok(report.records.some(r => r.correlationId === receiptId && r.steps.some(s => s.stage === 'notification.show.success')));
+      assert.equal(JSON.stringify(report).includes(scope), false);
+      assert.equal(JSON.stringify(report).includes('PRIVATE-RECEIPT-QA'), false);
+      assert.ok(await evaluate("Boolean(document.querySelector('textarea[aria-label=\"Diagnóstico da inscrição\"]'))"));
+      await evaluate(`Object.defineProperty(navigator.clipboard,'writeText',{configurable:true,value:async text=>{window.qaReceiptClipboard=text;}})`);
+      await evaluate("document.querySelector('.smart-push-receipt-diagnostic button:nth-of-type(2)').click()");
+      await wait("Boolean(window.qaReceiptClipboard)");
+      assert.deepEqual(await evaluate('JSON.parse(window.qaReceiptClipboard)'), report);
+      const beforeReloadCounts = counts();
+      await client.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
+      await wait("document.querySelectorAll('.smart-notifications-list li').length===20");
+      await evaluate("document.querySelector('button[aria-label=Preferências]').click()");
+      const recovered = await readReceipt();
+      assert.ok(recovered.records.some(r => r.correlationId === receiptId));
+      assert.equal(counts(), beforeReloadCounts);
+      assert.equal(passwordSignins, 1);
+      await evaluate(`import('/assets/${supabaseEntry}').then(m=>{window.qaAuth=Object.values(m).find(v=>v?.auth&&v?.rpc);return true})`);
+      await evaluate("qaAuth.auth.signOut().then(r=>!r.error)");
+      await wait("location.pathname==='/login' && Boolean(document.querySelector('input[type=password]'))");
+      assert.equal(await evaluate("Boolean(document.querySelector('.smart-push-receipt-diagnostic'))"), false);
+      await evaluate("(() => { const values = " + JSON.stringify(credentials) + "; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; for (const type of ['email','password']) { const input=document.querySelector('input[type='+type+']'); set.call(input,values[type]); input.dispatchEvent(new Event('input',{bubbles:true})); } document.querySelector('form').requestSubmit(); })()");
+      await wait("location.pathname==='/dashboard'");
+      await client.send('Page.navigate', { url: origin + '/dashboard?notificacoes=1' });
+      await wait("document.querySelectorAll('.smart-notifications-list li').length===20");
+      await evaluate("document.querySelector('button[aria-label=Preferências]').click()");
+      await wait("document.querySelector('.smart-notification-devices')?.textContent.includes('Nenhum dispositivo inscrito')");
+      assert.equal(await evaluate("Boolean(document.querySelector('.smart-push-receipt-diagnostic'))"), false);
+      assert.equal(passwordSignins, 2);
+      console.log('PASS: authenticated preferences, separate enrollment/receipt reports, copied sanitized receipt, reopen with preserved registration, same-account new session cannot retrieve revoked subscription report');
+    } else {
     if (enrollmentDiagnostic) {
       await wait("Boolean(document.querySelector('.smart-push-diagnostic textarea'))");
       const successful = await evaluate("JSON.parse(document.querySelector('.smart-push-diagnostic textarea').value)");
@@ -1029,6 +1087,7 @@ try {
     await wait("location.pathname === '/redefinir-senha' && document.querySelectorAll('input[type=password]').length === 2 && !location.hash");
     assert.ok(await evaluate("Date.now()-Number(localStorage.getItem('aruka_last_activity'))<60000"));
     console.log('PASS: real isolated password auth, two sessions and registrations, hidden refresh at eight-hour marker, global logout at visible return, zero protected requests before login, contextual Central restored, same simulated native subscription reused through real UI/RPC without duplicates, individual revocation, administrative revocation, verified recovery link with stale activity marker');
+    }
   } else if (quietHours) {
     await verifyQuietHours({ client, evaluate, wait, pupilId, userId: user.id });
   } else if (scopeVisual) {

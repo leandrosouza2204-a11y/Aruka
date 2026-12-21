@@ -1,6 +1,7 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { activatePushDevice, listPushDevices, PushEnrollmentError, pushAvailability, revokePushDevice } from './pushDevice.js';
 import { createPushEnrollmentDiagnostic, PUSH_DIAGNOSTIC_RETENTION_MS } from './pushEnrollmentDiagnostic.js';
+import { readPushReceiptDiagnostic, receiptReportExpiry, receiptSessionKey } from './pushReceiptDiagnostic.js';
 import { supabase } from '../../services/supabase.js';
 
 const availabilityLabels = {
@@ -34,21 +35,35 @@ export default function PushDeviceSettings() {
   const [revision, setRevision] = useState(0);
   const [diagnostic, setDiagnostic] = useState(null);
   const [copyStatus, setCopyStatus] = useState('');
+  const [receipt, setReceipt] = useState(null);
+  const [receiptStatus, setReceiptStatus] = useState('');
+  const [authReady, setAuthReady] = useState(false);
+  const authScope = useRef(undefined);
+  const authToken = useRef(null);
+  const receiptScopes = useRef([]);
+  const receiptVersion = useRef(0);
   const attemptVersion = useRef(0);
   const mounted = useRef(false);
 
   useEffect(() => {
     mounted.current = true;
     attemptVersion.current++;
-    let owner;
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      const nextOwner = session?.user?.id ?? null;
-      if (owner !== undefined && owner !== nextOwner) {
+      const nextScope = receiptSessionKey(session);
+      if (authScope.current !== nextScope) {
         attemptVersion.current++;
+        receiptVersion.current++;
+        receiptScopes.current = [];
         setDiagnostic(null);
         setCopyStatus('');
+        setReceipt(null);
+        setReceiptStatus('');
+        setDevices(null);
+        setRevision(value => value + 1);
       }
-      owner = nextOwner;
+      authScope.current = nextScope;
+      authToken.current = session?.access_token ?? null;
+      setAuthReady(true);
     });
     return () => {
       mounted.current = false;
@@ -64,12 +79,23 @@ export default function PushDeviceSettings() {
   }, [diagnostic]);
 
   useEffect(() => {
+    if (!receipt) return;
+    const timer = setTimeout(() => { setReceipt(null); setReceiptStatus(''); }, Math.max(0, receiptReportExpiry(receipt) - Date.now()));
+    return () => clearTimeout(timer);
+  }, [receipt]);
+
+  useEffect(() => {
+    if (!authReady) return;
     let active = true;
-    listPushDevices().then(data => {
-      if (active) { setDevices(data); setStatus(''); }
-    }, () => { if (active) setStatus('loadError'); });
+    const scope = authScope.current;
+    listPushDevices(authToken.current).then(data => {
+      if (active && authScope.current === scope) {
+        receiptScopes.current = scope ? data.filter(device => device.current_session).map(device => device.id) : [];
+        setDevices(data); setStatus('');
+      }
+    }, () => { if (active) { receiptScopes.current = []; setStatus('loadError'); } });
     return () => { active = false; };
-  }, [revision]);
+  }, [revision, authReady]);
 
   async function change(id) {
     if (changing.current) return;
@@ -78,6 +104,9 @@ export default function PushDeviceSettings() {
     const trace = id ? null : createPushEnrollmentDiagnostic();
     setDiagnostic(null);
     setCopyStatus('');
+    receiptVersion.current++;
+    setReceipt(null);
+    setReceiptStatus('');
     setChangeError('');
     setBusy(true);
     try {
@@ -119,6 +148,32 @@ export default function PushDeviceSettings() {
     }
   }
 
+  async function loadReceipt() {
+    const version = ++receiptVersion.current;
+    const scopes = receiptScopes.current;
+    if (!scopes.length) return;
+    setReceipt(null);
+    setReceiptStatus('Consultando diagnóstico local…');
+    const report = await readPushReceiptDiagnostic(scopes);
+    if (mounted.current && receiptVersion.current === version) {
+      setReceipt(report);
+      setReceiptStatus(report.storageStatus === 'available' ? '' : 'Diagnóstico de recebimento indisponível neste momento.');
+    }
+  }
+
+  async function copyReceipt() {
+    if (!receiptScopes.current.length || Date.now() >= receiptReportExpiry(receipt)) {
+      setReceipt(null); setReceiptStatus(''); return;
+    }
+    const version = receiptVersion.current;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(receipt, null, 2));
+      if (mounted.current && receiptVersion.current === version) setReceiptStatus('Diagnóstico de recebimento copiado.');
+    } catch {
+      if (mounted.current && receiptVersion.current === version) setReceiptStatus('Abra os detalhes e copie o texto.');
+    }
+  }
+
   return <section className="smart-notification-devices" aria-labelledby="smart-push-device-title">
     <h3 id="smart-push-device-title">Dispositivos</h3>
     {availabilityLabels[availability] && <p>{availabilityLabels[availability]}</p>}
@@ -143,6 +198,20 @@ export default function PushDeviceSettings() {
         <textarea aria-label="Diagnóstico da inscrição" readOnly rows={6} value={JSON.stringify(diagnostic, null, 2)} />
       </details>
       {copyStatus && <p role="status">{copyStatus}</p>}
+    </div>}
+    {devices?.some(device => device.current_session) && <div className="smart-push-receipt-diagnostic">
+      <button type="button" className="btn btn-secondary" disabled={busy || status === 'loadError'} onClick={loadReceipt}>
+        Consultar diagnóstico de recebimento
+      </button>
+      {receipt && <>
+        <p><strong>Diagnóstico de recebimento</strong> · {receipt.records.length} registro(s) local(is)</p>
+        <button type="button" className="btn btn-secondary" onClick={copyReceipt}>Copiar diagnóstico de recebimento</button>
+        <details>
+          <summary>Ver detalhes do recebimento</summary>
+          <textarea aria-label="Diagnóstico de recebimento" readOnly rows={6} value={JSON.stringify(receipt, null, 2)} />
+        </details>
+      </>}
+      {receiptStatus && <p role="status">{receiptStatus}</p>}
     </div>}
   </section>;
 }
